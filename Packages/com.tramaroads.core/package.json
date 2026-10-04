@@ -1,0 +1,18 @@
+{
+  "name": "com.tramaroads.core",
+  "version": "0.1.0",
+  "displayName": "Trama Roads Core",
+  "description": "Editor-first modular road creation prototype for Unity.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0",
+    "com.unity.modules.imageconversion": "1.0.0",
+    "com.unity.modules.terrain": "1.0.0",
+    "com.unity.modules.terrainphysics": "1.0.0"
+  },
+  "author": {
+    "name": "Trama Roads contributors"
+  }
+}

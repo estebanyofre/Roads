@@ -1,0 +1,21 @@
+{
+  "path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v2.png",
+  "sha256": "f0b6d9a098ac0f7d89ee091d1bb5333eeddf1fbf2005d4cd767b8e19004253cc",
+  "width": 1254,
+  "height": 1254,
+  "meanSrgbRgb": [
+    0.3429441885042896,
+    0.3329978749185313,
+    0.32416701866952735
+  ],
+  "meanLinearRgb": [
+    0.1180902664662433,
+    0.11177242711984521,
+    0.10378908977246934
+  ],
+  "edgeMeanAbsoluteDifference01": {
+    "leftRight": 0.10102990691225985,
+    "topBottom": 0.10054101385370735
+  },
+  "note": "Edge differences are diagnostics, not certification of seamless tiling or measured PBR. No pixels changed."
+}

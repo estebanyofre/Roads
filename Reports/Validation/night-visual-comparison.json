@@ -1,0 +1,141 @@
+{
+  "note": "Not lux, photometric luminance, AAA approval or isolated causality. Includes texture, shader and rig changes; ROI is not an exact pavement mask. No pixels edited.",
+  "comparisons": [
+    {
+      "pipeline": "urp",
+      "view": "pedestrian",
+      "currentPng": "network-urp-night-pedestrian.png",
+      "currentModifiedUtc": "2026-10-03T21:40:54.705333+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.11357391569223174,
+      "meanSrgbLumaAfter": 0.1604333927228009,
+      "nearBlackFractionBefore": 0.5498752170138889,
+      "nearBlackFractionAfter": 0.0,
+      "changedPixelsOver8_255": 291347
+    },
+    {
+      "pipeline": "urp",
+      "view": "driving",
+      "currentPng": "network-urp-night-driving.png",
+      "currentModifiedUtc": "2026-10-03T21:40:54.778852+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.014808028237336604,
+      "meanSrgbLumaAfter": 0.06789145496749047,
+      "nearBlackFractionBefore": 0.9542426215277777,
+      "nearBlackFractionAfter": 0.0,
+      "changedPixelsOver8_255": 400372
+    },
+    {
+      "pipeline": "urp",
+      "view": "bridge",
+      "currentPng": "network-urp-night-bridge.png",
+      "currentModifiedUtc": "2026-10-03T21:40:54.921534+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.09705903203720724,
+      "meanSrgbLumaAfter": 0.12263286156641476,
+      "nearBlackFractionBefore": 0.5187174479166666,
+      "nearBlackFractionAfter": 0.0,
+      "changedPixelsOver8_255": 198871
+    },
+    {
+      "pipeline": "urp",
+      "view": "tunnel",
+      "currentPng": "network-urp-night-tunnel.png",
+      "currentModifiedUtc": "2026-10-03T21:40:55.009003+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.044071179934300105,
+      "meanSrgbLumaAfter": 0.12385838429330066,
+      "nearBlackFractionBefore": 0.7849609375,
+      "nearBlackFractionAfter": 0.0,
+      "changedPixelsOver8_255": 839249
+    },
+    {
+      "pipeline": "hdrp",
+      "view": "pedestrian",
+      "currentPng": "network-hdrp-night-pedestrian.png",
+      "currentModifiedUtc": "2026-10-03T21:43:01.563916+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.07639708308227805,
+      "meanSrgbLumaAfter": 0.11493399313640386,
+      "nearBlackFractionBefore": 0.32811414930555555,
+      "nearBlackFractionAfter": 0.11858723958333334,
+      "changedPixelsOver8_255": 202788
+    },
+    {
+      "pipeline": "hdrp",
+      "view": "driving",
+      "currentPng": "network-hdrp-night-driving.png",
+      "currentModifiedUtc": "2026-10-03T21:43:01.620658+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.00027216111366421567,
+      "meanSrgbLumaAfter": 0.017789035666870914,
+      "nearBlackFractionBefore": 0.9915690104166667,
+      "nearBlackFractionAfter": 0.45132921006944443,
+      "changedPixelsOver8_255": 155674
+    },
+    {
+      "pipeline": "hdrp",
+      "view": "bridge",
+      "currentPng": "network-hdrp-night-bridge.png",
+      "currentModifiedUtc": "2026-10-03T21:43:01.715861+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.00017541440291394335,
+      "meanSrgbLumaAfter": 0.013839694852941174,
+      "nearBlackFractionBefore": 0.99736328125,
+      "nearBlackFractionAfter": 0.5603244357638889,
+      "changedPixelsOver8_255": 107058
+    },
+    {
+      "pipeline": "hdrp",
+      "view": "tunnel",
+      "currentPng": "network-hdrp-night-tunnel.png",
+      "currentModifiedUtc": "2026-10-03T21:43:01.779613+00:00",
+      "roiNormalized": [
+        0.25,
+        0.55,
+        0.75,
+        0.95
+      ],
+      "meanSrgbLumaBefore": 0.017053290896480118,
+      "meanSrgbLumaAfter": 0.0809368064576525,
+      "nearBlackFractionBefore": 0.5058485243055556,
+      "nearBlackFractionAfter": 0.006483289930555556,
+      "changedPixelsOver8_255": 833395
+    }
+  ]
+}

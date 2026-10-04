@@ -1,0 +1,135 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace TramaRoads
+{
+    public enum RoadStructureKind
+    {
+        Bridge,
+        Tunnel
+    }
+
+    /// <summary>
+    /// Station-bounded bridge or tunnel attached to a RoadSection. Structure generation is an
+    /// explicit editor action; this component never edits terrain from OnValidate.
+    /// </summary>
+    [DisallowMultipleComponent]
+    public sealed class RoadStructureSpan : MonoBehaviour
+    {
+        [SerializeField] private RoadSection section;
+        [SerializeField] private RoadStructureKind kind;
+        [SerializeField, Min(0f)] private float startStation;
+        [SerializeField, Min(0f)] private float endStation = 30f;
+        [SerializeField] private RoadBridgeKit bridgeKit;
+        [SerializeField] private RoadTunnelKit tunnelKit;
+        [SerializeField] private RoadTerrainExcavationSettings excavation = new RoadTerrainExcavationSettings();
+        [SerializeField] private RoadBridgeSupportSettings bridgeSupportSettings = new RoadBridgeSupportSettings();
+        [SerializeField, HideInInspector] private string stableId;
+
+        [SerializeField, HideInInspector] private GameObject generatedRoot;
+        [SerializeField, HideInInspector] private RoadTerrainExcavationSnapshot excavationSnapshot;
+
+        public RoadSection Section { get => section; set => section = value; }
+        public RoadStructureKind Kind { get => kind; set => kind = value; }
+        public float StartStation { get => startStation; set => startStation = Mathf.Max(0f, value); }
+        public float EndStation { get => endStation; set => endStation = Mathf.Max(0f, value); }
+        public RoadBridgeKit BridgeKit { get => bridgeKit; set => bridgeKit = value; }
+        public RoadTunnelKit TunnelKit { get => tunnelKit; set => tunnelKit = value; }
+        public string StableId => EnsureStableId();
+        public RoadTerrainExcavationSettings Excavation => excavation ?? (excavation = new RoadTerrainExcavationSettings());
+        public RoadBridgeSupportSettings BridgeSupportSettings => bridgeSupportSettings ?? (bridgeSupportSettings = new RoadBridgeSupportSettings());
+        public GameObject GeneratedRoot => generatedRoot;
+        public RoadTerrainExcavationSnapshot ExcavationSnapshot => excavationSnapshot;
+
+        public RoadSection EffectiveSection => section != null ? section : GetComponent<RoadSection>();
+
+        public bool TryGetEffectiveStations(out float start, out float end, out string reason)
+        {
+            start = 0f;
+            end = 0f;
+            if (!IsFinite(startStation) || !IsFinite(endStation))
+            {
+                reason = "Structure stations must be finite values.";
+                return false;
+            }
+            if (!Enum.IsDefined(typeof(RoadStructureKind), kind))
+            {
+                reason = "Select a valid bridge or tunnel structure kind.";
+                return false;
+            }
+            RoadSection road = EffectiveSection;
+            if (road == null)
+            {
+                reason = "Assign a RoadSection to this structure span.";
+                return false;
+            }
+
+            float length = road.PathLength;
+            if (!IsFinite(length) || length <= 0.001f)
+            {
+                reason = "The road path must have a finite, positive horizontal length.";
+                return false;
+            }
+
+            start = Mathf.Clamp(startStation, 0f, length);
+            end = Mathf.Clamp(endStation, 0f, length);
+            if (end - start <= 0.1f)
+            {
+                reason = "The structure span must be at least 0.1 m long and fit inside the road path.";
+                return false;
+            }
+
+            if (kind == RoadStructureKind.Bridge && bridgeKit == null)
+            {
+                reason = "Assign a RoadBridgeKit before building this bridge.";
+                return false;
+            }
+            if (kind == RoadStructureKind.Tunnel && tunnelKit == null)
+            {
+                reason = "Assign a RoadTunnelKit before building this tunnel.";
+                return false;
+            }
+
+            reason = null;
+            return true;
+        }
+
+        /// <summary>Called only by editor build tooling after a successful build transaction.</summary>
+        public void SetEditorBuildState(GameObject root, RoadTerrainExcavationSnapshot snapshot)
+        {
+            generatedRoot = root;
+            excavationSnapshot = snapshot;
+        }
+
+        /// <summary>Called only by editor tooling when structure geometry is removed/restored.</summary>
+        public void ClearEditorBuildState()
+        {
+            generatedRoot = null;
+            excavationSnapshot = null;
+        }
+
+        private string EnsureStableId()
+        {
+            if (string.IsNullOrEmpty(stableId))
+                stableId = Guid.NewGuid().ToString("N");
+            return stableId;
+        }
+
+        internal string EnsureUniqueStableId(HashSet<string> usedIds)
+        {
+            string id = EnsureStableId();
+            if (usedIds.Add(id))
+                return id;
+
+            do
+            {
+                stableId = Guid.NewGuid().ToString("N");
+            }
+            while (!usedIds.Add(stableId));
+            return stableId;
+        }
+
+        private static bool IsFinite(float value) => !float.IsNaN(value) && !float.IsInfinity(value);
+    }
+}

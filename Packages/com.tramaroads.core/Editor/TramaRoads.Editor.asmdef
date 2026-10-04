@@ -1,0 +1,14 @@
+{
+  "name": "TramaRoads.Editor",
+  "rootNamespace": "TramaRoads.Editor",
+  "references": ["TramaRoads.Runtime"],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

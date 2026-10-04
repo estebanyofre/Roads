@@ -1,0 +1,863 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 5172)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 28440)
+VBCSCompiler prewarm took 20.45 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.4f1 (12bfff696524) revision 1228799'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban" at "2026-10-04T21:19:09.3103378Z"
+OS: 'Windows 11  (10.0.26300) Core' Language: 'es' Physical Memory: 32173 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-04T21:19:09Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 30004, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              55148d758651487593a7e956188b21fc
+  Correlation Id:          37242800853d90b389ad6973d918dba5
+  External correlation Id: 7689515255420245569
+  Machine Id:              JdyNiEo0TBSeFUwjnUxqDEDFVMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Esteban" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban-notifications" at "2026-10-04T21:19:09.3694107Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4045105-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.07s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+-projectPath
+D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance
+-quit
+-executeMethod
+TramaRoads.Editor.NetworkDemoBuilder.BuildValidateAndCapture
+-logFile
+D:\PROYECTOS\Games\Roads\unity-hdrp-network.log
+Successfully changed project path to: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance
+D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [22108]  Target information:
+
+Player connection [22108]  * "[IP] 172.19.80.1 [Port] 55505 [Flags] 2 [Guid] 599316602 [EditorId] 599316602 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [22108]  * "[IP] 192.168.255.253 [Port] 55505 [Flags] 2 [Guid] 599316602 [EditorId] 599316602 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [22108]  * "[IP] 10.45.15.6 [Port] 55505 [Flags] 2 [Guid] 599316602 [EditorId] 599316602 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [22108]  * "[IP] 10.42.29.6 [Port] 55505 [Flags] 2 [Guid] 599316602 [EditorId] 599316602 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [22108]  * "[IP] 192.168.68.105 [Port] 55505 [Flags] 2 [Guid] 599316602 [EditorId] 599316602 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [22108] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [22108] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-23916" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptanceUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.4f1 (12bfff696524)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   NVIDIA
+    VRAM:     3964 MB
+    Driver:   32.0.15.6607
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56916
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.296947 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.468 seconds
+Domain Reload Profiling: 5304ms
+	BeginReloadAssembly (361ms)
+		CreateAndSetChildDomain (16ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (233ms)
+	initialDomainReloadingComplete (572ms)
+	LoadAllAssembliesAndSetupDomain (1663ms)
+		LoadAssemblies (340ms)
+		TypeCache.Refresh (1526ms)
+			TypeCache.ScanAssembly (1233ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (2469ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (4ms)
+			BeforeProcessingInitializeOnLoad (171ms)
+			ProcessInitializeOnLoadAttributes (126ms)
+			ProcessInitializeOnLoadMethodAttributes (1253ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 28 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.high-definition@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.high-definition@d2ce0954bf9d)
+    com.unity.modules.physics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.uielements@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.ui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.video@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.terrain@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.core@285af6b8c83f)
+    com.unity.shadergraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.shadergraph@58bcb150677d)
+    com.unity.visualeffectgraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.graph-authoring@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.modules.audio@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.test-framework@1.8.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.test-framework.performance@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+    com.unity.ext.nunit@2.1.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Local packages:
+    com.tramaroads.core@file:D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core (location: D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.03 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 6s115ms
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.Editor.dll (+2 others) [CacheMiss 54849ad0f5bd799decb8385ac6c8e5f900000000000000000000000000000006]
+[491/618    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[606/618    2s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.Editor.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.Editor.dll (+2 others) [CacheWrite 54849ad0f5bd799decb8385ac6c8e5f900000000000000000000000000000006]
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheMiss 2ddc7674a81aea11fdca427ccb744daa00000000000000000000000000000006]
+[607/618    0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheWrite 2ddc7674a81aea11fdca427ccb744daa00000000000000000000000000000006]
+[608/618    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/TramaRoads.Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/TramaRoads.Editor.dll, with 146 defines and 301 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[609/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.Editor.pdb
+[610/618    1s] Csc Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll (+2 others)
+[611/618    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/TramaRoads.EditModeTests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll, with 146 defines and 299 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[612/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.pdb
+[613/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.Editor.dll
+[614/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.dll
+[615/618    1s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/Assembly-CSharp-Editor.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/Assembly-CSharp-Editor.dll, with 146 defines and 334 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[616/618    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.pdb
+[617/618    0s] CopyFiles Library/ScriptAssemblies/Assembly-CSharp-Editor.dll
+*** Tundra build success (6.07 seconds), 13 items updated, 618 evaluated
+Total cache size 265034058
+Total cache size after purge 265034058, took 00:00:00.7541842
+AssetDatabase: script compilation time: 7.810569s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.868 seconds
+Domain Reload Profiling: 4074ms
+	BeginReloadAssembly (464ms)
+		DisableScriptedObjects (65ms)
+		CreateAndSetChildDomain (96ms)
+	RebuildCommonClasses (13ms)
+	RebuildNativeTypeToScriptingClass (22ms)
+	initialDomainReloadingComplete (87ms)
+	LoadAllAssembliesAndSetupDomain (1617ms)
+		LoadAssemblies (1367ms)
+		TypeCache.Refresh (161ms)
+			TypeCache.ScanAssembly (149ms)
+		AnalyzeDomain (75ms)
+			BuildScriptInfoCaches (62ms)
+			ResolveRequiredComponents (10ms)
+	FinalizeReload (1871ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (167ms)
+			ProcessInitializeOnLoadAttributes (192ms)
+			ProcessInitializeOnLoadMethodAttributes (1046ms)
+			AfterProcessingInitializeOnLoad (13ms)
+		AwakeInstancesAfterBackupRestoration (51ms)
+Starting new worker id: 0 with log in D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: 537b593fc91cd69428cf59b9c50a2df4 - Path: Packages/com.tramaroads.core/README.NetworkStructures.md' with importer (TextScriptImporter)
+Imported 'GUID: 537b593fc91cd69428cf59b9c50a2df4' -> (Import Result ID: 'c4f9bf4f2196f37e0569d6a5839fc560') in 0.043 seconds [static dependencies only]. Details - ImportResultOutputID=72c99e3c007fd03c9801d104fe65ae16 DependenciesID=38fa744c0ad8cf6887787fe1370bc7e5 StaticDependenciesID=5f6319c25feb08af85dcc6d917f9f5f0 
+Importing 'GUID: 3cf85a318a4941b2871dbff3e2e1467a - Path: Packages/com.tramaroads.core/README.JunctionProfiles.md' with importer (TextScriptImporter)
+Imported 'GUID: 3cf85a318a4941b2871dbff3e2e1467a' -> (Import Result ID: 'e571130c1eba45dbec77e51559bdc840') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=364b20ebb79823dbf13cb1ceb60c0569 DependenciesID=d1d96139e09aa15e108b5e5f40f5d9d0 StaticDependenciesID=873d1731de627311e4802a3abaa213a3 
+
+Asset Pipeline Refresh (id=d03320b62755e614988280dde45f3d47): Total: 17.636 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=2 (actual=2, local cache=0, cache server=0)
+		Asset DB Process Time: managed=5 ms, native=6941 ms
+		Asset DB Callback time: managed=446 ms, native=55 ms
+		Scripting: domain reloads=1, domain reload time=2317 ms, compile time=7815 ms, other=54 ms
+		Project Asset Count: scripts=940, non-scripts=2329
+		Asset File Changes: new=0, changed=3, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 52.880ms
+	ApplyChangesToAssetFolders: 1.117ms
+	Scan: 297.911ms
+	Collect global state as custom dependencies: 31.733ms
+	OnSourceAssetsModified: 0.871ms
+	CategorizeScriptCompilationAssets: 314.941ms
+	ProcessAssetsWithTransientArtifactChanges: 93.593ms
+	CategorizeAssets: 134.911ms
+	CompileScripts: 7814.799ms
+	ImportOutOfDateAssets: 1943.466ms (1876.155ms without children)
+		ImportManagerImport: 48.720ms (2.944ms without children)
+			UpdateCategorizedAssets: 0.064ms
+		ReloadNativeAssets: 0.065ms
+		UnloadImportedAssets: 3.126ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.911ms
+		ImportSchedulerStart: 14.473ms
+	PostProcessAllAssets: 442.548ms
+		VCAutoAddAssetPostprocess 1.468ms
+		PostProcessCallbackCreateDeferredMaterials 0.086ms
+		MonoPostProcessAllAssets: 439.866ms
+			AssetPostprocessor.OnPostprocessAllAssets 209.589ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 74.079ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 43.211ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 18.274ms
+			MaterialPostprocessor.OnPostprocessAllAssets 11.259ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 10.907ms
+			AssetChangedListener.OnPostprocessAllAssets 6.070ms
+			SyncVS.PostprocessSyncProject 5.839ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 5.400ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 5.282ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 4.907ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 4.222ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.326ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 2.250ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 1.597ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.296ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 1.222ms
+			PostProcessor.OnPostprocessAllAssets 1.094ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.068ms
+			AssetEvents.OnPostprocessAllAssets 0.832ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.796ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.624ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.590ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.562ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.538ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.523ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.492ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.357ms
+	PostAssetChangesProfiler: 9.996ms
+	UnloadStreamsBegin: 2.000ms
+	PersistCurrentRevisions: 0.357ms
+	GenerateScriptTypeHashes: 2.443ms
+	GenerateScriptTypeSerializationHashes: 4.327ms
+	Untracked: 6457.622ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.03 seconds
+Scanning for USB devices : 3.358ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-TramaRoadsHDRP
+Unloading 68 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3952 unused Assets / (12.9 MB). Loaded Objects now: 5162.
+Memory consumption went from 427.2 MB to 414.2 MB.
+Total: 23.569000 ms (FindLiveObjects: 0.813900 ms CreateObjectMapping: 0.986800 ms MarkObjects: 12.704500 ms  DeleteObjects: 8.688700 ms)
+
+Importing 'GUID: f30b6b407d6d490886164d6843790b93 - Path: Assets/TramaRoadsHDRP/Shaders/TramaRoadSurfaceHDRP.shader' with importer (ShaderImporter)
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Imported 'GUID: f30b6b407d6d490886164d6843790b93' -> (Import Result ID: 'ec01647aea079de10cb8a32328012b22') in 1.814 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=557df8ab84e9654d604b12ae7a5d9e13 DependenciesID=a0022a6ffe0cefbf2b2bdc26cfc55536 StaticDependenciesID=23f6885e9490e5535950511ba9b02d2e 
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+
+Asset Pipeline Refresh (id=bf83c9a1870dbfb4494e771f2ced7b9d): Total: 2.113 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2033 ms
+		Asset DB Callback time: managed=7 ms, native=71 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=940, non-scripts=2329
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.147ms
+	Scan: 33.035ms
+	Collect global state as custom dependencies: 1.174ms
+	ProcessAssetsWithTransientArtifactChanges: 0.174ms
+	CategorizeAssets: 132.978ms
+	ImportOutOfDateAssets: 1816.992ms (0.249ms without children)
+		ImportManagerImport: 1815.547ms (0.400ms without children)
+			UpdateCategorizedAssets: 0.528ms
+		ReloadNativeAssets: 0.066ms
+		UnloadImportedAssets: 0.212ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.639ms
+		ImportSchedulerStart: 0.263ms
+	PostProcessAllAssets: 78.694ms
+		ShaderAssetModifiedCallback 71.550ms
+		MonoPostProcessAllAssets: 6.939ms
+			AssetPostprocessor.OnPostprocessAllAssets 6.142ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.133ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.108ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.084ms
+			SyncVS.PostprocessSyncProject 0.078ms
+	PostAssetChangesProfiler: 0.638ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.334ms
+	UnloadStreamsBegin: 0.101ms
+	PersistCurrentRevisions: 0.101ms
+	Untracked: 8.568ms
+
+Unloading 10 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5179.
+Memory consumption went from 421.3 MB to 421.3 MB.
+Total: 10.454800 ms (FindLiveObjects: 0.501900 ms CreateObjectMapping: 0.184500 ms MarkObjects: 9.512900 ms  DeleteObjects: 0.020100 ms)
+
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: 00000000000000006100000000000000 - Path: ProjectSettings/GraphicsSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000006100000000000000' -> (Import Result ID: 'e6a8c118422fe2475eb6e7a144ed75c0') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=a2dcdb8bc9503711bc0f2e2d72cfd36c DependenciesID=ef758009f64b494c54061b7990ac7cf9 StaticDependenciesID=40f300cc6d3bfc3f11cfbd5a7b77054e 
+Importing 'GUID: 112a12586a014604fa467513ac8d7a70 - Path: Assets/TramaRoadsHDRP/Materials/SignRedHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 112a12586a014604fa467513ac8d7a70' -> (Import Result ID: '3ad71c7d22f3bf27ef43245762cddc4b') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=d10d3ee82dc9d4ed393304d73c6571a5 DependenciesID=565b422d3771bf514722bf945dec87af StaticDependenciesID=5c8d3cd68aff223bde12e7c4fa9a6d13 
+Importing 'GUID: 914d1706156f9084caaef51eb295465e - Path: Assets/TramaRoadsHDRP/Materials/ContextGroundHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 914d1706156f9084caaef51eb295465e' -> (Import Result ID: '5594fa3087bdafa9a7083f7193d52201') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=8b261f1d438bee154e466bb8af7e3ec0 DependenciesID=c1854bdefd4651b51115c41f3f045b0b StaticDependenciesID=3618575520e8bffb3cbee2ff5d8f78f0 
+Importing 'GUID: d1c4bbceb1bb59f4ea8d3a58c1ce3982 - Path: Assets/TramaRoadsHDRP/Materials/AsphaltHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: d1c4bbceb1bb59f4ea8d3a58c1ce3982' -> (Import Result ID: 'bab30f3af0045412b7b0d04beeae71db') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=742fbca3e434a8708986f7136f241ad0 DependenciesID=ef32633bb809d4044a965fdc0d66b324 StaticDependenciesID=07c2ea22bac3e802878b46eef585652e 
+Importing 'GUID: 72ad00afee1991d408a964a9e7ebf3f2 - Path: Assets/TramaRoadsHDRP/Materials/SignTextHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 72ad00afee1991d408a964a9e7ebf3f2' -> (Import Result ID: '1f2ffdcf23171437842249247f13f147') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=5f7223c7057f7668f6ad1652b43e69ac DependenciesID=22bb7b5611c0598ac3b7ae126b5e0834 StaticDependenciesID=eb49ada724aeec7b035a67b155384ab9 
+Importing 'GUID: c5403fe141115564caec6bb90215574c - Path: Assets/TramaRoadsHDRP/Materials/SidewalkHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: c5403fe141115564caec6bb90215574c' -> (Import Result ID: 'ac0cc2c02a4f1e99b13bdb92dab7b204') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=f65837e650a5495fa64fec10440bb200 DependenciesID=69a72241c0c33ba7d1826ba8bdbd230a StaticDependenciesID=7828adc89b93bfa816de93aed7efeb0e 
+Importing 'GUID: 160d7650cc968cb4297ad2d7338b78a7 - Path: Assets/TramaRoadsHDRP/Materials/CurbHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 160d7650cc968cb4297ad2d7338b78a7' -> (Import Result ID: 'cd2bad779191f5541d4cf5213f375856') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=e29741419a12ddc957947fc8429e5333 DependenciesID=70bae3c8634b85b2fb9e70affffa3517 StaticDependenciesID=304c40199467aba72e65d191e91cf606 
+Importing 'GUID: 4fdcce97aec9f8845ab389597e00e0df - Path: Assets/TramaRoadsHDRP/Materials/PaintWhiteHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 4fdcce97aec9f8845ab389597e00e0df' -> (Import Result ID: 'd07aa639ea2255755cfa03e4e82beb91') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=247508d8315bb762e6faacb3d8502635 DependenciesID=90831473eef7a4e0994f35047fc940b9 StaticDependenciesID=eb785cf9396e12796652727aecb68094 
+Importing 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c - Path: Assets/TramaRoadsHDRP/Materials/PaintYellowHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c' -> (Import Result ID: '8b88da1aaaf857353e3c889ac0dccb1e') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=6cdced7e73068a8d370c959158801550 DependenciesID=e7254ac8b65f44d2c956c2f239bdd8bf StaticDependenciesID=9a1e7104ba98f9effe64bd692910cefb 
+Importing 'GUID: f1114d474c80709429d90a478a249436 - Path: Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRPVolume.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f1114d474c80709429d90a478a249436' -> (Import Result ID: 'd460e056089254a0d5bf9e831bebebc3') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=61840fc5b75841b56d7b86fc6c92fc58 DependenciesID=a01c7b4268b1e2c3461375a55e484d7d StaticDependenciesID=2e6547f3ab3528f6481b2c5ad6a8f329 
+Importing 'GUID: 122351f98fe1ece4abbb3d02882ab696 - Path: Assets/TramaRoadsHDRP/Surfaces/AsphaltHDRPSurfaceProfile.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 122351f98fe1ece4abbb3d02882ab696' -> (Import Result ID: '03cca65a117b2a3b25c8cf9c509b1cb7') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=4e0255a9b4822166aced4e6b6a5d6850 DependenciesID=032bb29fb319c2d931e9f459411ccd39 StaticDependenciesID=69554dcb1de2de14e9242d3423786d2e 
+Importing 'GUID: 06b95a6e9f707214ba5c46f461d4343e - Path: Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRP.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 06b95a6e9f707214ba5c46f461d4343e' -> (Import Result ID: '3d57ba7dc9d98e0147d26d4a6e7087f5') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=50623ec44bb5aa7c68ff4323891b9444 DependenciesID=08ce9555a6d4b110e896df7b541ea3e7 StaticDependenciesID=f5bdecb49fcfd01f4b9359b5f60c66dd 
+Asset Pipeline Refresh (id=b84adefe71cf5fa489a6235c9338a949): Total: 0.220 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1bc9b84edc3fe5b40922c70175141fd3 - Path: Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity' with importer (DefaultImporter)
+Imported 'GUID: 1bc9b84edc3fe5b40922c70175141fd3' -> (Import Result ID: 'e4f602cc5f9ef5d44252a12d7200eea6') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=42ea103efab71c032e4601378f7cd79a DependenciesID=a836351fbffa9af96d56e0007db4de50 StaticDependenciesID=8a094ab70b707a95669c40db282cd200 
+Asset Pipeline Refresh (id=87ffe0cafe839d14f9623d9a0883558e): Total: 0.083 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=e60c3b5b63f3b35499553f3ce38d5960): Total: 0.011 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Vertical profile reaches approximately 17,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:773)
+TramaRoads.RoadSection:TryRebuild (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:737)
+TramaRoads.RoadSection:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:724)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:108)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs Line: 773)
+
+Vertical profile reaches approximately 17,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.NetworkDemoBuilder:Bridge (TramaRoads.RoadSection,single,single,TramaRoads.RoadBridgeStyle,UnityEngine.Material,UnityEngine.Material,UnityEngine.Material,System.Nullable`1<UnityEngine.Bounds>) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:260)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:115)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Vertical profile reaches approximately 8,2% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:773)
+TramaRoads.RoadSection:TryRebuild (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:737)
+TramaRoads.RoadSection:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:724)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:123)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs Line: 773)
+
+Importing 'GUID: df09987275ca5fa4cafa79bdb86d7863 - Path: Packages/com.tramaroads.core/Runtime/Art/Textures/terrain-earth-basecolor-v1.png' with importer (TextureImporter)
+Imported 'GUID: df09987275ca5fa4cafa79bdb86d7863' -> (Import Result ID: '031ba8befc723c2a52877666d9c13712') in 0.097 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=efaa49851118b557a7276d324cda26dd DependenciesID=5b7704fb1c0b5e5dfdff528acda81ebf StaticDependenciesID=62e4ed7bff40209fb5e7129810896561 
+Asset Pipeline Refresh (id=2f4a426deb594d747b58b9ffaecca4dc): Total: 0.113 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: df09987275ca5fa4cafa79bdb86d7863 - Path: Packages/com.tramaroads.core/Runtime/Art/Textures/terrain-earth-basecolor-v1.png' with importer (TextureImporter)
+Imported 'GUID: df09987275ca5fa4cafa79bdb86d7863' -> (Import Result ID: '031ba8befc723c2a52877666d9c13712') in 0.058 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=efaa49851118b557a7276d324cda26dd DependenciesID=5b7704fb1c0b5e5dfdff528acda81ebf StaticDependenciesID=62e4ed7bff40209fb5e7129810896561 
+Asset Pipeline Refresh (id=c767311be77b118498928d39f722813c): Total: 0.072 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Vertical profile reaches approximately 8,2% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.NetworkDemoBuilder:Tunnel (TramaRoads.RoadSection,single,single,TramaRoads.RoadTunnelStyle,UnityEngine.Material,UnityEngine.Material,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:286)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:126)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.NetworkDemoBuilder:Tunnel (TramaRoads.RoadSection,single,single,TramaRoads.RoadTunnelStyle,UnityEngine.Material,UnityEngine.Material,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:286)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:126)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.NetworkDemoBuilder:Tunnel (TramaRoads.RoadSection,single,single,TramaRoads.RoadTunnelStyle,UnityEngine.Material,UnityEngine.Material,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:286)
+TramaRoads.Editor.NetworkDemoBuilder:Create () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:141)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:28)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+Importing 'GUID: 22ff8771d87ef27429e670136399094b - Path: Packages/com.unity.render-pipelines.high-definition/Runtime/RenderPipelineResources/Material/DefaultHDTerrainMaterial.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 22ff8771d87ef27429e670136399094b' -> (Import Result ID: '7d1287c6bbd33572d877c063b2a8bffc') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=7306646c4f9c63430e32f022f254f51a DependenciesID=e179928b7018bae88a780e1db17f631d StaticDependenciesID=7945534e585e4221070fc2194e536b9b 
+Importing 'GUID: 88e49939ec77e434b883ccb8f04ce52b - Path: Assets/TramaRoadsNetwork/Kits/StructureConcrete.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 88e49939ec77e434b883ccb8f04ce52b' -> (Import Result ID: 'ef2115d9f682dd182367958d26c504c4') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=b0317f1b048b3c644a54c74c776f45f9 DependenciesID=865c1ccd6a1bcd6f3d6cf701d729aca0 StaticDependenciesID=2ce597778b06ec7f96967225426cbf62 
+Importing 'GUID: 2b30a03e094fead4780d0adb86003f17 - Path: Assets/TramaRoadsNetwork/Kits/StructureSteel.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 2b30a03e094fead4780d0adb86003f17' -> (Import Result ID: 'c057a5704373a6eee73168442a3b91bd') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=ac93696b4c01130298f6c862e11cfe37 DependenciesID=a6d069c8fd730db03f8a6f770d83ee4c StaticDependenciesID=9ad1c3c321b34e9c03693aec9b20fea2 
+Importing 'GUID: 7cea1d5f58002294aa96a12a67d05349 - Path: Assets/TramaRoadsNetwork/Kits/StructureJoint.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 7cea1d5f58002294aa96a12a67d05349' -> (Import Result ID: 'b4f12f36310bbb95dc07742a3c237f90') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=6febdee2a29425328fb95d530df85fef DependenciesID=c92709f2d398d9d035e5b3263f4b1696 StaticDependenciesID=a7beecf43b78ba2930ba3a683c62db97 
+Importing 'GUID: 6f2e4577e66fab140bff5fb913550028 - Path: Assets/TramaRoadsNetwork/Terrain/Soil.terrainlayer' with importer (NativeFormatImporter)
+Imported 'GUID: 6f2e4577e66fab140bff5fb913550028' -> (Import Result ID: 'efed36287068283c4ed05e9679424203') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=1621d98b61ec58a3dd298b0cd3682a45 DependenciesID=19a3832d11f4178f7239c21a3d218c44 StaticDependenciesID=6680d55fa32f007fd9fc058a183f41aa 
+Importing 'GUID: c061a97c2b515064b8862e2d7416fcb3 - Path: Assets/TramaRoadsNetwork/Kits/BridgeSteelThrough.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c061a97c2b515064b8862e2d7416fcb3' -> (Import Result ID: '8f13d97607dbf2db5f59102e6bb4bc58') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=614748b162bea7d645df35d7143b7fff DependenciesID=c1d1fad8b462e28369ed059837f57119 StaticDependenciesID=055a97c54968150a5d4437f63ddb9691 
+Importing 'GUID: 62a27c75e6e2e1a4f8d9c757f6d8243d - Path: Assets/TramaRoadsNetwork/Kits/HDRPNetworkVolume.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 62a27c75e6e2e1a4f8d9c757f6d8243d' -> (Import Result ID: '093e84ba26abff4f841202748435cf6d') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=c4811460a0ac2a37edcff31070972798 DependenciesID=74eac039195de087b1c928ea51101113 StaticDependenciesID=8c8bfaa02f61597d7494ac7b85091d51 
+Importing 'GUID: 23042e891b695a64d8e548ec1dd09854 - Path: Assets/TramaRoadsNetwork/Kits/BridgePrecastGirder.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 23042e891b695a64d8e548ec1dd09854' -> (Import Result ID: 'a38349fdf895ddfd580e0f0951d9d388') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=07d221a5adaf00ec768f663064c484cb DependenciesID=5a460d729d230d445ef1ecc5038b8be5 StaticDependenciesID=d032213d3ccc6f9f495f49168a096af1 
+Importing 'GUID: 43614300009296e4c93fc3fe32d78e56 - Path: Assets/TramaRoadsNetwork/Terrain/DemoHill.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 43614300009296e4c93fc3fe32d78e56' -> (Import Result ID: '0d7913b8803d0a51fb6b7c4e594422b9') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=6d713227b1c289f6e5fc35a2002dcff7 DependenciesID=0386ada813bac3aff3b5dc6aff8b0361 StaticDependenciesID=84e726e91264ec489d87a2b4579a1dfd 
+Importing 'GUID: d3fccc449a3ad5e4e97e7ad74c0f35e8 - Path: Assets/TramaRoadsNetwork/Kits/BridgeViaduct.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d3fccc449a3ad5e4e97e7ad74c0f35e8' -> (Import Result ID: '917a9d2a5f214886be1bb868d4ac52d1') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=88c1a9dcc9bac063c69781a10561832f DependenciesID=d298c29402b3cb1433e0780c3538c263 StaticDependenciesID=39bd62ef5c58acfdfebd5859f5532487 
+Importing 'GUID: 853c35cbd2e046847a25cd8ee9268fc8 - Path: Assets/TramaRoadsNetwork/Kits/TunnelBox.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 853c35cbd2e046847a25cd8ee9268fc8' -> (Import Result ID: '811ac8ab91c5f363ccdfa063bc5b7b22') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=bb4561e25554df239e758988e25778a2 DependenciesID=5cf0f8cc3e7ef6590ff7f49e83141526 StaticDependenciesID=9804d5102480db3fa14233f9d4cbd8b0 
+Importing 'GUID: 37a09458967c5944abb1edd14f4dec40 - Path: Assets/TramaRoadsNetwork/Kits/BridgeSlab.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 37a09458967c5944abb1edd14f4dec40' -> (Import Result ID: 'e71143d9e5c2f74d0c240788956ffe25') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=68cf1ea69204f900f54585922d50f19e DependenciesID=c4be0fafda2ba04f23dfad3ce4952f07 StaticDependenciesID=7c85597934f220f329b57b2d41507ee6 
+Importing 'GUID: 1c94e543f68951542aa18564625be148 - Path: Assets/TramaRoadsNetwork/Kits/TunnelArched.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 1c94e543f68951542aa18564625be148' -> (Import Result ID: 'c7e4c85f3f41837d5ec770b33fa332a7') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=192183fac71b62d1f3cbf6728272df3d DependenciesID=5ab402fbc2fece88f96e1a75e93a4424 StaticDependenciesID=cdad868e57d2157d441a68bc4cb729a9 
+Importing 'GUID: df7ce1e2d9c72fe439b51008756f3894 - Path: Assets/TramaRoadsNetwork/Kits/TunnelCutAndCover.asset' with importer (NativeFormatImporter)
+Imported 'GUID: df7ce1e2d9c72fe439b51008756f3894' -> (Import Result ID: '7fea004085703e4b98e9cfa53b0507a4') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=bf8a810984f010ea5293ba5adac3bd4b DependenciesID=496250e02d48fe09725c765522b5cf15 StaticDependenciesID=3a18f1c27606b96e3e901c74597593fe 
+Asset Pipeline Refresh (id=584cfca7cc74fe847b3f5f1ec276f631): Total: 0.137 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 151cc462c45fe804e963efd289a6a53f - Path: Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity' with importer (DefaultImporter)
+Imported 'GUID: 151cc462c45fe804e963efd289a6a53f' -> (Import Result ID: '2a321ab8db6d5ee31223f99302ec0151') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=55d98f2953895f4ce77df36076034f8f DependenciesID=1b0f76c9c97b963a9fb06f43b28b39d8 StaticDependenciesID=6b5789023a2e704a02fa9d0b80316449 
+Asset Pipeline Refresh (id=f5929aa5df963eb4daf3027abdfbac2f): Total: 0.080 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+	Deserialize:            140.771 ms
+	Integration:            60.209 ms
+	Integration of assets:  19.600 ms
+	Thread Wait Time:       -18.259 ms
+	Total Operation Time:   202.323 ms
+Unloading 187 unused Assets / (184.9 KB). Loaded Objects now: 11862.
+Memory consumption went from 475.3 MB to 475.2 MB.
+Total: 11.262600 ms (FindLiveObjects: 1.392700 ms CreateObjectMapping: 0.312400 ms MarkObjects: 8.780600 ms  DeleteObjects: 0.448500 ms)
+
+Vertical profile reaches approximately 8,2% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:773)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:742)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,TramaRoads.RoadSection[]) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadSectionEditor.cs:142)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:77)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs Line: 773)
+
+Vertical profile reaches approximately 17,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:773)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:742)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,TramaRoads.RoadSection[]) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadSectionEditor.cs:142)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:77)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs Line: 773)
+
+Vertical profile reaches approximately 17,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:103)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:103)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+Vertical profile reaches approximately 8,2% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:103)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.RoadNetworkEditor:RebuildWithUndo (TramaRoads.RoadNetwork) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs:103)
+TramaRoads.RoadNetwork:Rebuild () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadNetwork.cs:446)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:441)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+Vertical profile reaches approximately 17,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:444)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:444)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+Vertical profile reaches approximately 8,2% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:125)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:444)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 125)
+
+Tunnel technical-exit doors were shortened to fit the side wall and preserve road clearance.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnelTechnicalExits (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:907)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildTunnel (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadTunnelKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:844)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:174)
+TramaRoads.Editor.NetworkDemoBuilder:WritePerformanceEvidence (TramaRoads.RoadNetwork,TramaRoads.RoadStructureSpan[],string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:444)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:431)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 907)
+
+TRAMA NETWORK STRUCTURES: PASS 0BD02E43C8EFA81F0E1C5A94CF1A45CD1D929B39230B255A2EB19771B43EB83E
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TramaRoads.Editor.NetworkDemoBuilder:Validate () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:435)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:29)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs Line: 435)
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+TramaRoads.Editor.RoadJunctionWorkflowAcceptance:ValidateAndWrite (string,string) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs:41)
+TramaRoads.Editor.NetworkDemoBuilder:BuildValidateAndCapture () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs:31)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs line 41]
+
+Opening scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+	Deserialize:            129.769 ms
+	Integration:            54.066 ms
+	Integration of assets:  13.685 ms
+	Thread Wait Time:       -13.404 ms
+	Total Operation Time:   184.116 ms
+Unloading 18 unused Assets / (55.5 KB). Loaded Objects now: 11862.
+Memory consumption went from 0.51 GB to 0.51 GB.
+Total: 9.930500 ms (FindLiveObjects: 1.393900 ms CreateObjectMapping: 0.379000 ms MarkObjects: 7.685100 ms  DeleteObjects: 0.056200 ms)
+
+Opening scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+Unloading 22 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity'
+	Deserialize:            128.081 ms
+	Integration:            71.294 ms
+	Integration of assets:  14.367 ms
+	Thread Wait Time:       -13.117 ms
+	Total Operation Time:   200.625 ms
+Unloading 20 unused Assets / (114.4 KB). Loaded Objects now: 12021.
+Memory consumption went from 493.1 MB to 493.0 MB.
+Total: 11.216100 ms (FindLiveObjects: 1.235400 ms CreateObjectMapping: 0.243200 ms MarkObjects: 9.055700 ms  DeleteObjects: 0.232400 ms)
+
+Batchmode quit successfully invoked - shutting down!
+Importing 'GUID: 112a12586a014604fa467513ac8d7a70 - Path: Assets/TramaRoadsHDRP/Materials/SignRedHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 112a12586a014604fa467513ac8d7a70' -> (Import Result ID: '7a7ba06ab452aadacd97a01e9c9d725b') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=d10d3ee82dc9d4ed393304d73c6571a5 DependenciesID=ef124693a55667fd4d2e75c2acb75204 StaticDependenciesID=6a9e385ff394484bdb8b081fe0ed28c4 
+Importing 'GUID: 914d1706156f9084caaef51eb295465e - Path: Assets/TramaRoadsHDRP/Materials/ContextGroundHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 914d1706156f9084caaef51eb295465e' -> (Import Result ID: '54089fd71b764d4f8ccc2131e497bb45') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=8b261f1d438bee154e466bb8af7e3ec0 DependenciesID=7d6bc1cce4c9db3736b2252d579a2587 StaticDependenciesID=93dff063f0b965ccb7d6d941eb4aeb6e 
+Importing 'GUID: 72ad00afee1991d408a964a9e7ebf3f2 - Path: Assets/TramaRoadsHDRP/Materials/SignTextHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 72ad00afee1991d408a964a9e7ebf3f2' -> (Import Result ID: '130b047f7059274747c792710ffd9a6e') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=5f7223c7057f7668f6ad1652b43e69ac DependenciesID=fcd9a5e932f22d10913ee9c93029c636 StaticDependenciesID=91f54cca86cef3620bf71db9c83c1d70 
+Importing 'GUID: 160d7650cc968cb4297ad2d7338b78a7 - Path: Assets/TramaRoadsHDRP/Materials/CurbHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 160d7650cc968cb4297ad2d7338b78a7' -> (Import Result ID: 'd4baaca7d0b2e53aeb7fedb8cca7c8d0') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=e29741419a12ddc957947fc8429e5333 DependenciesID=062ccb582d637e19ea2f993d127dfe97 StaticDependenciesID=b07f297ce23765bc5834817151192a9e 
+Importing 'GUID: 4fdcce97aec9f8845ab389597e00e0df - Path: Assets/TramaRoadsHDRP/Materials/PaintWhiteHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 4fdcce97aec9f8845ab389597e00e0df' -> (Import Result ID: 'b8e6558402968b626b9b58ebb50daff4') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=247508d8315bb762e6faacb3d8502635 DependenciesID=25008a3e4cd6d2b9f5183085a8e40695 StaticDependenciesID=52b1b889cac014c6a2345874fe9c317a 
+Importing 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c - Path: Assets/TramaRoadsHDRP/Materials/PaintYellowHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c' -> (Import Result ID: '7c367df7972873375848c7ad75efe3e7') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=6cdced7e73068a8d370c959158801550 DependenciesID=1d987118eb099beaacf63eed95cf48db StaticDependenciesID=3a273482092b3c7cddc9703ad14f3ae2 
+Importing 'GUID: 43614300009296e4c93fc3fe32d78e56 - Path: Assets/TramaRoadsNetwork/Terrain/DemoHill.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 43614300009296e4c93fc3fe32d78e56' -> (Import Result ID: '0d7913b8803d0a51fb6b7c4e594422b9') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=6d713227b1c289f6e5fc35a2002dcff7 DependenciesID=0386ada813bac3aff3b5dc6aff8b0361 StaticDependenciesID=84e726e91264ec489d87a2b4579a1dfd 
+Asset Pipeline Refresh (id=965708d454de56944b6f087d19700c88): Total: 0.079 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Esteban-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Esteban channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

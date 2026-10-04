@@ -1,0 +1,66 @@
+# Unity: cachés y datos regenerables en cualquier proyecto de Unity/
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Oo]bj/
+**/[Bb]uild/
+**/[Bb]uilds/
+**/[Ll]ogs/
+**/[Uu]ser[Ss]ettings/
+**/[Mm]emoryCaptures/
+**/[Rr]ecordings/
+**/sysinfo.txt
+**/crash.dmp
+*.unitypackage
+
+# Copias locales de validación; las fuentes son los consumidores URP/HDRP
+/Unity/TramaRoadsHDRPValidation/
+/Unity/TramaRoadsURPValidation/
+/Unity/TramaRoadsHDRPCleanAcceptance/
+/Unity/TramaRoadsURPCleanAcceptance/
+/Tools/URPTemplateExtract/
+
+# IDE y soluciones generadas por Unity
+**/.vs/
+**/.idea/
+**/.vscode/
+*.csproj
+*.sln
+*.slnx
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.opendb
+*.VC.db
+
+# Arte: conservar .blend, exportaciones y texturas; excluir backups y cachés
+*.blend[0-9]*
+**/.thumbnails/
+**/__pycache__/
+*.py[cod]
+
+# Archivos temporales del sistema y editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.temp
+*~
+
+# Logs de ejecución locales en la raíz; Reports/ conserva evidencia intencional
+/unity-*.log
+
+# Configuración local y claves; sí se permiten plantillas sin secretos
+.env
+.env.*
+!.env.example
+!.env.sample
+**/.secrets/
+*.keystore
+*.jks
+*.p12
+*.pfx
+
+# NO excluir Assets/, Packages/, ProjectSettings/, archivos .meta ni Reports/
+# Sus escenas, GUID, dependencias fijadas y evidencia forman parte del proyecto.

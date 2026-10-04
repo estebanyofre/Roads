@@ -1,0 +1,172 @@
+[
+  {
+    "name": "Bridge_UrbanSlab_5m",
+    "metres": [
+      10.0,
+      5.0,
+      0.6499999761581421
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_ConcreteDeck_5m",
+    "metres": [
+      10.0,
+      5.0,
+      0.4000000059604645
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_Barrier_5m",
+    "metres": [
+      0.4000000059604645,
+      5.0,
+      1.0499999523162842
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_PierCap",
+    "metres": [
+      10.0,
+      1.5,
+      0.8999999761581421
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_PierWall",
+    "metres": [
+      7.0,
+      1.100000023841858,
+      5.0
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_Abutment",
+    "metres": [
+      10.0,
+      1.5,
+      4.0
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_Bearing",
+    "metres": [
+      0.550000011920929,
+      0.44999998807907104,
+      0.1599999964237213
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_ExpansionJoint",
+    "metres": [
+      10.0,
+      0.20000000298023224,
+      0.07000000029802322
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Tunnel_ServiceWalk_5m",
+    "metres": [
+      1.0,
+      5.0,
+      0.20000000298023224
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Tunnel_LightHousing",
+    "metres": [
+      0.25,
+      1.2000000476837158,
+      0.11999999731779099
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Tunnel_VentHousing",
+    "metres": [
+      0.8999999761581421,
+      1.399999976158142,
+      0.6000000238418579
+    ],
+    "vertices": 56,
+    "faces": 54
+  },
+  {
+    "name": "Bridge_PrecastGirder_5m",
+    "metres": [
+      0.949999988079071,
+      5.0,
+      1.5
+    ],
+    "vertices": 168,
+    "faces": 162
+  },
+  {
+    "name": "Bridge_SteelGirder_5m",
+    "metres": [
+      0.800000011920929,
+      5.0,
+      1.8000000715255737
+    ],
+    "vertices": 168,
+    "faces": 162
+  },
+  {
+    "name": "Tunnel_Underpass_5m",
+    "metres": [
+      11.30000114440918,
+      5.0,
+      6.150000095367432
+    ],
+    "vertices": 168,
+    "faces": 162
+  },
+  {
+    "name": "Tunnel_CutCover_5m",
+    "metres": [
+      10.899999618530273,
+      5.0,
+      5.949999809265137
+    ],
+    "vertices": 168,
+    "faces": 162
+  },
+  {
+    "name": "Tunnel_Arched_5m",
+    "metres": [
+      10.899999618530273,
+      5.0,
+      7.449999809265137
+    ],
+    "vertices": 244,
+    "faces": 238
+  },
+  {
+    "name": "Bridge_Railing_5m",
+    "metres": [
+      0.07000000029802322,
+      5.059999465942383,
+      1.1349999904632568
+    ],
+    "vertices": 336,
+    "faces": 324
+  }
+]

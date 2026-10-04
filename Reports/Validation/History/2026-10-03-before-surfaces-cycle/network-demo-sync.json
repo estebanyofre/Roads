@@ -1,0 +1,20 @@
+[
+  {
+    "Pipeline": "URP",
+    "CopiedFiles": 29,
+    "FolderMetaCopied": true,
+    "AllFileHashesEqual": true,
+    "SceneReferencedGuids": 48,
+    "DependencyResolvedGuids": 2,
+    "UnresolvedGuids": 0
+  },
+  {
+    "Pipeline": "HDRP",
+    "CopiedFiles": 31,
+    "FolderMetaCopied": true,
+    "AllFileHashesEqual": true,
+    "SceneReferencedGuids": 52,
+    "DependencyResolvedGuids": 7,
+    "UnresolvedGuids": 0
+  }
+]

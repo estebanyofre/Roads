@@ -1,0 +1,423 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 16704)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 27872)
+VBCSCompiler prewarm took 18.26 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-Esteban doesn't exist
+Built from '6000.6/staging' branch; Version is '6000.6.4f1 (12bfff696524) revision 1228799'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'es' Physical Memory: 32173 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-03T16:22:09Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 23956)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+-projectPath
+D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance
+-quit
+-executeMethod
+TramaRoads.HDRP.Editor.HdrpVisualDemoBuilder.BuildValidateAndCapture
+-logFile
+D:\PROYECTOS\Games\Roads\unity-hdrp-verify.log
+Successfully changed project path to: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance
+D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [18700]  Target information:
+
+Player connection [18700]  * "[IP] 172.19.80.1 [Port] 55504 [Flags] 2 [Guid] 1356828514 [EditorId] 1356828514 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18700]  * "[IP] 192.168.255.253 [Port] 55504 [Flags] 2 [Guid] 1356828514 [EditorId] 1356828514 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18700]  * "[IP] 10.45.15.6 [Port] 55504 [Flags] 2 [Guid] 1356828514 [EditorId] 1356828514 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18700]  * "[IP] 10.42.29.6 [Port] 55504 [Flags] 2 [Guid] 1356828514 [EditorId] 1356828514 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18700]  * "[IP] 192.168.68.105 [Port] 55504 [Flags] 2 [Guid] 1356828514 [EditorId] 1356828514 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [18700] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [18700] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban" at "2026-10-03T16:22:09.7918792Z"
+[Package Manager] Connected to IPC stream "Upm-23576" after 0.4 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 23956, path: "C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              a1f4daee0fa348fa8d62908d6b445f20
+  Correlation Id:          e2013ef7bee6cb1e086f17ddbd226ae8
+  External correlation Id: 2291720572603200310
+  Machine Id:              JdyNiEo0TBSeFUwjnUxqDEDFVMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Esteban" (connect: 0.57s, validation: 0.07s, handshake: 0.07s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban-notifications" at "2026-10-03T16:22:09.9271161Z"
+[Licensing::Module] Connected to LicensingClient (PId: 23956, launch time: 0.01, total connection time: 0.70s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4045105-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.01
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.74s
+[Licensing::Module] Licensing is initialized (took 0.13s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptanceUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.4f1 (12bfff696524)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=1048576, entitiesPerBlock=256, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   NVIDIA
+    VRAM:     3964 MB
+    Driver:   32.0.15.6607
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56576
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.4f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.002526 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.910 seconds
+Domain Reload Profiling: 1557ms
+	BeginReloadAssembly (155ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (21ms)
+	initialDomainReloadingComplete (83ms)
+	LoadAllAssembliesAndSetupDomain (381ms)
+		LoadAssemblies (148ms)
+		TypeCache.Refresh (262ms)
+			TypeCache.ScanAssembly (246ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (912ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (5ms)
+			BeforeProcessingInitializeOnLoad (146ms)
+			ProcessInitializeOnLoadAttributes (178ms)
+			ProcessInitializeOnLoadMethodAttributes (277ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 28 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.high-definition@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.high-definition@d2ce0954bf9d)
+    com.unity.modules.physics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.uielements@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.ui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.animation)
+    com.unity.modules.video@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.video)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.terrain@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.core@285af6b8c83f)
+    com.unity.shadergraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.shadergraph@58bcb150677d)
+    com.unity.visualeffectgraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.visualeffectgraph@3c55eb193cdb)
+    com.unity.render-pipelines.high-definition-config@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.render-pipelines.high-definition-config@399121e4b3f1)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.graph-authoring@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.collections@10fff0607388)
+    com.unity.modules.audio@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.audio)
+    com.unity.modules.unitywebrequest@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.modules.unitywebrequest)
+    com.unity.test-framework@1.8.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.test-framework@80f691d4262b)
+    com.unity.test-framework.performance@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.test-framework.performance@b6023decb532)
+    com.unity.ext.nunit@2.1.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Local packages:
+    com.tramaroads.core@file:D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core (location: D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 1s776ms
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheMiss 76940169cb6118355544e9d281f3bb1200000000000000000000000000000006]
+[493/618    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[614/618    0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheWrite 76940169cb6118355544e9d281f3bb1200000000000000000000000000000006]
+[615/618    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/TramaRoads.EditModeTests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll, with 146 defines and 299 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[616/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.pdb
+[617/618    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.dll
+*** Tundra build success (1.73 seconds), 5 items updated, 618 evaluated
+AssetDatabase: script compilation time: 2.644984s
+Begin MonoManager ReloadAssembly
+Total cache size 266434038
+Total cache size after purge 266434038, took 00:00:00.5905365
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Importing 'GUID: 755d5def76a148389455bee1288ffa6f - Path: Assets/TramaRoadsHDRP/Shaders' with importer (DefaultImporter)
+Imported 'GUID: 755d5def76a148389455bee1288ffa6f' -> (Import Result ID: 'bff521fb942594ce347384027c3de4b9') in 0.027 seconds [static dependencies only]. Details - ImportResultOutputID=d310fb8b5111779d7f8daa947d4be81a DependenciesID=c58de28ffd2629430c57b46c9b98821f StaticDependenciesID=a98d5fb3fd42000226baa62f8b51a550 
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.327 seconds
+Domain Reload Profiling: 3106ms
+	BeginReloadAssembly (390ms)
+		DisableScriptedObjects (71ms)
+		CreateAndSetChildDomain (66ms)
+	RebuildCommonClasses (13ms)
+	RebuildNativeTypeToScriptingClass (25ms)
+	initialDomainReloadingComplete (73ms)
+	LoadAllAssembliesAndSetupDomain (1277ms)
+		LoadAssemblies (1090ms)
+		TypeCache.Refresh (134ms)
+			TypeCache.ScanAssembly (124ms)
+		AnalyzeDomain (55ms)
+			BuildScriptInfoCaches (46ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (1329ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (156ms)
+			ProcessInitializeOnLoadAttributes (176ms)
+			ProcessInitializeOnLoadMethodAttributes (649ms)
+			AfterProcessingInitializeOnLoad (10ms)
+		AwakeInstancesAfterBackupRestoration (38ms)
+Starting new worker id: 0 with log in D:/PROYECTOS/Games/Roads/Unity/TramaRoadsHDRPCleanAcceptance/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: 78d6cb4946da4eef8428a87c1cc3cdd1 - Path: Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v2.png' with importer (TextureImporter)
+Imported 'GUID: 78d6cb4946da4eef8428a87c1cc3cdd1' -> (Import Result ID: '84aa16677a76ebc7a2b6f4e67cad0dae') in 0.080 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3738df8f85b88ecd53035d8aeb4f6a1d DependenciesID=7f01103e87a04efcc921ccc27b15542c StaticDependenciesID=087842989756f3185c2e095e1a69d720 
+Importing 'GUID: f30b6b407d6d490886164d6843790b93 - Path: Assets/TramaRoadsHDRP/Shaders/TramaRoadSurfaceHDRP.shader' with importer (ShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.04 seconds
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+Imported 'GUID: f30b6b407d6d490886164d6843790b93' -> (Import Result ID: '9daf3ad37064e4e3645da3cf10baa9e6') in 0.552 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=45c845ad9cdb1610777b1dc0af00334c DependenciesID=0cdb7b32a828b60ce108c05f3a3bc5bf StaticDependenciesID=8d5a09f72ec3257c79d5f91cd903063f 
+Importing 'GUID: c1704b7fd8ee4c1b92ffaf2419d326ba - Path: Packages/com.tramaroads.core/README.Driveways.md' with importer (TextScriptImporter)
+Imported 'GUID: c1704b7fd8ee4c1b92ffaf2419d326ba' -> (Import Result ID: 'a0cb37e18dea5796700c897a29c2a303') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=cb09fd718c4abd932f07a6b32c471d6a DependenciesID=50d2f10702619bf861d2d61d668d535d StaticDependenciesID=0f95d6a022a34e564b0ae6613e6a05ab 
+WARNING: Shader Unsupported: 'Trama Roads/HDRP/Road Surface' - All subshaders removed
+WARNING: Shader Did you use #pragma only_renderers and omit this platform?
+WARNING: Shader If subshaders removal was intentional, you may have forgotten turning Fallback off?
+
+Asset Pipeline Refresh (id=39084b928cd58f34483be9706d20f6d1): Total: 8.439 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=4 (actual=4, local cache=0, cache server=0)
+		Asset DB Process Time: managed=7 ms, native=3024 ms
+		Asset DB Callback time: managed=175 ms, native=676 ms
+		Scripting: domain reloads=1, domain reload time=1856 ms, compile time=2650 ms, other=48 ms
+		Project Asset Count: scripts=940, non-scripts=2327
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 26.312ms
+	ApplyChangesToAssetFolders: 0.887ms
+	Scan: 64.634ms
+	Collect global state as custom dependencies: 26.779ms
+	OnSourceAssetsModified: 0.745ms
+	CategorizeScriptCompilationAssets: 19.517ms
+	ProcessAssetsWithTransientArtifactChanges: 74.024ms
+	CategorizeAssets: 79.020ms
+	CompileScripts: 2649.530ms
+	ImportOutOfDateAssets: 2013.100ms (1331.803ms without children)
+		ImportManagerImport: 667.114ms (4.008ms without children)
+			UpdateCategorizedAssets: 0.581ms
+		ReloadNativeAssets: 0.052ms
+		UnloadImportedAssets: 1.776ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.618ms
+		ImportSchedulerStart: 11.726ms
+	PostProcessAllAssets: 825.868ms
+		ShaderAssetModifiedCallback 648.718ms
+		VCAutoAddAssetPostprocess 2.359ms
+		MonoPostProcessAllAssets: 174.075ms
+			AssetPostprocessor.OnPostprocessAllAssets 81.772ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 23.668ms
+			HDRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 20.734ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 10.622ms
+			MaterialPostprocessor.OnPostprocessAllAssets 4.177ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 2.620ms
+			SyncVS.PostprocessSyncProject 2.181ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.144ms
+			AssetChangedListener.OnPostprocessAllAssets 2.011ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 1.905ms
+			VFXGraphPreprocessor.OnPostprocessAllAssets 1.722ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 1.713ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 1.666ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.054ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.847ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.680ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.603ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.353ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.340ms
+			PostProcessor.OnPostprocessAllAssets 0.287ms
+			AssetEvents.OnPostprocessAllAssets 0.277ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.222ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.221ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.195ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.164ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.162ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.150ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.084ms
+	PostAssetChangesProfiler: 1.852ms
+	UnloadStreamsBegin: 1.899ms
+	PersistCurrentRevisions: 0.423ms
+	GenerateScriptTypeHashes: 2.171ms
+	GenerateScriptTypeSerializationHashes: 4.139ms
+	Untracked: 2622.239ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 2.303ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-TramaRoadsHDRP
+Unloading 68 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 3947 unused Assets / (12.7 MB). Loaded Objects now: 5157.
+Memory consumption went from 428.7 MB to 416.0 MB.
+Total: 12.763700 ms (FindLiveObjects: 0.553300 ms CreateObjectMapping: 0.244600 ms MarkObjects: 7.040900 ms  DeleteObjects: 4.484900 ms)
+
+Unloading 18 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 5175.
+Memory consumption went from 430.2 MB to 430.2 MB.
+Total: 7.483900 ms (FindLiveObjects: 0.337300 ms CreateObjectMapping: 0.084700 ms MarkObjects: 6.870800 ms  DeleteObjects: 0.010600 ms)
+
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: 00000000000000006100000000000000 - Path: ProjectSettings/GraphicsSettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000006100000000000000' -> (Import Result ID: 'e6a8c118422fe2475eb6e7a144ed75c0') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=a2dcdb8bc9503711bc0f2e2d72cfd36c DependenciesID=ef758009f64b494c54061b7990ac7cf9 StaticDependenciesID=40f300cc6d3bfc3f11cfbd5a7b77054e 
+Importing 'GUID: 112a12586a014604fa467513ac8d7a70 - Path: Assets/TramaRoadsHDRP/Materials/SignRedHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 112a12586a014604fa467513ac8d7a70' -> (Import Result ID: '3ad71c7d22f3bf27ef43245762cddc4b') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=d10d3ee82dc9d4ed393304d73c6571a5 DependenciesID=565b422d3771bf514722bf945dec87af StaticDependenciesID=5c8d3cd68aff223bde12e7c4fa9a6d13 
+Importing 'GUID: 914d1706156f9084caaef51eb295465e - Path: Assets/TramaRoadsHDRP/Materials/ContextGroundHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 914d1706156f9084caaef51eb295465e' -> (Import Result ID: '5594fa3087bdafa9a7083f7193d52201') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=8b261f1d438bee154e466bb8af7e3ec0 DependenciesID=c1854bdefd4651b51115c41f3f045b0b StaticDependenciesID=3618575520e8bffb3cbee2ff5d8f78f0 
+Importing 'GUID: d1c4bbceb1bb59f4ea8d3a58c1ce3982 - Path: Assets/TramaRoadsHDRP/Materials/AsphaltHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: d1c4bbceb1bb59f4ea8d3a58c1ce3982' -> (Import Result ID: 'bab30f3af0045412b7b0d04beeae71db') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=742fbca3e434a8708986f7136f241ad0 DependenciesID=ef32633bb809d4044a965fdc0d66b324 StaticDependenciesID=07c2ea22bac3e802878b46eef585652e 
+Importing 'GUID: 72ad00afee1991d408a964a9e7ebf3f2 - Path: Assets/TramaRoadsHDRP/Materials/SignTextHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 72ad00afee1991d408a964a9e7ebf3f2' -> (Import Result ID: '1f2ffdcf23171437842249247f13f147') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=5f7223c7057f7668f6ad1652b43e69ac DependenciesID=22bb7b5611c0598ac3b7ae126b5e0834 StaticDependenciesID=eb49ada724aeec7b035a67b155384ab9 
+Importing 'GUID: c5403fe141115564caec6bb90215574c - Path: Assets/TramaRoadsHDRP/Materials/SidewalkHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: c5403fe141115564caec6bb90215574c' -> (Import Result ID: 'ac0cc2c02a4f1e99b13bdb92dab7b204') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=f65837e650a5495fa64fec10440bb200 DependenciesID=69a72241c0c33ba7d1826ba8bdbd230a StaticDependenciesID=7828adc89b93bfa816de93aed7efeb0e 
+Importing 'GUID: 160d7650cc968cb4297ad2d7338b78a7 - Path: Assets/TramaRoadsHDRP/Materials/CurbHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 160d7650cc968cb4297ad2d7338b78a7' -> (Import Result ID: 'cd2bad779191f5541d4cf5213f375856') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=e29741419a12ddc957947fc8429e5333 DependenciesID=70bae3c8634b85b2fb9e70affffa3517 StaticDependenciesID=304c40199467aba72e65d191e91cf606 
+Importing 'GUID: 4fdcce97aec9f8845ab389597e00e0df - Path: Assets/TramaRoadsHDRP/Materials/PaintWhiteHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 4fdcce97aec9f8845ab389597e00e0df' -> (Import Result ID: 'd07aa639ea2255755cfa03e4e82beb91') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=247508d8315bb762e6faacb3d8502635 DependenciesID=90831473eef7a4e0994f35047fc940b9 StaticDependenciesID=eb785cf9396e12796652727aecb68094 
+Importing 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c - Path: Assets/TramaRoadsHDRP/Materials/PaintYellowHDRP.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 9f949ba1442d9e24ebc8faa9f0edb09c' -> (Import Result ID: '8b88da1aaaf857353e3c889ac0dccb1e') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=6cdced7e73068a8d370c959158801550 DependenciesID=e7254ac8b65f44d2c956c2f239bdd8bf StaticDependenciesID=9a1e7104ba98f9effe64bd692910cefb 
+Importing 'GUID: f1114d474c80709429d90a478a249436 - Path: Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRPVolume.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f1114d474c80709429d90a478a249436' -> (Import Result ID: 'd460e056089254a0d5bf9e831bebebc3') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=61840fc5b75841b56d7b86fc6c92fc58 DependenciesID=a01c7b4268b1e2c3461375a55e484d7d StaticDependenciesID=2e6547f3ab3528f6481b2c5ad6a8f329 
+Importing 'GUID: 122351f98fe1ece4abbb3d02882ab696 - Path: Assets/TramaRoadsHDRP/Surfaces/AsphaltHDRPSurfaceProfile.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 122351f98fe1ece4abbb3d02882ab696' -> (Import Result ID: '03cca65a117b2a3b25c8cf9c509b1cb7') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=4e0255a9b4822166aced4e6b6a5d6850 DependenciesID=032bb29fb319c2d931e9f459411ccd39 StaticDependenciesID=69554dcb1de2de14e9242d3423786d2e 
+Importing 'GUID: 06b95a6e9f707214ba5c46f461d4343e - Path: Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRP.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 06b95a6e9f707214ba5c46f461d4343e' -> (Import Result ID: '3d57ba7dc9d98e0147d26d4a6e7087f5') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=50623ec44bb5aa7c68ff4323891b9444 DependenciesID=08ce9555a6d4b110e896df7b541ea3e7 StaticDependenciesID=f5bdecb49fcfd01f4b9359b5f60c66dd 
+Asset Pipeline Refresh (id=fe8567a2687d2a84dae3641151fb968d): Total: 0.234 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1bc9b84edc3fe5b40922c70175141fd3 - Path: Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity' with importer (DefaultImporter)
+Imported 'GUID: 1bc9b84edc3fe5b40922c70175141fd3' -> (Import Result ID: '8c60eb9cbd0fdb460b9463841272c522') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=42ea103efab71c032e4601378f7cd79a DependenciesID=f065cc83f933e983219cfb5b4d122b78 StaticDependenciesID=5069d96aa9600802b4eab3c15a26c0fa 
+Asset Pipeline Refresh (id=da940519ab228ea49b464a6721415ea1): Total: 0.071 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=18638479856bb764fb4b74680615b884): Total: 0.012 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity'
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity'
+	Deserialize:            9.889 ms
+	Integration:            10.468 ms
+	Integration of assets:  1.673 ms
+	Thread Wait Time:       11.922 ms
+	Total Operation Time:   33.952 ms
+Unloading 160 unused Assets / (422.4 KB). Loaded Objects now: 5536.
+Memory consumption went from 442.2 MB to 441.8 MB.
+Total: 9.074200 ms (FindLiveObjects: 0.426500 ms CreateObjectMapping: 0.168100 ms MarkObjects: 7.946300 ms  DeleteObjects: 0.342700 ms)
+
+InvalidOperationException: Trama Roads HDRP materials must expose the pipeline-neutral profile adapter contract.
+  at TramaRoads.HDRP.Editor.HdrpVisualDemoBuilder.ValidateDemo () [0x003d5] in D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Assets\TramaRoadsHDRP\Editor\HdrpVisualDemoBuilder.cs:207 
+  at TramaRoads.HDRP.Editor.HdrpVisualDemoBuilder.BuildValidateAndCapture () [0x0000b] in D:\PROYECTOS\Games\Roads\Unity\TramaRoadsHDRPCleanAcceptance\Assets\TramaRoadsHDRP\Editor\HdrpVisualDemoBuilder.cs:30 
+UnityEngine.StackTraceUtility:ExtractStringFromExceptionInternal(Object, String&, String&)
+
+(Filename: Assets/TramaRoadsHDRP/Editor/HdrpVisualDemoBuilder.cs Line: 207)
+
+executeMethod method TramaRoads.HDRP.Editor.HdrpVisualDemoBuilder.BuildValidateAndCapture threw exception.
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 1
+MonoPathRemapper: Attempts to remap: 9576; Successful remaps: 0
+Serialized file version minimum: 23, current 23
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Esteban-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Esteban channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1791044546589,"processId":23576,"allocatedMemory":16630837,"memoryLabels":[{"Default":194969},{"Permanent":15516},{"NewDelete":90431},{"Thread":4198728},{"Manager":821533},{"VertexData":104},{"Geometry":816},{"Texture":24},{"Shader":840204},{"Material":132},{"GfxDevice":381684},{"Animation":952},{"Audio":1272},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":17144},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1255192},{"BaseObject":48400},{"Resource":1444},{"Renderer":2536},{"Transform":4685},{"File":13343},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":844637},{"StaticString":3808},{"Utility":2674806},{"Curl":2498},{"PoolAlloc":2360},{"AI":80},{"TypeTree":14869},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":7296},{"WebRequest":12639},{"VR":49650},{"SceneManager":608},{"Video":64},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":592},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"Gui":128},{"EditorUtility":116085},{"VersionControl":8},{"Undo":931},{"AssetDatabase":4482193},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40441},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":213},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3604},{"Windowing":456},{"Licensing":1264},{"AssetReference":32},{"IPCStream":32}]}

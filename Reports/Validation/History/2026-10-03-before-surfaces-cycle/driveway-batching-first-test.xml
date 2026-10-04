@@ -1,0 +1,865 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="112" result="Failed(Child)" total="112" passed="111" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:55Z" duration="5,7283368">
+  <test-suite type="TestSuite" id="1000" name="com.unity.template.urp-blank" fullname="com.unity.template.urp-blank" runstate="Runnable" testcasecount="112" result="Failed" site="Child" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:55Z" duration="5.728337" total="112" passed="111" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1133" name="TramaRoads.EditModeTests.dll" fullname="D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURPCleanAcceptance/Library/ScriptAssemblies/TramaRoads.EditModeTests.dll" runstate="Runnable" testcasecount="112" result="Failed" site="Child" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:55Z" duration="5.718767" total="112" passed="111" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="31700" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1134" name="TramaRoads" fullname="TramaRoads" runstate="Runnable" testcasecount="112" result="Failed" site="Child" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:55Z" duration="5.718363" total="112" passed="111" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1135" name="Tests" fullname="TramaRoads.Tests" runstate="Runnable" testcasecount="112" result="Failed" site="Child" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:55Z" duration="5.718128" total="112" passed="111" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1001" name="RoadColliderEditModeTests" fullname="TramaRoads.Tests.RoadColliderEditModeTests" classname="TramaRoads.Tests.RoadColliderEditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.092506" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1004" name="Clear_RemovesOnlyUtilityOwnedColliders" fullname="TramaRoads.Tests.RoadColliderEditModeTests.Clear_RemovesOnlyUtilityOwnedColliders" methodname="Clear_RemovesOnlyUtilityOwnedColliders" classname="TramaRoads.Tests.RoadColliderEditModeTests" runstate="Runnable" seed="38960895" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.058394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1005" name="Rebuild_CurvedCurbColliderUsesTheGeneratedCurvedCurbMesh" fullname="TramaRoads.Tests.RoadColliderEditModeTests.Rebuild_CurvedCurbColliderUsesTheGeneratedCurvedCurbMesh" methodname="Rebuild_CurvedCurbColliderUsesTheGeneratedCurvedCurbMesh" classname="TramaRoads.Tests.RoadColliderEditModeTests" runstate="Runnable" seed="1223264576" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.008350" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1002" name="Rebuild_GeneratesCollidersFromRoadSidewalkAndCurbMeshesOnly" fullname="TramaRoads.Tests.RoadColliderEditModeTests.Rebuild_GeneratesCollidersFromRoadSidewalkAndCurbMeshesOnly" methodname="Rebuild_GeneratesCollidersFromRoadSidewalkAndCurbMeshesOnly" classname="TramaRoads.Tests.RoadColliderEditModeTests" runstate="Runnable" seed="1479933463" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.007491" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1003" name="Rebuild_IsIdempotentAndSelectiveSettingsRemoveDisabledSurfaceColliders" fullname="TramaRoads.Tests.RoadColliderEditModeTests.Rebuild_IsIdempotentAndSelectiveSettingsRemoveDisabledSurfaceColliders" methodname="Rebuild_IsIdempotentAndSelectiveSettingsRemoveDisabledSurfaceColliders" classname="TramaRoads.Tests.RoadColliderEditModeTests" runstate="Runnable" seed="1592222526" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.002581" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1006" name="RoadColliderPhysicsEditModeTests" fullname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests" classname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.018904" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1008" name="CircularCurve_RaycastsHitRoadAndBothCurvedSidewalks" fullname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests.CircularCurve_RaycastsHitRoadAndBothCurvedSidewalks" methodname="CircularCurve_RaycastsHitRoadAndBothCurvedSidewalks" classname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests" runstate="Runnable" seed="502789195" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.006928" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1009" name="ConnectedCurveAndStraight_RaycastRemainsContinuousAcrossTheirJoin" fullname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests.ConnectedCurveAndStraight_RaycastRemainsContinuousAcrossTheirJoin" methodname="ConnectedCurveAndStraight_RaycastRemainsContinuousAcrossTheirJoin" classname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests" runstate="Runnable" seed="1949756741" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.005213" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1007" name="StraightRoad_RaycastsHitRoadAndBothSidewalksButNotVisualMarkingsOrSign" fullname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests.StraightRoad_RaycastsHitRoadAndBothSidewalksButNotVisualMarkingsOrSign" methodname="StraightRoad_RaycastsHitRoadAndBothSidewalksButNotVisualMarkingsOrSign" classname="TramaRoads.Tests.RoadColliderPhysicsEditModeTests" runstate="Runnable" seed="162520897" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:49Z" duration="0.005144" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1010" name="RoadConnectionCreationEditModeTests" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" testcasecount="13" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:53Z" duration="3.731387" total="13" passed="13" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1025" name="BridgeAndTunnelPresets_CreateVisibleSpansWithPersistentKitsAndNoTerrainEdits" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.BridgeAndTunnelPresets_CreateVisibleSpansWithPersistentKitsAndNoTerrainEdits" methodname="BridgeAndTunnelPresets_CreateVisibleSpansWithPersistentKitsAndNoTerrainEdits" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="622016601" result="Passed" start-time="2026-10-03 16:22:49Z" end-time="2026-10-03 16:22:50Z" duration="1.156413" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Bridge span has -1,3 m estimated structural soffit clearance above road 'Bridge approach Slab' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+Bridge span has -1,2 m estimated structural soffit clearance above road 'Bridge approach PrecastGirder' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+Bridge span has -1,0 m estimated structural soffit clearance above road 'Bridge approach SteelThrough' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+Bridge span has -1,4 m estimated structural soffit clearance above road 'Bridge approach Viaduct' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+]]></output>
+            </test-case>
+            <test-case id="1023" name="BridgeKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.BridgeKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" methodname="BridgeKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1834880765" result="Passed" start-time="2026-10-03 16:22:50Z" end-time="2026-10-03 16:22:50Z" duration="0.230300" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1018" name="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-10-03 16:22:50Z" end-time="2026-10-03 16:22:51Z" duration="0.606444" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1014" name="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(Start,CurveLeft,35.0f,1.0f)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(Start,CurveLeft,35.0f,1.0f)" methodname="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="196455644" result="Passed" start-time="2026-10-03 16:22:50Z" end-time="2026-10-03 16:22:51Z" duration="0.152043" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+              <test-case id="1015" name="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(Start,CurveRight,-35.0f,-1.0f)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(Start,CurveRight,-35.0f,-1.0f)" methodname="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1684513778" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.152895" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+              <test-case id="1016" name="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(End,CurveLeft,-35.0f,1.0f)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(End,CurveLeft,-35.0f,1.0f)" methodname="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1622264558" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.149238" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+              <test-case id="1017" name="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(End,CurveRight,35.0f,-1.0f)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn(End,CurveRight,35.0f,-1.0f)" methodname="CurveAddition_ConnectsTheChosenEndWithTheRequestedTurn" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="251969629" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.145400" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-suite type="ParameterizedMethod" id="1021" name="JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.385941" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1019" name="JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths(TeeLeft,3)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths(TeeLeft,3)" methodname="JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="291707259" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.202680" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1020" name="JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths(Cross,4)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths(Cross,4)" methodname="JunctionAddition_UsesInclinedRotatedFrameAndExactAsymmetricMouths" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="250395242" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:51Z" duration="0.181945" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1022" name="OccupiedJunctionPort_IsRejectedWithoutAddingObjectsOrAnotherConnection" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.OccupiedJunctionPort_IsRejectedWithoutAddingObjectsOrAnotherConnection" methodname="OccupiedJunctionPort_IsRejectedWithoutAddingObjectsOrAnotherConnection" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="612571064" result="Passed" start-time="2026-10-03 16:22:51Z" end-time="2026-10-03 16:22:52Z" duration="0.157700" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1026" name="SavedStructureScene_RestoresConnectedRoadAndKitReferences" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.SavedStructureScene_RestoresConnectedRoadAndKitReferences" methodname="SavedStructureScene_RestoresConnectedRoadAndKitReferences" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1026419893" result="Passed" start-time="2026-10-03 16:22:52Z" end-time="2026-10-03 16:22:52Z" duration="0.611509" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+Bridge span has -1,4 m estimated structural soffit clearance above road 'Persistent bridge approach' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+]]></output>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1013" name="StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 16:22:52Z" end-time="2026-10-03 16:22:52Z" duration="0.337697" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1011" name="StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph(Start)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph(Start)" methodname="StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="713225829" result="Passed" start-time="2026-10-03 16:22:52Z" end-time="2026-10-03 16:22:52Z" duration="0.171455" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+              <test-case id="1012" name="StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph(End)" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph(End)" methodname="StraightAddition_ConnectsEitherFreeEndAndUndoRedoKeepsMeshesAndGraph" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1520164959" result="Passed" start-time="2026-10-03 16:22:52Z" end-time="2026-10-03 16:22:52Z" duration="0.161702" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+              </test-case>
+            </test-suite>
+            <test-case id="1024" name="TunnelKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" fullname="TramaRoads.Tests.RoadConnectionCreationEditModeTests.TunnelKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" methodname="TunnelKitPresetMismatch_IsRejectedWithAssetAndStylesWithoutChangingKit" classname="TramaRoads.Tests.RoadConnectionCreationEditModeTests" runstate="Runnable" seed="1075066636" result="Passed" start-time="2026-10-03 16:22:52Z" end-time="2026-10-03 16:22:53Z" duration="0.242206" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1027" name="RoadDrivewayEditModeTests" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" testcasecount="6" result="Failed" site="Child" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.062495" total="6" passed="5" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1028" name="Rebuild_CreatesIndependentOpeningsWithSidewalkColliders" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.Rebuild_CreatesIndependentOpeningsWithSidewalkColliders" methodname="Rebuild_CreatesIndependentOpeningsWithSidewalkColliders" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="1785924437" result="Failed" label="Error" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.027394" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[UnityEngine.MissingComponentException : There is no 'MeshRenderer' attached to the "Left sidewalk" game object, but a script is trying to access it.
+You probably need to add a MeshRenderer to the game object "Left sidewalk". Or your script needs to check if the component is attached before using it.]]></message>
+                <stack-trace><![CDATA[  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x000b4] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x0000a] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at UnityEngine.Renderer.GetSharedMaterial () [0x00006] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at UnityEngine.Renderer.get_sharedMaterial () [0x00000] in <93e6391e4688454a985ab5dc6ed6bd98>:0 
+  at TramaRoads.Tests.RoadDrivewayEditModeTests.<Rebuild_CreatesIndependentOpeningsWithSidewalkColliders>b__5_1 (UnityEngine.MeshFilter filter) [0x00000] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadDrivewayEditModeTests.cs:53 
+  at System.Linq.Enumerable.All[TSource] (System.Collections.Generic.IEnumerable`1[T] source, System.Func`2[T,TResult] predicate) [0x0002c] in <f1b392d8fe224ca2b1f9fab1000b77eb>:0 
+  at TramaRoads.Tests.RoadDrivewayEditModeTests.Rebuild_CreatesIndependentOpeningsWithSidewalkColliders () [0x00108] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadDrivewayEditModeTests.cs:53 
+  at (wrapper managed-to-native) System.Reflection.RuntimeMethodInfo.InternalInvoke(System.Reflection.RuntimeMethodInfo,object,object[],System.Exception&)
+  at System.Reflection.RuntimeMethodInfo.Invoke (System.Object obj, System.Reflection.BindingFlags invokeAttr, System.Reflection.Binder binder, System.Object[] parameters, System.Globalization.CultureInfo culture) [0x0006a] in <c5ae8a4eeb824526b5df2932bc2395e0>:0 ]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-case id="1030" name="Rebuild_EmptyOrNullDrivewayListKeepsTheOriginalFullSidewalkMeshes" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.Rebuild_EmptyOrNullDrivewayListKeepsTheOriginalFullSidewalkMeshes" methodname="Rebuild_EmptyOrNullDrivewayListKeepsTheOriginalFullSidewalkMeshes" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="1160595564" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.006600" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1029" name="Rebuild_RampMeetsRaisedWalkAtEndsAndUsesConfiguredHeightAtRoadOpening" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.Rebuild_RampMeetsRaisedWalkAtEndsAndUsesConfiguredHeightAtRoadOpening" methodname="Rebuild_RampMeetsRaisedWalkAtEndsAndUsesConfiguredHeightAtRoadOpening" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="78391482" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.012892" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1031" name="Rebuild_RampsFollowCurvedAlignmentReferencePlaneAndVerticalProfile" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.Rebuild_RampsFollowCurvedAlignmentReferencePlaneAndVerticalProfile" methodname="Rebuild_RampsFollowCurvedAlignmentReferencePlaneAndVerticalProfile" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="1471721201" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.005366" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1032" name="TryRebuild_RejectsActiveOverlapAndNonFiniteSettingsWithoutReplacingLastGeometry" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.TryRebuild_RejectsActiveOverlapAndNonFiniteSettingsWithoutReplacingLastGeometry" methodname="TryRebuild_RejectsActiveOverlapAndNonFiniteSettingsWithoutReplacingLastGeometry" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="631284318" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.006445" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1033" name="TryRebuild_RejectsMissingSidewalkAndOutOfSectionRampWithoutMovingExistingObjects" fullname="TramaRoads.Tests.RoadDrivewayEditModeTests.TryRebuild_RejectsMissingSidewalkAndOutOfSectionRampWithoutMovingExistingObjects" methodname="TryRebuild_RejectsMissingSidewalkAndOutOfSectionRampWithoutMovingExistingObjects" classname="TramaRoads.Tests.RoadDrivewayEditModeTests" runstate="Runnable" seed="1966686921" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.001186" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1034" name="RoadJunctionEditModeTests" fullname="TramaRoads.Tests.RoadJunctionEditModeTests" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" testcasecount="15" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.099490" total="15" passed="15" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1045" name="EditorRebuild_IsUndoableAndRestoresThePreviousGeneratedRoot" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.EditorRebuild_IsUndoableAndRestoresThePreviousGeneratedRoot" methodname="EditorRebuild_IsUndoableAndRestoresThePreviousGeneratedRoot" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1159839769" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.022994" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1035" name="Geometry_CrossProducesProfileDerivedMouthsAndUpwardTriangulatedSurface" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Geometry_CrossProducesProfileDerivedMouthsAndUpwardTriangulatedSurface" methodname="Geometry_CrossProducesProfileDerivedMouthsAndUpwardTriangulatedSurface" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1510067772" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.005442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1038" name="Geometry_CrosswalkStripesRunAlongAccessAndRepeatAcrossRoadWidth" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Geometry_CrosswalkStripesRunAlongAccessAndRepeatAcrossRoadWidth" methodname="Geometry_CrosswalkStripesRunAlongAccessAndRepeatAcrossRoadWidth" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="379698179" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.001397" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1042" name="Geometry_RejectsDuplicateDirectionsUnsupportedLaneCountsAndMarkingsOutsideSurface" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Geometry_RejectsDuplicateDirectionsUnsupportedLaneCountsAndMarkingsOutsideSurface" methodname="Geometry_RejectsDuplicateDirectionsUnsupportedLaneCountsAndMarkingsOutsideSurface" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1977738615" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.000649" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1037" name="Geometry_SidewalkReturnRadiusCanBeConfiguredIndependentlyFromRoadCurb" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Geometry_SidewalkReturnRadiusCanBeConfiguredIndependentlyFromRoadCurb" methodname="Geometry_SidewalkReturnRadiusCanBeConfiguredIndependentlyFromRoadCurb" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="276666540" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.005844" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1036" name="Geometry_TeeBuildsThreeExactMouthsAndAccessMarkings" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Geometry_TeeBuildsThreeExactMouthsAndAccessMarkings" methodname="Geometry_TeeBuildsThreeExactMouthsAndAccessMarkings" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="331383441" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.005638" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1039" name="JunctionAccesses_PreserveAsymmetricSidewalkSeamsForEndAndStartWithinOneMillimetre" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.JunctionAccesses_PreserveAsymmetricSidewalkSeamsForEndAndStartWithinOneMillimetre" methodname="JunctionAccesses_PreserveAsymmetricSidewalkSeamsForEndAndStartWithinOneMillimetre" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1497506844" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.001852" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1046" name="JunctionGeometry_SyntheticAccessFramesCanUseARotatedPlane" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.JunctionGeometry_SyntheticAccessFramesCanUseARotatedPlane" methodname="JunctionGeometry_SyntheticAccessFramesCanUseARotatedPlane" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1037834565" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.003894" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1040" name="LaneMovements_RejectUnknownAccessesAndLaneIndicesOutsideConnectorRange" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.LaneMovements_RejectUnknownAccessesAndLaneIndicesOutsideConnectorRange" methodname="LaneMovements_RejectUnknownAccessesAndLaneIndicesOutsideConnectorRange" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1707280577" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.001626" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1041" name="LaneMovementStableIdsSurviveRebuildAndSerialization" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.LaneMovementStableIdsSurviveRebuildAndSerialization" methodname="LaneMovementStableIdsSurviveRebuildAndSerialization" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="293033728" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.007446" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1043" name="Rebuild_PreservesPreviousMeshesWhenAConnectorNoLongerMatchesItsMouth" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Rebuild_PreservesPreviousMeshesWhenAConnectorNoLongerMatchesItsMouth" methodname="Rebuild_PreservesPreviousMeshesWhenAConnectorNoLongerMatchesItsMouth" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="709452247" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.003906" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1044" name="Rebuild_ReplacesOwnedMeshesAndCreatesSurfaceCollidersWithoutAccumulatingRoots" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.Rebuild_ReplacesOwnedMeshesAndCreatesSurfaceCollidersWithoutAccumulatingRoots" methodname="Rebuild_ReplacesOwnedMeshesAndCreatesSurfaceCollidersWithoutAccumulatingRoots" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1017500262" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.008745" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1048" name="RebuiltCross_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.RebuiltCross_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" methodname="RebuiltCross_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="537679234" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.015107" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+            </test-case>
+            <test-case id="1047" name="RebuiltTee_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.RebuiltTee_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" methodname="RebuiltTee_RoadSectionsShareAnInclinedPlaneAndMeetEveryMouthWithinOneMillimetre" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1389156783" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.006228" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+            </test-case>
+            <test-case id="1049" name="RebuiltTiltedJunction_RejectsResidualProfileGradeAtAMouth" fullname="TramaRoads.Tests.RoadJunctionEditModeTests.RebuiltTiltedJunction_RejectsResidualProfileGradeAtAMouth" methodname="RebuiltTiltedJunction_RejectsResidualProfileGradeAtAMouth" classname="TramaRoads.Tests.RoadJunctionEditModeTests" runstate="Runnable" seed="1995797312" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.004480" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Vertical profile reaches approximately 8,3% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1050" name="RoadNetworkDependencyTests" fullname="TramaRoads.Tests.RoadNetworkDependencyTests" classname="TramaRoads.Tests.RoadNetworkDependencyTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.060331" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1052" name="AFailedStructureRestoresRoadGeometryFromTheSameNetworkTransaction" fullname="TramaRoads.Tests.RoadNetworkDependencyTests.AFailedStructureRestoresRoadGeometryFromTheSameNetworkTransaction" methodname="AFailedStructureRestoresRoadGeometryFromTheSameNetworkTransaction" classname="TramaRoads.Tests.RoadNetworkDependencyTests" runstate="Runnable" seed="1347137037" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.029210" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trama Roads restored the previous network after rebuild failed: Structure Road with bridge dependency: Assign a RoadBridgeKit before building this bridge.
+]]></output>
+            </test-case>
+            <test-case id="1051" name="EditorRebuildUpdatesStructureDependencyAndUndoRestoresBoth" fullname="TramaRoads.Tests.RoadNetworkDependencyTests.EditorRebuildUpdatesStructureDependencyAndUndoRestoresBoth" methodname="EditorRebuildUpdatesStructureDependencyAndUndoRestoresBoth" classname="TramaRoads.Tests.RoadNetworkDependencyTests" runstate="Runnable" seed="1869207946" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.029531" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1053" name="RoadNetworkEditModeTests" fullname="TramaRoads.Tests.RoadNetworkEditModeTests" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:54Z" duration="0.587041" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1058" name="EditorRebuildWithUndo_UndoAndRedoPreserveTheNetworkGraph" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.EditorRebuildWithUndo_UndoAndRedoPreserveTheNetworkGraph" methodname="EditorRebuildWithUndo_UndoAndRedoPreserveTheNetworkGraph" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="549539732" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.020223" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+]]></output>
+            </test-case>
+            <test-case id="1055" name="MigrateLegacyConnectionsIfNeeded_IsAutomaticIdempotentAndDoesNotRebuildGeometry" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.MigrateLegacyConnectionsIfNeeded_IsAutomaticIdempotentAndDoesNotRebuildGeometry" methodname="MigrateLegacyConnectionsIfNeeded_IsAutomaticIdempotentAndDoesNotRebuildGeometry" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="45025629" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:53Z" duration="0.002688" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1057" name="OpeningSavedLegacyScene_AddsNetworkOnceWithoutChangingTerrainOrGeneratedChildren" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.OpeningSavedLegacyScene_AddsNetworkOnceWithoutChangingTerrainOrGeneratedChildren" methodname="OpeningSavedLegacyScene_AddsNetworkOnceWithoutChangingTerrainOrGeneratedChildren" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1804230499" result="Passed" start-time="2026-10-03 16:22:53Z" end-time="2026-10-03 16:22:54Z" duration="0.536655" asserts="0">
+              <properties>
+                <property name="_JOINTYPE" value="UnityCombinatorial" />
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1060" name="Rebuild_ReportsLegacyCycleBeforeChangingGeneratedHierarchy" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.Rebuild_ReportsLegacyCycleBeforeChangingGeneratedHierarchy" methodname="Rebuild_ReportsLegacyCycleBeforeChangingGeneratedHierarchy" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1898727304" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.003725" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trama Roads did not start the network rebuild because topology validation failed: Legacy ConnectedFrom links contain a cycle through road section Legacy downstream road.
+]]></output>
+            </test-case>
+            <test-case id="1056" name="SynchronizeFromLegacyConnections_ImportsOwnedStructureSpansWithStableIds" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.SynchronizeFromLegacyConnections_ImportsOwnedStructureSpansWithStableIds" methodname="SynchronizeFromLegacyConnections_ImportsOwnedStructureSpansWithStableIds" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1642493238" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001501" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1063" name="SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.010420" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1061" name="SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions(Tee,3)" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions(Tee,3)" methodname="SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="13743118" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.008064" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1062" name="SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions(Cross,4)" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions(Cross,4)" methodname="SynchronizeFromLegacyConnections_ImportsStableThreeAndFourPortJunctions" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1516324" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001127" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1054" name="SynchronizeFromLegacyConnections_IsIdempotentAndKeepsStableSectionPorts" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.SynchronizeFromLegacyConnections_IsIdempotentAndKeepsStableSectionPorts" methodname="SynchronizeFromLegacyConnections_IsIdempotentAndKeepsStableSectionPorts" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1737326152" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.004404" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1059" name="TryValidateTopology_RejectsMultipleConnectionsOnOneSectionPort" fullname="TramaRoads.Tests.RoadNetworkEditModeTests.TryValidateTopology_RejectsMultipleConnectionsOnOneSectionPort" methodname="TryValidateTopology_RejectsMultipleConnectionsOnOneSectionPort" classname="TramaRoads.Tests.RoadNetworkEditModeTests" runstate="Runnable" seed="1991787733" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001396" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1064" name="RoadSectionBatchEquivalenceEditModeTests" fullname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests" classname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.021060" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1065" name="Rebuild_CurvedMarkingBatchesPreserveBoundsAndGeometryForBothTurnDirections" fullname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests.Rebuild_CurvedMarkingBatchesPreserveBoundsAndGeometryForBothTurnDirections" methodname="Rebuild_CurvedMarkingBatchesPreserveBoundsAndGeometryForBothTurnDirections" classname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests" runstate="Runnable" seed="1834277229" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.012191" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1067" name="Rebuild_LeavesAsphaltWithItsPropertyBlockOutsideTheVisualBatches" fullname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests.Rebuild_LeavesAsphaltWithItsPropertyBlockOutsideTheVisualBatches" methodname="Rebuild_LeavesAsphaltWithItsPropertyBlockOutsideTheVisualBatches" classname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests" runstate="Runnable" seed="918693418" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.002683" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1066" name="Rebuild_SignageBatchAppliesNestedSignAndPrimitiveTransforms" fullname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests.Rebuild_SignageBatchAppliesNestedSignAndPrimitiveTransforms" methodname="Rebuild_SignageBatchAppliesNestedSignAndPrimitiveTransforms" classname="TramaRoads.Tests.RoadSectionBatchEquivalenceEditModeTests" runstate="Runnable" seed="2096001211" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.004634" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1068" name="RoadSectionEditModeTests" fullname="TramaRoads.Tests.RoadSectionEditModeTests" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" testcasecount="9" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.026608" total="9" passed="9" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1074" name="CircularCurve_SnapsToCompatibleEndAndRejectsProfileMismatchWithoutMoving" fullname="TramaRoads.Tests.RoadSectionEditModeTests.CircularCurve_SnapsToCompatibleEndAndRejectsProfileMismatchWithoutMoving" methodname="CircularCurve_SnapsToCompatibleEndAndRejectsProfileMismatchWithoutMoving" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1531654978" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.003623" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1078" name="EditorJsonRoundTrip_PreservesSerializableRoadAndFeatureSettings" fullname="TramaRoads.Tests.RoadSectionEditModeTests.EditorJsonRoundTrip_PreservesSerializableRoadAndFeatureSettings" methodname="EditorJsonRoundTrip_PreservesSerializableRoadAndFeatureSettings" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="717035509" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.002794" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1076" name="Rebuild_AllowsMultipleCrosswalksAndSpeedLimitsAndDisablesEachIndependently" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_AllowsMultipleCrosswalksAndSpeedLimitsAndDisablesEachIndependently" methodname="Rebuild_AllowsMultipleCrosswalksAndSpeedLimitsAndDisablesEachIndependently" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1383472532" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.007375" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1077" name="Rebuild_DestroysPreviousGeneratedMeshesAndReplacesGeneratedRoot" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_DestroysPreviousGeneratedMeshesAndReplacesGeneratedRoot" methodname="Rebuild_DestroysPreviousGeneratedMeshesAndReplacesGeneratedRoot" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1075696771" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.002795" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1072" name="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.004634" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1069" name="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(1,5.0f)" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(1,5.0f)" methodname="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1624572993" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001487" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1070" name="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(2,5.0f)" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(2,5.0f)" methodname="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1297853049" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.000724" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1071" name="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(3,4.0f)" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths(3,4.0f)" methodname="Rebuild_GeneratesRequestedFiveTenAndTwelveMeterRoadWidths" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="1528924061" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001302" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-case id="1073" name="Rebuild_NormalizesInvalidSerializedProfileConsistently" fullname="TramaRoads.Tests.RoadSectionEditModeTests.Rebuild_NormalizesInvalidSerializedProfileConsistently" methodname="Rebuild_NormalizesInvalidSerializedProfileConsistently" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="510305346" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001402" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1075" name="SurfacePreview_CombinesWetnessAndDirtWithoutCreatingMaterialInstances" fullname="TramaRoads.Tests.RoadSectionEditModeTests.SurfacePreview_CombinesWetnessAndDirtWithoutCreatingMaterialInstances" methodname="SurfacePreview_CombinesWetnessAndDirtWithoutCreatingMaterialInstances" classname="TramaRoads.Tests.RoadSectionEditModeTests" runstate="Runnable" seed="429588220" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001844" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1079" name="RoadSectionRendererBatchEditModeTests" fullname="TramaRoads.Tests.RoadSectionRendererBatchEditModeTests" classname="TramaRoads.Tests.RoadSectionRendererBatchEditModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.008111" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1080" name="Rebuild_BatchesDetailedGeometryAndRetainsSemanticSourceMeshes" fullname="TramaRoads.Tests.RoadSectionRendererBatchEditModeTests.Rebuild_BatchesDetailedGeometryAndRetainsSemanticSourceMeshes" methodname="Rebuild_BatchesDetailedGeometryAndRetainsSemanticSourceMeshes" classname="TramaRoads.Tests.RoadSectionRendererBatchEditModeTests" runstate="Runnable" seed="811980585" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.006775" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1081" name="RoadSectionUndoEditModeTests" fullname="TramaRoads.Tests.RoadSectionUndoEditModeTests" classname="TramaRoads.Tests.RoadSectionUndoEditModeTests" runstate="Runnable" testcasecount="1" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.023263" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1082" name="RebuildWithUndo_UndoAndRedoRestoreParametersConnectionsTransformsAndGeneratedHierarchy" fullname="TramaRoads.Tests.RoadSectionUndoEditModeTests.RebuildWithUndo_UndoAndRedoRestoreParametersConnectionsTransformsAndGeneratedHierarchy" methodname="RebuildWithUndo_UndoAndRedoRestoreParametersConnectionsTransformsAndGeneratedHierarchy" classname="TramaRoads.Tests.RoadSectionUndoEditModeTests" runstate="Runnable" seed="1692462026" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.022209" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+Child GameObject '__TramaGenerated' was not registered into undo system and became dangling during an undo operation.
+Use Undo.RegisterCreatedObjectUndo to correctly add a child GameObject which can be handled by the undo system
+
+]]></output>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1083" name="RoadStructureEditModeTests" fullname="TramaRoads.Tests.RoadStructureEditModeTests" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" testcasecount="17" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:55Z" duration="0.885750" total="17" passed="17" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1094" name="ArchedTunnelUsesVentPrefabAndKeepsAnArchedProxyLod" fullname="TramaRoads.Tests.RoadStructureEditModeTests.ArchedTunnelUsesVentPrefabAndKeepsAnArchedProxyLod" methodname="ArchedTunnelUsesVentPrefabAndKeepsAnArchedProxyLod" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1939653209" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.049156" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1092" name="BridgeClearanceSamplesManualPierCapsAndExcludesTheGroundedPier" fullname="TramaRoads.Tests.RoadStructureEditModeTests.BridgeClearanceSamplesManualPierCapsAndExcludesTheGroundedPier" methodname="BridgeClearanceSamplesManualPierCapsAndExcludesTheGroundedPier" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="636584773" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.020748" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Bridge span has -0,9 m estimated structural soffit clearance above road 'Elevated crossing road' near station 20,5 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+]]></output>
+            </test-case>
+            <test-case id="1091" name="BridgeClearanceWarningMeasuresTheBuiltGirderSoffit" fullname="TramaRoads.Tests.RoadStructureEditModeTests.BridgeClearanceWarningMeasuresTheBuiltGirderSoffit" methodname="BridgeClearanceWarningMeasuresTheBuiltGirderSoffit" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="498062862" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.028594" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Bridge span has 5,2 m estimated structural soffit clearance above road 'Lower crossing road' near station 9,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+]]></output>
+            </test-case>
+            <test-case id="1095" name="BridgeLodStoresKitTransitionAndKeepsDeckProxyAtSmallScreenHeights" fullname="TramaRoads.Tests.RoadStructureEditModeTests.BridgeLodStoresKitTransitionAndKeepsDeckProxyAtSmallScreenHeights" methodname="BridgeLodStoresKitTransitionAndKeepsDeckProxyAtSmallScreenHeights" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1414776629" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.016846" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1088" name="BridgeSupportsUseSortedManualStationsAndHonorWorldExclusions" fullname="TramaRoads.Tests.RoadStructureEditModeTests.BridgeSupportsUseSortedManualStationsAndHonorWorldExclusions" methodname="BridgeSupportsUseSortedManualStationsAndHonorWorldExclusions" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="822950685" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001511" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1087" name="CorruptKitOrBuildSettingsFailBeforeReplacingStructureOrExcavatingTerrain" fullname="TramaRoads.Tests.RoadStructureEditModeTests.CorruptKitOrBuildSettingsFailBeforeReplacingStructureOrExcavatingTerrain" methodname="CorruptKitOrBuildSettingsFailBeforeReplacingStructureOrExcavatingTerrain" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="785040087" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.097842" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[The tree Cylinder must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+]]></output>
+            </test-case>
+            <test-case id="1086" name="EffectiveStationsRejectNonFiniteSerializedValuesAndInvalidKind" fullname="TramaRoads.Tests.RoadStructureEditModeTests.EffectiveStationsRejectNonFiniteSerializedValuesAndInvalidKind" methodname="EffectiveStationsRejectNonFiniteSerializedValuesAndInvalidKind" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1245681916" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001679" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1093" name="FallbackArchedTunnelRoofHasArchShapedCollidersAndLeavesTheLumenClear" fullname="TramaRoads.Tests.RoadStructureEditModeTests.FallbackArchedTunnelRoofHasArchShapedCollidersAndLeavesTheLumenClear" methodname="FallbackArchedTunnelRoofHasArchShapedCollidersAndLeavesTheLumenClear" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1556974371" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.016148" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1090" name="InclinedBridgeModulesFollowSpatialChordsAndOverlapEverySeam" fullname="TramaRoads.Tests.RoadStructureEditModeTests.InclinedBridgeModulesFollowSpatialChordsAndOverlapEverySeam" methodname="InclinedBridgeModulesFollowSpatialChordsAndOverlapEverySeam" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="270979296" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.014171" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Vertical profile reaches approximately 10% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+            </test-case>
+            <test-case id="1100" name="PortalAndTreeSnapshotSurvivesSceneSaveReopenWithoutHeightCapture" fullname="TramaRoads.Tests.RoadStructureEditModeTests.PortalAndTreeSnapshotSurvivesSceneSaveReopenWithoutHeightCapture" methodname="PortalAndTreeSnapshotSurvivesSceneSaveReopenWithoutHeightCapture" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1337306463" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.520187" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[The tree __RoadStructureSnapshot_7dc452c154364659982cfd704eca453b_Tree must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree __RoadStructureSnapshot_7dc452c154364659982cfd704eca453b_Tree must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree __RoadStructureSnapshot_7dc452c154364659982cfd704eca453b_Tree must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+]]></output>
+            </test-case>
+            <test-case id="1089" name="PrefabBoundsAndCenterCompensationHandleStartPivotUnderYaw" fullname="TramaRoads.Tests.RoadStructureEditModeTests.PrefabBoundsAndCenterCompensationHandleStartPivotUnderYaw" methodname="PrefabBoundsAndCenterCompensationHandleStartPivotUnderYaw" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1743669234" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001290" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1084" name="PresetsCoverAllRequestedFamiliesWithSafeDimensions" fullname="TramaRoads.Tests.RoadStructureEditModeTests.PresetsCoverAllRequestedFamiliesWithSafeDimensions" methodname="PresetsCoverAllRequestedFamiliesWithSafeDimensions" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1929398789" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001095" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1085" name="StructureStableIdsPersistAndNetworkSyncRekeysDuplicatedSpans" fullname="TramaRoads.Tests.RoadStructureEditModeTests.StructureStableIdsPersistAndNetworkSyncRekeysDuplicatedSpans" methodname="StructureStableIdsPersistAndNetworkSyncRekeysDuplicatedSpans" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1247498481" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.001760" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1098" name="TerrainExcavationRestoresMultipleTerrainsAndRejectsConflictsAtomically" fullname="TramaRoads.Tests.RoadStructureEditModeTests.TerrainExcavationRestoresMultipleTerrainsAndRejectsConflictsAtomically" methodname="TerrainExcavationRestoresMultipleTerrainsAndRejectsConflictsAtomically" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="329604766" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.022942" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[The tree Cylinder must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree Cylinder must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+]]></output>
+            </test-case>
+            <test-case id="1099" name="TunnelExcavationCutsPortalHolesAndTapersAccessDepthWithExactRestore" fullname="TramaRoads.Tests.RoadStructureEditModeTests.TunnelExcavationCutsPortalHolesAndTapersAccessDepthWithExactRestore" methodname="TunnelExcavationCutsPortalHolesAndTapersAccessDepthWithExactRestore" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="280043825" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.010437" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[The tree Cylinder must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+]]></output>
+            </test-case>
+            <test-case id="1096" name="TunnelLodStoresKitTransitionAndKeepsArchedEnclosureAtSmallScreenHeights" fullname="TramaRoads.Tests.RoadStructureEditModeTests.TunnelLodStoresKitTransitionAndKeepsArchedEnclosureAtSmallScreenHeights" methodname="TunnelLodStoresKitTransitionAndKeepsArchedEnclosureAtSmallScreenHeights" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="275495746" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:54Z" duration="0.037998" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1097" name="TunnelTechnicalExitsRespectSideSpacingAndStayNonCollidableInTheWall" fullname="TramaRoads.Tests.RoadStructureEditModeTests.TunnelTechnicalExitsRespectSideSpacingAndStayNonCollidableInTheWall" methodname="TunnelTechnicalExitsRespectSideSpacingAndStayNonCollidableInTheWall" classname="TramaRoads.Tests.RoadStructureEditModeTests" runstate="Runnable" seed="1702135750" result="Passed" start-time="2026-10-03 16:22:54Z" end-time="2026-10-03 16:22:55Z" duration="0.039037" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1101" name="RoadSurfaceProfileEditModeTests" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.019174" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1105" name="Evaluate_ClampsStateAndCombinesWetnessWithDirt" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.Evaluate_ClampsStateAndCombinesWetnessWithDirt" methodname="Evaluate_ClampsStateAndCombinesWetnessWithDirt" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="262494752" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.002442" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1107" name="RoadSection_RebuildAppliesSharedProfileWithoutCloningMaterial" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.RoadSection_RebuildAppliesSharedProfileWithoutCloningMaterial" methodname="RoadSection_RebuildAppliesSharedProfileWithoutCloningMaterial" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="62769835" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.006925" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1108" name="RoadSurfaceState_ClampsPuddlesAndDrynessSuppressesEffectiveCoverage" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.RoadSurfaceState_ClampsPuddlesAndDrynessSuppressesEffectiveCoverage" methodname="RoadSurfaceState_ClampsPuddlesAndDrynessSuppressesEffectiveCoverage" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="725580055" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001380" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1106" name="TryApply_UrpLitUsesPropertyBlockAndLeavesSharedMaterialUnchanged" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.TryApply_UrpLitUsesPropertyBlockAndLeavesSharedMaterialUnchanged" methodname="TryApply_UrpLitUsesPropertyBlockAndLeavesSharedMaterialUnchanged" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="413117904" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.004229" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1102" name="TryValidate_DefaultProfileIsValid" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.TryValidate_DefaultProfileIsValid" methodname="TryValidate_DefaultProfileIsValid" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="1261252409" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000477" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1103" name="TryValidate_RejectsNonPositivePhysicalTileSize" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.TryValidate_RejectsNonPositivePhysicalTileSize" methodname="TryValidate_RejectsNonPositivePhysicalTileSize" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="1723780753" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000485" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1104" name="TryValidate_RejectsOutOfRangeWetAndDirtParameters" fullname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests.TryValidate_RejectsOutOfRangeWetAndDirtParameters" methodname="TryValidate_RejectsOutOfRangeWetAndDirtParameters" classname="TramaRoads.Tests.RoadSurfaceProfileEditModeTests" runstate="Runnable" seed="135512020" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000415" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1109" name="RoadTerrainPrototypeConflictTests" fullname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests" classname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.049159" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1112" name="RestoreRejectsLegacySnapshotWithoutPrototypeIdentityMetadataBeforeWriting" fullname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests.RestoreRejectsLegacySnapshotWithoutPrototypeIdentityMetadataBeforeWriting" methodname="RestoreRejectsLegacySnapshotWithoutPrototypeIdentityMetadataBeforeWriting" classname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests" runstate="Runnable" seed="1296241435" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.015172" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1110" name="RestoreRejectsReorderedTreePrototypesBeforeWritingTerrainArrays" fullname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests.RestoreRejectsReorderedTreePrototypesBeforeWritingTerrainArrays" methodname="RestoreRejectsReorderedTreePrototypesBeforeWritingTerrainArrays" classname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests" runstate="Runnable" seed="784615956" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.021265" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[The tree Prototype tree A must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree Prototype tree B must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree Prototype tree B must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+The tree Prototype tree A must use the Nature/Soft Occlusion shader. Otherwise billboarding/lighting will not work correctly.
+]]></output>
+            </test-case>
+            <test-case id="1111" name="RestoreRejectsSameCountDetailTextureReplacementBeforeWritingTerrainArrays" fullname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests.RestoreRejectsSameCountDetailTextureReplacementBeforeWritingTerrainArrays" methodname="RestoreRejectsSameCountDetailTextureReplacementBeforeWritingTerrainArrays" classname="TramaRoads.Tests.RoadTerrainPrototypeConflictTests" runstate="Runnable" seed="1358837375" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.011113" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+          </test-suite>
+          <test-suite type="TestFixture" id="1113" name="RoadVerticalProfileEditModeTests" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" testcasecount="19" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.029750" total="19" passed="19" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-case id="1126" name="Connectors_IncludeThreeDimensionalEndpointPositionAndTangent" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.Connectors_IncludeThreeDimensionalEndpointPositionAndTangent" methodname="Connectors_IncludeThreeDimensionalEndpointPositionAndTangent" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1406243485" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001856" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1114" name="Evaluate_UsesCubicHermiteElevationAndGradeBetweenManualKeys" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.Evaluate_UsesCubicHermiteElevationAndGradeBetweenManualKeys" methodname="Evaluate_UsesCubicHermiteElevationAndGradeBetweenManualKeys" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1038445350" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000539" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1119" name="EvaluatePath_ReturnsWorldSpaceOrthonormalFrameOnThreeDimensionalGrade" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.EvaluatePath_ReturnsWorldSpaceOrthonormalFrameOnThreeDimensionalGrade" methodname="EvaluatePath_ReturnsWorldSpaceOrthonormalFrameOnThreeDimensionalGrade" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1283707030" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001152" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1122" name="EvaluatePath_UsesSharedInclinedReferencePlaneForPositionFrameAndSpatialLength" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.EvaluatePath_UsesSharedInclinedReferencePlaneForPositionFrameAndSpatialLength" methodname="EvaluatePath_UsesSharedInclinedReferencePlaneForPositionFrameAndSpatialLength" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1435579396" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001461" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1129" name="Rebuild_InvalidVerticalProfileKeepsPreviousGeneratedGeometry" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.Rebuild_InvalidVerticalProfileKeepsPreviousGeneratedGeometry" methodname="Rebuild_InvalidVerticalProfileKeepsPreviousGeneratedGeometry" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="930739970" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.002948" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Trama Roads kept the previous road geometry because rebuild validation failed: Vertical profile segment 0 exceeds the technical maximum grade of 20%.
+]]></output>
+            </test-case>
+            <test-case id="1131" name="Rebuild_SamplesFractionalVerticalKeysForSurfacesCurbsAndMarkings" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.Rebuild_SamplesFractionalVerticalKeysForSurfacesCurbsAndMarkings" methodname="Rebuild_SamplesFractionalVerticalKeysForSurfacesCurbsAndMarkings" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="70718954" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.003920" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Vertical profile reaches approximately 18,4% grade, above the provisional 8% design warning threshold. Combined reference-plane and vertical-profile grade may exceed the provisional 8% design warning threshold.
+]]></output>
+            </test-case>
+            <test-case id="1130" name="RebuildOnDuplicatedSection_DoesNotDestroyMeshesStillOwnedByOriginal" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.RebuildOnDuplicatedSection_DoesNotDestroyMeshesStillOwnedByOriginal" methodname="RebuildOnDuplicatedSection_DoesNotDestroyMeshesStillOwnedByOriginal" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1261353624" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.003082" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1121" name="RoadPathSampler_IsReusableAndUsesTheSameWorldFrameAsSection" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.RoadPathSampler_IsReusableAndUsesTheSameWorldFrameAsSection" methodname="RoadPathSampler_IsReusableAndUsesTheSameWorldFrameAsSection" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="2060438828" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001594" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1120" name="SpatialLength_AccountsForVerticalRiseWhilePathLengthRemainsHorizontalStation" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.SpatialLength_AccountsForVerticalRiseWhilePathLengthRemainsHorizontalStation" methodname="SpatialLength_AccountsForVerticalRiseWhilePathLengthRemainsHorizontalStation" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1073739557" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000717" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1127" name="TryConnectStartTo_PreservesGradeAndSnapsWithYawOnlyRotation" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryConnectStartTo_PreservesGradeAndSnapsWithYawOnlyRotation" methodname="TryConnectStartTo_PreservesGradeAndSnapsWithYawOnlyRotation" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="2050058281" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001257" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1128" name="TrySnapStartTo_RejectsGradeDiscontinuityWithoutMovingSection" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TrySnapStartTo_RejectsGradeDiscontinuityWithoutMovingSection" methodname="TrySnapStartTo_RejectsGradeDiscontinuityWithoutMovingSection" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="367995520" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001057" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1118" name="TryValidate_AllowsZeroGradeAtInteriorConstantExtrapolationBoundaries" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidate_AllowsZeroGradeAtInteriorConstantExtrapolationBoundaries" methodname="TryValidate_AllowsZeroGradeAtInteriorConstantExtrapolationBoundaries" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1386387751" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000503" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1116" name="TryValidate_RejectsDuplicateStationsAndNonFiniteValues" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidate_RejectsDuplicateStationsAndNonFiniteValues" methodname="TryValidate_RejectsDuplicateStationsAndNonFiniteValues" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1522813846" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000987" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1117" name="TryValidate_RejectsNonzeroGradeAtInteriorConstantExtrapolationBoundaries" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidate_RejectsNonzeroGradeAtInteriorConstantExtrapolationBoundaries" methodname="TryValidate_RejectsNonzeroGradeAtInteriorConstantExtrapolationBoundaries" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="964888463" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000889" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1115" name="TryValidate_WarnsAboveEightPercentAndRejectsAboveTwentyPercent" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidate_WarnsAboveEightPercentAndRejectsAboveTwentyPercent" methodname="TryValidate_WarnsAboveEightPercentAndRejectsAboveTwentyPercent" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1031175646" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000646" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1124" name="TryValidateForRebuild_CatchesCombinedGradePeakBetweenKeys" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidateForRebuild_CatchesCombinedGradePeakBetweenKeys" methodname="TryValidateForRebuild_CatchesCombinedGradePeakBetweenKeys" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="427748790" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.001356" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1123" name="TryValidateForRebuild_RejectsInvalidOrOversteepReferencePlanes" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidateForRebuild_RejectsInvalidOrOversteepReferencePlanes" methodname="TryValidateForRebuild_RejectsInvalidOrOversteepReferencePlanes" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1309339144" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000522" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1132" name="TryValidateForRebuild_RejectsTiltedTransformAndNonFiniteDimensions" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidateForRebuild_RejectsTiltedTransformAndNonFiniteDimensions" methodname="TryValidateForRebuild_RejectsTiltedTransformAndNonFiniteDimensions" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="17157235" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000517" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+            </test-case>
+            <test-case id="1125" name="TryValidateForRebuild_WarnsOnPlaneGradeAllowsTwentyAndRejectsAboveTwenty" fullname="TramaRoads.Tests.RoadVerticalProfileEditModeTests.TryValidateForRebuild_WarnsOnPlaneGradeAllowsTwentyAndRejectsAboveTwenty" methodname="TryValidateForRebuild_WarnsOnPlaneGradeAllowsTwentyAndRejectsAboveTwenty" classname="TramaRoads.Tests.RoadVerticalProfileEditModeTests" runstate="Runnable" seed="1629921703" result="Passed" start-time="2026-10-03 16:22:55Z" end-time="2026-10-03 16:22:55Z" duration="0.000831" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <output><![CDATA[Saving results to: C:/Users/Esteban/AppData/LocalLow/Unity Technologies/com_unity_template_urp-blank\TestResults.xml
+]]></output>
+            </test-case>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

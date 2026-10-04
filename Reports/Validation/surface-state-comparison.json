@@ -1,0 +1,102 @@
+{
+  "generatedUtc": "2026-10-03T21:44:10.629632+00:00",
+  "note": "Same camera and lighting per pipeline, independently controlled surface states. Whole-image differences confirm visible changes, not an exact road mask, photometric parity or physical simulation. No pixels edited.",
+  "pipelines": [
+    {
+      "pipeline": "urp",
+      "sources": {
+        "dry": {
+          "path": "Reports/VisualQA/network-urp-surface-dry.png",
+          "modifiedUtc": "2026-10-03T21:40:53.566321+00:00",
+          "sha256": "211adb635fd18873dbf252e6d8a8649134254ea77e1d0459b409fd3ee3a68f49"
+        },
+        "wet": {
+          "path": "Reports/VisualQA/network-urp-surface-wet.png",
+          "modifiedUtc": "2026-10-03T21:40:53.675560+00:00",
+          "sha256": "f39fcbecc8028c1713f3f9e1a0857f56e00d348118d1db05d3229c3e712c433d"
+        },
+        "dirt": {
+          "path": "Reports/VisualQA/network-urp-surface-dirt.png",
+          "modifiedUtc": "2026-10-03T21:40:53.790770+00:00",
+          "sha256": "73f6e8a6c5accae42da87da2f3b46d49be63fbd7303a113e947f2647347268b4"
+        },
+        "puddles": {
+          "path": "Reports/VisualQA/network-urp-surface-puddles.png",
+          "modifiedUtc": "2026-10-03T21:40:53.895543+00:00",
+          "sha256": "6c20d6487d5a94673547350b74ff45556c74c63ac24ffde010a00ac98c3ab232"
+        }
+      },
+      "comparisons": [
+        {
+          "before": "dry",
+          "after": "wet",
+          "changedPixelsOver8_255": 563339,
+          "maxChannelDifference": 53,
+          "visibleChangeObserved": true
+        },
+        {
+          "before": "dry",
+          "after": "dirt",
+          "changedPixelsOver8_255": 574224,
+          "maxChannelDifference": 57,
+          "visibleChangeObserved": true
+        },
+        {
+          "before": "wet",
+          "after": "puddles",
+          "changedPixelsOver8_255": 65628,
+          "maxChannelDifference": 57,
+          "visibleChangeObserved": true
+        }
+      ]
+    },
+    {
+      "pipeline": "hdrp",
+      "sources": {
+        "dry": {
+          "path": "Reports/VisualQA/network-hdrp-surface-dry.png",
+          "modifiedUtc": "2026-10-03T21:43:00.686353+00:00",
+          "sha256": "2e6c5d2c658026dd6d631550f0cab4f1bea57fc90bb3d20030694e967a495afe"
+        },
+        "wet": {
+          "path": "Reports/VisualQA/network-hdrp-surface-wet.png",
+          "modifiedUtc": "2026-10-03T21:43:00.770611+00:00",
+          "sha256": "ea4ea924a5039790a187ee6c14131affbf4096951d915520ac37cb3f19a28244"
+        },
+        "dirt": {
+          "path": "Reports/VisualQA/network-hdrp-surface-dirt.png",
+          "modifiedUtc": "2026-10-03T21:43:00.846373+00:00",
+          "sha256": "aa3377e276eaa251f2a518a50747fd9a846460ae5ee7bd12bda6e8ff4eb31edb"
+        },
+        "puddles": {
+          "path": "Reports/VisualQA/network-hdrp-surface-puddles.png",
+          "modifiedUtc": "2026-10-03T21:43:00.922429+00:00",
+          "sha256": "5a12152d8acf1ede354ff4c18692eb828d2a71c8828433c068e1095c194bc17b"
+        }
+      },
+      "comparisons": [
+        {
+          "before": "dry",
+          "after": "wet",
+          "changedPixelsOver8_255": 553045,
+          "maxChannelDifference": 54,
+          "visibleChangeObserved": true
+        },
+        {
+          "before": "dry",
+          "after": "dirt",
+          "changedPixelsOver8_255": 570778,
+          "maxChannelDifference": 58,
+          "visibleChangeObserved": true
+        },
+        {
+          "before": "wet",
+          "after": "puddles",
+          "changedPixelsOver8_255": 48868,
+          "maxChannelDifference": 45,
+          "visibleChangeObserved": true
+        }
+      ]
+    }
+  ]
+}
