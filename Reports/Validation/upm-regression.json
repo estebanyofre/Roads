@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-05",
+  "unity": "6000.6.4f1",
+  "previousCount": 135,
+  "currentCount": 135,
+  "previousNamesPreserved": true,
+  "missing": [],
+  "notPassed": [],
+  "result": "PASS",
+  "previousReport": "History/2026-10-04-before-upm-cycle/editmode-results.xml",
+  "currentReport": "editmode-results.xml"
+}

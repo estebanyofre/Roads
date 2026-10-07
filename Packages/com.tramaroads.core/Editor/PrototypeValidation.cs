@@ -187,8 +187,7 @@ namespace TramaRoads.Editor
                     "Demo must preserve its serialized connection chain");
             }
 
-            string root = Directory.GetParent(Application.dataPath).Parent.Parent.FullName;
-            string folder = Path.Combine(root, "Reports", "Validation");
+            string folder = RoadPackagePaths.GetOutputPath("Reports", "Validation");
             Directory.CreateDirectory(folder);
             File.WriteAllText(Path.Combine(folder, "prototype-validation.md"),
                 "# Verificación del prototipo\n\n" +

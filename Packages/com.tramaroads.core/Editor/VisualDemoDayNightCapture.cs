@@ -308,10 +308,7 @@ namespace TramaRoads.Editor
 
         private static string GetOutputFolder()
         {
-            DirectoryInfo project = Directory.GetParent(Application.dataPath);
-            if (project == null || project.Parent == null || project.Parent.Parent == null)
-                throw new InvalidOperationException("Cannot locate repository root for visual captures.");
-            return Path.Combine(project.Parent.Parent.FullName, "Reports", "VisualQA");
+            return RoadPackagePaths.GetOutputPath("Reports", "VisualQA");
         }
 
         private sealed class CameraState

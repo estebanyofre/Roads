@@ -30,6 +30,7 @@ namespace TramaRoads.Editor
         [MenuItem("Tools/Trama Roads/Create Visual Demo")]
         public static void CreateVisualDemo()
         {
+            RoadPackagePaths.RequireWorkspaceDemo();
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                 return;
             EnsureFolder("Assets", "TramaRoads");
@@ -123,6 +124,7 @@ namespace TramaRoads.Editor
         [MenuItem("Tools/Trama Roads/Capture Visual Demo")]
         public static void CaptureVisualDemo()
         {
+            RoadPackagePaths.RequireWorkspaceDemo();
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
                 return;
             EditorSceneManager.OpenScene(DemoRoot + "/Scenes/VisualDemo.unity", OpenSceneMode.Single);
@@ -152,10 +154,7 @@ namespace TramaRoads.Editor
                 image.ReadPixels(new Rect(0, 0, width, height), 0, 0);
                 image.Apply();
 
-                DirectoryInfo project = Directory.GetParent(Application.dataPath);
-                if (project == null || project.Parent == null || project.Parent.Parent == null)
-                    throw new System.InvalidOperationException("Cannot locate repository root.");
-                string folder = Path.Combine(project.Parent.Parent.FullName, "Reports", "VisualQA");
+                string folder = RoadPackagePaths.GetOutputPath("Reports", "VisualQA");
                 Directory.CreateDirectory(folder);
                 string path = Path.Combine(folder, "visual-demo-urp.png");
                 File.WriteAllBytes(path, image.EncodeToPNG());
@@ -293,6 +292,12 @@ namespace TramaRoads.Editor
             if (!AssetDatabase.IsValidFolder(path))
                 AssetDatabase.CreateFolder(parent, name);
         }
+
+        [MenuItem("Tools/Trama Roads/Create Visual Demo", true)]
+        private static bool CanCreateVisualDemo() => RoadPackagePaths.IsWorkspaceConsumer;
+
+        [MenuItem("Tools/Trama Roads/Capture Visual Demo", true)]
+        private static bool CanCaptureVisualDemo() => RoadPackagePaths.IsWorkspaceConsumer;
 
         private static Material GetMaterial(string name, Color color)
         {

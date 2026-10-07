@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "com.tramaroads.core": "file:../../../Releases/com.tramaroads.core-0.1.1-preview.1.tgz",
+    "com.tramaroads.hdrp": "file:../../../Releases/com.tramaroads.hdrp-0.1.1-preview.1.tgz",
+    "com.unity.render-pipelines.high-definition": "17.6.0"
+  }
+}

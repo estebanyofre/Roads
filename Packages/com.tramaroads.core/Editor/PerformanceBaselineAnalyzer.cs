@@ -426,15 +426,7 @@ namespace TramaRoads.Editor
 
         private static string FindRepositoryRoot()
         {
-            DirectoryInfo directory = new DirectoryInfo(Application.dataPath);
-            while (directory != null)
-            {
-                if (File.Exists(Path.Combine(directory.FullName, "TRAMA_ROADS_DISENO.md")))
-                    return directory.FullName;
-                directory = directory.Parent;
-            }
-
-            throw new DirectoryNotFoundException("No se encontró la raíz del proyecto Trama Roads (falta TRAMA_ROADS_DISENO.md en los directorios superiores al proyecto Unity).");
+            return RoadPackagePaths.GetOutputPath();
         }
 
         private static string GetReportPath(string repositoryRoot)

@@ -18,6 +18,10 @@
 /Unity/TramaRoadsHDRPCleanAcceptance/
 /Unity/TramaRoadsURPCleanAcceptance/
 /Tools/URPTemplateExtract/
+/Unity/TramaRoadsUPM*/
+
+# Archivos de distribución reproducibles; se generan desde Packages/ y Tools/
+/Releases/
 
 # IDE y soluciones generadas por Unity
 **/.vs/
@@ -47,9 +51,17 @@ Desktop.ini
 *.tmp
 *.temp
 *~
+# UPM usa estos sufijos para documentación y ejemplos; no son backups.
+!**/Documentation~/
+!**/Documentation~/**
+!**/Samples~/
+!**/Samples~/**
 
 # Logs de ejecución locales en la raíz; Reports/ conserva evidencia intencional
 /unity-*.log
+# UPM conserva pruebas JSON/XML/PNG e inventarios; logs extensos se regeneran.
+/Reports/Validation/UPM/**/*.log
+/Reports/Validation/History/2026-10-04-before-upm-cycle/*.log
 
 # Configuración local y claves; sí se permiten plantillas sin secretos
 .env

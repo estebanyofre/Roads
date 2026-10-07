@@ -1,15 +1,17 @@
 # Trama Roads — plan de implementación
 
 **Fuente funcional:** [TRAMA_ROADS_DISENO.md](TRAMA_ROADS_DISENO.md).  
-**Actualizado:** 2026-10-04; ciclo de cordones, esquinas y perfiles de acceso verificado.
-**Estado general:** V0, redes/recorrido 3D/cruces/estructuras y superficies/cocheras verificados como prototipos. Cordones sin área compartida con vereda, retornos T/X redondeados y perfiles por acceso con realineación implementados. 135 tests, 52 capturas y builds PASS; render standalone y CPU de envío verificados, GPU/presupuesto pendientes. La importación limpia pertenece al ciclo anterior. La aprobación AAA sigue pendiente de los gates detallados abajo.
+**Actualizado:** 2026-10-07; ciclo local de distribución UPM cerrado. Cordones, esquinas y perfiles de acceso conservan su aceptación anterior.
+**Estado general:** V0, redes/recorrido 3D/cruces/estructuras y superficies/cocheras verificados como prototipos. Cordones sin área compartida con vereda, retornos T/X redondeados y perfiles por acceso con realineación implementados. Preview UPM 0.1.1-preview.1 instalada por tarball en URP/HDRP, con y sin visuales; 135 tests desde Core final PASS. Las 52 capturas de barrio, builds y CPU de envío pertenecen al ciclo anterior; GPU/presupuesto pendientes. La aprobación AAA sigue pendiente de los gates detallados abajo.
 **Editor detectado actualmente:** Unity 6000.6.4f1. Ambos consumidores principales ya indican esa versión; 6000.6.3f1 conserva la evidencia histórica anterior. La instalación cambió durante la pausa del 2026-10-02. **Blender detectado:** 5.2.
 
 Este archivo es el registro para retomar el trabajo si se interrumpe la conversación. Marcar `[x]` solo con el archivo o prueba verificable correspondiente. Mantener `[ ]` para pendientes y agregar «En curso» en el texto cuando exista un avance parcial. Al terminar una sesión, actualizar «Estado actual», «Última verificación» y «Siguiente paso».
 
 **Ciclo anterior (2026-10-03):** [superficies HDRP, iluminación nocturna y entradas de cochera](CICLO_SUPERFICIES_COCHERAS.md), implementado con agentes Luna Max y revisión del agente principal. Evidencia histórica en [surfaces-driveways-cycle.md](Reports/Validation/surfaces-driveways-cycle.md).
 
-**Último ciclo cerrado (2026-10-04):** [cordones, esquinas T/X y perfiles de acceso](CICLO_CORDONES_CRUCES.md), con agentes Luna Max y revisión/integración del agente principal. Las 112 pruebas anteriores permanecen aprobadas; ahora 135. Se conservaron por hash las cinco escenas principales y se validó en CleanAcceptance. Evidencia: [curb-junction-cycle.md](Reports/Validation/curb-junction-cycle.md). Para actualizar mallas guardadas, usar **RoadNetwork > Rebuild road network**, sin recrear la demo. Guía: [perfiles de acceso](Packages/com.tramaroads.core/README.JunctionProfiles.md).
+**Ciclo anterior (2026-10-04):** [cordones, esquinas T/X y perfiles de acceso](CICLO_CORDONES_CRUCES.md), con agentes Luna Max y revisión/integración del agente principal. Las 112 pruebas anteriores permanecen aprobadas; ahora 135. Se conservaron por hash las cinco escenas principales y se validó en CleanAcceptance. Evidencia: [curb-junction-cycle.md](Reports/Validation/curb-junction-cycle.md). Para actualizar mallas guardadas, usar **RoadNetwork > Rebuild road network**, sin recrear la demo. Guía: [perfiles de acceso](Packages/com.tramaroads.core/README.JunctionProfiles.md).
+
+**Último ciclo cerrado (2026-10-05 a 2026-10-07):** [distribución UPM](CICLO_DISTRIBUCION_UPM.md), implementada con agentes Luna Max y revisada/integrada por el agente principal. Tres paquetes preview 0.1.1-preview.1 exportados; Starter portable y salidas confinadas al consumidor. Instalación por tarball, Undo/Redo, red, diez colliders únicos y render PASS en URP/HDRP con visuales y Core solo; regresión 135/135 desde Core final PASS. Auditoría independiente de 270 archivos y 142 GUID sin duplicados ni referencias sin resolver. [Cierre y límites](Reports/Validation/upm-distribution-cycle.md), [guía](GUIA_DISTRIBUCION_UNITY.md). Sin remoto ni publicación.
 
 ## Objetivo de la primera versión visual (V0)
 
@@ -32,7 +34,7 @@ V0 es un prototipo visual y funcional para validar la experiencia y la arquitect
 | 8. Puentes | Cuatro kits modulares, apoyos, barreras, LOD y colisiones | 6 | Catálogo de prototipo verificado; arte y certificación pendientes |
 | 9. Túneles y Terrain | Tres kits y excavación automática reversible | 6 | Prototipo funcional verificado |
 | 10. Integración | Barrio equivalente URP/HDRP y matriz de aceptación | 7–9 | Escenas/tests/capturas/builds/importación limpia PASS; perfil CPU parcial, GPU/presupuesto pendientes |
-| 11. Primera versión pública | Transiciones, cocheras, pruebas, documentación y licencia | 10 | Cocheras verificadas como prototipo; transiciones/publicación pendientes |
+| 11. Primera versión pública | Transiciones, cocheras, pruebas, documentación y licencia | 10 | Cocheras y preview UPM local verificadas; transiciones/API final/publicación pendientes |
 
 La **V0** se obtiene al finalizar las fases 0–3. Las fases 6–10 amplían esa base con redes, estructuras y un barrio compartido. Las entradas de cochera de fase 11 ya tienen un prototipo verificado; transiciones y otros pendientes públicos continúan abiertos. El prototipo no equivale a una librería AAA terminada.
 
@@ -125,8 +127,10 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 - [ ] Tipos de vereda/materiales configurables por sección y solución de accesibilidad.
 - [ ] Perfiles argentinos documentados y valores normativos revisados.
 - [ ] Colisiones, partición espacial, LOD y métricas de rendimiento.
-- [ ] Pruebas de datos, conectividad, editor e importación limpia.
-- [ ] Documentación de instalación, ejemplos y API.
+- [x] Pruebas del alcance actual de datos, conectividad, editor e importación limpia; 135/135 y aceptación del tarball URP/HDRP. Ampliar con las funciones pendientes.
+- [x] Documentación de instalación, procedencia/licencia, changelog y ejemplo portable Starter.
+- [x] Exportación reproducible e instalación local por tarball de Core y visuales opcionales URP/HDRP; auditoría de GUID y hashes.
+- [ ] Documentación pública de API, ejemplos completos, compatibilidad de actualización e instalación en otro equipo/URL Git real.
 - [x] Elegir licencia MIT para código y recursos originales, con registro separado para contenido externo.
 - [ ] Publicar versión gratuita con alcance y limitaciones explícitas.
 
@@ -151,10 +155,11 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 - **Calidad física/editor:** reconstrucción por dependencias transaccional; Undo/Redo recupera mallas y referencias. Techo abovedado deja libre la calzada; diagnóstico de gálibo considera las caras inferiores estructurales. Restauración de Terrain persiste al guardar y rechaza conflictos externos.
 - **Complejidad del barrio:** 811 MeshRenderers y 105.400 instancias de triángulos, incluyendo fuentes/LOD/proxies; 523 mallas únicas, 4.687.176 bytes. Los retornos precisos aumentan triángulos/memoria frente a la base anterior. Reconstrucción editor: 1598,26 ms URP / 1307,76 ms HDRP; nueve estructuras: 700,68 / 658,54 ms. Muestras sin control de carga externa; no son draw calls ni coste GPU.
 - **Build y perfil:** Windows64 Development PASS en ambos y render offscreen probado. Muestra de CPU de envío y hardware en `Reports/Validation/network-runtime-validation.md`; GPU/draw calls no disponibles. No interpretar el bucle como FPS ni como presupuesto de producción.
+- **Distribución local:** Core + URP/HDRP preview 0.1.1-preview.1 exportados en `Releases/`, instalados y comprobados en consumidores UPM separados. También Core solo con fallback Lit. Metadatos MIT/mínimo 6000.6.4f1, guías, inventario, auditor independiente y Starter disponibles. Las primeras importaciones sin Library son del 2026-10-05; las variantes finales del 2026-10-07 reutilizan esas cachés y verifican el nuevo inventario. Publicación y build del consumidor con tarballs pendientes.
 - **Pendiente inmediato:** transiciones/finales y tipos de vereda; escala independiente/variación de charcos, PBR coherente/seamless y proxies finales. La noche mejoró, pero conducción/bajo puente HDRP siguen oscuros. Optimización, accesibilidad, normativa y presupuesto de hardware objetivo continúan pendientes.
 - **Entorno:** Unity MCP no respondió. Unity CLI funciona al ejecutarse con acceso al servicio local de licencias fuera del sandbox; el primer intento restringido falló.
-- **Última verificación:** 2026-10-04; Network/creación/edición de perfiles PASS URP/HDRP, Tests 135/135, builds y render standalone PASS. Cinco escenas principales sin cambios de hash; no se sincronizaron las demos sobre ellas. 52 capturas y calibración sRGB verificadas; las doce vistas nuevas cercanas fueron revisadas. HDRP nocturno cercano sigue oscuro y no se aprueba como arte final. Ver `Reports/Validation/curb-junction-cycle.md`.
-- **Siguiente paso:** implementar transición con perfiles distintos en inicio/final y finales de calle, preservando firmas de conectores y reconstrucción transaccional. Después continuar materiales, iluminación, recorrido y presupuesto GPU. No repetir las pruebas actuales salvo cambios o nuevos fallos. La auditoría de referencias antiguas del template URP se registra por separado.
+- **Última verificación:** 2026-10-07; 135/135 desde el tarball Core final, aceptación URP/HDRP con/sin visuales, cuatro capturas Starter revisadas y auditoría de 270 archivos PASS. Cinco escenas principales y seis archivos de kits del usuario preservados frente al respaldo de esta continuación. VisualDemo URP ya estaba modificada durante la pausa y no se revirtió. La evidencia del barrio/builds permanece del 2026-10-04. Ver `Reports/Validation/upm-distribution-cycle.md`.
+- **Siguiente paso:** implementar transición con perfiles distintos en inicio/final y finales de calle, preservando firmas de conectores y reconstrucción transaccional. Para publicar, definir remoto/publisher y validar URL Git real/otro equipo. Después continuar materiales, iluminación, recorrido y presupuesto GPU. No repetir las pruebas actuales salvo cambios o nuevos fallos. La auditoría de referencias antiguas del template URP se registra por separado.
 
 ## Gates de calidad para objetivo AAA
 
@@ -170,7 +175,7 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 | Calidad visual | PENDIENTE | 52 capturas y defectos de cordones/esquinas corregidos; faltan PBR coherente/seamless, desgaste, escala de charcos, modelos e iluminación final |
 | Rendimiento | PARCIAL | Complejidad/builds/CPU de envío y render standalone verificados; GPU, draw calls, recorrido y presupuesto pendientes |
 | Perfil Argentina | PENDIENTE | Parámetros iniciales presentes; falta revisión normativa y de accesibilidad |
-| Distribución | PARCIAL | MIT e importación local limpia URP/HDRP verificadas; faltan instalación del paquete publicado en otro equipo, versionado y documentación pública final |
+| Distribución | PASS PREVIEW LOCAL / PÚBLICA PENDIENTE | Tres tarballs, Core neutral, Starter, guías, inventario y aceptación URP/HDRP con/sin visuales; faltan publicación real, otro equipo, actualización y API final |
 
 ## Archivos y comandos para retomar
 
@@ -184,6 +189,11 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 | `Packages/com.tramaroads.core/README.Driveways.md` | Entradas de cochera, intervalos, lados y límites del prototipo |
 | `CICLO_SUPERFICIES_COCHERAS.md` | Evidencia histórica del ciclo de 112 pruebas |
 | `CICLO_CORDONES_CRUCES.md` | Checklist del ciclo actual de 135 pruebas, 52 capturas y perfiles por acceso |
+| `CICLO_DISTRIBUCION_UPM.md` | Checklist cerrado de distribución local y pendientes de publicación |
+| `GUIA_DISTRIBUCION_UNITY.md` | Instalación por tarball/disco/Git y requisitos de publicación |
+| `Tools/Export-UpmPackages.ps1` | Genera los tres tarballs y su inventario con hashes |
+| `Tools/Verify-UpmRelease.py` | Audita archivos, metadatos, GUID y fuente sin extraer los tarballs |
+| `Tools/Invoke-UpmAcceptance.ps1` | Instala/verifica tarballs en consumidores de prueba separados |
 | `Packages/com.tramaroads.core/README.JunctionProfiles.md` | Cómo editar carriles por salida y actualizar mallas existentes |
 | `Packages/com.tramaroads.core/Editor/VisualDemoBuilder.cs` | Crea la demo y captura con shaders preparados antes de leer píxeles |
 | `Packages/com.tramaroads.core/Editor/PrototypeValidation.cs` | Verifica dimensiones, independencia de señales, limpieza de mallas y recarga |
@@ -199,6 +209,8 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 No ejecutar dos editores sobre el mismo proyecto. Los logs locales `unity-*.log` están ignorados por Git; los informes resumidos permanecen en `Reports`. Git local inicializado el 2026-10-04 en `main`, con exclusiones de Unity/Blender y atributos de texto/binarios; remoto pendiente de definir.
 
 ## Bitácora
+
+- **2026-10-07 — Distribución local:** ciclo iniciado el 2026-10-05 con Luna Max; revisión e integración principal. Core, URP y HDRP preview 0.1.1-preview.1 exportados e instalados por tarball. Core con/sin visuales PASS en ambos consumidores; Starter con Undo/Redo, red, diez colliders únicos y render. 135/135 desde el tarball final y auditoría de 270 archivos/142 GUID PASS. Escenas/kits conservados frente al respaldo al retomar; modificación previa de VisualDemo URP respetada. Sin remoto, tag ni publicación; transiciones/finales son el siguiente alcance funcional.
 
 - **2026-10-04 — Git:** repositorio local en `main`, `.gitignore` ampliado y `.gitattributes` agregado. Se incluyen fuentes, los dos consumidores principales y evidencia; cachés, builds y copias de validación se excluyen. URL del remoto pendiente de indicación del usuario.
 

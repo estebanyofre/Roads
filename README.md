@@ -16,7 +16,7 @@ Librería de calles para Unity, en desarrollo. Perfil inicial argentino, distrib
 - Para generar nuevamente el ejemplo: **Tools > Trama Roads > Create Visual Demo**. Esta acción reemplaza el archivo de escena de ejemplo; guardar las escenas propias con otro nombre.
 - La captura se genera desde **Tools > Trama Roads > Capture Visual Demo**.
 
-El paquete fuente está en `Packages/com.tramaroads.core`; ambos proyectos lo consumen por referencia local. URP y HDRP están fijados en 17.6.0. `Unity/TramaRoadsHDRP` contiene el segundo consumidor.
+El paquete fuente está en `Packages/com.tramaroads.core`; ambos proyectos lo consumen por referencia local. URP y HDRP están fijados en 17.6.0. `Unity/TramaRoadsHDRP` contiene el segundo consumidor. Las carpetas Validation, CleanAcceptance y UPM son consumidores de pruebas; para trabajar usar URP o HDRP principales.
 
 La extensión de redes agrega perfiles verticales, T/X, kits de puente y túnel, y Terrain reversible. Usar **Tools > Trama Roads > Create Network and Structures Demo** para generar `Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity`. Guía de uso y límites en [README.NetworkStructures.md](Packages/com.tramaroads.core/README.NetworkStructures.md); checklist en [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md). El arte continúa siendo de prototipo.
 
@@ -25,6 +25,14 @@ Para continuar una calle, seleccionarla y pulsar **Agregar desde inicio/final** 
 Para configurar carriles distintos en un T/X, seleccionar **RoadJunction**, cambiar **Carriles propuestos** en cada salida y pulsar **Aplicar perfiles y realinear bocas**. Guía y alcance del ajuste: [perfiles de acceso](Packages/com.tramaroads.core/README.JunctionProfiles.md). Para actualizar mallas de una escena propia después de cambiar el paquete, usar **RoadNetwork > Rebuild road network**; no es necesario recrear la demo.
 
 Cada sección admite varias entradas de cochera por lado, editables en la lista **Driveways**, con rebaje de cordón y rampa de vereda. Guía: [README.Driveways.md](Packages/com.tramaroads.core/README.Driveways.md). Ambos consumidores incorporan charcos localizados y muestran seco/húmedo/tierra con controles combinables. El ciclo actual tiene 135 pruebas aprobadas y 52 capturas de barrio, con cordones separados y esquinas redondeadas; ver [registro del ciclo](CICLO_CORDONES_CRUCES.md). El arte y la accesibilidad siguen siendo de prototipo.
+
+## Instalar la biblioteca en otro juego
+
+La preview **0.1.1-preview.1** se distribuye como Core y dos paquetes visuales opcionales, URP/HDRP. Generar los `.tgz` con `Tools/Export-UpmPackages.ps1` e instalar primero Core y luego el visual del pipeline desde Package Manager. El menú **Tools > Trama Roads > Create Starter Roads** agrega dos tramos a la escena activa. [Guía de distribución](GUIA_DISTRIBUCION_UNITY.md), [instalación](Packages/com.tramaroads.core/Documentation~/Installation.md) y [checklist de aceptación](CICLO_DISTRIBUCION_UPM.md).
+
+La instalación por tarball pasó aceptación en URP/HDRP, tanto con visuales como con Core solo: creación, Undo/Redo, red, colliders y render. **135/135 pruebas** aprobadas desde el paquete final. [Evidencia, hashes y límites](Reports/Validation/upm-distribution-cycle.md). Verificar archivos con `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; repetir la aceptación con `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode Smoke` o `hdrp`.
+
+Los visuales nuevos conservan GUID de los materiales originales: instalarlos en un proyecto nuevo, o migrar explícitamente las copias antiguas antes de agregarlos a los consumidores principales. No se ha publicado un remoto, release ni producto en el Asset Store.
 
 ## Control de versiones
 

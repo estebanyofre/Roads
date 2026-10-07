@@ -68,6 +68,7 @@ namespace TramaRoads.Editor
         [MenuItem("Tools/Trama Roads/Create Network and Structures Demo")]
         public static void Create()
         {
+            RoadPackagePaths.RequireWorkspaceDemo();
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
             // Let each consumer own pipeline configuration, lights and surface materials.
             if (IsHdrp)
@@ -614,10 +615,10 @@ namespace TramaRoads.Editor
 
         private static string RepositoryPath(params string[] parts)
         {
-            DirectoryInfo project = Directory.GetParent(Application.dataPath);
-            string path = project.Parent.Parent.FullName;
-            foreach (string part in parts) path = Path.Combine(path, part); return path;
+            return RoadPackagePaths.GetOutputPath(parts);
         }
+        [MenuItem("Tools/Trama Roads/Create Network and Structures Demo", true)]
+        private static bool CanCreateWorkspaceDemo() => RoadPackagePaths.IsWorkspaceConsumer;
         private static void Require(bool condition, string error) { if (!condition) throw new InvalidOperationException(error); }
         private static void EnsureFolder(string parent, string name) { if (!AssetDatabase.IsValidFolder(parent + "/" + name)) AssetDatabase.CreateFolder(parent, name); }
     }

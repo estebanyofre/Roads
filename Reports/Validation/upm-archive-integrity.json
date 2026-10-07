@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "auditScope": "Read-only verification of Releases/release-manifest.json and its three .tgz archives. No extraction to disk.",
+  "releaseManifest": {
+    "path": "Releases/release-manifest.json",
+    "sha256": "b9411a6863c75ddd8a3f235cf90cbfe2fc22262b10609d90147f56ee8545bbee",
+    "formatVersion": 1,
+    "packageNames": [
+      "com.tramaroads.core",
+      "com.tramaroads.hdrp",
+      "com.tramaroads.urp"
+    ],
+    "duplicatePackageNames": [],
+    "missingExpectedPackages": [],
+    "unexpectedPackages": []
+  },
+  "packages": [
+    {
+      "name": "com.tramaroads.core",
+      "version": "0.1.1-preview.1",
+      "tarball": "com.tramaroads.core-0.1.1-preview.1.tgz",
+      "actualArchiveBytes": 24897970,
+      "manifestArchiveBytes": 24897970,
+      "actualArchiveSha256": "1a3a15b815db1b3328175830e53f66d0f739b65a28231c5e5ee7455c744d3aa3",
+      "manifestArchiveSha256": "1a3a15b815db1b3328175830e53f66d0f739b65a28231c5e5ee7455c744d3aa3",
+      "archiveBytesMatchManifest": true,
+      "archiveSha256MatchesManifest": true,
+      "actualTarEntryCount": 217,
+      "actualRegularFileCount": 208,
+      "manifestEntryCount": 208,
+      "actualDirectoryCountIncludingPackageRoot": 9,
+      "manifestDirectoryCount": 9,
+      "manifestListedDirectoryCountExcludingRoot": 8,
+      "manifestInventoryMatchesExactly": true,
+      "inventory": {
+        "missingFiles": [],
+        "unlistedFiles": [],
+        "fileSizeMismatches": [],
+        "fileHashMismatches": [],
+        "directoryMismatches": [],
+        "badManifestPaths": [],
+        "duplicateArchivePaths": []
+      },
+      "pathSafetyIssues": [],
+      "symbolicOrHardLinks": [],
+      "nonRegularEntryTypes": [],
+      "docsLicenseMeta": {
+        "packageJsonPresent": true,
+        "readmePresent": true,
+        "licensePresent": true,
+        "documentationPresent": true,
+        "documentationPaths": [
+          "Documentation~/Installation.md"
+        ],
+        "missingAssetMetas": [],
+        "missingDirectoryMetas": [],
+        "orphanMetas": [],
+        "metaGuidIssues": [],
+        "metaExemptions": [
+          {
+            "path": "Documentation~",
+            "reason": "Unity package documentation folder convention; package documentation is shipped but not imported as a Unity asset, so it has no folder .meta."
+          }
+        ]
+      },
+      "packageManifestChecks": {
+        "validJson": true,
+        "nameMatchesReleaseManifest": true,
+        "versionMatchesReleaseManifest": true,
+        "versionIsExpected": true,
+        "unityVersionIs6000_6": true,
+        "unityReleaseIs4f1": true,
+        "licenseIsMIT": true,
+        "dependenciesMatchWorkspaceSource": true,
+        "customCoreDependencyMatches": true,
+        "expectedPipelineDependencyMatches": true,
+        "oppositePipelineDependencyAbsent": true,
+        "noOptionalVisualPackageDependency": true
+      },
+      "issues": []
+    },
+    {
+      "name": "com.tramaroads.hdrp",
+      "version": "0.1.1-preview.1",
+      "tarball": "com.tramaroads.hdrp-0.1.1-preview.1.tgz",
+      "actualArchiveBytes": 10019,
+      "manifestArchiveBytes": 10019,
+      "actualArchiveSha256": "0dcbfc86a3186ed27417ed465a9b7e484a267b6c09ee13c1ef705eea03a58118",
+      "manifestArchiveSha256": "0dcbfc86a3186ed27417ed465a9b7e484a267b6c09ee13c1ef705eea03a58118",
+      "archiveBytesMatchManifest": true,
+      "archiveSha256MatchesManifest": true,
+      "actualTarEntryCount": 37,
+      "actualRegularFileCount": 32,
+      "manifestEntryCount": 32,
+      "actualDirectoryCountIncludingPackageRoot": 5,
+      "manifestDirectoryCount": 5,
+      "manifestListedDirectoryCountExcludingRoot": 4,
+      "manifestInventoryMatchesExactly": true,
+      "inventory": {
+        "missingFiles": [],
+        "unlistedFiles": [],
+        "fileSizeMismatches": [],
+        "fileHashMismatches": [],
+        "directoryMismatches": [],
+        "badManifestPaths": [],
+        "duplicateArchivePaths": []
+      },
+      "pathSafetyIssues": [],
+      "symbolicOrHardLinks": [],
+      "nonRegularEntryTypes": [],
+      "docsLicenseMeta": {
+        "packageJsonPresent": true,
+        "readmePresent": true,
+        "licensePresent": true,
+        "documentationPresent": true,
+        "documentationPaths": [],
+        "missingAssetMetas": [],
+        "missingDirectoryMetas": [],
+        "orphanMetas": [],
+        "metaGuidIssues": []
+      },
+      "packageManifestChecks": {
+        "validJson": true,
+        "nameMatchesReleaseManifest": true,
+        "versionMatchesReleaseManifest": true,
+        "versionIsExpected": true,
+        "unityVersionIs6000_6": true,
+        "unityReleaseIs4f1": true,
+        "licenseIsMIT": true,
+        "dependenciesMatchWorkspaceSource": true,
+        "customCoreDependencyMatches": true,
+        "expectedPipelineDependencyMatches": true,
+        "oppositePipelineDependencyAbsent": true
+      },
+      "issues": []
+    },
+    {
+      "name": "com.tramaroads.urp",
+      "version": "0.1.1-preview.1",
+      "tarball": "com.tramaroads.urp-0.1.1-preview.1.tgz",
+      "actualArchiveBytes": 7896,
+      "manifestArchiveBytes": 7896,
+      "actualArchiveSha256": "d0243ff42bb43c9be9155909dc65401dab6c92cf7cacbb85ae9bb72da8718d42",
+      "manifestArchiveSha256": "d0243ff42bb43c9be9155909dc65401dab6c92cf7cacbb85ae9bb72da8718d42",
+      "archiveBytesMatchManifest": true,
+      "archiveSha256MatchesManifest": true,
+      "actualTarEntryCount": 35,
+      "actualRegularFileCount": 30,
+      "manifestEntryCount": 30,
+      "actualDirectoryCountIncludingPackageRoot": 5,
+      "manifestDirectoryCount": 5,
+      "manifestListedDirectoryCountExcludingRoot": 4,
+      "manifestInventoryMatchesExactly": true,
+      "inventory": {
+        "missingFiles": [],
+        "unlistedFiles": [],
+        "fileSizeMismatches": [],
+        "fileHashMismatches": [],
+        "directoryMismatches": [],
+        "badManifestPaths": [],
+        "duplicateArchivePaths": []
+      },
+      "pathSafetyIssues": [],
+      "symbolicOrHardLinks": [],
+      "nonRegularEntryTypes": [],
+      "docsLicenseMeta": {
+        "packageJsonPresent": true,
+        "readmePresent": true,
+        "licensePresent": true,
+        "documentationPresent": true,
+        "documentationPaths": [],
+        "missingAssetMetas": [],
+        "missingDirectoryMetas": [],
+        "orphanMetas": [],
+        "metaGuidIssues": []
+      },
+      "packageManifestChecks": {
+        "validJson": true,
+        "nameMatchesReleaseManifest": true,
+        "versionMatchesReleaseManifest": true,
+        "versionIsExpected": true,
+        "unityVersionIs6000_6": true,
+        "unityReleaseIs4f1": true,
+        "licenseIsMIT": true,
+        "dependenciesMatchWorkspaceSource": true,
+        "customCoreDependencyMatches": true,
+        "expectedPipelineDependencyMatches": true,
+        "oppositePipelineDependencyAbsent": true
+      },
+      "issues": []
+    }
+  ],
+  "guidAudit": {
+    "definitionsFound": 142,
+    "duplicateGuids": [],
+    "resolvedInsideArchivesCount": 27,
+    "knownExternalReferencesCount": 30,
+    "knownExternalDependencies": [
+      {
+        "guid": "933532a4fcc9baf4fa0491de14d08ed7",
+        "package": "com.unity.render-pipelines.universal",
+        "resource": "UnityEditor.Rendering.Universal/Lit.shader",
+        "status": "referenced and verified by root"
+      },
+      {
+        "guid": "d0353a89b1f911e48b9e16bdc9f2e058",
+        "package": "com.unity.render-pipelines.universal",
+        "resource": "UnityEditor.Rendering.Universal/AssetVersion.cs",
+        "status": "referenced and verified by root"
+      },
+      {
+        "guid": "6e4ae4064600d784cac1e41a9e6f2e59",
+        "package": "com.unity.render-pipelines.high-definition",
+        "resource": "UnityEditor.Rendering.HighDefinition/Lit.shader",
+        "status": "referenced and verified by root"
+      },
+      {
+        "guid": "da692e001514ec24dbc4cca1949ff7e8",
+        "package": "com.unity.render-pipelines.high-definition",
+        "resource": "UnityEditor.Rendering.HighDefinition/AssetVersion.cs",
+        "status": "referenced and verified by root"
+      }
+    ],
+    "unresolvedUnclassifiedExternalReferences": [],
+    "referenceSourceTypesChecked": [
+      ".asset",
+      ".mat",
+      ".prefab",
+      ".unity",
+      ".controller",
+      ".overridecontroller",
+      ".anim",
+      ".mask",
+      ".rendertexture",
+      ".terrainlayer",
+      ".physicmaterial",
+      ".playable"
+    ]
+  },
+  "archivePathSafety": {
+    "noAbsoluteOrParentTraversalPaths": true,
+    "noSymbolicOrHardLinks": true,
+    "noUnexpectedEntryTypes": true
+  },
+  "result": {
+    "status": "pass",
+    "issueCount": 0,
+    "issues": []
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "com.tramaroads.core": "file:../../../Releases/com.tramaroads.core-0.1.1-preview.1.tgz",
+    "com.unity.render-pipelines.universal": "17.6.0"
+  }
+}

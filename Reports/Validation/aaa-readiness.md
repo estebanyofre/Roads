@@ -1,14 +1,15 @@
 # Trama Roads — control de preparación AAA
 
-**Fecha:** 2026-10-04.  
-**Resultado:** V0, redes/recorrido 3D/estructuras, menú, cocheras y superficies URP/HDRP verificados como prototipos. Cordones exclusivos, retornos T/X redondeados y perfiles por acceso verificados; publicación con calidad AAA no aprobada.
+**Fecha:** 2026-10-07.
 
-Este control separa la implementación verificable de los requisitos de producción. El núcleo común ya incluye HDRP, grafo ramificado, T/X, puentes, túneles y Terrain reversible. Arte, iluminación nocturna, rendimiento de destino, accesibilidad y distribución siguen pendientes.
+**Resultado:** V0, redes/recorrido 3D/estructuras, menú, cocheras y superficies URP/HDRP verificados como prototipos. Cordones exclusivos, retornos T/X redondeados y perfiles por acceso verificados. Preview UPM local aceptada; publicación con calidad AAA no aprobada.
+
+Este control separa la implementación verificable de los requisitos de producción. El núcleo común ya incluye HDRP, grafo ramificado, T/X, puentes, túneles y Terrain reversible. Arte, iluminación nocturna, rendimiento de destino, accesibilidad y publicación siguen pendientes.
 
 | Gate | Estado | Evidencia actual | Cierre requerido |
 | --- | --- | --- | --- |
 | Geometría y red | PASS PROTOTIPO | Esquema 2, marcos 3D, T/X redondeados y bandas exclusivas de cordón; barrio de 996 m | Transiciones, finales, cruces arbitrarios y peralte |
-| Pruebas de regresión | PASS | 135/135 EditMode en URP 6000.6.4f1; 112 anteriores conservadas, incluidas las 28 originales; Network PASS URP/HDRP | Ampliar al siguiente alcance y probar paquete publicado |
+| Pruebas de regresión | PASS | 135/135 EditMode desde Core tarball final en URP 6000.6.4f1; suite anterior conservada, incluidas las 28 originales; Network PASS histórico URP/HDRP | Ampliar al siguiente alcance y probar versión publicada |
 | Flujo de editor | PASS PROTOTIPO | Menú de calles/curvas/T/X y siete presets estructurales; perfiles por acceso con realineación y Undo/Redo, inicialmente en rectas horizontales | Edición en curvas/estructuras/altura, previsualización, parámetros de creación, dividir/unir y revisión manual de UX |
 | Puentes y túneles | PASS PROTOTIPO | Cuatro kits de puente, tres de túnel; 17 FBX originales, colliders y último LOD que conserva envolvente | Arte/silueta de proxies finales, apoyos complejos, recorrido completo y gálibo certificado |
 | Terrain | PASS PROTOTIPO | Excavación explícita reversible; alturas/holes/vegetación, persistencia y conflictos de prototipos | Más resoluciones/casos de producción y UX al eliminar objetos |
@@ -18,9 +19,11 @@ Este control separa la implementación verificable de los requisitos de producci
 | Calidad visual | PENDIENTE | 52 capturas de red; doce nuevas cercanas revisadas, cordones/esquinas corregidos; codificación sRGB verificada | PBR coherente/seamless, escala de charcos, desgaste, arte estructural y noche final |
 | Rendimiento | PARCIAL | Builds PASS, complejidad/memoria y CPU de envío medidas; render standalone probado con PNG/callbacks | GPU/draw calls disponibles, recorrido, optimización y presupuesto en hardware de destino |
 | Perfil Argentina | PENDIENTE | Metros, km/h, circulación por derecha; valores de pendiente/gálibo provisionales | Normativa, señalética, accesibilidad y presets con fuentes |
-| Distribución | PARCIAL | MIT, fuentes Blender, procedencia, documentación e importación limpia local URP/HDRP | Instalar paquete publicado en otro equipo, versión pública y API estable |
+| Distribución | PASS PREVIEW LOCAL | MIT, tres tarballs con inventario, Starter portable, documentación y aceptación URP/HDRP con visuales/Core solo; GUID sin duplicados ni referencias pendientes | Publicación real, URL Git/otro equipo, build del consumidor con tarballs, actualización y API estable |
 
 ## Evidencia reproducible
+
+- [Cierre de distribución UPM](upm-distribution-cycle.md): aceptación desde tarballs finales, 135/135, cuatro capturas Starter, auditoría de 270 archivos y preservación de escenas/kits. La excepción de fingerprint del manifiesto instalado y el dirty flag de la escena vacía de QA se registran explícitamente; no equivalen a cambios de una escena del usuario.
 
 - `Reports/Validation/prototype-validation.md`: medidas, señalización, conexiones, superficie compartida y máscara de charcos.
 - `Reports/Validation/editmode-results.xml`: 135 aprobadas, 0 fallidas y 0 omitidas. `curb-junction-regression.json` compara los nombres/resultados con las 112 anteriores.
@@ -42,7 +45,7 @@ La auditoría `urp-template-reference-audit.md` identifica once GUIDs sin resolv
 
 ## Límites materiales observados
 
-Las fuentes de color tienen 1254 × 1254 px y conservan diferencias de borde. Normal/AO de v1 no describen el relieve del albedo v2 ni representan adquisición física. La máscara de charcos es artística, funciona en ambos shaders y repite visiblemente a 2 m. HDRP no es compatible con SRP Batcher en esta implementación. Los modelos siguen siendo de prueba. La noche mejora, pero conducción/bajo puente y las nuevas vistas próximas de T/cordón HDRP siguen oscuros; túneles requieren revisión de facetas y portal. Las capturas estáticas no certifican todo recorrido ni ausencia de parpadeo en movimiento. No se declara una validación sin advertencias ni una importación nueva desde Library vacía.
+Las fuentes de color tienen 1254 × 1254 px y conservan diferencias de borde. Normal/AO de v1 no describen el relieve del albedo v2 ni representan adquisición física. La máscara de charcos es artística, funciona en ambos shaders y repite visiblemente a 2 m. HDRP no es compatible con SRP Batcher en esta implementación. Los modelos siguen siendo de prueba. La noche mejora, pero conducción/bajo puente y las nuevas vistas próximas de T/cordón HDRP siguen oscuros; túneles requieren revisión de facetas y portal. Las capturas estáticas no certifican todo recorrido ni ausencia de parpadeo en movimiento. No se declara una validación sin advertencias. Las primeras importaciones UPM sin Library son del 2026-10-05; las cuatro variantes finales reutilizan esos consumidores. El barrio conserva su evidencia anterior, sin regeneración en este ciclo.
 
 El gálibo se calcula mediante muestreo y envolventes aproximadas, no mediante una certificación de todas las intersecciones estructurales. El objetivo 5,5 m y las pendientes 8/20 % no se presentan como normas argentinas. Las puertas técnicas son módulos cerrados sin corredor de evacuación. Los respaldos antiguos sin identidad de prototipos no deben sobrescribir vegetación. Restaurar Terrain antes de eliminar una estructura excavada.
 

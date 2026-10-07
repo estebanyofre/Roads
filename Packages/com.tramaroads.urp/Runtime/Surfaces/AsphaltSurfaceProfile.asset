@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 35f1a4a8aa844b1eb64ea0130697999c, type: 3}
+  m_Name: AsphaltSurfaceProfile
+  m_EditorClassIdentifier: TramaRoads.Runtime::TramaRoads.RoadSurfaceProfile
+  baseColorMap: {fileID: 2800000, guid: 78d6cb4946da4eef8428a87c1cc3cdd1, type: 3}
+  normalMap: {fileID: 2800000, guid: 7dd749a17330b27baed638eda28dcf6d, type: 3}
+  maskMap: {fileID: 0}
+  tileSizeMeters: {x: 2, y: 2}
+  dryColor: {r: 0.72, g: 0.72, b: 0.72, a: 1}
+  drySmoothness: 0.18
+  normalStrength: 1
+  wetColor: {r: 0.52, g: 0.55, b: 0.62, a: 1}
+  wetSmoothness: 0.82
+  wetEffectStrength: 1
+  wetNormalStrengthMultiplier: 0.65
+  dirtColor: {r: 0.4, g: 0.3, b: 0.19, a: 1}
+  dirtSmoothness: 0.08
+  dirtEffectStrength: 0.7
+  dirtNormalStrengthMultiplier: 0.8
+  puddleMask: {fileID: 2800000, guid: 56be2c1ee62ecc9908785789c0d24898, type: 3}
+  puddleSmoothness: 0.95
+  puddleDarkening: 0.12
+  puddleEdgeSoftness: 0.2
+  puddleReflectionTint: {r: 0.22, g: 0.32, b: 0.48, a: 1}
+  puddleReflectionStrength: 0.5

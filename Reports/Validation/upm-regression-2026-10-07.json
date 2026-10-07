@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-07",
+  "unity": "6000.6.4f1",
+  "coreTarballSha256": "d57c39192100967940f972ef48b80c96e7282e11479ad15cc33ef5391d13e4dc",
+  "previousCount": 135,
+  "currentCount": 135,
+  "previousNamesPreserved": true,
+  "missing": [],
+  "notPassed": [],
+  "result": "PASS",
+  "previousReport": "History/2026-10-04-before-upm-cycle/editmode-results.xml",
+  "currentReport": "UPM/full-visuals/upm-urp-editmode-results.xml"
+}
