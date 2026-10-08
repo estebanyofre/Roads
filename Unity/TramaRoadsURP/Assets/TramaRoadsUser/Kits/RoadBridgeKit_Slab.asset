@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c018538fd7c1ebc429bdaa3cd0c6302c, type: 3}
+  m_Name: RoadBridgeKit_Slab
+  m_EditorClassIdentifier: TramaRoads.Runtime::TramaRoads.RoadBridgeKit
+  style: 0
+  deckThickness: 0.8
+  deckOverhang: 0.55
+  moduleLength: 8
+  expansionJointSpacing: 24
+  barrierHeight: 1.05
+  barrierWidth: 0.28
+  supportSpacing: 18
+  pierWidth: 1.2
+  pierDepth: 1.1
+  bearingHeight: 0.25
+  abutmentLength: 2.5
+  drainSpacing: 8
+  minimumPierLength: 1.5
+  lod1ScreenRelativeHeight: 0.12
+  deckModulePrefab: {fileID: 0}
+  barrierModulePrefab: {fileID: 0}
+  railingModulePrefab: {fileID: 0}
+  precastGirderPrefab: {fileID: 0}
+  steelGirderPrefab: {fileID: 0}
+  abutmentPrefab: {fileID: 0}
+  pierCapPrefab: {fileID: 0}
+  pierPrefab: {fileID: 0}
+  bearingPrefab: {fileID: 0}
+  expansionJointPrefab: {fileID: 0}
+  concreteMaterial: {fileID: 2100000, guid: e5dc08a43d9fc6f4a871ead28dac6077, type: 2}
+  steelMaterial: {fileID: 2100000, guid: cf5a03a8505d8ca468d332d8cf835cf7, type: 2}
+  deckMaterial: {fileID: 2100000, guid: b9c7d96c3ff04774cbd81d6ad0264ce3, type: 2}
+  jointMaterial: {fileID: 2100000, guid: cf5a03a8505d8ca468d332d8cf835cf7, type: 2}
+  drainMaterial: {fileID: 2100000, guid: 4711004ee95613c4dac57a607305a0c3, type: 2}
