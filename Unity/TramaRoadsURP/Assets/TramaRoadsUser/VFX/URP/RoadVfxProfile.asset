@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f6cd7c94150495449dcb0f8254b1b54, type: 3}
+  m_Name: RoadVfxProfile
+  m_EditorClassIdentifier: TramaRoads.Runtime::TramaRoads.RoadVfxProfile
+  rainRipples: 1
+  vehicleSpray: 1
+  vehicleDust: 1
+  maximumParticles: 512
+  visibilityDistance: 45
+  rainImpactsPerSecond: 500
+  checkRainOcclusion: 1
+  rainOcclusionLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  rainCeilingCheckHeight: 30
+  rippleLifetime: 0.8
+  rippleDiameter: 0.45
+  minimumVehicleSpeed: 2
+  wheelEmissionInterval: 0.08
+  sprayLifetime: 0.65
+  dustLifetime: 1.8
+  waterColor: {r: 0.65, g: 0.75, b: 0.82, a: 0.28}
+  dustColor: {r: 0.48, g: 0.39, b: 0.27, a: 0.18}
+  rippleMaterial: {fileID: 2100000, guid: 9a56a9dcd7fa04642aa05911d5fe103d, type: 2}
+  sprayMaterial: {fileID: 2100000, guid: 5fdff9e6576dacd4cb0d987df3d256a5, type: 2}
+  dustMaterial: {fileID: 2100000, guid: 85bab32a90d2f1746bff94b8ecbc8fc3, type: 2}
