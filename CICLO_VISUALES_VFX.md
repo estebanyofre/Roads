@@ -20,6 +20,7 @@ El catálogo `Reports/VisualQuality/approved-assets.json` empieza vacío. No hay
 - [x] Validación funcional de ondas por lluvia, salpicaduras y polvo, con activación independiente por calle y capturas URP/HDRP.
 - [x] Pruebas de contacto de ruedas, reciclado, vida útil, suspensión por distancia, ausencia de colliders, oclusión por techo y presupuesto de partículas.
 - [x] Eliminar listas temporales del muestreo vertical repetido; validar invalidación exacta del caché y 2000 consultas sin asignaciones después de calentamiento.
+- [x] Corregir contador de lluvia durante Play, exponer densidad en el controlador y mostrar tasa/estimación antes de oclusión; regresión de la configuración dispersa y ajuste a 200 impactos/s.
 - [ ] Revisar aspecto, intersecciones, cobertura real de charcos, iluminación y coste de transparencia en URP/HDRP.
 - [ ] Medir una build a 1080p; cerrar CPU/GPU y FPS con hardware de referencia.
 
@@ -37,6 +38,6 @@ Asfalto v3 y vereda v2 recibidos a 1254 × 1254 px; no se reescalan para aparent
 
 ## Evidencia de este ciclo
 
-189/189 pruebas por pipeline al 2026-10-09, incluyendo ocho casos VFX y dos casos nuevos del caché vertical. 18 capturas editor/señales/VFX y 16 capturas PBR del 2026-10-08 en consumidores aislados. Los recursos históricos de las escenas principales se conservan hasta contar con reemplazos aprobados. Build de aproximadamente 1 km con lluvia y contactos sintéticos de ruedas en `Reports/Validation/EditorSigns20261008/vfx-build-urp.md`; la medición no representa integración física de un vehículo ni coste de PBR final. [Uso de VFX](GUIA_VFX.md).
+191/191 pruebas por pipeline al 2026-10-09, incluyendo diez casos VFX y dos del caché vertical. Última regresión: `Reports/Validation/RainDensity20261009`; las 189 anteriores siguen PASS. 18 capturas editor/señales/VFX y 16 capturas PBR del 2026-10-08 en consumidores aislados. Los recursos históricos de las escenas principales se conservan hasta contar con reemplazos aprobados. Build de aproximadamente 1 km con lluvia y contactos sintéticos de ruedas en `Reports/Validation/EditorSigns20261008/vfx-build-urp.md`; la medición no representa integración física de un vehículo ni coste de PBR final. [Uso de VFX](GUIA_VFX.md).
 
 Render a 1920×1080 confirmado el 2026-10-09: 240 callbacks, 16 controladores y 689 partículas de máximo 2048. CPU de envío medio/p95 1,040/1,358 ms; GPU, draw calls y veredicto de 60 FPS no disponibles en ejecución oculta/offscreen. `Reports/Validation/vfx-runtime-urp-1080-cache.json`. La muestra anterior permanece en `vfx-runtime-urp-1080.json`; las diferencias entre ejecuciones no acreditan una mejora controlada. No cerrar la casilla de presupuesto. [Informe del ciclo](Reports/Validation/editor-signs-vfx-cycle.md).

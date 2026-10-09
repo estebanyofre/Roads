@@ -41,6 +41,44 @@ namespace TramaRoads.Tests
         }
 
         [Test]
+        public void RainDensityExplainsSparseDefaults_AndHigherRateProducesMoreSimultaneousRipples()
+        {
+            profile.maximumParticles = 128;
+            profile.rainImpactsPerSecond = 12f;
+            profile.rippleLifetime = .8f;
+            controller.rainfall = road.wetness = road.puddleCoverage = .5f;
+            Assert.That(controller.EffectiveRainImpactsPerSecond, Is.EqualTo(1.5f).Within(.0001f));
+            Assert.That(controller.EstimatedSteadyStateRainParticles, Is.EqualTo(1.2f).Within(.0001f));
+            for (int i = 0; i < 180; i++) controller.Simulate(1f / 60f, camera);
+            Assert.That(controller.ActiveRainParticleCount, Is.InRange(1, 2));
+
+            controller.ClearEffects();
+            Assert.That(controller.ActiveRainParticleCount, Is.Zero);
+            profile.rainImpactsPerSecond = 200f;
+            controller.rainfall = 1f; road.wetness = .8f; road.puddleCoverage = .6f;
+            Assert.That(controller.EffectiveRainImpactsPerSecond, Is.EqualTo(96f).Within(.0001f));
+            Assert.That(controller.EstimatedSteadyStateRainParticles, Is.EqualTo(76.8f).Within(.0001f));
+            for (int i = 0; i < 180; i++) controller.Simulate(1f / 60f, camera);
+            Assert.That(controller.ActiveRainParticleCount, Is.InRange(73, 78));
+            Assert.That(controller.ActiveParticleCount, Is.EqualTo(controller.ActiveRainParticleCount));
+        }
+
+        [Test]
+        public void RainDensityEstimateHonorsSharedBudgetAndDisabledRain_AndNonFiniteSurfaceValuesDoNotEmit()
+        {
+            road.wetness = road.puddleCoverage = 1f;
+            Assert.That(controller.EstimatedSteadyStateRainParticles, Is.EqualTo(16f));
+            profile.rainRipples = false;
+            Assert.That(controller.EffectiveRainImpactsPerSecond, Is.Zero);
+            Assert.That(controller.EstimatedSteadyStateRainParticles, Is.Zero);
+            profile.rainRipples = true;
+            road.wetness = float.NaN;
+            Assert.That(controller.EffectiveRainImpactsPerSecond, Is.Zero);
+            controller.Simulate(.1f, camera);
+            Assert.That(controller.ActiveRainParticleCount, Is.Zero);
+        }
+
+        [Test]
         public void RainRequiresBothWetnessAndPuddleCoverage_AndRespectsPoolBudget()
         {
             controller.Simulate(0.1f, camera);

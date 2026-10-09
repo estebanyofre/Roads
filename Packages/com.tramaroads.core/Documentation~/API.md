@@ -96,6 +96,8 @@ bool emitted = vfx.EmitWheelContact(wheelId, stationInMeters, lateralInMeters, w
 
 El vehículo aporta estación y posición lateral del contacto. Los identificadores de rueda se reutilizan y tienen un intervalo mínimo de emisión. El controlador modula aerosol con humedad, polvo con tierra/sequedad y ondas con lluvia/humedad/charcos. `Simulate(deltaTime, camera)` permite una previsualización determinista. `ClearEffects()` vacía la reserva. Los efectos no agregan colliders ni editan Terrain.
 
+`EffectiveRainImpactsPerSecond` expone la tasa potencial `rainImpactsPerSecond × rainfall × wetness × puddleCoverage` para el tramo completo, antes de cámara/techo/saturación. `EstimatedSteadyStateRainParticles` multiplica esa tasa por la vida útil y limita el resultado al presupuesto compartido. `ActiveRainParticleCount` cuenta solo ondas simuladas; `ActiveParticleCount` incluye también aerosol/polvo. La máscara del shader puede recortar ondas activas, por lo que estos contadores no representan cantidad de efectos visibles.
+
 Las ondas comparten máscara, escala y umbral de charcos del perfil sin leer texturas desde CPU. Las UV de cada onda se aproximan al plano tangente local sobre curvas/pendientes; no reemplazan el muestreador de calzada. Un raycast opcional impide lluvia bajo techo. Aerosol/polvo usan profundidad suave y requieren profundidad de cámara; todavía faltan iluminación física, refracción y orden de transparencia de producción.
 
 ## Propiedad de recursos y límites

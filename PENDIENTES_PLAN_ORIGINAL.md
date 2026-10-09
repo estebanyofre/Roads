@@ -2,7 +2,7 @@
 
 **Actualizado:** 2026-10-09. Este índice cruza las casillas abiertas de [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md) con sus ciclos y evidencia. No reemplaza esos registros ni vuelve a listar las partes ya verificadas.
 
-**Ciclo 2026-10-08/09:** auto-refresh, colliders desde conexiones, elevación/depresión/túnel, señalización circular vertical/pintada y final recto están validados: 189/189 en URP y HDRP. Se agregaron VFX combinables, caché vertical sin asignaciones tras calentamiento y cuatro candidatos PBR nativos 2K fuera del paquete, con capturas en ambos pipelines. El catálogo visual final permanece vacío; aprobación AAA/60 FPS pendiente. Los tarballs 0.1.1-preview.1 siguen siendo la preview previa. Ver los dos ciclos de edición/señales y visuales/VFX.
+**Ciclo 2026-10-08/09:** auto-refresh, colliders desde conexiones, elevación/depresión/túnel, señalización circular vertical/pintada y final recto están validados: 191/191 en URP y HDRP tras el ajuste de densidad/contador de lluvia. Se agregaron VFX combinables, caché vertical sin asignaciones tras calentamiento y cuatro candidatos PBR nativos 2K fuera del paquete, con capturas en ambos pipelines. El catálogo visual final permanece vacío; aprobación AAA/60 FPS pendiente. Los tarballs 0.1.1-preview.1 siguen siendo la preview previa. Ver los dos ciclos de edición/señales y visuales/VFX.
 
 **Ahora** significa que el trabajo de código o documentación puede avanzar en este repositorio con los datos disponibles. **Parcial** significa que existe un prototipo o parte de la evidencia, pero falta trabajo local y una validación externa. **Externo** significa que el cierre requiere identidad, destino de publicación, estándares revisados por una persona competente, hardware real o aprobación de Unity.
 

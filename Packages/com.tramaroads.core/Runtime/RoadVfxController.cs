@@ -46,7 +46,27 @@ namespace TramaRoads
         private Material[] palette;
         private RoadVfxProfile initializedProfile;
         public int ActiveParticleCount { get; private set; }
+        public int ActiveRainParticleCount { get; private set; }
         public string Diagnostic { get; private set; }
+
+        /// <summary>Potential rain emission before camera distance, roof occlusion and pool saturation.</summary>
+        public float EffectiveRainImpactsPerSecond
+        {
+            get
+            {
+                if (section == null || profile == null || !profile.rainRipples ||
+                    !Finite(profile.rainImpactsPerSecond) || !Finite(rainfall) ||
+                    !Finite(section.wetness) || !Finite(section.puddleCoverage)) return 0f;
+                return Mathf.Max(0f, profile.rainImpactsPerSecond) * Mathf.Clamp01(rainfall) *
+                    Mathf.Clamp01(section.wetness) * Mathf.Clamp01(section.puddleCoverage);
+            }
+        }
+
+        /// <summary>Upper estimate at steady state; the budget is shared with spray/dust.</summary>
+        public float EstimatedSteadyStateRainParticles => profile != null &&
+            Finite(profile.rippleLifetime) && profile.rippleLifetime > 0f
+                ? Mathf.Min(Mathf.Clamp(profile.maximumParticles, 8, 512),
+                    EffectiveRainImpactsPerSecond * profile.rippleLifetime) : 0f;
 
         private void Update()
         {
@@ -134,8 +154,7 @@ namespace TramaRoads
             bool visible = camera != null && IsWithinView(camera);
             if (visible && profile.rainRipples && Finite(rainfall))
             {
-                rainAccumulator = Mathf.Min(pool.Length, rainAccumulator + dt * profile.rainImpactsPerSecond *
-                    Mathf.Clamp01(rainfall) * Mathf.Clamp01(section.wetness) * Mathf.Clamp01(section.puddleCoverage));
+                rainAccumulator = Mathf.Min(pool.Length, rainAccumulator + dt * EffectiveRainImpactsPerSecond);
                 while (rainAccumulator >= 1f)
                 {
                     rainAccumulator -= 1f;
@@ -191,10 +210,12 @@ namespace TramaRoads
         {
             Array.Clear(indexCounts, 0, indexCounts.Length);
             int count = 0;
+            int rainCount = 0;
             for (int i = 0; i < pool.Length; i++)
             {
                 Effect effect = pool[i];
                 if (!effect.Alive) continue;
+                if (effect.Kind == 0) rainCount++;
                 float age = effect.Age / effect.Lifetime;
                 Vector3 right, up;
                 if (effect.Kind == 0)
@@ -229,6 +250,7 @@ namespace TramaRoads
                 count++;
             }
             ActiveParticleCount = count;
+            ActiveRainParticleCount = rainCount;
             meshRenderer.enabled = visible && count > 0;
             if (!visible) return;
             mesh.Clear(); mesh.subMeshCount = 3;
@@ -255,6 +277,7 @@ namespace TramaRoads
             if (pool != null) Array.Clear(pool, 0, pool.Length);
             wheelNextEmission.Clear(); rainAccumulator = 0f; simulationTime = 0;
             ActiveParticleCount = 0;
+            ActiveRainParticleCount = 0;
             if (meshRenderer != null) meshRenderer.enabled = false;
         }
 

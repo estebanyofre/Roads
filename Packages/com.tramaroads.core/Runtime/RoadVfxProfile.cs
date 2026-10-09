@@ -10,10 +10,12 @@ namespace TramaRoads
         public bool vehicleDust = true;
         [Range(8, 512)] public int maximumParticles = 128;
         [Min(1f)] public float visibilityDistance = 45f;
+        [Tooltip("Base impacts per second for the entire section, multiplied by Rainfall, Wetness and Puddle Coverage. This is an emission rate, not the simultaneous particle count.")]
         [Min(0f)] public float rainImpactsPerSecond = 12f;
         public bool checkRainOcclusion = true;
         public LayerMask rainOcclusionLayers = ~0;
         [Min(0.1f)] public float rainCeilingCheckHeight = 30f;
+        [Tooltip("Lifetime in seconds. Approximate simultaneous ripples = effective impacts per second × lifetime, limited by the shared particle budget and reduced by occlusion.")]
         [Range(0.05f, 2f)] public float rippleLifetime = 0.8f;
         [Range(0.05f, 1f)] public float rippleDiameter = 0.45f;
         [Min(0f)] public float minimumVehicleSpeed = 2f;
