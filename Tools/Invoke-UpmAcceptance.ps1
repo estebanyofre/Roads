@@ -4,12 +4,15 @@ param(
     [ValidateSet('urp', 'hdrp')]
     [string] $Pipeline,
 
-    [ValidateSet('Prepare', 'Smoke')]
+    [ValidateSet('Prepare', 'Smoke', 'Features', 'PlayerBuild')]
     [string] $Mode = 'Prepare',
 
     [string] $EditorPath,
 
     [switch] $WithoutVisuals,
+
+    [ValidatePattern('^[A-Za-z0-9-]*$')]
+    [string] $ConsumerSuffix = '',
 
     # Reuse a previously recorded regression result when only this harness changes.
     [switch] $SkipTests,
@@ -24,7 +27,7 @@ $ErrorActionPreference = 'Stop'
 $taskWorkspaceRoot = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot)).TrimEnd('\', '/')
 $taskPipelineLower = $Pipeline.ToLowerInvariant()
 $taskPipelineUpper = $taskPipelineLower.ToUpperInvariant()
-$taskProjectName = "TramaRoadsUPM$taskPipelineUpper"
+$taskProjectName = "TramaRoadsUPM$taskPipelineUpper$ConsumerSuffix"
 $taskProjectPath = Join-Path $taskWorkspaceRoot "Unity\$taskProjectName"
 $taskOwnerMarker = Join-Path $taskProjectPath '.tramaroads-upm-owned.json'
 $taskCorePackageName = 'com.tramaroads.core'
@@ -213,6 +216,9 @@ if (-not $taskPipelineDependency -or $taskPipelineDependency.Value -cne $taskPip
 }
 $taskCoreTarball = Get-TaskTarballRecord -Package $taskCore
 $taskVisualTarball = if (-not $WithoutVisuals) { Get-TaskTarballRecord -Package $taskVisual } else { $null }
+if ($WithoutVisuals -and $Mode -in @('Features', 'PlayerBuild')) {
+    throw 'La aceptación de funciones y build requiere el paquete visual correspondiente.'
+}
 
 $taskSourceProject = Join-Path $taskWorkspaceRoot "Unity\TramaRoads$taskPipelineUpper"
 $taskSourceProject = Resolve-TaskWorkspacePath -Path $taskSourceProject
@@ -271,7 +277,7 @@ if ($taskVisualTarball) {
 }
 $taskDependencies[$taskPipelinePackageName] = $taskPipelineVersion
 $taskManifest = [ordered]@{ dependencies = $taskDependencies }
-if ($taskPipelineLower -eq 'urp' -and -not $WithoutVisuals) {
+if (-not $WithoutVisuals) {
     $taskManifest.testables = @($taskCorePackageName)
 }
 $taskManifestPath = Join-Path $taskPackagesPath 'manifest.json'
@@ -374,20 +380,20 @@ $taskSmokeProof = Join-Path $taskValidationDirectory ('upm-' + $taskPipelineLowe
 $taskSmokeCapture = Join-Path $taskValidationDirectory ('upm-' + $taskPipelineLower + '-starter.png')
 $taskUnityBaseArguments = @('-batchmode', '-force-d3d11', '-projectPath', $taskProjectPath)
 
-if ($taskPipelineLower -eq 'urp' -and -not $WithoutVisuals -and -not $SkipTests) {
-    $taskTestResults = Join-Path $taskValidationDirectory 'upm-urp-editmode-results.xml'
-    $taskTestLog = Join-Path $taskValidationDirectory 'upm-urp-editmode-tests.log'
+if (-not $WithoutVisuals -and -not $SkipTests) {
+    $taskTestResults = Join-Path $taskValidationDirectory "upm-$taskPipelineLower-editmode-results.xml"
+    $taskTestLog = Join-Path $taskValidationDirectory "upm-$taskPipelineLower-editmode-tests.log"
     $taskTestArguments = $taskUnityBaseArguments + @(
         '-runTests', '-testPlatform', 'EditMode', '-testResults', $taskTestResults, '-logFile', $taskTestLog
     )
-    Invoke-TaskUnity -ResolvedEditorPath $taskEditorResolved -Arguments $taskTestArguments -LogPath $taskTestLog -Purpose 'URP EditMode suite'
+    Invoke-TaskUnity -ResolvedEditorPath $taskEditorResolved -Arguments $taskTestArguments -LogPath $taskTestLog -Purpose "$taskPipelineUpper EditMode suite"
     if (-not (Test-Path -LiteralPath $taskTestResults -PathType Leaf)) {
-        throw "Unity no generó las pruebas URP esperadas: $taskTestResults"
+        throw "Unity no generó las pruebas $taskPipelineUpper esperadas: $taskTestResults"
     }
     [xml]$taskTestReport = Get-Content -LiteralPath $taskTestResults -Raw
     $taskTestRun = $taskTestReport.'test-run'
     if ([int]$taskTestRun.total -le 0 -or [int]$taskTestRun.failed -gt 0 -or $taskTestRun.result -ne 'Passed') {
-        throw "URP EditMode falló: total=$($taskTestRun.total), aprobadas=$($taskTestRun.passed), fallidas=$($taskTestRun.failed). Revisar $taskTestLog"
+        throw "$taskPipelineUpper EditMode falló: total=$($taskTestRun.total), aprobadas=$($taskTestRun.passed), fallidas=$($taskTestRun.failed). Revisar $taskTestLog"
     }
 }
 
@@ -405,6 +411,34 @@ if ($taskProof.status -cne 'PASS') {
     throw "La aceptación del paquete no pasó. Revisar $taskSmokeProof y $taskSmokeLog"
 }
 
+$taskFeatureProofPath = $null
+if ($Mode -in @('Features', 'PlayerBuild')) {
+    $taskFeatureProofPath = Join-Path $taskValidationDirectory "release-features-$taskPipelineLower.json"
+    $taskFeatureLog = Join-Path $taskValidationDirectory "release-features-$taskPipelineLower.log"
+    $taskFeatureArguments = $taskUnityBaseArguments + @(
+        '-executeMethod', 'TramaRoads.UpmAcceptance.ReleaseFeatureAcceptance.Run',
+        '-logFile', $taskFeatureLog, '-quit'
+    )
+    Invoke-TaskUnity -ResolvedEditorPath $taskEditorResolved -Arguments $taskFeatureArguments -LogPath $taskFeatureLog -Purpose 'release feature acceptance'
+    if (-not (Test-Path -LiteralPath $taskFeatureProofPath -PathType Leaf)) {
+        throw "Falta la evidencia de funciones: $taskFeatureProofPath"
+    }
+    $taskFeatureProof = Get-Content -LiteralPath $taskFeatureProofPath -Raw | ConvertFrom-Json
+    if ($taskFeatureProof.status -cne 'PASS') { throw "Falló la aceptación de funciones: $taskFeatureProofPath" }
+    if ($Mode -eq 'PlayerBuild') {
+        $taskBuildLog = Join-Path $taskValidationDirectory "release-build-$taskPipelineLower.log"
+        $taskBuildArguments = $taskUnityBaseArguments + @(
+            '-executeMethod', 'TramaRoads.UpmAcceptance.ReleaseFeatureAcceptance.BuildPlayer',
+            '-logFile', $taskBuildLog, '-quit'
+        )
+        Invoke-TaskUnity -ResolvedEditorPath $taskEditorResolved -Arguments $taskBuildArguments -LogPath $taskBuildLog -Purpose 'installed release Windows player build'
+        $taskFeatureProof = Get-Content -LiteralPath $taskFeatureProofPath -Raw | ConvertFrom-Json
+        if ($taskFeatureProof.status -cne 'PASS' -or $taskFeatureProof.buildStatus -cne 'Succeeded') {
+            throw "Falló el build del consumidor instalado: $taskFeatureProofPath"
+        }
+    }
+}
+
 [pscustomobject]@{
     Mode = $Mode
     Pipeline = $taskPipelineUpper
@@ -414,7 +448,8 @@ if ($taskProof.status -cne 'PASS') {
     VisualTarball = if ($taskVisualTarball) { $taskVisualTarball.FileName } else { $null }
     Proof = $taskSmokeProof
     Capture = $taskSmokeCapture
-    EditModeResults = if ($taskPipelineLower -eq 'urp' -and -not $WithoutVisuals -and -not $SkipTests) { $taskTestResults } else { $null }
+    FeatureProof = $taskFeatureProofPath
+    EditModeResults = if (-not $WithoutVisuals -and -not $SkipTests) { $taskTestResults } else { $null }
     TestsSkipped = [bool]$SkipTests
     Status = $taskProof.status
 }

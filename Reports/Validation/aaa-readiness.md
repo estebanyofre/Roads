@@ -6,14 +6,16 @@
 
 Este control separa la implementación verificable de los requisitos de producción. El núcleo común ya incluye HDRP, grafo ramificado, T/X, puentes, túneles y Terrain reversible. Arte, iluminación nocturna, rendimiento de destino, accesibilidad y publicación siguen pendientes.
 
-**Ciclo actual:** colliders desde conexiones, elevación/depresión/túneles en menú, señales circulares/pintadas, auto-refresh y finales rectos validados; **191/191 en cada pipeline** tras el ajuste de densidad y contador de lluvia. [Regresión más reciente](RainDensity20261009/README.md). VFX de lluvia/aerosol/polvo con límites, techo, máscara compartida y profundidad suave; caché vertical sin asignaciones tras calentamiento. Cuatro candidatos PBR originales 2K/16 mapas/16 capturas permanecen fuera del paquete sin aprobación AAA. Exportación final bloquea recursos históricos no aprobados. La comparación previa dio 27/28 hashes coincidentes con el respaldo inicial; NetworkDemo URP cambió y se conserva fuera del commit. [Evidencia del ciclo](editor-signs-vfx-cycle.md).
+**Ciclo funcional anterior:** colliders desde conexiones, elevación/depresión/túneles en menú, señales circulares/pintadas, auto-refresh y finales rectos validados; **191/191 en cada pipeline** tras el ajuste de densidad y contador de lluvia. [Regresión más reciente](RainDensity20261009/README.md). VFX de lluvia/aerosol/polvo con límites, techo, máscara compartida y profundidad suave; caché vertical sin asignaciones tras calentamiento. Cuatro candidatos PBR originales 2K/16 mapas/16 capturas permanecen fuera del paquete sin aprobación AAA. Exportación final bloquea recursos históricos no aprobados. La comparación previa dio 27/28 hashes coincidentes con el respaldo inicial; NetworkDemo URP cambió y se conserva fuera del commit. [Evidencia del ciclo](editor-signs-vfx-cycle.md).
+
+**Entrega actual:** 0.2.0-preview.1, manual portable y materiales de vereda por lado; 197/197 desde tarballs en consumidores nuevos URP/HDRP y builds Windows64 Development PASS en ambos. [Evidencia](UserRelease20261009/README.md). Arte final, normativa y objetivo AAA continúan pendientes.
 
 Objetivo Windows/URP 1080p/60 FPS. Build de 996 m con VFX y render a 1080p PASS; CPU de envío 1,040/1,358 ms medio/p95 en la muestra del 2026-10-09. GPU/draw calls/FPS no disponibles en offscreen, por lo que el presupuesto sigue abierto. Las capturas y medidas del barrio de los ciclos anteriores conservan su carácter histórico.
 
 | Gate | Estado | Evidencia actual | Cierre requerido |
 | --- | --- | --- | --- |
 | Geometría y red | PASS PROTOTIPO | Esquema 2, marcos 3D, T/X redondeados, bandas exclusivas de cordón y final recto; barrio de 996 m | Transiciones, retornos vehiculares, cruces arbitrarios y peralte |
-| Pruebas de regresión | PASS | 191/191 desde fuentes en URP/HDRP 6000.6.4f1; las 189 anteriores y 28 originales siguen PASS. La aceptación previa por tarball tiene 135/135 | Ampliar al siguiente alcance y probar versión publicada |
+| Pruebas de regresión | PASS | 197/197 desde tarballs 0.2.0-preview.1 en consumidores nuevos URP/HDRP 6000.6.4f1; las 191 anteriores y 28 originales siguen PASS. La aceptación previa por tarball tiene 135/135 | Ampliar al siguiente alcance y probar versión publicada |
 | Flujo de editor | PASS PROTOTIPO | Menú de curvas/T/X/elevación/depresión/túneles/puentes/final, colliders heredados, perfiles por acceso y auto-refresh con Undo/Redo | Previsualización, parámetros de creación, dividir/unir y revisión manual de UX |
 | Puentes y túneles | PASS PROTOTIPO | Cuatro kits de puente, tres de túnel; 17 FBX originales, colliders y último LOD que conserva envolvente | Arte/silueta de proxies finales, apoyos complejos, recorrido completo y gálibo certificado |
 | Terrain | PASS PROTOTIPO | Excavación explícita reversible; alturas/holes/vegetación, persistencia y conflictos de prototipos | Más resoluciones/casos de producción y UX al eliminar objetos |
@@ -23,7 +25,7 @@ Objetivo Windows/URP 1080p/60 FPS. Build de 996 m con VFX y render a 1080p PASS;
 | Calidad visual | PENDIENTE | 52 capturas históricas de red; cordones/esquinas corregidos. Ciclo actual: 18 capturas editor/VFX y 16 PBR; cuatro conjuntos originales 2K fuera del paquete y catálogo de aprobación vacío | Compresión/mips, repetición/desgaste, probes/noche, arte estructural y aprobación de materiales/VFX |
 | Rendimiento | PARCIAL | Builds PASS, complejidad/memoria y CPU de envío medidas; render standalone probado con PNG/callbacks | GPU/draw calls disponibles, recorrido, optimización y presupuesto en hardware de destino |
 | Perfil Argentina | PENDIENTE | Metros, km/h, circulación por derecha; valores de pendiente/gálibo provisionales | Normativa, señalética, accesibilidad y presets con fuentes |
-| Distribución | PASS PREVIEW LOCAL | MIT, tres tarballs con inventario, Starter portable, documentación y aceptación URP/HDRP con visuales/Core solo; GUID sin duplicados ni referencias pendientes | Publicación real, URL Git/otro equipo, build del consumidor con tarballs, actualización y API estable |
+| Distribución | PASS PREVIEW LOCAL | MIT, tres tarballs con inventario, Starter portable, documentación y aceptación URP/HDRP con visuales/Core solo; GUID sin duplicados ni referencias pendientes | Publicación real, URL Git/otro equipo, actualización y API estable |
 
 ## Evidencia reproducible
 
@@ -58,5 +60,5 @@ El gálibo se calcula mediante muestreo y envolventes aproximadas, no mediante u
 1. Fijar presupuestos y medir GPU/draw calls y recorrido en hardware de destino; una vista elevada fija y CPU de envío no sustituyen el perfil completo ni pruebas nocturnas.
 2. Completar PBR coherente/seamless, escala independiente de charcos y arte/iluminación final del catálogo.
 3. Optimizar partición, batching, LOD y memoria de fuentes; medir culling y circulación en build.
-4. Implementar transiciones, retornos vehiculares, tipos de vereda y accesibilidad; ampliar edición y terreno. Final recto y cocheras/rebajes ya tienen prototipo probado.
+4. Implementar transiciones, retornos vehiculares, perfiles geométricos de vereda y accesibilidad; ampliar edición y terreno. Materiales por lado ya están aprobados funcionalmente como parte de la preview. Final recto y cocheras/rebajes ya tienen prototipo probado.
 5. Validar perfiles argentinos e instalación del paquete publicado en otro equipo antes de una versión pública.

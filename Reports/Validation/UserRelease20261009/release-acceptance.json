@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-09",
+  "version": "0.2.0-preview.1",
+  "kind": "development-preview",
+  "status": "PASS",
+  "builds": [
+    {
+      "pipeline": "urp",
+      "buildStatus": "Succeeded",
+      "buildWarnings": 3,
+      "buildBytes": 185396320,
+      "buildOutputPath": "D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPRelease020b/Builds/ReleaseAcceptance/TramaRoadsDemo.exe"
+    },
+    {
+      "pipeline": "hdrp",
+      "buildStatus": "Succeeded",
+      "buildWarnings": 1,
+      "buildBytes": 217924631,
+      "buildOutputPath": "D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMHDRPRelease020b/Builds/ReleaseAcceptance/TramaRoadsDemo.exe"
+    }
+  ],
+  "limitations": [
+    "Build acceptance is isolated QA, not AAA/art/GPU/60 FPS certification.",
+    "No runtime driving or production hardware validation in this cycle."
+  ]
+}

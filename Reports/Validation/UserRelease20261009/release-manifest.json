@@ -1,0 +1,1606 @@
+{
+  "formatVersion": 1,
+  "packages": [
+    {
+      "name": "com.tramaroads.core",
+      "version": "0.2.0-preview.1",
+      "tarball": "com.tramaroads.core-0.2.0-preview.1.tgz",
+      "bytes": 24956829,
+      "sha256": "f060bf247b3c85d9b0096aab49f84e836fb7e1cf455a3321cd268f0a4277abfe",
+      "entryCount": 243,
+      "directoryCount": 10,
+      "directories": [
+        "Documentation~",
+        "Editor",
+        "Runtime",
+        "Runtime/Art",
+        "Runtime/Art/Structures",
+        "Runtime/Art/Textures",
+        "Runtime/Vfx",
+        "Tests",
+        "Tests/Editor"
+      ],
+      "files": [
+        {
+          "path": "CHANGELOG.md",
+          "bytes": 2674,
+          "sha256": "916c221a586f1af7a02f31571fd1be4e0a686ea18d8f5a32e7badeaba74fe2e2"
+        },
+        {
+          "path": "CHANGELOG.md.meta",
+          "bytes": 158,
+          "sha256": "e652e34104d0ca7fe51e4e1aa2806fe362a7126a886674b517575c7a8711df39"
+        },
+        {
+          "path": "Documentation~/API.md",
+          "bytes": 8022,
+          "sha256": "7816878169af25405955a3414aca93bf88363f22c436d3ab23afb6c9c7e05e99"
+        },
+        {
+          "path": "Documentation~/Editing.md",
+          "bytes": 2215,
+          "sha256": "cc5bbce55ebcc718452afacec074e82411aa95a56f9573c043988b7d8ebb8ded"
+        },
+        {
+          "path": "Documentation~/Installation.md",
+          "bytes": 5123,
+          "sha256": "00dc2814deb6bb57a940fbf9473cac042bf3ae9fd7ce9cdb6bced77d8c93fae7"
+        },
+        {
+          "path": "Documentation~/SidewalkMaterials.md",
+          "bytes": 1191,
+          "sha256": "c86cb274617d6d55a38e5e25b54c5447cbf6a8c5a8cbc80459433ede544e5f90"
+        },
+        {
+          "path": "Documentation~/UserManual.md",
+          "bytes": 19662,
+          "sha256": "bdbe85183d94e599920b7544c48056c5d8a2871e374e42c73352ac65bba56052"
+        },
+        {
+          "path": "Editor.meta",
+          "bytes": 172,
+          "sha256": "adbc90441f75dbf5964ada4f35591ce6844cd50b37a9f43ceb30611733c4905b"
+        },
+        {
+          "path": "Editor/NetworkDemoBuilder.cs",
+          "bytes": 42450,
+          "sha256": "ae45849e5c03087989ac5abdeed9900f799ef697e8928a7f4cbebcab9d2bd1f0"
+        },
+        {
+          "path": "Editor/NetworkDemoBuilder.cs.meta",
+          "bytes": 60,
+          "sha256": "95b0bae3bd261412226e8133c4abccd49c05b1e04de8643b6ce3018badc3c8a9"
+        },
+        {
+          "path": "Editor/PerformanceBaselineAnalyzer.cs",
+          "bytes": 27007,
+          "sha256": "f5d409ada5b68b5feadb9f7a0a1a62bb7b1c56aa004030e92bab10dbd294054d"
+        },
+        {
+          "path": "Editor/PerformanceBaselineAnalyzer.cs.meta",
+          "bytes": 60,
+          "sha256": "f33ce720e9d86c3d1be7c84ea26b5f6aa1ae33df787a28235dfd9af41c38cb2d"
+        },
+        {
+          "path": "Editor/PrototypeValidation.cs",
+          "bytes": 15364,
+          "sha256": "aa43e9cf77b479eb6d1dd05da463d720f1d222f1669a4a2bf0520f11f5b22f07"
+        },
+        {
+          "path": "Editor/PrototypeValidation.cs.meta",
+          "bytes": 60,
+          "sha256": "bdc89d54f88e358010583eba157a38191afe332be3956010acbb1376ce008aa8"
+        },
+        {
+          "path": "Editor/RoadAutoRefresh.cs",
+          "bytes": 16501,
+          "sha256": "a5674b0c0553e7ef951ccd777694ea2101c3e5f008960cf2b89277815f94e1b5"
+        },
+        {
+          "path": "Editor/RoadAutoRefresh.cs.meta",
+          "bytes": 60,
+          "sha256": "79eabd61673ae6dccaf7b171e973446d8de8bd018c02d1d25f11407bb43e7f28"
+        },
+        {
+          "path": "Editor/RoadColliderSettingsEditor.cs",
+          "bytes": 2266,
+          "sha256": "5a3147c4f2d9279e5aed67ea9b035952f273e5fd1c854df1f4e623052b1c78ff"
+        },
+        {
+          "path": "Editor/RoadColliderSettingsEditor.cs.meta",
+          "bytes": 60,
+          "sha256": "5a2ecb1d2fdd53b0ebaa830354832583601ade599d5b0bcf65d63826e479d750"
+        },
+        {
+          "path": "Editor/RoadConnectionCreationUtility.cs",
+          "bytes": 53422,
+          "sha256": "62250bf66e5e0168cd0a4aa421aa020843e56ca57417460f4359ecbd7cf692ad"
+        },
+        {
+          "path": "Editor/RoadConnectionCreationUtility.cs.meta",
+          "bytes": 240,
+          "sha256": "fc72b022a7e2279e969e26926f0b3c8360024b5b4510cb0b9df07b23291e2f3a"
+        },
+        {
+          "path": "Editor/RoadConnectionCreationWindow.cs",
+          "bytes": 3148,
+          "sha256": "30686413c63c6f94f1bf9ccce9d804e3c51775633f21a418c805b0e4d5382a56"
+        },
+        {
+          "path": "Editor/RoadConnectionCreationWindow.cs.meta",
+          "bytes": 240,
+          "sha256": "1dc3a08b738d370b21d1a5004ecc9068df7b4c2deae891ebea3af48f798c86d4"
+        },
+        {
+          "path": "Editor/RoadDrivewayFeatureDrawer.cs",
+          "bytes": 2815,
+          "sha256": "2c2c99a97f3690977372fb5852265e2ce1b3cc36445f2723000b5e1c1cb5b35f"
+        },
+        {
+          "path": "Editor/RoadDrivewayFeatureDrawer.cs.meta",
+          "bytes": 62,
+          "sha256": "e667a67ba5ccedb422017b621c6ce286e4a04f77f559cd00536a8a84f7d2be84"
+        },
+        {
+          "path": "Editor/RoadEndCapEditor.cs",
+          "bytes": 1547,
+          "sha256": "643b513c128c52dad8b3ee552eeecd99bc223a6f2638b1620cc9d4024da8c8dc"
+        },
+        {
+          "path": "Editor/RoadEndCapEditor.cs.meta",
+          "bytes": 240,
+          "sha256": "ffc29a7efb28d849c5692b23b155b8f88d70f99ed09ad199317d64bf5b247310"
+        },
+        {
+          "path": "Editor/RoadGeometryAcceptance.cs",
+          "bytes": 6825,
+          "sha256": "d0ff82d4e9abc0774cd5dda7d687756b267c0ce95a37425022a2c08a8f866482"
+        },
+        {
+          "path": "Editor/RoadGeometryAcceptance.cs.meta",
+          "bytes": 60,
+          "sha256": "36f8edf3160f98ac4cc78bc94376ccf48523699eb0451e94209b16ed2c8373a5"
+        },
+        {
+          "path": "Editor/RoadJunctionEditingUtility.cs",
+          "bytes": 56035,
+          "sha256": "258a62a5980a860aa89fab3d895720a7f439af42739e9153b415ea3b54c92b2c"
+        },
+        {
+          "path": "Editor/RoadJunctionEditingUtility.cs.meta",
+          "bytes": 60,
+          "sha256": "2b0079d3b4bec43eafdcb91c0bbfaf4eb3f7dbcba9dec5fa1ac1cbb6c1a16a7a"
+        },
+        {
+          "path": "Editor/RoadJunctionEditor.cs",
+          "bytes": 50924,
+          "sha256": "adc05d89c0116c67b959d09e248a13cd332dfcc910a53110bfef36c7d41f4739"
+        },
+        {
+          "path": "Editor/RoadJunctionEditor.cs.meta",
+          "bytes": 62,
+          "sha256": "7ee24a1ce1e05684cf4411d0407dc7f811a2af674380ab44a397829f46304335"
+        },
+        {
+          "path": "Editor/RoadJunctionWorkflowAcceptance.cs",
+          "bytes": 5902,
+          "sha256": "86404d5238cb1e30e87777058bf5e4932098906c8bdb579906b61e6794a1564e"
+        },
+        {
+          "path": "Editor/RoadJunctionWorkflowAcceptance.cs.meta",
+          "bytes": 60,
+          "sha256": "1bae2f96beaaad3d900d6ed63e29d82acac09043626bbff5e0045b8eb9d8df7f"
+        },
+        {
+          "path": "Editor/RoadNetworkEditor.cs",
+          "bytes": 9074,
+          "sha256": "9c0dee316b83fa8cb6136812876c1004d3b566fb901c41dd206f86b214b3c5d3"
+        },
+        {
+          "path": "Editor/RoadNetworkEditor.cs.meta",
+          "bytes": 240,
+          "sha256": "569526f309811a8a4f7378cb2447f9bf7f9fe2907d05d95ea76dcfe02cf1bd7c"
+        },
+        {
+          "path": "Editor/RoadNetworkMigration.cs",
+          "bytes": 2543,
+          "sha256": "7b57583da479952051b0ac48570645cc0f6c5232c9d29f0f9ca6585012bd6c77"
+        },
+        {
+          "path": "Editor/RoadNetworkMigration.cs.meta",
+          "bytes": 251,
+          "sha256": "4b6187ed762c2a28fb1f59e502ce3a4d395e47b0aece91cf250dc7e0f8f1dd08"
+        },
+        {
+          "path": "Editor/RoadPackagePaths.cs",
+          "bytes": 3152,
+          "sha256": "ce06072aa4b065410d7563e852fa227de548c1180fc79e720c8ca165c9960a47"
+        },
+        {
+          "path": "Editor/RoadPackagePaths.cs.meta",
+          "bytes": 243,
+          "sha256": "0da382542518d6994f9b078ea8d96d9bdf32d110929396f388e412ab4726e1af"
+        },
+        {
+          "path": "Editor/RoadPackageStarter.cs",
+          "bytes": 37922,
+          "sha256": "e53541aa93493acf5fcd07dfacc73f4ee94016fda1b4acdf4c0c8075a3856328"
+        },
+        {
+          "path": "Editor/RoadPackageStarter.cs.meta",
+          "bytes": 240,
+          "sha256": "506d20d37f26a92302e7aa8432eae3b98fd4b220fca5d9de66719b316c36065c"
+        },
+        {
+          "path": "Editor/RoadSectionConnectorMenu.cs",
+          "bytes": 3611,
+          "sha256": "9fb38bb2432ed699eb93d6dacce447960b1e7bc4de5396d87eb5727f20b62be1"
+        },
+        {
+          "path": "Editor/RoadSectionConnectorMenu.cs.meta",
+          "bytes": 60,
+          "sha256": "a0d3cc1bd29b83d38f1ba96d3866c6986dfdb8489cbd61a692853a5b2108d453"
+        },
+        {
+          "path": "Editor/RoadSectionEditor.cs",
+          "bytes": 12723,
+          "sha256": "5d30eff45c718602e1ff13c108edbc19d996bd2d319b8f8843e3bf3cae823a0d"
+        },
+        {
+          "path": "Editor/RoadSectionEditor.cs.meta",
+          "bytes": 60,
+          "sha256": "e7c862a7954c245cc4f979992a9356614a1e832de3e2a2a562b9d434fdfbd9eb"
+        },
+        {
+          "path": "Editor/RoadStructureBuildUtility.cs",
+          "bytes": 76238,
+          "sha256": "c992844c4224ca68679a0d2055c177cea7ac482ca8f39afe432089c38fcc53ce"
+        },
+        {
+          "path": "Editor/RoadStructureBuildUtility.cs.meta",
+          "bytes": 60,
+          "sha256": "4f64dc15d9e6321f7548940bd2733c106914bbd79b8ccb24b6c6bdeed0c9d129"
+        },
+        {
+          "path": "Editor/RoadStructureEditors.cs",
+          "bytes": 3915,
+          "sha256": "1812596bf2e102c99062654ad614f4a2d1429fac70da5789a65ba4ba18bcab57"
+        },
+        {
+          "path": "Editor/RoadStructureEditors.cs.meta",
+          "bytes": 60,
+          "sha256": "65cef46be3d344c7542e4a5e3bc9b45f85b612ce15478914eaff99a2b788826c"
+        },
+        {
+          "path": "Editor/RoadSurfaceProfileEditor.cs",
+          "bytes": 2712,
+          "sha256": "594fc04fcc02a2b7002283387bd5e4b82d4a51cadc4dc70b17eb5a3dd530bc1b"
+        },
+        {
+          "path": "Editor/RoadSurfaceProfileEditor.cs.meta",
+          "bytes": 60,
+          "sha256": "b8f512c2e419ce8b74f0bbec74383ab52a312a72442f51a2477e622dde363847"
+        },
+        {
+          "path": "Editor/RoadTerrainExcavationUtility.cs",
+          "bytes": 47240,
+          "sha256": "53a77a75d227411b923c750eae4d877313810c8c8e3a118c13bed203e416c573"
+        },
+        {
+          "path": "Editor/RoadTerrainExcavationUtility.cs.meta",
+          "bytes": 60,
+          "sha256": "e193fb604bad899c9992ecaddd70f765c00db0c77e848c4dbfa3329ff9a7b833"
+        },
+        {
+          "path": "Editor/RoadVfxControllerEditor.cs",
+          "bytes": 3798,
+          "sha256": "c54b08a8560474fa96e38cf76371dd3fdd85b63c3064a9f3d42d684e9291b5b4"
+        },
+        {
+          "path": "Editor/RoadVfxControllerEditor.cs.meta",
+          "bytes": 60,
+          "sha256": "2fb594c7cc15d0c220c922eb6616c455d8f9f43e321c0f3e5643361c8dff5f5c"
+        },
+        {
+          "path": "Editor/RoadVfxSetupUtility.cs",
+          "bytes": 5008,
+          "sha256": "71956135950464805af751bdc162685774042f827f9bf3ed22775aec71155e1b"
+        },
+        {
+          "path": "Editor/RoadVfxSetupUtility.cs.meta",
+          "bytes": 60,
+          "sha256": "43fc5203054cd8cefcb6b3fbaa9794181921d3748768ff946d544002c6dde792"
+        },
+        {
+          "path": "Editor/TramaRoads.Editor.asmdef",
+          "bytes": 372,
+          "sha256": "29b003165ee39c8d3929b37d6722033a383bfbe34e0815b8e19bc20cfa2ae704"
+        },
+        {
+          "path": "Editor/TramaRoads.Editor.asmdef.meta",
+          "bytes": 166,
+          "sha256": "245556e636a487bbe3a41a6763a6dea6992fd0ef526d5875556c9bf987fbffac"
+        },
+        {
+          "path": "Editor/VisualDemoBuilder.cs",
+          "bytes": 22410,
+          "sha256": "77989fddf92858f69ab64170c6fa9660b334e5c5c59506dc5092074461f85a88"
+        },
+        {
+          "path": "Editor/VisualDemoBuilder.cs.meta",
+          "bytes": 60,
+          "sha256": "e972b9330ecc6504e91d04bfc463d34e2aee3df51730178afec2c59a01fcd321"
+        },
+        {
+          "path": "Editor/VisualDemoDayNightCapture.cs",
+          "bytes": 21666,
+          "sha256": "a033a7b2f7c1ee5f32f59d1be80a4bdf44c60e8250b252895e93ac1ab39a087c"
+        },
+        {
+          "path": "Editor/VisualDemoDayNightCapture.cs.meta",
+          "bytes": 60,
+          "sha256": "c9b9ef2461b58f403baa485128292fa4a3688ce71ab8c49dcddc15d5946c46e2"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 1081,
+          "sha256": "2d31df8ca8a7f6ddaf31fe5951e93a693d4185dbd340f2f1106e429dcd383908"
+        },
+        {
+          "path": "LICENSE.md.meta",
+          "bytes": 158,
+          "sha256": "70f2b259285dc09470bfa0bc94858315192f6ef0a7352701d0326152698904a7"
+        },
+        {
+          "path": "README.Driveways.md",
+          "bytes": 3060,
+          "sha256": "e89736ce134d8b821ec962812898f63548d51a0227c81b0af37b280f650f6a3f"
+        },
+        {
+          "path": "README.Driveways.md.meta",
+          "bytes": 60,
+          "sha256": "e53da409aba58d61e5327c9712753e173129079438cda57a56b0a53603fdf169"
+        },
+        {
+          "path": "README.HDRP.md",
+          "bytes": 6226,
+          "sha256": "be44c56ec598fa47d24b5b6303fb4dcf448bcbff8d5d873abb7e9d605093ac5d"
+        },
+        {
+          "path": "README.HDRP.md.meta",
+          "bytes": 60,
+          "sha256": "6cb834204dce938c01e12a3e59003490b814460467682cc717c5253fb4d49ee7"
+        },
+        {
+          "path": "README.JunctionProfiles.md",
+          "bytes": 4505,
+          "sha256": "2a7b78df20b6761467623a603f0257efbe29f4404ed42c30c73d8ce9e3bc9876"
+        },
+        {
+          "path": "README.JunctionProfiles.md.meta",
+          "bytes": 60,
+          "sha256": "13036b930b14da0ebbbc465afb89e4939305989e284b3179a06732f90b7f1e12"
+        },
+        {
+          "path": "README.NetworkStructures.md",
+          "bytes": 9229,
+          "sha256": "d2a55d850b0fdbcd8e103c7a678e916b3a5f73195df7c4424e00c63c2c01dbb4"
+        },
+        {
+          "path": "README.NetworkStructures.md.meta",
+          "bytes": 158,
+          "sha256": "28c10fa7971b832bb720a314fa74f5559189397b99a35c37b5ff59000598ef50"
+        },
+        {
+          "path": "README.SurfaceProfiles.md",
+          "bytes": 5242,
+          "sha256": "751aa219a7e5dd34b46c45c9b4f76e72ade529d6e9a0e583702d735055cb3c03"
+        },
+        {
+          "path": "README.SurfaceProfiles.md.meta",
+          "bytes": 60,
+          "sha256": "7f881a538e9f73258cfbd7231ab2a32a05e2ebeca61bef88b7d641f306e63064"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4623,
+          "sha256": "d10734f0d0082b4a769d2404c4afda6f83528a7a44fbdb03de4d7298279101b1"
+        },
+        {
+          "path": "README.md.meta",
+          "bytes": 158,
+          "sha256": "f5858a140a5b6e267829738664a0ddab5e2b01edc41d782d2d95e23661b2b6f7"
+        },
+        {
+          "path": "Runtime.meta",
+          "bytes": 172,
+          "sha256": "ecc31f4d548afd5f93dc61f5a8a43b00640482f558353ac6c4c8e63560f2494f"
+        },
+        {
+          "path": "Runtime/Art.meta",
+          "bytes": 172,
+          "sha256": "046ac99b547051fc49b37f19331a28905ac62680895586c7b91322c08d1db42b"
+        },
+        {
+          "path": "Runtime/Art/Structures.meta",
+          "bytes": 172,
+          "sha256": "2b4c6e4629a38dde7cdb4fded3cac991f06b331a4ac06fcef050f93a49c81aca"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Abutment.fbx",
+          "bytes": 21788,
+          "sha256": "dfce439df87dbaa19f7dc61663a0a0a24e7d37d1e518bd711947d1ad2e3ea34d"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Abutment.fbx.meta",
+          "bytes": 3063,
+          "sha256": "1e50b4ede8c980ea94feb98190b169c808e5e4981fa28f6f1f2ec7872fc8a5ae"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Barrier_5m.fbx",
+          "bytes": 20332,
+          "sha256": "d8d6a4912071ef25b0ee307fb4e7768bafdd073933dd0140ac24ad5c621a54f5"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Barrier_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "d10b7376b3f2a3962a0a4a2a64f4133648c81967558ebd73447634ebe15428fc"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Bearing.fbx",
+          "bytes": 21132,
+          "sha256": "ed68404a1a74ac4c9e3816cb2de0589d44a471704c35d05083c72bb716e80166"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Bearing.fbx.meta",
+          "bytes": 3063,
+          "sha256": "bc1f45a6252a8912c4ebf4fc1570ec6e9fbdf3386bd1e79c8c916aaec4c59ed9"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_ConcreteDeck_5m.fbx",
+          "bytes": 21740,
+          "sha256": "d13539da4f376f9076302ffb1b81f5f49862948595f6b612e225cfc7f4c9f1cd"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_ConcreteDeck_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "424046c79d9f707cfdfdd7c56f5556cbe1804ea7e6bad1d5b9eff2cc4d72943a"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_ExpansionJoint.fbx",
+          "bytes": 21500,
+          "sha256": "82e2e3f4b0fb50373c9e16c6e8a6310312ed2d8660089ac43677a21736ea655a"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_ExpansionJoint.fbx.meta",
+          "bytes": 3063,
+          "sha256": "41ae31a3695aa286cc7e099bcc90ee2fa00a3202947e7028be68a638aea06346"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PierCap.fbx",
+          "bytes": 21756,
+          "sha256": "9bc436d8684803dd217e0d4fdd8f4e75e4aef03522fa92759806c60a0eebd553"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PierCap.fbx.meta",
+          "bytes": 3063,
+          "sha256": "2a846786bcee8e8fe481217f563cd2e1950adfa10f6d9e7ff191b5cc3c393c75"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PierWall.fbx",
+          "bytes": 20732,
+          "sha256": "c4987a516530e50208708d02da6d766acae1ef5b22320ea6b399ad59141b5b1b"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PierWall.fbx.meta",
+          "bytes": 3063,
+          "sha256": "9f2b59535d5959ee97c5d56bbda7ff804889435b0b53dc30e958290305f2b00a"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PrecastGirder_5m.fbx",
+          "bytes": 29708,
+          "sha256": "14565f7687acda34b7a564968a05121aaf1901041295f4eb9c910cf1dab5649a"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_PrecastGirder_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "38b284071cb49a189c92809ff11c468fc25c34328a7d89a22770fcf2119fabc5"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Railing_5m.fbx",
+          "bytes": 47244,
+          "sha256": "cc71c1756e7e4be4d3ad15910b0f9cfc47fbc8f936383b500007b963012aeecb"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_Railing_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "c5026660df3acd7ee909bf86a2a8c00b7971b2c9fb58c34a96bf31e723d5f74c"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_SteelGirder_5m.fbx",
+          "bytes": 30732,
+          "sha256": "0209109af03ff3370fa73607d60b9bb5cf66f3eec1a6aaea0fd167185310514e"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_SteelGirder_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "12fcbcd3e4af9386d3b431a6ac986f560e4b8d609e369a8ce6ab90d3f58959a8"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_UrbanSlab_5m.fbx",
+          "bytes": 21708,
+          "sha256": "19549c677ecaf5c03f6256b7f45287fb7c506d2772a85fdf7f3831baa60bc62c"
+        },
+        {
+          "path": "Runtime/Art/Structures/Bridge_UrbanSlab_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "17c652c68eab9727c323b001358f077ff5e237e21797168beec01d0551103a0b"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_Arched_5m.fbx",
+          "bytes": 36412,
+          "sha256": "d9923ac8bf557473aaa52addca19600f69dd5b2ef68f7eb9fa37e70925500067"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_Arched_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "402fbe7a6ae568b14794a1d744abba7acf0b1bc201f6834896e0438d7afe7827"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_CutCover_5m.fbx",
+          "bytes": 30620,
+          "sha256": "1ba61e7f8773e93dce8a416bfcb26d61ec31f03828bbcce57d6189abfe8dbb83"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_CutCover_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "3a40d32d928f1ab6c9bdf2b16b2867df51b31ce4f4b7d876f7dcec4dfad01b5e"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_LightHousing.fbx",
+          "bytes": 20364,
+          "sha256": "45f35f7767fc600be1f9c209099e504a22326bf16aa2c16383db4c58a404b15f"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_LightHousing.fbx.meta",
+          "bytes": 3063,
+          "sha256": "83b8c601987baa5d7988d6ffe1c784413f894570fb669e4b2ff56e6555ca8224"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_ServiceWalk_5m.fbx",
+          "bytes": 20764,
+          "sha256": "574c693be59f0823e36ab856d072f9e095084c87e7a20a1f37b0d61700f721e8"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_ServiceWalk_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "8f6ca1e7a659ff63e58ed4239310f289fba98e85d48e8b17b956acefe6f7c548"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_Underpass_5m.fbx",
+          "bytes": 30188,
+          "sha256": "3b10fec9e01573720033dfaee525d04c051f6872b8bac4a66111ac0cea6d480a"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_Underpass_5m.fbx.meta",
+          "bytes": 3063,
+          "sha256": "8bc807fdc4e7584e4bf2143bf50c050e71f28cf5b922c7f4661ea3d0b6bb9f63"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_VentHousing.fbx",
+          "bytes": 20588,
+          "sha256": "d3d27e8835047030dc07ad25f2db88b53702c6c32236db8d9352c7df92e8b269"
+        },
+        {
+          "path": "Runtime/Art/Structures/Tunnel_VentHousing.fbx.meta",
+          "bytes": 3063,
+          "sha256": "87ceb94b4b7a6581e034303ab1fd9bafc4b099a34d163cde8c4c12df8d263cff"
+        },
+        {
+          "path": "Runtime/Art/Textures.meta",
+          "bytes": 172,
+          "sha256": "8e1b4a7b63143171bfc3e5ef8a3f7c8de050200aa5ee7e2afc4414971db43c79"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-basecolor-v1.png",
+          "bytes": 3744945,
+          "sha256": "a840441a2897c0d58803c6a564658b4afcf8b0b58f25633e47744d1c37cd2903"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-basecolor-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "7a2820b42c9027890013bbd16f7ef95cb30a98a7bd1be14dcb854ad168589f4e"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-basecolor-v2.png",
+          "bytes": 3888123,
+          "sha256": "f0b6d9a098ac0f7d89ee091d1bb5333eeddf1fbf2005d4cd767b8e19004253cc"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-basecolor-v2.png.meta",
+          "bytes": 2714,
+          "sha256": "4b659a803c703bf8ee7df8cadbade20edaed036ae924cf8b3b92ffa17c16a4ee"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-mask-v1.png",
+          "bytes": 1430453,
+          "sha256": "1d7b9a1a7eab086a4ea630bf2fee04233666a3819fc7a60a7755199b1f4d1b40"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-mask-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "abab03eaf2775f719b2e06a4b96e00e1df7aeb969b9188f5b1d7b433af6ef172"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-normal-v1.png",
+          "bytes": 3237264,
+          "sha256": "7987b252152c99e05a4aeebd17081ba5881f7d1caf72ec40d5c6054f58f5e768"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-normal-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "4add0619564222eb5192109a3f2a4aa78de7830f1cac886ba34c1e72b049f1ca"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-puddle-mask-v1.png",
+          "bytes": 73812,
+          "sha256": "20f5afa7c16cf206d93b1b0f8eb9169402c59505cb84d3aef391b34324be1630"
+        },
+        {
+          "path": "Runtime/Art/Textures/asphalt-puddle-mask-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "9fe12e3165c5c421cb393d5d56d193e90e423e6ba7f4450cab7ccb07866f5e89"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-basecolor-v1.png",
+          "bytes": 3502357,
+          "sha256": "4e43f0f733b63879082f777a6fef37801851088d734e2ef9f8406fd355bf6ed1"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-basecolor-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "680b6e76d1b82899a56c986da6470a290a41e2dad816c2ebe5ee61f1d821f198"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-mask-v1.png",
+          "bytes": 1503056,
+          "sha256": "850983f793cc944af999a995be1919d5747860a4c7c1c59d9a360a60ea580af1"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-mask-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "ec628a75b3934aec787e709d7f5027a155adb9f2a4ef95edd3d6e5c04e2d8640"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-normal-v1.png",
+          "bytes": 3356520,
+          "sha256": "e4163ede4ac2f022d9a1187c64c85b1e2bd046cb6abf4717c4a4008ad0d1d76f"
+        },
+        {
+          "path": "Runtime/Art/Textures/sidewalk-normal-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "994d7ff7509c4b054adb7dd82f2e6b0200fca7e6b45bd49cb16ed74189b7c059"
+        },
+        {
+          "path": "Runtime/Art/Textures/terrain-earth-basecolor-v1.png",
+          "bytes": 3752679,
+          "sha256": "6f41691997800619c9fca9027dd1add00e9288d78596e78be985f72aa6e83240"
+        },
+        {
+          "path": "Runtime/Art/Textures/terrain-earth-basecolor-v1.png.meta",
+          "bytes": 2714,
+          "sha256": "02c657a95f61c33f40bedddf6966a33b4c3eedafaf862798f31b5d58368b58b9"
+        },
+        {
+          "path": "Runtime/RoadBridgeKit.cs",
+          "bytes": 2252,
+          "sha256": "40ab024dcca6dc5752b9d8a02534b7d72ebe2611ed476c7385c479a2f8108907"
+        },
+        {
+          "path": "Runtime/RoadBridgeKit.cs.meta",
+          "bytes": 60,
+          "sha256": "494e01ee9e5e5ad912a20de9e92e6b810988855f2a73ca46a029e5a11bf83ed8"
+        },
+        {
+          "path": "Runtime/RoadBridgeSupportSettings.cs",
+          "bytes": 1088,
+          "sha256": "e1ba8716f9bc24ae6c31aca65ec3a5745ba9c08acaef93c60cde5b8ab02e34b7"
+        },
+        {
+          "path": "Runtime/RoadBridgeSupportSettings.cs.meta",
+          "bytes": 60,
+          "sha256": "a0ffc58b6ae1a343f4d1fc61a11eb2599b7d13bc170449749b512449304f9a20"
+        },
+        {
+          "path": "Runtime/RoadColliderSettings.cs",
+          "bytes": 2329,
+          "sha256": "2d4949ca1da4486996cd38e293d4063e69acc8325659ee84b18eed2dadf76f23"
+        },
+        {
+          "path": "Runtime/RoadColliderSettings.cs.meta",
+          "bytes": 60,
+          "sha256": "0db5cbe1eb64e6fd0bd6e49d8cd4078dcc24faad67b3170e0284b09544a77364"
+        },
+        {
+          "path": "Runtime/RoadColliderUtility.cs",
+          "bytes": 10492,
+          "sha256": "b68c69885bb7263e6bfb439e3288e1af0d9767a4a93eed531366f44853e2390d"
+        },
+        {
+          "path": "Runtime/RoadColliderUtility.cs.meta",
+          "bytes": 60,
+          "sha256": "177834a4df4431dbb0afd3e731d3e831b7d72760e233afba6c64e5cc14f9408d"
+        },
+        {
+          "path": "Runtime/RoadEditorChangeNotifications.cs",
+          "bytes": 449,
+          "sha256": "5718550f341a4609981b459ff7d169920d6f5359c5ae312c43a36661dc42a444"
+        },
+        {
+          "path": "Runtime/RoadEditorChangeNotifications.cs.meta",
+          "bytes": 60,
+          "sha256": "1ac6866c49e05522411b2a11e78966e02f2b7996f3e7f1a2097a717eb680783f"
+        },
+        {
+          "path": "Runtime/RoadEndCap.cs",
+          "bytes": 22797,
+          "sha256": "b2967119cc10256443b6e71df522c3f4f1fd994c41b31d12c7d56918915c9020"
+        },
+        {
+          "path": "Runtime/RoadEndCap.cs.meta",
+          "bytes": 240,
+          "sha256": "48c11ee8fa25c69b46cfcd3c21818573d8095cef2903841f3f0952fbdbbfa257"
+        },
+        {
+          "path": "Runtime/RoadGeneratedColliderTag.cs",
+          "bytes": 757,
+          "sha256": "8bad481918af91b8d57c41c026c54ddfff566bebf80ea5385804489dcde2c5d0"
+        },
+        {
+          "path": "Runtime/RoadGeneratedColliderTag.cs.meta",
+          "bytes": 60,
+          "sha256": "1973d73224b46d644f4e7706fa47897b908dad3f0fc6404b457a5d5aa59eb26e"
+        },
+        {
+          "path": "Runtime/RoadJunction.cs",
+          "bytes": 26943,
+          "sha256": "0e34a3f65135fffda8f051ee2656738679eed130fb4a68a937445c2465678f6a"
+        },
+        {
+          "path": "Runtime/RoadJunction.cs.meta",
+          "bytes": 62,
+          "sha256": "71a84bb9edbdb79c4e3d992e8cc9bb11ff2960b2ba2f69cd4bf76aef398f2663"
+        },
+        {
+          "path": "Runtime/RoadJunctionGeometry.cs",
+          "bytes": 77926,
+          "sha256": "a484cef2f8dd55243bb24b51bf95d2f0e94bfc66e94a877bd4e2e44bf2a9c158"
+        },
+        {
+          "path": "Runtime/RoadJunctionGeometry.cs.meta",
+          "bytes": 62,
+          "sha256": "cb725a22c09f1643e999793eb46d7b9782be1c6ad62d80cb99445525453e5a27"
+        },
+        {
+          "path": "Runtime/RoadNetwork.cs",
+          "bytes": 22386,
+          "sha256": "bfc7b1c4ed23a78f54c843be61e538d830889151bf85d49c74d8e237ecfbaa19"
+        },
+        {
+          "path": "Runtime/RoadNetwork.cs.meta",
+          "bytes": 240,
+          "sha256": "5946f073743b3b2babf70fff3d5143432bc6837020968396160da483fb4b21e7"
+        },
+        {
+          "path": "Runtime/RoadNode.cs",
+          "bytes": 7685,
+          "sha256": "adc6b7e357ea06361ed61f651eee62610777cc48ee379909fdb4654b8bf7e2fc"
+        },
+        {
+          "path": "Runtime/RoadNode.cs.meta",
+          "bytes": 240,
+          "sha256": "0f1a768c25bb08700ea3083fe9fd40c89db5d90efd0ec148b31a4f22349fb110"
+        },
+        {
+          "path": "Runtime/RoadPathSample.cs",
+          "bytes": 1261,
+          "sha256": "9a8922fd6413738b34b15e1658c93629a16fd36ecd8f6aeabdafa12d99f03cde"
+        },
+        {
+          "path": "Runtime/RoadPathSample.cs.meta",
+          "bytes": 60,
+          "sha256": "041f2edbfd0044e0ca0c162a51089a27e1ad682e2e17839413e55802c3c52447"
+        },
+        {
+          "path": "Runtime/RoadPathSampler.cs",
+          "bytes": 14971,
+          "sha256": "9c3c45d3601dc2f140ccdab26c5de1661a302af832bb970747dd506b5d24381b"
+        },
+        {
+          "path": "Runtime/RoadPathSampler.cs.meta",
+          "bytes": 251,
+          "sha256": "edfdb18786232d1c8a4d33cc9d2f98b64f2ccd42eff902b02fc6a4ccea2969a5"
+        },
+        {
+          "path": "Runtime/RoadRuntimeBenchmark.cs",
+          "bytes": 25167,
+          "sha256": "8d7ab364ddf0fa8f9383a34158e17956fda5a76a5f3d1fe7191ff9b344e6c893"
+        },
+        {
+          "path": "Runtime/RoadRuntimeBenchmark.cs.meta",
+          "bytes": 60,
+          "sha256": "0eb1bf12f5a8266a28cf76ec6eab29b9399fca34c9347674eefaba302ddcda27"
+        },
+        {
+          "path": "Runtime/RoadSection.cs",
+          "bytes": 85015,
+          "sha256": "07206324cd45e90dd215f79a2b73495babbd589a951f2c2f6917dd65acbc5d71"
+        },
+        {
+          "path": "Runtime/RoadSection.cs.meta",
+          "bytes": 60,
+          "sha256": "84797300d5b1c1fb9ba9370a0869dc7e9dc97f13a8e875909fb500225e16ccbb"
+        },
+        {
+          "path": "Runtime/RoadSectionMeshBuilder.cs",
+          "bytes": 13416,
+          "sha256": "8db82e129ec0e3a2b7834b298ce8c8a1eb5ae702153268276c0414f80fd645ca"
+        },
+        {
+          "path": "Runtime/RoadSectionMeshBuilder.cs.meta",
+          "bytes": 251,
+          "sha256": "8008147afce290c996110ed8025507c5fbbbfb77caaca16f6d6d4f79429adb35"
+        },
+        {
+          "path": "Runtime/RoadSpeedLimitMeshBuilder.cs",
+          "bytes": 21160,
+          "sha256": "872d3a40634f2a9e7732790f253f7f5e3960524e837698642cee2c9b966e0bd5"
+        },
+        {
+          "path": "Runtime/RoadSpeedLimitMeshBuilder.cs.meta",
+          "bytes": 240,
+          "sha256": "97168158196cd9ce234f50ed98884d49371b422e91ca64826cd923579466c02b"
+        },
+        {
+          "path": "Runtime/RoadStructurePresets.cs",
+          "bytes": 3985,
+          "sha256": "139b8689fc9b100ebc082a39068cf20ff481245b1bd1aa5f23a4a570aabe0c6c"
+        },
+        {
+          "path": "Runtime/RoadStructurePresets.cs.meta",
+          "bytes": 60,
+          "sha256": "5a2ffaa113ad5ce2fae783562fbd39bbd9025500bd90cb94d499733675764463"
+        },
+        {
+          "path": "Runtime/RoadStructureSpan.cs",
+          "bytes": 5515,
+          "sha256": "982aa49a76ff5e460f6f52af948e669076808630cfdeb5cfc5982dcc22237604"
+        },
+        {
+          "path": "Runtime/RoadStructureSpan.cs.meta",
+          "bytes": 60,
+          "sha256": "2a36278b5d7e344eff042bd0763e9a6f9c9a8cfa17a69ebce87067781331a8c9"
+        },
+        {
+          "path": "Runtime/RoadSurfaceHdrpAdapter.cs",
+          "bytes": 4291,
+          "sha256": "d4609419b33a96f4fe8a3fbc68874cb6faf70b5f1af535f129df8ca9c4766195"
+        },
+        {
+          "path": "Runtime/RoadSurfaceHdrpAdapter.cs.meta",
+          "bytes": 60,
+          "sha256": "62a1a590b7aa3c5c013244b7577c0e47d6231dd4bba6729ebee7949a665aefcd"
+        },
+        {
+          "path": "Runtime/RoadSurfaceProfile.cs",
+          "bytes": 19564,
+          "sha256": "e4d0f662ac155850fc332e0afabf17fa132cf966ec2360fc0ff7f2276657a469"
+        },
+        {
+          "path": "Runtime/RoadSurfaceProfile.cs.meta",
+          "bytes": 60,
+          "sha256": "d7df2de50b61f623684a71b65549ba9bfe9d293afefbaa7d1f37790305a63583"
+        },
+        {
+          "path": "Runtime/RoadTerrainExcavationSettings.cs",
+          "bytes": 5575,
+          "sha256": "f9e3c6fc070209c886c0cff7bb3c0d5b6808ea51950b7599adabc8aed37d4de2"
+        },
+        {
+          "path": "Runtime/RoadTerrainExcavationSettings.cs.meta",
+          "bytes": 60,
+          "sha256": "4596d299d6fad53711b3ed82a9369b48c5e7480989d22c4f3bbe3c4952cad0cc"
+        },
+        {
+          "path": "Runtime/RoadTunnelKit.cs",
+          "bytes": 3076,
+          "sha256": "525542c2e06ac3934d17cc47170ab458243b35d1d3804a95e6baa8b3803e193c"
+        },
+        {
+          "path": "Runtime/RoadTunnelKit.cs.meta",
+          "bytes": 60,
+          "sha256": "8106e1a97bb47f0fc5911b4908dd8a22df50805b421082811b02c9c14f4b9132"
+        },
+        {
+          "path": "Runtime/RoadVerticalProfile.cs",
+          "bytes": 16650,
+          "sha256": "19373faa6a6809b99e6f424c7486f588333ca8e552e9017e4236f7a2d09c3ad2"
+        },
+        {
+          "path": "Runtime/RoadVerticalProfile.cs.meta",
+          "bytes": 60,
+          "sha256": "3385045834bd0e1a4c150bf47cf5630a1fb37be1931ce650d3c7100a1d7c1d15"
+        },
+        {
+          "path": "Runtime/RoadVfxController.cs",
+          "bytes": 16610,
+          "sha256": "042cccecac2a83d653626c6bbbd4ad0c60957364af8f9ff6527d5aa51e15df44"
+        },
+        {
+          "path": "Runtime/RoadVfxController.cs.meta",
+          "bytes": 60,
+          "sha256": "02471883545365b89e14823c45c462646235aeff0e7e038e0f2ca905f09afa56"
+        },
+        {
+          "path": "Runtime/RoadVfxProfile.cs",
+          "bytes": 3444,
+          "sha256": "4b331af501aa87e7cc3adb2e8208c0112c644669e142df77cf69d928ddffc850"
+        },
+        {
+          "path": "Runtime/RoadVfxProfile.cs.meta",
+          "bytes": 60,
+          "sha256": "f7c7f52a46b2e3dcb3eb7fcbba8b7002024e1415d566dcea544b7961ef4a2aa1"
+        },
+        {
+          "path": "Runtime/TramaRoads.Runtime.asmdef",
+          "bytes": 338,
+          "sha256": "3b47a5d31a3a8826c59abb00bd23d363b8aa4330a95f62eab87f26979ebf08a0"
+        },
+        {
+          "path": "Runtime/TramaRoads.Runtime.asmdef.meta",
+          "bytes": 166,
+          "sha256": "cd3cb592d5e9f740e16f51758232df7f41f38646832ec235f477e66a6cbda5e2"
+        },
+        {
+          "path": "Runtime/Vfx.meta",
+          "bytes": 169,
+          "sha256": "bffe2624188e24fd354a039239f7f18c799919b0affdd485d5e13e79d6aa085b"
+        },
+        {
+          "path": "Runtime/Vfx/TramaRoadVfxCommon.hlsl",
+          "bytes": 3035,
+          "sha256": "2b69ba1e206d44af4c6f3c0f65c6a88d427c0f13a16fffbb1da404bf083a7c3d"
+        },
+        {
+          "path": "Runtime/Vfx/TramaRoadVfxCommon.hlsl.meta",
+          "bytes": 158,
+          "sha256": "acfc94fe237bb90c9d698e7b5e8990031f93e2e8cb6722a8d8fcadfc3ec78d44"
+        },
+        {
+          "path": "Tests.meta",
+          "bytes": 172,
+          "sha256": "de89d8c5267c7e5a03d861cd2b38f0e587abb66031e6d4c89052e525c632a7db"
+        },
+        {
+          "path": "Tests/Editor.meta",
+          "bytes": 172,
+          "sha256": "d0dd1d46f2858261fc2ffd3dde5bb2932f18ac0e545652fbaa1200022a68a578"
+        },
+        {
+          "path": "Tests/Editor/RoadAutoRefreshEditModeTests.cs",
+          "bytes": 12767,
+          "sha256": "562a18077031134eafd4d8810d12755595cf0294ff343e59d2662e6a14bb225d"
+        },
+        {
+          "path": "Tests/Editor/RoadAutoRefreshEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "ae7f85941c8224d03a385a6fa3067aee37de893124d7f1d529a660fbc84cd741"
+        },
+        {
+          "path": "Tests/Editor/RoadColliderEditModeTests.cs",
+          "bytes": 6619,
+          "sha256": "fd4b8a8fddded7457d82dbdb092fdbf54c5fc2542b2f5cde20d29704a3354289"
+        },
+        {
+          "path": "Tests/Editor/RoadColliderEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "1b402ba58bdc421ecd1270fbe29d85d9e1276d49a33b5269301eaa2b7cfc15ee"
+        },
+        {
+          "path": "Tests/Editor/RoadColliderPhysicsEditModeTests.cs",
+          "bytes": 7853,
+          "sha256": "5705ff96377074fb95764e98b4f89d0807e090f41439102784fb2d181333a03a"
+        },
+        {
+          "path": "Tests/Editor/RoadColliderPhysicsEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "541ec1ef568ca8505ea191356a676800c6bb2e40c7fde034be3509f13277bf4b"
+        },
+        {
+          "path": "Tests/Editor/RoadConnectionCreationEditModeTests.cs",
+          "bytes": 39421,
+          "sha256": "69ad9221634cea528e86652de87fc86f2a8ba72385dae2398dd30143332babdc"
+        },
+        {
+          "path": "Tests/Editor/RoadConnectionCreationEditModeTests.cs.meta",
+          "bytes": 240,
+          "sha256": "7c8ff5a0999a0e5881b072a8ebb50304354cbf66e9c6208bcadf06fcc4e2b6c4"
+        },
+        {
+          "path": "Tests/Editor/RoadCurbEditModeTests.cs",
+          "bytes": 20626,
+          "sha256": "c698e7264442ab808571d6282369a3f3eafa6fc9c770a326423fd70a17c5e43a"
+        },
+        {
+          "path": "Tests/Editor/RoadCurbEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "ba3b4f40b859e5d8b4234f76403434617f3a5bc69d28514f189d8bd3b56131bf"
+        },
+        {
+          "path": "Tests/Editor/RoadDrivewayEditModeTests.cs",
+          "bytes": 20291,
+          "sha256": "a1c6d2c155bf223fded0d6766ff4274fe0c835ccd0798288a568047c6aec8114"
+        },
+        {
+          "path": "Tests/Editor/RoadDrivewayEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "d9a2c2a1ef6a951af5a7785c44f203a80c0bad441a89e5e407ea6711c62e342b"
+        },
+        {
+          "path": "Tests/Editor/RoadEndCapEditModeTests.cs",
+          "bytes": 19704,
+          "sha256": "36c8b6c3e47ab3cf52d1247cac1b2890e35c9ad2cd16afea3fb18eaff874c6ba"
+        },
+        {
+          "path": "Tests/Editor/RoadEndCapEditModeTests.cs.meta",
+          "bytes": 240,
+          "sha256": "f5d873ccb8d1f7bc1a24600a6da98ecd1c2f06ff4e06810b5c159ad3bec30983"
+        },
+        {
+          "path": "Tests/Editor/RoadJunctionEditModeTests.cs",
+          "bytes": 62243,
+          "sha256": "f2acd6de21422505c84837de33a0a13e777632cd5c45f2a0d0e20b2fe8adcece"
+        },
+        {
+          "path": "Tests/Editor/RoadJunctionEditModeTests.cs.meta",
+          "bytes": 62,
+          "sha256": "5e89f108d92990eee62fc306532d2a259b214459fb05101964e1b5afd1d658c6"
+        },
+        {
+          "path": "Tests/Editor/RoadJunctionEditingEditModeTests.cs",
+          "bytes": 28463,
+          "sha256": "2b4f7fb25a713ec0269b9a5cbd4e56595498c93d4856467e9d3c0b432e546249"
+        },
+        {
+          "path": "Tests/Editor/RoadJunctionEditingEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "358de3d509a9724b316b0499255da8187719fba1e0c3ec2be2c535cd499c571d"
+        },
+        {
+          "path": "Tests/Editor/RoadNetworkDependencyTests.cs",
+          "bytes": 4672,
+          "sha256": "b6cdc8993be06a4b6d732ccc6304f2074cade3c957d99ddc22a1d1e9624d7f9d"
+        },
+        {
+          "path": "Tests/Editor/RoadNetworkDependencyTests.cs.meta",
+          "bytes": 60,
+          "sha256": "174e9028061fa35c678eef7e91eaefb5126ff762622d408b78fe90afb8304ab9"
+        },
+        {
+          "path": "Tests/Editor/RoadNetworkEditModeTests.cs",
+          "bytes": 21620,
+          "sha256": "974b6344d99f4837cd060f6bf11c53e8a991b4707dfdcaf2ee6cc0b9ccf653bb"
+        },
+        {
+          "path": "Tests/Editor/RoadNetworkEditModeTests.cs.meta",
+          "bytes": 240,
+          "sha256": "c1e766fe5d1eb1e587501dfa1683d8d9bbe94d0c4fad7dc88de5cb5fc7642d0d"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionBatchEquivalenceEditModeTests.cs",
+          "bytes": 9409,
+          "sha256": "9d7bcbf8cc9ba72110496b90ca128d5867a781cc0f8fa80d4eea44830a5afe50"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionBatchEquivalenceEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "bfb013e26f49e0a9e0aafdb6c89543d6d3030494f189abcd58c69d10a9b60c10"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionEditModeTests.cs",
+          "bytes": 12276,
+          "sha256": "60fa3309c7b7af4877e157971f3c4efcbcd46bc882982c53e3f8f0055ce9d4fd"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "2b7b7a9d95d60bb9d535c7fa8c0a4c006da4db6d068315361b4a3747999f549f"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionRendererBatchEditModeTests.cs",
+          "bytes": 3923,
+          "sha256": "14508ee320aefb203ae1ca578b894a94e68cebe09670703e6fd30ff6b2eda1f9"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionRendererBatchEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "97f39176d9c02bab915f0bf4d1c27780ac6b8fe74cd7674da1c3af0fc8f111d2"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionUndoEditModeTests.cs",
+          "bytes": 4793,
+          "sha256": "4afd0425bee9526a7dbb6804a4d50573670bd5c4ad4910178456af656929c126"
+        },
+        {
+          "path": "Tests/Editor/RoadSectionUndoEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "0e5e5278dac8201642a188e862051d20b88988c15454fc458022388ff9fbce85"
+        },
+        {
+          "path": "Tests/Editor/RoadSidewalkMaterialEditModeTests.cs",
+          "bytes": 12254,
+          "sha256": "891249f16de7a9f283b370d323960b208848843cf308c04aba074fe8752c3643"
+        },
+        {
+          "path": "Tests/Editor/RoadSidewalkMaterialEditModeTests.cs.meta",
+          "bytes": 240,
+          "sha256": "c119ad2c77d715a07783bfc47fc3512513c33991924ed5c652eb21b029ac39ab"
+        },
+        {
+          "path": "Tests/Editor/RoadSpeedLimitEditModeTests.cs",
+          "bytes": 16115,
+          "sha256": "004132ea3e995fe446c14001f86fe761b493627b2c5b512e1d1d3b35875c38d7"
+        },
+        {
+          "path": "Tests/Editor/RoadSpeedLimitEditModeTests.cs.meta",
+          "bytes": 240,
+          "sha256": "c0f7a959ad54d3bf562558e9d3d0da48052158a52859aecb70bd709af003846b"
+        },
+        {
+          "path": "Tests/Editor/RoadStructureEditModeTests.cs",
+          "bytes": 60868,
+          "sha256": "d48351e85d37f053912d13ef71c467ba614d7b1bdc1c02bfe1ea02543e9f5283"
+        },
+        {
+          "path": "Tests/Editor/RoadStructureEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "5458a30ae0789bdd5e972a4355ee9e5b30843acc0f7917f493af6a5446ca52c4"
+        },
+        {
+          "path": "Tests/Editor/RoadSurfaceProfileEditModeTests.cs",
+          "bytes": 14787,
+          "sha256": "96d9a1466298cfcdb29687a2fe5ddcf8fed89672b459d0eb0299848a3fbe8560"
+        },
+        {
+          "path": "Tests/Editor/RoadSurfaceProfileEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "776db175d24c142becf4ce8f1584969e9ac4866c8221537fb5145b564ea8ac82"
+        },
+        {
+          "path": "Tests/Editor/RoadTerrainPrototypeConflictTests.cs",
+          "bytes": 12685,
+          "sha256": "4d3b62e0c3a60d8d7434b6e976f0181a212eb7e110183f9ae22e84dca6a4fa0c"
+        },
+        {
+          "path": "Tests/Editor/RoadTerrainPrototypeConflictTests.cs.meta",
+          "bytes": 62,
+          "sha256": "6460a817c56bf85c76f7fa73de755e52942b1b644121dd4875e2e5ebe3921705"
+        },
+        {
+          "path": "Tests/Editor/RoadVerticalProfileEditModeTests.cs",
+          "bytes": 24166,
+          "sha256": "6c8897251218d59ff3c34137a2e9bd2073711134f2b125762e29978512d21c58"
+        },
+        {
+          "path": "Tests/Editor/RoadVerticalProfileEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "a3a97c8905be21864079bdba9ad0ca40a99d104a7cb1568452b46d8426e4f518"
+        },
+        {
+          "path": "Tests/Editor/RoadVfxEditModeTests.cs",
+          "bytes": 11082,
+          "sha256": "bb0f83e3bcc67d26906d2c7744b764b42db63495c940d2f940350f7bc5a453f4"
+        },
+        {
+          "path": "Tests/Editor/RoadVfxEditModeTests.cs.meta",
+          "bytes": 60,
+          "sha256": "268d2de8027f9ebfb8915294ce505870b9cb580679d97a14e11cc197b684e230"
+        },
+        {
+          "path": "Tests/Editor/TramaRoads.EditModeTests.asmdef",
+          "bytes": 506,
+          "sha256": "517cbf5964ca55f29936f47d7f5270ecf9eca0c72dda8c77e9c47fec4289629a"
+        },
+        {
+          "path": "Tests/Editor/TramaRoads.EditModeTests.asmdef.meta",
+          "bytes": 166,
+          "sha256": "497483cd3622292f7bfaca7cf5032c10fda452ad5e88a045f4331aa86705f9af"
+        },
+        {
+          "path": "Third Party Notices.md",
+          "bytes": 2530,
+          "sha256": "5c71088d588880faa801c3976ae0283ccd01ea1a6759fbf37e13dc8db347beaf"
+        },
+        {
+          "path": "Third Party Notices.md.meta",
+          "bytes": 158,
+          "sha256": "651938e57cb3e08c858606a5b206308b7e8c82b51566bc6f7475d15e012a9d9a"
+        },
+        {
+          "path": "package.json",
+          "bytes": 728,
+          "sha256": "83390926729ae268b47b92620d9c18a2cb8f8fe9dec75ddfe51cb3ba3138ad9f"
+        },
+        {
+          "path": "package.json.meta",
+          "bytes": 163,
+          "sha256": "46c167749a93f8d84b33f9daec56a53e4268ece5af42a5243565fd667a6b4634"
+        }
+      ]
+    },
+    {
+      "name": "com.tramaroads.hdrp",
+      "version": "0.2.0-preview.1",
+      "tarball": "com.tramaroads.hdrp-0.2.0-preview.1.tgz",
+      "bytes": 10681,
+      "sha256": "545ae46c0a20b8587402f21e3c44f16200140e0adeb5cff3185c248d75e84c9c",
+      "entryCount": 34,
+      "directoryCount": 5,
+      "directories": [
+        "Runtime",
+        "Runtime/Materials",
+        "Runtime/Shaders",
+        "Runtime/Surfaces"
+      ],
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1081,
+          "sha256": "2d31df8ca8a7f6ddaf31fe5951e93a693d4185dbd340f2f1106e429dcd383908"
+        },
+        {
+          "path": "LICENSE.md.meta",
+          "bytes": 152,
+          "sha256": "22b9f446897b3d079d1c5e6a57529bd5c298b44c9cb7f85c66335c2b15b88482"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1202,
+          "sha256": "10f4126bc644ba98b77871f6540c99f2ec967786600a4cd12ca82d11cedd4084"
+        },
+        {
+          "path": "README.md.meta",
+          "bytes": 152,
+          "sha256": "d168e09b498012ef7499ed15c87543144e9bb545cb38f25d54f4abd5a5929413"
+        },
+        {
+          "path": "Runtime.meta",
+          "bytes": 169,
+          "sha256": "d39f98da2a3dd0254bfcd1dc793236531d02468199d03b106d18238dc60a04e7"
+        },
+        {
+          "path": "Runtime/Materials.meta",
+          "bytes": 172,
+          "sha256": "58cb8d8a6dcca8ac7cc744da99908f8de47f5d658b3f1463846f006cccf3d405"
+        },
+        {
+          "path": "Runtime/Materials/AsphaltHDRP.mat",
+          "bytes": 8780,
+          "sha256": "937ce79c0da94712812d866038622b325cfa5fe6b0be1bdf163c11423d95c69b"
+        },
+        {
+          "path": "Runtime/Materials/AsphaltHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "dbf0edddaead90887ad58f333fd193fa3645eeeed3f8be7cb321d3a95c556b53"
+        },
+        {
+          "path": "Runtime/Materials/ContextGroundHDRP.mat",
+          "bytes": 8140,
+          "sha256": "25ef4984286f23af61231d1ed648d4ff37498b0057479bb3cdb0005791ed39aa"
+        },
+        {
+          "path": "Runtime/Materials/ContextGroundHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "2a143fb42d7a4d651eb8bb528cdf9e8376ac9d0e97f895e006a2ccae5e051b04"
+        },
+        {
+          "path": "Runtime/Materials/CurbHDRP.mat",
+          "bytes": 8132,
+          "sha256": "37cbccaa16efdb20ebbb2b1a8971af56eb6bb5b5b27f81d7a9abf96a29968ce8"
+        },
+        {
+          "path": "Runtime/Materials/CurbHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "1075f2f442d37f9542f067b0b13dbf41520bd69f71c354df119f262bb0a915c3"
+        },
+        {
+          "path": "Runtime/Materials/PaintWhiteHDRP.mat",
+          "bytes": 8121,
+          "sha256": "0ac9dff97bd755035577e72baf21475931c7924fd52d37e475c3118960213580"
+        },
+        {
+          "path": "Runtime/Materials/PaintWhiteHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "0257d6b69f41e18537cc9cd3a01ca1fdb282f067f47d16fd62c1b3653da1af14"
+        },
+        {
+          "path": "Runtime/Materials/PaintYellowHDRP.mat",
+          "bytes": 8126,
+          "sha256": "a21d1b1b1992008e4b10747ab36122aeebea146681d76cac2e0d0376fc7611c8"
+        },
+        {
+          "path": "Runtime/Materials/PaintYellowHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "86c1446f43b1396d3ad84b9e8483a0c462caadf98f962b37a73c4b7bd861effd"
+        },
+        {
+          "path": "Runtime/Materials/SidewalkHDRP.mat",
+          "bytes": 8349,
+          "sha256": "f369b06e781efbbd5459ff3faa71edd21cb26aaf7e694e052f6cdf674c4b757a"
+        },
+        {
+          "path": "Runtime/Materials/SidewalkHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "a4214403e1f1e34a9762dfaf786379fb012b4f39dbcb21c5542a50bd9c1bbea8"
+        },
+        {
+          "path": "Runtime/Materials/SignRedHDRP.mat",
+          "bytes": 8130,
+          "sha256": "4376cff8fc21e54deff96133bb1282e85dcaace0b06b515e52111aead87fdb67"
+        },
+        {
+          "path": "Runtime/Materials/SignRedHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "5d97a9a2794f059684b1aee41132f93209bdcb4e9bc889b9f782ccb6b822e83b"
+        },
+        {
+          "path": "Runtime/Materials/SignTextHDRP.mat",
+          "bytes": 8119,
+          "sha256": "9b4afc35d99123839c86d3c005380a8d907cf039b6c3e3e95e2057dcec5508b0"
+        },
+        {
+          "path": "Runtime/Materials/SignTextHDRP.mat.meta",
+          "bytes": 188,
+          "sha256": "a29f058b1f72e0bd9acc89492e9922954fcfb9fb884145d0e5efb2789e3a4ba9"
+        },
+        {
+          "path": "Runtime/Shaders.meta",
+          "bytes": 177,
+          "sha256": "4d440abe940026f13dc22e9a704774f455bc27c94d5d174e68d2f993f551bbbf"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadPuddleResponse.hlsl",
+          "bytes": 1870,
+          "sha256": "18aae03c5c1ae47cd16eb2ee3691f02cee5cce9b08d8ed4b0e0a231557874024"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadPuddleResponse.hlsl.meta",
+          "bytes": 158,
+          "sha256": "95179f29e645930870a305f57a03750c8b867bbf1becebb4c43d11d93c2ea890"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadSurfaceHDRP.shader",
+          "bytes": 16047,
+          "sha256": "75e0ab06b083138a96ad6d3a215541c892f0b678e81d66dc62f5403bbba05679"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadSurfaceHDRP.shader.meta",
+          "bytes": 210,
+          "sha256": "2063fbd2da64a6c2bb5a8c628486240c1920dc0e105b7a7e96f0db461d3b92fc"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadVfxHDRP.shader",
+          "bytes": 1648,
+          "sha256": "90664b0594afea1883176d008289be9e535a460847a1ce39577fa0e66876cc1d"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadVfxHDRP.shader.meta",
+          "bytes": 60,
+          "sha256": "86eabcbf68a322af5bfe206f5ece7a1a283a0ea14e3fee06ddd34ad3f3407f64"
+        },
+        {
+          "path": "Runtime/Surfaces.meta",
+          "bytes": 172,
+          "sha256": "848dcc7c2fbf41912b0169b0a6cc12c46b911aaa6eeb85feff587fd431a7002b"
+        },
+        {
+          "path": "Runtime/Surfaces/AsphaltHDRPSurfaceProfile.asset",
+          "bytes": 1327,
+          "sha256": "8529f9fe7e960e7e13395fe13127b97bda389f6d32126a52fa65bf0717bd40aa"
+        },
+        {
+          "path": "Runtime/Surfaces/AsphaltHDRPSurfaceProfile.asset.meta",
+          "bytes": 189,
+          "sha256": "d3c12b35bf149b527a309c0c43c2671ae0c1759e1a82ccf98969ac7cc6407ef0"
+        },
+        {
+          "path": "package.json",
+          "bytes": 541,
+          "sha256": "76eff4d6036e5a3f8955f4b29fc2b2a0cc669da57bb248e7b00f84300bc50183"
+        },
+        {
+          "path": "package.json.meta",
+          "bytes": 152,
+          "sha256": "8443e74cf9cac78a24d4bc37a2ae16f7de174aa643ab44c7c25cbe35873aa956"
+        }
+      ]
+    },
+    {
+      "name": "com.tramaroads.urp",
+      "version": "0.2.0-preview.1",
+      "tarball": "com.tramaroads.urp-0.2.0-preview.1.tgz",
+      "bytes": 8535,
+      "sha256": "379770399e98a105c66f8728fb4535c3251943b27d26175548ec0bbac7690e29",
+      "entryCount": 32,
+      "directoryCount": 5,
+      "directories": [
+        "Runtime",
+        "Runtime/Materials",
+        "Runtime/Shaders",
+        "Runtime/Surfaces"
+      ],
+      "files": [
+        {
+          "path": "LICENSE.md",
+          "bytes": 1081,
+          "sha256": "2d31df8ca8a7f6ddaf31fe5951e93a693d4185dbd340f2f1106e429dcd383908"
+        },
+        {
+          "path": "LICENSE.md.meta",
+          "bytes": 152,
+          "sha256": "df2e6c6167c2f032fa4c650d935cfcf56a8d7b9f8d195c54052c5dec34a28b3e"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1103,
+          "sha256": "9c29f51b14f08cad3c90c7087e6d4d7df6e92f4540918fef3566b06f35ef0456"
+        },
+        {
+          "path": "README.md.meta",
+          "bytes": 152,
+          "sha256": "3dd931ed2e287ec04715f9b3d45dbe5a9208ef2b96ece5747dfeeac237bbf053"
+        },
+        {
+          "path": "Runtime.meta",
+          "bytes": 169,
+          "sha256": "5b9180459053fcc49d1ce051b572b968b6322184543220d5cfe96cef55f2593c"
+        },
+        {
+          "path": "Runtime/Materials.meta",
+          "bytes": 172,
+          "sha256": "4126f7e7b1504fb162992a3a83be3b90828bafb91a26088dc17f99be26e591bd"
+        },
+        {
+          "path": "Runtime/Materials/Asphalt.mat",
+          "bytes": 4495,
+          "sha256": "37ddb09f2569a797900158ab89996ac91ef99007623cf894afa4cc920ffd6711"
+        },
+        {
+          "path": "Runtime/Materials/Asphalt.mat.meta",
+          "bytes": 188,
+          "sha256": "3ed34966d62148b286ef0df9dfcd486f8564f5f13aa87f9dfab8b8b89c423aae"
+        },
+        {
+          "path": "Runtime/Materials/ContextGround.mat",
+          "bytes": 3928,
+          "sha256": "cdd0420ef1d3103a4183b60670c1b8d491c767f453fc1f7eb968b73b8a086b1b"
+        },
+        {
+          "path": "Runtime/Materials/ContextGround.mat.meta",
+          "bytes": 188,
+          "sha256": "42cdee2100b50926feda50171d2d13f45849638ab2050b1e2dc49e6746a848b7"
+        },
+        {
+          "path": "Runtime/Materials/Curb.mat",
+          "bytes": 3921,
+          "sha256": "eb440de675b25db618b9e6e863106df1c1f49941afb7c311e56b4385be4bd40e"
+        },
+        {
+          "path": "Runtime/Materials/Curb.mat.meta",
+          "bytes": 188,
+          "sha256": "d456ad1f3428044617e5c050170e0ff026f2dcf0701eea9412a4d1f71bdf0d8a"
+        },
+        {
+          "path": "Runtime/Materials/PaintWhite.mat",
+          "bytes": 3907,
+          "sha256": "c2c5c022b3a7c20ad668954d18fd8060b6e921923381316d002cafb3b9f445c1"
+        },
+        {
+          "path": "Runtime/Materials/PaintWhite.mat.meta",
+          "bytes": 188,
+          "sha256": "ff950f774c870e1702be0dfdbaa715c5cf6394e14d480c4475f24429d0217cda"
+        },
+        {
+          "path": "Runtime/Materials/PaintYellow.mat",
+          "bytes": 3914,
+          "sha256": "4e7c7374ca232dec9e98d4fbbc50dc08a74a09486d1ab777dfc59c76169d8e37"
+        },
+        {
+          "path": "Runtime/Materials/PaintYellow.mat.meta",
+          "bytes": 188,
+          "sha256": "8d8558247ad36205747f1ff29ac4f1e08125645798632ce0ad977f862a7da591"
+        },
+        {
+          "path": "Runtime/Materials/Sidewalk.mat",
+          "bytes": 4156,
+          "sha256": "9e8fe5869bbd2d78988c5ee50fc56acfddcb8fc72ba7792e96159939979842a0"
+        },
+        {
+          "path": "Runtime/Materials/Sidewalk.mat.meta",
+          "bytes": 188,
+          "sha256": "435976adbc5ac78166216598a2fc068c9f03a267bf18d23ba9829e3cda1a0984"
+        },
+        {
+          "path": "Runtime/Materials/SignRed.mat",
+          "bytes": 3919,
+          "sha256": "c4912c2e9ce05f8bf135e29cb94475f9433bfaa9e2543d72d8bc9d45938f37f2"
+        },
+        {
+          "path": "Runtime/Materials/SignRed.mat.meta",
+          "bytes": 188,
+          "sha256": "fffffc0147684771f7b0a561acc5c5475adc2d4695901dfc04578aee017c35b7"
+        },
+        {
+          "path": "Runtime/Materials/SignText.mat",
+          "bytes": 3907,
+          "sha256": "608c5e325798d4c5a1987f35b181dca4dd290cd1c283c299dd19f3ff4dc1a2a2"
+        },
+        {
+          "path": "Runtime/Materials/SignText.mat.meta",
+          "bytes": 188,
+          "sha256": "aa28212067c604bd3f51fb2af2e4bf8f1b33dbc84f901f5b5d42add972dc0bc0"
+        },
+        {
+          "path": "Runtime/Shaders.meta",
+          "bytes": 172,
+          "sha256": "eb5e1d43665ef0b0f535af1c4cfccb17da4ba9247fd560cb7f78c5af15236a46"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadSurfaceURP.shader",
+          "bytes": 10968,
+          "sha256": "437e81c99e0e81f9d61b5bed7060599bcb540b27257407538626aeda171eb5df"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadSurfaceURP.shader.meta",
+          "bytes": 201,
+          "sha256": "a53ea737250e253465c4ddbd4cd7a47771feddefd065765caec05f0397720d73"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadVfxURP.shader",
+          "bytes": 1566,
+          "sha256": "e33b0d4a5f6ba419863ef13043daeb9664f06abca22057732e39cb3ded3ccc50"
+        },
+        {
+          "path": "Runtime/Shaders/TramaRoadVfxURP.shader.meta",
+          "bytes": 60,
+          "sha256": "f2a5c080023e5103a207ff2bd83f25d492710e447bdd0af1d4b34a25762989ff"
+        },
+        {
+          "path": "Runtime/Surfaces.meta",
+          "bytes": 172,
+          "sha256": "c47449e33382462e88f67c7347091295ada5ebd60b22b4125e4130746f1a09b4"
+        },
+        {
+          "path": "Runtime/Surfaces/AsphaltSurfaceProfile.asset",
+          "bytes": 1267,
+          "sha256": "430f2c0c1b9ad0e43c90daa97972fccd5b1d5a87cfcb50437519f2295225207b"
+        },
+        {
+          "path": "Runtime/Surfaces/AsphaltSurfaceProfile.asset.meta",
+          "bytes": 189,
+          "sha256": "e8869ea8b7b0751205ef670950f7a02241e10981f70908bca304ae27635afddd"
+        },
+        {
+          "path": "package.json",
+          "bytes": 526,
+          "sha256": "f66bab168c46e78c4055008dddece29178d881c37baae209d19cde14f3aa8825"
+        },
+        {
+          "path": "package.json.meta",
+          "bytes": 152,
+          "sha256": "ee42b16aa1c8b8b9ec0baf40ff32eca35af020d6f9e8347815be583d9a1eb494"
+        }
+      ]
+    }
+  ]
+}

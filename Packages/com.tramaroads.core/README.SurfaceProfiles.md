@@ -10,7 +10,7 @@ El contrato canónico de máscara es **R metálico, G oclusión ambiental, B det
 
 El adaptador neutral reconoce `_BaseMap`, `_BaseColorMap`, `_MainTex`, `_BumpMap`, `_NormalMap`, `_MaskMap`, `_MetallicGlossMap`, `_OcclusionMap`, `_BaseColor`, `_Color`, `_Smoothness`, `_Glossiness`, `_BumpScale` y `_NormalScale`. Los slots se aplican sólo si el shader los expone.
 
-La demo URP usa `Trama Roads/URP/Road Surface`. El AO se asigna a `_OcclusionMap`; el alfa de la máscara canónica no se usa como suavidad porque URP Lit lo combina con un multiplicador, mientras el perfil define una suavidad absoluta por estado. En HDRP, el adaptador fija ambos extremos del remapeo a esa suavidad absoluta. El consumidor HDRP también incorpora un shader propio para charcos localizados; consultar [README.HDRP.md](README.HDRP.md).
+La demo URP usa `Trama Roads/URP/Road Surface`. El AO se asigna a `_OcclusionMap`. Desde 0.2.0-preview.1, los shaders propios usan `_TramaPbrMaskEnabled` y `_TramaPbrSmoothnessCenter` para conservar la variación espacial de suavidad del canal A alrededor del estado seco y sumar la respuesta de humedad/tierra; el perfil activa ese contrato cuando hay una máscara asignada. El fallback Lit mantiene el remapeo/multiplicador de su pipeline y no garantiza el mismo resultado. HDRP también incorpora el shader propio para charcos localizados; consultar [README.HDRP.md](README.HDRP.md).
 
 ## Contrato de charcos
 

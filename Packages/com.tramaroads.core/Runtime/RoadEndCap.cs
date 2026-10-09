@@ -231,13 +231,15 @@ namespace TramaRoads
             {
                 AddBoxPart(root, "Left sidewalk end", sample,
                     -halfRoadWidth - leftSidewalk, -halfRoadWidth - leftCurbWidth,
-                    0f, top, stationStart, stationEnd, section.sidewalkMaterial, meshes);
+                    0f, top, stationStart, stationEnd,
+                    section.GetSidewalkMaterial(RoadSectionSide.Left), meshes);
             }
             if (rightSidewalk - rightCurbWidth > 0.001f)
             {
                 AddBoxPart(root, "Right sidewalk end", sample,
                     halfRoadWidth + rightCurbWidth, halfRoadWidth + rightSidewalk,
-                    0f, top, stationStart, stationEnd, section.sidewalkMaterial, meshes);
+                    0f, top, stationStart, stationEnd,
+                    section.GetSidewalkMaterial(RoadSectionSide.Right), meshes);
             }
         }
 

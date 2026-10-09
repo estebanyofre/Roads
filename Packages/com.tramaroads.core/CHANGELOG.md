@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.2.0-preview.1 — 2026-10-09
+
+- Colliders heredados al extender desde conexiones libres, incluidos accesos de cruces y estructuras.
+- Menú de elevación, depresión, variantes de puente/túnel y final recto con Undo/Redo.
+- Carteles circulares y pintura de velocidad por carril, combinables.
+- Actualización automática diferida de parámetros, superficie sin reemplazo de malla y protección de Terrain/Undo.
+- VFX de ondas en charcos, agua de ruedas y polvo, con pool limitado, techo, profundidad suave y controles de densidad.
+- Caché de muestreo vertical sin listas temporales en consultas repetidas.
+- Materiales de vereda independientes por lado, con fallback al material común y herencia al extender.
+- Manual de usuario completo dentro de Documentation~ y guía de materiales de vereda.
+- Paquetes visuales incluyen shaders de VFX y soporte de máscara PBR coherente; las fuentes nuevas 2K siguen fuera del paquete mientras no estén aprobadas.
+
+Preview para evaluación en otros proyectos. No se declara arte final/AAA, normativa certificada ni 60 FPS. Los materiales incluidos son históricos de desarrollo; la exportación final con recursos aprobados sigue siendo una etapa separada.
+
 ## 0.1.1-preview.1 — 2026-10-05
 
 - Preparación para distribución mediante carpeta, archivo UPM `.tgz` o URL Git.

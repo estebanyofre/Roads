@@ -1,6 +1,6 @@
 # Cómo distribuir Trama Roads en Unity
 
-**Actualizado:** 2026-10-07. Preview local **0.1.1-preview.1** exportada y validada. Esta guía no equivale a una publicación ni a la aprobación AAA del producto.
+**Actualizado:** 2026-10-09. Preview local **0.2.0-preview.1** exportada, con manual portable y ZIP para instalar en otro proyecto. Esta guía no equivale a una publicación ni a la aprobación AAA del producto.
 
 La biblioteca es el contenido de `Packages/`, mientras que `Unity/TramaRoadsURP` y `Unity/TramaRoadsHDRP` son proyectos consumidores de ejemplo. Para instalar la biblioteca en otro juego se usan paquetes UPM, sin cargar toda la carpeta de proyectos.
 
@@ -22,9 +22,11 @@ Para generar archivos instalables en `Releases/`:
 
 La herramienta genera un `.tgz` por paquete y un manifiesto de SHA256/inventario. Se preservan `.meta`, código, arte y documentación; se excluyen cachés y backups. Los tarballs son reproducibles con la misma implementación de Python/zlib y contenido idéntico. Si una salida existente difiere, se necesita la opción explícita `-Force`. Los archivos de distribución son regenerables y se excluyen de Git.
 
-Desde el 2026-10-08, omitir `-DevelopmentPreview` solicita una **entrega final**: se verifica el catálogo de recursos aprobados y se rechaza cualquier material/textura sin revisión o modificado desde ella. El catálogo sigue vacío; los materiales históricos no pasan ese control. La preview explícita es únicamente de desarrollo. Los tarballs 0.1.1-preview.1 del cierre anterior no contienen los cambios de edición/señales/VFX de este ciclo.
+Desde el 2026-10-08, omitir `-DevelopmentPreview` solicita una **entrega final**: se verifica el catálogo de recursos aprobados y se rechaza cualquier material/textura sin revisión o modificado desde ella. El catálogo sigue vacío; los materiales históricos no pasan ese control. La preview explícita es únicamente de desarrollo. Los tarballs 0.2.0-preview.1 incluyen los cambios recientes de edición/señales/VFX y los materiales de vereda por lado; la versión 0.1.1-preview.1 anterior se conserva.
 
-La preview pasó instalación real de Core + visuales y de Core solo en consumidores separados URP/HDRP, con creación, Undo/Redo, colliders y capturas verificadas; **135/135 pruebas** aprobadas desde el tarball final. [Informe de aceptación y hashes](Reports/Validation/upm-distribution-cycle.md). Para revisar los archivos sin extraerlos: `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; para repetir la aceptación de Unity: `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode Smoke` (o `hdrp`).
+La preview actual pasó **197/197 pruebas** desde Core + visuales en consumidores nuevos URP/HDRP. [Ciclo de entrega y aceptación](CICLO_VERSION_USUARIO.md). La aceptación de Core solo y las 135 pruebas de la versión anterior conservan su [informe histórico](Reports/Validation/upm-distribution-cycle.md). Para revisar los archivos sin extraerlos: `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; para repetir la aceptación de Unity y su build: `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode PlayerBuild -ConsumerSuffix Release020b` (o `hdrp`).
+
+La entrega para el usuario es [TramaRoads-0.2.0-preview.1.zip](Releases/TramaRoads-0.2.0-preview.1.zip). Incluye los tres `.tgz`, [manual completo](Packages/com.tramaroads.core/Documentation~/UserManual.md), instalación, notas y licencia MIT. Para regenerar el ZIP desde los tarballs exportados: `python Tools/Build-UserRelease.py --development-preview`. Extraerlo completo y conservar su carpeta; instalar primero Core y después solo el visual correspondiente.
 
 En otro proyecto Unity, abrir **Window > Package Management > Package Manager**, botón **+ > Install package from tarball**, instalar Core y luego URP o HDRP. Usar **Tools > Trama Roads > Create Starter Roads** para agregar calles a la escena activa. Esta instalación no cambia los ajustes gráficos, cámaras o luces. Unity también permite seleccionar el `package.json` con **Install package from disk**. [Guía oficial de instalación](https://docs.unity3d.com/6000.0/Documentation/Manual/upm-ui-tarball.html).
 
@@ -44,7 +46,7 @@ Pasos de publicación cuando el destino esté definido:
 También se instala directamente desde Git. Ejemplo de formato que deberá reemplazarse por el remoto real:
 
 ```text
-https://github.com/TU_USUARIO/TU_REPOSITORIO.git?path=/Packages/com.tramaroads.core#v0.1.1-preview.1
+https://github.com/TU_USUARIO/TU_REPOSITORIO.git?path=/Packages/com.tramaroads.core#v0.2.0-preview.1
 ```
 
 Repetir después para el visual del pipeline con la misma etiqueta. La opción `?path=` es necesaria porque `package.json` está en una subcarpeta. Esto no agrega automáticamente la biblioteca al registro oficial de Unity ni al Asset Store. [Instalación por Git](https://docs.unity3d.com/6000.0/Documentation/Manual/upm-ui-giturl.html).
@@ -59,7 +61,7 @@ La distribución Git directa del proyecto usa MIT. Para el Asset Store, revisar 
 
 ## Pendientes antes de una versión pública
 
-- Probar instalación en otro equipo, URL Git real y build del juego consumidor con los paquetes exportados. La instalación local por tarball ya está validada; las variantes finales reutilizaron los consumidores de prueba.
+- Probar instalación en otro equipo y URL Git real. La instalación actual de tarballs y builds Windows64 Development pasaron en consumidores nuevos URP/HDRP; la escena de aceptación es de 100 m y no certifica rendimiento de producción.
 - Completar ejemplos/documentación pública y compatibilidad de actualización. La preview no incluye todos los proyectos de demostración.
 - Resolver los gates de arte, iluminación, accesibilidad, normativa y rendimiento de producción antes de anunciar calidad AAA.
 - Definir remoto, publisher y canal de soporte. No se han creado cuentas, subido archivos ni enviado una solicitud de publicación durante esta preparación.

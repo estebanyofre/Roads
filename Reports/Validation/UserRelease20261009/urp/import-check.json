@@ -1,0 +1,6 @@
+{
+  "scope": "fresh EditMode import log; parser/C# and shader errors; does not classify all engine warnings",
+  "errors": [],
+  "terrainDependencyWarnings": 18,
+  "log": "Unity\\TramaRoadsUPMURPRelease020b\\Reports\\Validation\\upm-urp-editmode-tests.log"
+}

@@ -4,6 +4,8 @@ Biblioteca de edición de calles para Unity, gratuita y de código abierto bajo 
 
 ## Instalar y empezar
 
+[Manual de usuario 0.2.0-preview.1](Documentation~/UserManual.md): instalación y recorrido completo para crear y configurar calles en un proyecto propio. [Veredas por lado](Documentation~/SidewalkMaterials.md).
+
 Entorno de referencia: **Unity 6000.6.4f1**, URP/HDRP **17.6.0**. Instalar `com.tramaroads.core` desde su `package.json`, archivo `.tgz` o URL Git con la ruta del paquete. Para los materiales incluidos, agregar después `com.tramaroads.urp` o `com.tramaroads.hdrp` de la misma versión, según el pipeline del proyecto. [Guía de instalación](Documentation~/Installation.md).
 
 Usar **Tools > Trama Roads > Create Starter Roads** para agregar dos tramos a la escena activa. No reemplaza la escena, cambia el pipeline ni configura cámaras o luces. Si no se instala el visual opcional, se crean materiales Lit básicos del pipeline presente; los charcos localizados requieren el shader visual correspondiente. Las carpetas de materiales nuevos pertenecen al proyecto consumidor. Los materiales creados se conservan después de deshacer la creación de los objetos, igual que los kits reutilizables.

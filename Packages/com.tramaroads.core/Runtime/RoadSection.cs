@@ -253,6 +253,10 @@ namespace TramaRoads
         [Header("Preview materials")]
         public Material asphaltMaterial;
         public Material sidewalkMaterial;
+        [Tooltip("Optional left-side sidewalk material. When empty, Sidewalk Material is used.")]
+        public Material leftSidewalkMaterial;
+        [Tooltip("Optional right-side sidewalk material. When empty, Sidewalk Material is used.")]
+        public Material rightSidewalkMaterial;
         public Material curbMaterial;
         public Material whiteMarkingMaterial;
         public Material yellowMarkingMaterial;
@@ -274,6 +278,16 @@ namespace TramaRoads
         public RoadSection ConnectedFrom => connectedFrom;
         public string StableId => EnsureStableId();
         public float EffectiveCurveRadius => Mathf.Max(MinimumSafeCurveRadius, Mathf.Max(0.5f, curveRadius));
+
+        /// <summary>Returns the side override when assigned, otherwise the legacy shared sidewalk material.</summary>
+        public Material GetSidewalkMaterial(RoadSectionSide side)
+        {
+            if (side == RoadSectionSide.Left && leftSidewalkMaterial != null)
+                return leftSidewalkMaterial;
+            if (side == RoadSectionSide.Right && rightSidewalkMaterial != null)
+                return rightSidewalkMaterial;
+            return sidewalkMaterial;
+        }
 
         [Header("Vertical profile")]
         [Tooltip("Optional centreline elevation in metres above this section origin. Stations use horizontal path distance.")]
@@ -1534,6 +1548,7 @@ namespace TramaRoads
         private void AddSidewalkWithDriveways(Transform parent, string sideName, RoadSectionSide side,
             float outwardSign, float roadEdgeX, float sidewalkWidth, float sectionLength)
         {
+            Material material = GetSidewalkMaterial(side);
             string sidewalkName = sideName + " sidewalk";
             string curbName = sideName + " curb";
             float curbWidth = Mathf.Min(CurbBandWidth, sidewalkWidth);
@@ -1558,7 +1573,7 @@ namespace TramaRoads
             if (activeDriveways.Count == 0)
             {
                 AddSurface(parent, sidewalkName, sidewalkX0, sidewalkX1, 0f, sectionLength,
-                    SidewalkSurfaceOffset, sidewalkMaterial);
+                    SidewalkSurfaceOffset, material);
                 AddCurb(parent, curbName, curbCenterX, curbWidth, 0f, sectionLength, curbMaterial);
                 return;
             }
@@ -1573,7 +1588,7 @@ namespace TramaRoads
                 float rampEnd = openingEnd + driveway.transitionLength;
 
                 AddSurface(parent, sidewalkName, sidewalkX0, sidewalkX1, cursor, rampStart,
-                    SidewalkSurfaceOffset, sidewalkMaterial);
+                    SidewalkSurfaceOffset, material);
                 AddDrivewayRamp(parent, sidewalkName, sideName + " driveway ramp " + i,
                     driveway, outwardSign, roadEdgeX, sidewalkWidth,
                     rampStart, openingStart, openingEnd, rampEnd);
@@ -1582,7 +1597,7 @@ namespace TramaRoads
             }
 
             AddSurface(parent, sidewalkName, sidewalkX0, sidewalkX1, cursor, sectionLength,
-                SidewalkSurfaceOffset, sidewalkMaterial);
+                SidewalkSurfaceOffset, material);
             AddCurb(parent, curbName, curbCenterX, curbWidth, cursor, sectionLength, curbMaterial);
         }
 
@@ -1601,7 +1616,7 @@ namespace TramaRoads
             GameObject part = new GameObject(sidewalkObjectName);
             part.transform.SetParent(parent, false);
             part.AddComponent<MeshFilter>().sharedMesh = mesh;
-            part.AddComponent<MeshRenderer>().sharedMaterial = sidewalkMaterial;
+            part.AddComponent<MeshRenderer>().sharedMaterial = GetSidewalkMaterial(driveway.side);
         }
 
         private float[] GetDrivewaySampleStations(float start, float end,

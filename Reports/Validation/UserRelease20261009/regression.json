@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-09",
+  "baselineCommit": "3f15695",
+  "pipelines": [
+    {
+      "pipeline": "urp",
+      "total": 197,
+      "passed": 197,
+      "failed": 0,
+      "skipped": 0,
+      "priorTests": 191,
+      "priorTestsMissingOrNotPassed": [],
+      "newTests": [
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.ConnectionCreation_InheritsSideMaterialsAndKeepsTheirPhysicalSidesThroughUndoRedo(End)",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.ConnectionCreation_InheritsSideMaterialsAndKeepsTheirPhysicalSidesThroughUndoRedo(Start)",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.EndCap_UsesTheCorrespondingSideMaterialForEachClosure",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.GetSidewalkMaterial_UsesEachOverrideAndFallsBackToLegacyMaterial",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.Rebuild_CurvedSidewalksAndDrivewaysUseSeparateMaterialsAndKeepSidewalkColliders",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.Rebuild_LegacySharedMaterialStillRendersBothSidesWhenOverridesAreEmpty"
+      ],
+      "source": "installed LocalTarball 0.2.0-preview.1; fresh consumer had no Library",
+      "packageImportErrors": []
+    },
+    {
+      "pipeline": "hdrp",
+      "total": 197,
+      "passed": 197,
+      "failed": 0,
+      "skipped": 0,
+      "priorTests": 191,
+      "priorTestsMissingOrNotPassed": [],
+      "newTests": [
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.ConnectionCreation_InheritsSideMaterialsAndKeepsTheirPhysicalSidesThroughUndoRedo(End)",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.ConnectionCreation_InheritsSideMaterialsAndKeepsTheirPhysicalSidesThroughUndoRedo(Start)",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.EndCap_UsesTheCorrespondingSideMaterialForEachClosure",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.GetSidewalkMaterial_UsesEachOverrideAndFallsBackToLegacyMaterial",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.Rebuild_CurvedSidewalksAndDrivewaysUseSeparateMaterialsAndKeepSidewalkColliders",
+        "TramaRoads.Tests.RoadSidewalkMaterialEditModeTests.Rebuild_LegacySharedMaterialStillRendersBothSidesWhenOverridesAreEmpty"
+      ],
+      "source": "installed LocalTarball 0.2.0-preview.1; fresh consumer had no Library",
+      "packageImportErrors": []
+    }
+  ]
+}

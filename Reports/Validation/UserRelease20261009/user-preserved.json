@@ -1,0 +1,258 @@
+{
+  "date": "2026-10-09",
+  "scope": "saved files captured at start; not unsaved editor state",
+  "total": 41,
+  "unchanged": 40,
+  "changed": [
+    "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/RoadVfxProfile.asset"
+  ],
+  "files": [
+    {
+      "path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity",
+      "before": "a243b4be37359db5f0fc8752afb4bbfc50c3004347ffa2704450e066289fedad",
+      "after": "a243b4be37359db5f0fc8752afb4bbfc50c3004347ffa2704450e066289fedad",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity",
+      "before": "55e81599b8f2b0a3211412605e01e37807b30ab42f8a0b8e2f33e9a42801c83a",
+      "after": "55e81599b8f2b0a3211412605e01e37807b30ab42f8a0b8e2f33e9a42801c83a",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/Scenes/SampleScene.unity",
+      "before": "07fce8b04804ddccb3026db5b43d8dc41ba138e49d50d36a5c24877081eacdca",
+      "after": "07fce8b04804ddccb3026db5b43d8dc41ba138e49d50d36a5c24877081eacdca",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoads/Scenes/VisualDemo.unity",
+      "before": "7e3aa2a5d2b13923bf09dd30a42cec3eff74653a4bb89a77ea04c09851cb1667",
+      "after": "7e3aa2a5d2b13923bf09dd30a42cec3eff74653a4bb89a77ea04c09851cb1667",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity",
+      "before": "c71a5a8dcd89fdab83f614a72d006e0b23001363080723b6fa07dde473f69b16",
+      "after": "c71a5a8dcd89fdab83f614a72d006e0b23001363080723b6fa07dde473f69b16",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits.meta",
+      "before": "bf69fe1db015ff920108d46ed03d526844365c0a72899f8eaf4f51880159bada",
+      "after": "bf69fe1db015ff920108d46ed03d526844365c0a72899f8eaf4f51880159bada",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_Slab.asset",
+      "before": "7243129ebd36e5260f1ed3a58df3bfb95051d2a23759e55e105d00f5d996bdf8",
+      "after": "7243129ebd36e5260f1ed3a58df3bfb95051d2a23759e55e105d00f5d996bdf8",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_Slab.asset.meta",
+      "before": "35715a1db18a3dcd991bf9cab8be1e07c1f7c2c6f1c0b80adda1056875419888",
+      "after": "35715a1db18a3dcd991bf9cab8be1e07c1f7c2c6f1c0b80adda1056875419888",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_SteelThrough.asset",
+      "before": "320a189438a7d48878416abdfc42fe84d9a613ece0c15dc770554ad8fd8dbc02",
+      "after": "320a189438a7d48878416abdfc42fe84d9a613ece0c15dc770554ad8fd8dbc02",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_SteelThrough.asset.meta",
+      "before": "fa451190a59bcad8ce1368b1e87395e734daaff0a4a4aadf5c85c1fff5158777",
+      "after": "fa451190a59bcad8ce1368b1e87395e734daaff0a4a4aadf5c85c1fff5158777",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadTunnelKit_Box.asset",
+      "before": "c2efeb821d32e57e6a34d49de2b450630dfc25935abf25752ea31aeb2550efc6",
+      "after": "c2efeb821d32e57e6a34d49de2b450630dfc25935abf25752ea31aeb2550efc6",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadTunnelKit_Box.asset.meta",
+      "before": "fb1eeaae80a40a68402b0715e9bafc562e7e2a9fd0d5ea2ed07fe4433867c87c",
+      "after": "fb1eeaae80a40a68402b0715e9bafc562e7e2a9fd0d5ea2ed07fe4433867c87c",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials.meta",
+      "before": "0541af2ee62cdbee07fa60b6a2963b09b99788e4cb94c56e749b3bdb8be2f6cd",
+      "after": "0541af2ee62cdbee07fa60b6a2963b09b99788e4cb94c56e749b3bdb8be2f6cd",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterAsphalt.mat",
+      "before": "952ee7055591d60558facc6e412da96cfb69f24ea369dd0084b5bddab5b2fbf6",
+      "after": "952ee7055591d60558facc6e412da96cfb69f24ea369dd0084b5bddab5b2fbf6",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterAsphalt.mat.meta",
+      "before": "0a7c8e77fd7a8b0548c381f471e7b247b2806a46ed57268808782c99aa88c84c",
+      "after": "0a7c8e77fd7a8b0548c381f471e7b247b2806a46ed57268808782c99aa88c84c",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterCurb.mat",
+      "before": "d84a61ec7219e3c8aeba7621766312b6cdac1f4790280bc61b8e40ffe6408140",
+      "after": "d84a61ec7219e3c8aeba7621766312b6cdac1f4790280bc61b8e40ffe6408140",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterCurb.mat.meta",
+      "before": "e3307c2b00a0d3f7b018940cd3ee1bb8c4c6ae27102121c6b9e722d3aa3d3321",
+      "after": "e3307c2b00a0d3f7b018940cd3ee1bb8c4c6ae27102121c6b9e722d3aa3d3321",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintWhite.mat",
+      "before": "7669c7205c1e6c011f1e3f8229b9a599ae0d02c0f05a3ba907ed7a8fefe0a00c",
+      "after": "7669c7205c1e6c011f1e3f8229b9a599ae0d02c0f05a3ba907ed7a8fefe0a00c",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintWhite.mat.meta",
+      "before": "aac15138d699007b35273ebed0abe2b716ef6f63601fc6fc5236b0869e964ae8",
+      "after": "aac15138d699007b35273ebed0abe2b716ef6f63601fc6fc5236b0869e964ae8",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintYellow.mat",
+      "before": "f078ebd6fea69b3a2c522d22d8c568f36118b96e438b28dfb6e9657ffc39d081",
+      "after": "f078ebd6fea69b3a2c522d22d8c568f36118b96e438b28dfb6e9657ffc39d081",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintYellow.mat.meta",
+      "before": "ff97a6c1c83a2760f2f9138b9104923a0d46608edebde30301e7781deb045f2e",
+      "after": "ff97a6c1c83a2760f2f9138b9104923a0d46608edebde30301e7781deb045f2e",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSidewalk.mat",
+      "before": "5c864632673613572faf11d22dc2651873e05883dd4e9546f8e8e771af473a14",
+      "after": "5c864632673613572faf11d22dc2651873e05883dd4e9546f8e8e771af473a14",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSidewalk.mat.meta",
+      "before": "30b8cdfdc9a9ea7bda9355956a5e104fa89f7e350f3a1c94a8e3aa9794dad8ea",
+      "after": "30b8cdfdc9a9ea7bda9355956a5e104fa89f7e350f3a1c94a8e3aa9794dad8ea",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignRed.mat",
+      "before": "9265e821825634cf1489e5fa2d42d6e2c4253fec5f766463fdf4b796661f7531",
+      "after": "9265e821825634cf1489e5fa2d42d6e2c4253fec5f766463fdf4b796661f7531",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignRed.mat.meta",
+      "before": "5ede11a9c050bf718bc0d15037d53b4f3862f74bdaa6fb133a6098db1fd01517",
+      "after": "5ede11a9c050bf718bc0d15037d53b4f3862f74bdaa6fb133a6098db1fd01517",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignText.mat",
+      "before": "fb732178fbcf0fb84296b8e84454feedac918cf0590ad95c9ff97c4389f65ff3",
+      "after": "fb732178fbcf0fb84296b8e84454feedac918cf0590ad95c9ff97c4389f65ff3",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignText.mat.meta",
+      "before": "798267235265c263c348417e59ae0834c61891f7514de7a719be66f616a6346b",
+      "after": "798267235265c263c348417e59ae0834c61891f7514de7a719be66f616a6346b",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX.meta",
+      "before": "d592c93aa019a2cde133855734435bae49096f6ceae0434795a6b88f4e1e4fac",
+      "after": "d592c93aa019a2cde133855734435bae49096f6ceae0434795a6b88f4e1e4fac",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders.meta",
+      "before": "a2ff62dc2099e0673d834e3546ce68cb12d71f8a4da902feb66f935019f4ae14",
+      "after": "a2ff62dc2099e0673d834e3546ce68cb12d71f8a4da902feb66f935019f4ae14",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders/TramaRoadVfxURP.shader",
+      "before": "e33b0d4a5f6ba419863ef13043daeb9664f06abca22057732e39cb3ded3ccc50",
+      "after": "e33b0d4a5f6ba419863ef13043daeb9664f06abca22057732e39cb3ded3ccc50",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders/TramaRoadVfxURP.shader.meta",
+      "before": "d54291d208627fba30b21be417bcc8ffa431cf2322d71d6fc2a09a773b50a2da",
+      "after": "d54291d208627fba30b21be417bcc8ffa431cf2322d71d6fc2a09a773b50a2da",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP.meta",
+      "before": "6e40e6c688c19f278ed8519001968d8eac16b1089c40f0a139c56bd12bd545c6",
+      "after": "6e40e6c688c19f278ed8519001968d8eac16b1089c40f0a139c56bd12bd545c6",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Dust.mat",
+      "before": "56cc35f160319e03667e6f72c97e0d7920bb42ee3c971b32e8259c40c318d01b",
+      "after": "56cc35f160319e03667e6f72c97e0d7920bb42ee3c971b32e8259c40c318d01b",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Dust.mat.meta",
+      "before": "f81a547cf2d033bc2c0d84acd2c63f9695fda1f06559ef22077baebab1d7446e",
+      "after": "f81a547cf2d033bc2c0d84acd2c63f9695fda1f06559ef22077baebab1d7446e",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Ripple.mat",
+      "before": "9c28184dd9b29c155e68b0985a719c9d72cda9c0d6a77d59dc86d9ee408ee91b",
+      "after": "9c28184dd9b29c155e68b0985a719c9d72cda9c0d6a77d59dc86d9ee408ee91b",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Ripple.mat.meta",
+      "before": "f9892918673060622199dd11031a628e304788cf48d003ecce3ddb1040567c06",
+      "after": "f9892918673060622199dd11031a628e304788cf48d003ecce3ddb1040567c06",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/RoadVfxProfile.asset",
+      "before": "183aaa30b082918906603fc66b72d0eb2b4122688b4ca954d753a9c59fcb0ea4",
+      "after": "a55a1251d2f81e2c77f4277acc4e054813d5e940b41e71778d36d3b5f40d9e43",
+      "matches": false
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/RoadVfxProfile.asset.meta",
+      "before": "356c332e0179d372e8221ab2e7b71bdf58b28a0bb29ad34118dbf50a3f907f4a",
+      "after": "356c332e0179d372e8221ab2e7b71bdf58b28a0bb29ad34118dbf50a3f907f4a",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Spray.mat",
+      "before": "89e4aa1f7db9179f64baae4cda47d58d220b772ebba8b817c20d24539d74b38a",
+      "after": "89e4aa1f7db9179f64baae4cda47d58d220b772ebba8b817c20d24539d74b38a",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Spray.mat.meta",
+      "before": "4619c6d42f2ff4614302323856a70fedfda00e697200dd8cbb1410a754e43a86",
+      "after": "4619c6d42f2ff4614302323856a70fedfda00e697200dd8cbb1410a754e43a86",
+      "matches": true
+    },
+    {
+      "path": "Unity/TramaRoadsURP/ProjectSettings/URPProjectSettings.asset",
+      "before": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218",
+      "after": "c317fe22b9488785c0611f0642429922e5d324430d929bffb41648130f30c218",
+      "matches": true
+    }
+  ],
+  "note": "The earlier check matched all 41 files. At closure the main-project VFX profile differs; retained as-is and excluded from the library commit. QA used only separate UPM consumers; no attribution assumed."
+}

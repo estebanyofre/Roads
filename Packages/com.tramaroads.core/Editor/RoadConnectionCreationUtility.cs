@@ -790,6 +790,8 @@ namespace TramaRoads.Editor
             destination.surfaceProfile = source.surfaceProfile;
             destination.asphaltMaterial = source.asphaltMaterial;
             destination.sidewalkMaterial = source.sidewalkMaterial;
+            destination.leftSidewalkMaterial = source.leftSidewalkMaterial;
+            destination.rightSidewalkMaterial = source.rightSidewalkMaterial;
             destination.curbMaterial = source.curbMaterial;
             destination.whiteMarkingMaterial = source.whiteMarkingMaterial;
             destination.yellowMarkingMaterial = source.yellowMarkingMaterial;

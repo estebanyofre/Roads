@@ -1,5 +1,7 @@
 # Trama Roads — distribución como biblioteca Unity
 
+> Registro histórico de la preview 0.1.1-preview.1. La entrega 0.2.0-preview.1 y el manual del usuario se registran en [CICLO_VERSION_USUARIO.md](CICLO_VERSION_USUARIO.md); las cifras de este archivo pertenecen al ciclo anterior.
+
 **Inicio:** 2026-10-05. **Cierre local:** 2026-10-07. **Estado:** preview local verificada; publicación pendiente. El usuario pidió cómo subir la biblioteca a Unity y continuar la preparación. No existe un remoto definido ni una publicación autorizada con destino concreto.
 
 ## Alcance

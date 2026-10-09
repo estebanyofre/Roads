@@ -93,6 +93,9 @@ def audit_package(record, definitions, references):
         if path.endswith(".meta"):
             target = path[:-5]
             require(target in files or target in directories, "Orphan meta: " + path, issues)
+            # Unity's metadata parser rejects an empty scalar at EOF when the
+            # final newline is absent, even when a general YAML parser accepts it.
+            require(data.endswith(b"\n"), "Meta missing terminal newline: " + path, issues)
             matches = DEFINITION.findall(data.decode("utf-8-sig"))
             require(len(matches) == 1, "Missing or ambiguous meta GUID: " + path, issues)
             for value in matches:
