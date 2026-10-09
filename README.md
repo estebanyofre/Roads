@@ -16,7 +16,7 @@ Librería de calles para Unity, en desarrollo. Perfil inicial argentino, distrib
 - Para generar nuevamente el ejemplo: **Tools > Trama Roads > Create Visual Demo**. Esta acción reemplaza el archivo de escena de ejemplo; guardar las escenas propias con otro nombre.
 - La captura se genera desde **Tools > Trama Roads > Capture Visual Demo**.
 
-El paquete fuente está en `Packages/com.tramaroads.core`; ambos proyectos lo consumen por referencia local. URP y HDRP están fijados en 17.6.0. `Unity/TramaRoadsHDRP` contiene el segundo consumidor. Las carpetas Validation, CleanAcceptance y UPM son consumidores de pruebas; para trabajar usar URP o HDRP principales.
+El paquete fuente está en `Packages/com.tramaroads.core`; ambos proyectos lo consumen por referencia local. URP y HDRP están fijados en 17.6.0. En `Unity/` se conservan los proyectos de trabajo `TramaRoadsURP` y `TramaRoadsHDRP`. Las copias Validation, CleanAcceptance y UPM se eliminaron durante la limpieza; se recrean cuando una comprobación las necesita. La evidencia de pruebas permanece en `Reports/`.
 
 La extensión de redes agrega perfiles verticales, T/X, kits de puente y túnel, y Terrain reversible. Usar **Tools > Trama Roads > Create Network and Structures Demo** para generar `Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity`. Guía de uso y límites en [README.NetworkStructures.md](Packages/com.tramaroads.core/README.NetworkStructures.md); checklist en [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md). El arte continúa siendo de prototipo.
 

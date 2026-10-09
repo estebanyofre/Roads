@@ -136,11 +136,15 @@ def audit_package(record, definitions, references):
 
 def verify_external_references(used):
     results = []
+    # Validation copies are disposable. Keep this audit usable after cleanup by
+    # resolving official SRP metadata from the two maintained projects first.
+    projects = [ROOT / "Unity" / ("TramaRoads" + pipeline) for pipeline in ("URP", "HDRP")]
+    projects.extend(sorted((ROOT / "Unity").glob("TramaRoadsUPM*")))
     for value in sorted(used):
         suffix, filename = EXTERNAL[value]
         found = []
-        for pipeline in ("URP", "HDRP"):
-            cache = ROOT / "Unity" / ("TramaRoadsUPM" + pipeline) / "Library" / "PackageCache"
+        for project in projects:
+            cache = project / "Library" / "PackageCache"
             for package in cache.glob("com.unity.render-pipelines." + suffix + "@*"):
                 for meta in package.rglob(filename):
                     if value in DEFINITION.findall(meta.read_text(encoding="utf-8-sig")):

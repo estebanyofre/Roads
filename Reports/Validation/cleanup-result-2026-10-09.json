@@ -1,0 +1,2850 @@
+{
+  "Date": "2026-10-09",
+  "Status": "Completed",
+  "DeletedTargets": 54,
+  "DeletedFiles": 211794.0,
+  "DeletedBytes": 14016234630.0,
+  "Deleted": [
+    {
+      "Path": "Unity/TramaRoadsHDRPCleanAcceptance",
+      "Files": 27677,
+      "Bytes": 2114320191
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRPValidation",
+      "Files": 28457,
+      "Bytes": 1782904675
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMHDRP",
+      "Files": 23081,
+      "Bytes": 1435145098
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMHDRPRelease020",
+      "Files": 22037,
+      "Bytes": 1137711540
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMHDRPRelease020b",
+      "Files": 28370,
+      "Bytes": 2014910568
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMURP",
+      "Files": 15327,
+      "Bytes": 822305949
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMURPRelease020",
+      "Files": 14360,
+      "Bytes": 606392711
+    },
+    {
+      "Path": "Unity/TramaRoadsUPMURPRelease020b",
+      "Files": 18150,
+      "Bytes": 1162469990
+    },
+    {
+      "Path": "Unity/TramaRoadsURPCleanAcceptance",
+      "Files": 18057,
+      "Bytes": 1517165639
+    },
+    {
+      "Path": "Unity/TramaRoadsURPValidation",
+      "Files": 15220,
+      "Bytes": 785599792
+    },
+    {
+      "Path": "Unity/Builds",
+      "Files": 879,
+      "Bytes": 624933015
+    },
+    {
+      "Path": "Tools/URPTemplateExtract",
+      "Files": 67,
+      "Bytes": 246646
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Logs",
+      "Files": 28,
+      "Bytes": 295483
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Logs",
+      "Files": 45,
+      "Bytes": 1623259
+    },
+    {
+      "Path": "blender-surfaces.log",
+      "Files": 1,
+      "Bytes": 3282
+    },
+    {
+      "Path": "unity-capture-check.log",
+      "Files": 1,
+      "Bytes": 26439
+    },
+    {
+      "Path": "unity-capture.log",
+      "Files": 1,
+      "Bytes": 27150
+    },
+    {
+      "Path": "unity-create.log",
+      "Files": 1,
+      "Bytes": 11987
+    },
+    {
+      "Path": "unity-createdemo.log",
+      "Files": 1,
+      "Bytes": 23076
+    },
+    {
+      "Path": "unity-daynight.log",
+      "Files": 1,
+      "Bytes": 25809
+    },
+    {
+      "Path": "unity-demo-retry.log",
+      "Files": 1,
+      "Bytes": 13119
+    },
+    {
+      "Path": "unity-demo-retry2.log",
+      "Files": 1,
+      "Bytes": 117876
+    },
+    {
+      "Path": "unity-demo-retry3.log",
+      "Files": 1,
+      "Bytes": 1144305
+    },
+    {
+      "Path": "unity-demo.log",
+      "Files": 1,
+      "Bytes": 154967
+    },
+    {
+      "Path": "unity-editor-signs-hdrp.log",
+      "Files": 1,
+      "Bytes": 46481
+    },
+    {
+      "Path": "unity-editor-signs-urp.log",
+      "Files": 1,
+      "Bytes": 32366
+    },
+    {
+      "Path": "unity-hdrp-create.log",
+      "Files": 1,
+      "Bytes": 1829971
+    },
+    {
+      "Path": "unity-hdrp-network.log",
+      "Files": 1,
+      "Bytes": 78746
+    },
+    {
+      "Path": "unity-hdrp-networkbuild.log",
+      "Files": 1,
+      "Bytes": 540275
+    },
+    {
+      "Path": "unity-hdrp-verify.log",
+      "Files": 1,
+      "Bytes": 45782
+    },
+    {
+      "Path": "unity-network.log",
+      "Files": 1,
+      "Bytes": 63580
+    },
+    {
+      "Path": "unity-networkbuild.log",
+      "Files": 1,
+      "Bytes": 423622
+    },
+    {
+      "Path": "unity-networkcapture.log",
+      "Files": 1,
+      "Bytes": 28370
+    },
+    {
+      "Path": "unity-pbr-hdrp.log",
+      "Files": 1,
+      "Bytes": 49532
+    },
+    {
+      "Path": "unity-pbr-urp.log",
+      "Files": 1,
+      "Bytes": 36250
+    },
+    {
+      "Path": "unity-performance.log",
+      "Files": 1,
+      "Bytes": 19802
+    },
+    {
+      "Path": "unity-prototype-verify.log",
+      "Files": 1,
+      "Bytes": 34834
+    },
+    {
+      "Path": "unity-tests.log",
+      "Files": 1,
+      "Bytes": 548555
+    },
+    {
+      "Path": "unity-verify.log",
+      "Files": 1,
+      "Bytes": 30117
+    },
+    {
+      "Path": "unity-vfx-build.log",
+      "Files": 1,
+      "Bytes": 445717
+    },
+    {
+      "Path": "ArtSource/Blender/trama_roads_structures.blend1",
+      "Files": 1,
+      "Bytes": 152574
+    },
+    {
+      "Path": "ArtSource/Blender/trama_roads_surfaces_v1.blend1",
+      "Files": 1,
+      "Bytes": 127424
+    },
+    {
+      "Path": "￾￿￿￿̃",
+      "Files": 0,
+      "Bytes": 0
+    },
+    {
+      "Path": "Reports/Validation/History/2026-10-04-before-upm-cycle/unity-tests.log",
+      "Files": 1,
+      "Bytes": 444862
+    },
+    {
+      "Path": "Reports/Validation/History/2026-10-08-vfx-concurrent/vfx-runtime-urp-1080.log",
+      "Files": 1,
+      "Bytes": 18793
+    },
+    {
+      "Path": "Reports/Validation/UPM/core-only/upm-hdrp-smoke.log",
+      "Files": 1,
+      "Bytes": 47313
+    },
+    {
+      "Path": "Reports/Validation/UPM/core-only/upm-urp-smoke.log",
+      "Files": 1,
+      "Bytes": 45904
+    },
+    {
+      "Path": "Reports/Validation/UPM/first-import/first-import-hdrp.log",
+      "Files": 1,
+      "Bytes": 1811951
+    },
+    {
+      "Path": "Reports/Validation/UPM/first-import/first-import-urp.log",
+      "Files": 1,
+      "Bytes": 1202784
+    },
+    {
+      "Path": "Reports/Validation/UPM/full-visuals/upm-hdrp-smoke.log",
+      "Files": 1,
+      "Bytes": 35566
+    },
+    {
+      "Path": "Reports/Validation/UPM/full-visuals/upm-urp-editmode-tests.log",
+      "Files": 1,
+      "Bytes": 454282
+    },
+    {
+      "Path": "Reports/Validation/UPM/full-visuals/upm-urp-smoke.log",
+      "Files": 1,
+      "Bytes": 29017
+    },
+    {
+      "Path": "Reports/Validation/vfx-runtime-urp-1080-cache.log",
+      "Files": 1,
+      "Bytes": 18797
+    },
+    {
+      "Path": "Reports/Validation/vfx-runtime-urp-1080.log",
+      "Files": 1,
+      "Bytes": 18797
+    }
+  ],
+  "Preserved": [
+    "Unity/TramaRoadsURP",
+    "Unity/TramaRoadsHDRP",
+    "Packages",
+    "ArtSource original files",
+    "Reports curated evidence",
+    "Releases current and previous packages",
+    ".git",
+    "Main project Library and UserSettings"
+  ],
+  "ProtectedFilesChecked": 639,
+  "ProtectedFilesMissing": [],
+  "ProtectedFilesChanged": [],
+  "PreservationHashes": [
+    {
+      "Path": "ArtSource/Blender/structure-catalog.json",
+      "Sha256": "05FF2003A0DC12C1BCA5D300F60BF59A237FA91B73636F42E875510C5B012467"
+    },
+    {
+      "Path": "ArtSource/Blender/trama_roads_structures.blend",
+      "Sha256": "B3123971AC0762312B4C94ABA9F9B306100AFA85D4314279CB8F9BA55BB6E1BD"
+    },
+    {
+      "Path": "ArtSource/Blender/trama_roads_surfaces_v1.blend",
+      "Sha256": "A6A9BDDDD44DB4A67F330BC32BC6C2E70D2EF481900E73233C558B8CF5CC676A"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/README.md",
+      "Sha256": "B70B09E342EA75A5E75733912243DCAA00D1025A7BA25712A7130A3113E02D5F"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-albedo.png",
+      "Sha256": "AF2E1EDA8CCFC8D7C4127181F79CC66EA076E06BFE9C08559AD06E4F5345CCA3"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-height.png",
+      "Sha256": "422E9975FB7128964A81B8B021F4CBFF37FE6EB93FCEEA394DFDEB109BCC3A1B"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-mask.png",
+      "Sha256": "4F8D86A855310E97498FC63A39FCDD85298D767092C4AC3C334180A77652EFE9"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-normal.png",
+      "Sha256": "D54D6FD9D33F5A6030628A39BB712487B504B0B143EF017310211F8D8AA3F088"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-albedo.png",
+      "Sha256": "188A10C7B08AB2842C470AE4E13BFDB8B99D95B31EEE2FB457944F11615ABE66"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-height.png",
+      "Sha256": "DCF679521979D61F98079EBFCE650ADD3629770211D13D53513345154F43ACC1"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-mask.png",
+      "Sha256": "00734B1F053569B416019A62FA6ABF89E1E133411107B1E4995DA156E5584B02"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-normal.png",
+      "Sha256": "D12CE1652B4C933C9B8507447E1CD8E23A7DC687F769084ED91731B771FA1B51"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-albedo.png",
+      "Sha256": "4604AD65DCABC95ED814699065A2DB5FF0C96486FC1A1766FDEE92A659CC6695"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-height.png",
+      "Sha256": "09F2AAE6D36F4A30E69531123351655A112DB2EC28E32B4C79F5D1BFB24D7411"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-mask.png",
+      "Sha256": "205FB84C59826952F62C8D936616AF3B2A8D695790D53857C567D6DE45718EA7"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-normal.png",
+      "Sha256": "CBF3E60E75F961841704975BF42D6CA4AED42BAC1E033416D818E2E5E36E1976"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/manifest.json",
+      "Sha256": "A820A453817CE8108B432D8862FC0C2E3F15C53B35090EC3EE9D86EF84D888A6"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-albedo.png",
+      "Sha256": "9384A16482EAD175D70F4F2B2F04A829628475AD0E8E92CA7444EC953169C3CD"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-height.png",
+      "Sha256": "A594745A5899D7FD75BFD1D1E4ABEC4F7B0D7F2263F7E9A6E32D81C600F11E8A"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-mask.png",
+      "Sha256": "5B62F780EBBA2FADF839433D7AE0888FF00D2F51B0EFA3C00DA6C1E5A17DE876"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-normal.png",
+      "Sha256": "021BF843739581B2167627473904EEB35B2B6E2B5572D5D67E1E39175DD18774"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/asphalt-albedo-v3.png",
+      "Sha256": "13F8169A5CFC2AFA0C8F9713CA2D43653109DEC2ADB22171A4952A9889CAAAA3"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/asphalt-albedo-v3.prompt.md",
+      "Sha256": "DBBB5C9B3FDBC51F6B22268125A2DBF90F032D8AF961863F36F4995314A6F42B"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/sidewalk-albedo-v2.png",
+      "Sha256": "37631ED5E5E8414DE5F9282A67276D468C1F3050B51037F824FBE9DDC98267B3"
+    },
+    {
+      "Path": "ArtSource/Textures/ProductionCandidates/sidewalk-albedo-v2.prompt.md",
+      "Sha256": "71CF961DC2F0F5BBCA4B04D3C861A87FA21B1A893FC5080A4AEE7A09876561F1"
+    },
+    {
+      "Path": "ArtSource/Textures/asphalt-basecolor-v2.prompt.md",
+      "Sha256": "DABBE35B59E69226AC166F93C2D5E6461C29304C3AC6884B0BE9D4A4526CC19C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/CHANGELOG.md",
+      "Sha256": "916C221A586F1AF7A02F31571FD1BE4E0A686EA18D8F5A32E7BADEABA74FE2E2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/CHANGELOG.md.meta",
+      "Sha256": "E652E34104D0CA7FE51E4E1AA2806FE362A7126A886674B517575C7A8711DF39"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Documentation~/API.md",
+      "Sha256": "7816878169AF25405955A3414ACA93BF88363F22C436D3AB23AFB6C9C7E05E99"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Documentation~/Editing.md",
+      "Sha256": "CC5BBCE55EBCC718452AFACEC074E82411AA95A56F9573C043988B7D8EBB8DED"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Documentation~/Installation.md",
+      "Sha256": "00DC2814DEB6BB57A940FBF9473CAC042BF3AE9FD7CE9CDB6BCED77D8C93FAE7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Documentation~/SidewalkMaterials.md",
+      "Sha256": "C86CB274617D6D55A38E5E25B54C5447CBF6A8C5A8CBC80459433EDE544E5F90"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Documentation~/UserManual.md",
+      "Sha256": "BDBE85183D94E599920B7544C48056C5D8A2871E374E42C73352AC65BBA56052"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor.meta",
+      "Sha256": "ADBC90441F75DBF5964ADA4F35591CE6844CD50B37A9F43CEB30611733C4905B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs",
+      "Sha256": "AE45849E5C03087989AC5ABDEED9900F799EF697E8928A7F4CBEBCAB9D2BD1F0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs.meta",
+      "Sha256": "95B0BAE3BD261412226E8133C4ABCCD49C05B1E04DE8643B6CE3018BADC3C8A9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/PerformanceBaselineAnalyzer.cs",
+      "Sha256": "F5D409ADA5B68B5FEADB9F7A0A1A62BB7B1C56AA004030E92BAB10DBD294054D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/PerformanceBaselineAnalyzer.cs.meta",
+      "Sha256": "F33CE720E9D86C3D1BE7C84EA26B5F6AA1AE33DF787A28235DFD9AF41C38CB2D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/PrototypeValidation.cs",
+      "Sha256": "AA43E9CF77B479EB6D1DD05DA463D720F1D222F1669A4A2BF0520F11F5B22F07"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/PrototypeValidation.cs.meta",
+      "Sha256": "BDC89D54F88E358010583EBA157A38191AFE332BE3956010ACBB1376CE008AA8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadAutoRefresh.cs",
+      "Sha256": "A5674B0C0553E7EF951CCD777694EA2101C3E5F008960CF2B89277815F94E1B5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadAutoRefresh.cs.meta",
+      "Sha256": "79EABD61673AE6DCCAF7B171E973446D8DE8BD018C02D1D25F11407BB43E7F28"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadColliderSettingsEditor.cs",
+      "Sha256": "5A3147C4F2D9279E5AED67EA9B035952F273E5FD1C854DF1F4E623052B1C78FF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadColliderSettingsEditor.cs.meta",
+      "Sha256": "5A2ECB1D2FDD53B0EBAA830354832583601ADE599D5B0BCF65D63826E479D750"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs",
+      "Sha256": "62250BF66E5E0168CD0A4AA421AA020843E56CA57417460F4359ECBD7CF692AD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs.meta",
+      "Sha256": "FC72B022A7E2279E969E26926F0B3C8360024B5B4510CB0B9DF07B23291E2F3A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadConnectionCreationWindow.cs",
+      "Sha256": "30686413C63C6F94F1BF9CCCE9D804E3C51775633F21A418C805B0E4D5382A56"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadConnectionCreationWindow.cs.meta",
+      "Sha256": "1DC3A08B738D370B21D1A5004ECC9068DF7B4C2DEAE891EBEA3AF48F798C86D4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadDrivewayFeatureDrawer.cs",
+      "Sha256": "2C2C99A97F3690977372FB5852265E2CE1B3CC36445F2723000B5E1C1CB5B35F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadDrivewayFeatureDrawer.cs.meta",
+      "Sha256": "E667A67BA5CCEDB422017B621C6CE286E4A04F77F559CD00536A8A84F7D2BE84"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadEndCapEditor.cs",
+      "Sha256": "643B513C128C52DAD8B3EE552EEECD99BC223A6F2638B1620CC9D4024DA8C8DC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadEndCapEditor.cs.meta",
+      "Sha256": "FFC29A7EFB28D849C5692B23B155B8F88D70F99ED09AD199317D64BF5B247310"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadGeometryAcceptance.cs",
+      "Sha256": "D0FF82D4E9ABC0774CD5DDA7D687756B267C0CE95A37425022A2C08A8F866482"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadGeometryAcceptance.cs.meta",
+      "Sha256": "36F8EDF3160F98AC4CC78BC94376CCF48523699EB0451E94209B16ED2C8373A5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionEditingUtility.cs",
+      "Sha256": "258A62A5980A860AA89FAB3D895720A7F439AF42739E9153B415EA3B54C92B2C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionEditingUtility.cs.meta",
+      "Sha256": "2B0079D3B4BEC43EAFDCB91C0BBFAF4EB3F7DBCBA9DEC5FA1AC1CBB6C1A16A7A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionEditor.cs",
+      "Sha256": "ADC05D89C0116C67B959D09E248A13CD332DFCC910A53110BFEF36C7D41F4739"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionEditor.cs.meta",
+      "Sha256": "7EE24A1CE1E05684CF4411D0407DC7F811A2AF674380AB44A397829F46304335"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs",
+      "Sha256": "86404D5238CB1E30E87777058BF5E4932098906C8BDB579906B61E6794A1564E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadJunctionWorkflowAcceptance.cs.meta",
+      "Sha256": "1BAE2F96BEAAAD3D900D6ED63E29D82ACAC09043626BBFF5E0045B8EB9D8DF7F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs",
+      "Sha256": "9C0DEE316B83FA8CB6136812876C1004D3B566FB901C41DD206F86B214B3C5D3"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadNetworkEditor.cs.meta",
+      "Sha256": "569526F309811A8A4F7378CB2447F9BF7F9FE2907D05D95EA76DCFE02CF1BD7C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadNetworkMigration.cs",
+      "Sha256": "7B57583DA479952051B0AC48570645CC0F6C5232C9D29F0F9CA6585012BD6C77"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadNetworkMigration.cs.meta",
+      "Sha256": "4B6187ED762C2A28FB1F59E502CE3A4D395E47B0AECE91CF250DC7E0F8F1DD08"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadPackagePaths.cs",
+      "Sha256": "CE06072AA4B065410D7563E852FA227DE548C1180FC79E720C8CA165C9960A47"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadPackagePaths.cs.meta",
+      "Sha256": "0DA382542518D6994F9B078EA8D96D9BDF32D110929396F388E412AB4726E1AF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadPackageStarter.cs",
+      "Sha256": "E53541AA93493ACF5FCD07DFACC73F4EE94016FDA1B4ACDF4C0C8075A3856328"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadPackageStarter.cs.meta",
+      "Sha256": "506D20D37F26A92302E7AA8432EAE3B98FD4B220FCA5D9DE66719B316C36065C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSectionConnectorMenu.cs",
+      "Sha256": "9FB38BB2432ED699EB93D6DACCE447960B1E7BC4DE5396D87EB5727F20B62BE1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSectionConnectorMenu.cs.meta",
+      "Sha256": "A0D3CC1BD29B83D38F1BA96D3866C6986DFDB8489CBD61A692853A5B2108D453"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSectionEditor.cs",
+      "Sha256": "5D30EFF45C718602E1FF13C108EDBC19D996BD2D319B8F8843E3BF3CAE823A0D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSectionEditor.cs.meta",
+      "Sha256": "E7C862A7954C245CC4F979992A9356614A1E832DE3E2A2A562B9D434FDFBD9EB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs",
+      "Sha256": "C992844C4224CA68679A0D2055C177CEA7AC482CA8F39AFE432089C38FCC53CE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs.meta",
+      "Sha256": "4F64DC15D9E6321F7548940BD2733C106914BBD79B8CCB24B6C6BDEED0C9D129"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadStructureEditors.cs",
+      "Sha256": "1812596BF2E102C99062654AD614F4A2D1429FAC70DA5789A65BA4BA18BCAB57"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadStructureEditors.cs.meta",
+      "Sha256": "65CEF46BE3D344C7542E4A5E3BC9B45F85B612CE15478914EAFF99A2B788826C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSurfaceProfileEditor.cs",
+      "Sha256": "594FC04FCC02A2B7002283387BD5E4B82D4A51CADC4DC70B17EB5A3DD530BC1B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadSurfaceProfileEditor.cs.meta",
+      "Sha256": "B8F512C2E419CE8B74F0BBEC74383AB52A312A72442F51A2477E622DDE363847"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadTerrainExcavationUtility.cs",
+      "Sha256": "53A77A75D227411B923C750EAE4D877313810C8C8E3A118C13BED203E416C573"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadTerrainExcavationUtility.cs.meta",
+      "Sha256": "E193FB604BAD899C9992ECADDD70F765C00DB0C77E848C4DBFA3329FF9A7B833"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadVfxControllerEditor.cs",
+      "Sha256": "C54B08A8560474FA96E38CF76371DD3FDD85B63C3064A9F3D42D684E9291B5B4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadVfxControllerEditor.cs.meta",
+      "Sha256": "2FB594C7CC15D0C220C922EB6616C455D8F9F43E321C0F3E5643361C8DFF5F5C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadVfxSetupUtility.cs",
+      "Sha256": "71956135950464805AF751BDC162685774042F827F9BF3ED22775AEC71155E1B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/RoadVfxSetupUtility.cs.meta",
+      "Sha256": "43FC5203054CD8CEFCB6B3FBAA9794181921D3748768FF946D544002C6DDE792"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/TramaRoads.Editor.asmdef",
+      "Sha256": "29B003165EE39C8D3929B37D6722033A383BFBE34E0815B8E19BC20CFA2AE704"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/TramaRoads.Editor.asmdef.meta",
+      "Sha256": "245556E636A487BBE3A41A6763A6DEA6992FD0EF526D5875556C9BF987FBFFAC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/VisualDemoBuilder.cs",
+      "Sha256": "77989FDDF92858F69AB64170C6FA9660B334E5C5C59506DC5092074461F85A88"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/VisualDemoBuilder.cs.meta",
+      "Sha256": "E972B9330ECC6504E91D04BFC463D34E2AEE3DF51730178AFEC2C59A01FCD321"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/VisualDemoDayNightCapture.cs",
+      "Sha256": "A033A7B2F7C1EE5F32F59D1BE80A4BDF44C60E8250B252895E93AC1AB39A087C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Editor/VisualDemoDayNightCapture.cs.meta",
+      "Sha256": "C9B9EF2461B58F403BAA485128292FA4A3688CE71AB8C49DCDDC15D5946C46E2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/LICENSE.md",
+      "Sha256": "2D31DF8CA8A7F6DDAF31FE5951E93A693D4185DBD340F2F1106E429DCD383908"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/LICENSE.md.meta",
+      "Sha256": "70F2B259285DC09470BFA0BC94858315192F6EF0A7352701D0326152698904A7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.Driveways.md",
+      "Sha256": "E89736CE134D8B821EC962812898F63548D51A0227C81B0AF37B280F650F6A3F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.Driveways.md.meta",
+      "Sha256": "E53DA409ABA58D61E5327C9712753E173129079438CDA57A56B0A53603FDF169"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.HDRP.md",
+      "Sha256": "BE44C56EC598FA47D24B5B6303FB4DCF448BCBFF8D5D873ABB7E9D605093AC5D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.HDRP.md.meta",
+      "Sha256": "6CB834204DCE938C01E12A3E59003490B814460467682CC717C5253FB4D49EE7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.JunctionProfiles.md",
+      "Sha256": "2A7B78DF20B6761467623A603F0257EFBE29F4404ED42C30C73D8CE9E3BC9876"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.JunctionProfiles.md.meta",
+      "Sha256": "13036B930B14DA0EBBBC465AFB89E4939305989E284B3179A06732F90B7F1E12"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.NetworkStructures.md",
+      "Sha256": "D2A55D850B0FDBCD8E103C7A678E916B3A5F73195DF7C4424E00C63C2C01DBB4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.NetworkStructures.md.meta",
+      "Sha256": "28C10FA7971B832BB720A314FA74F5559189397B99A35C37B5FF59000598EF50"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.SurfaceProfiles.md",
+      "Sha256": "751AA219A7E5DD34B46C45C9B4F76E72ADE529D6E9A0E583702D735055CB3C03"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.SurfaceProfiles.md.meta",
+      "Sha256": "7F881A538E9F73258CFBD7231AB2A32A05E2EBECA61BEF88B7D641F306E63064"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.md",
+      "Sha256": "D10734F0D0082B4A769D2404C4AFDA6F83528A7A44FBDB03DE4D7298279101B1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/README.md.meta",
+      "Sha256": "F5858A140A5B6E267829738664A0DDAB5E2B01EDC41D782D2D95E23661B2B6F7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime.meta",
+      "Sha256": "ECC31F4D548AFD5F93DC61F5A8A43B00640482F558353AC6C4C8E63560F2494F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art.meta",
+      "Sha256": "046AC99B547051FC49B37F19331A28905AC62680895586C7B91322C08D1DB42B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures.meta",
+      "Sha256": "2B4C6E4629A38DDE7CDB4FDED3CAC991F06B331A4AC06FCEF050F93A49C81ACA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Abutment.fbx",
+      "Sha256": "DFCE439DF87DBAA19F7DC61663A0A0A24E7D37D1E518BD711947D1AD2E3EA34D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Abutment.fbx.meta",
+      "Sha256": "1E50B4EDE8C980EA94FEB98190B169C808E5E4981FA28F6F1F2EC7872FC8A5AE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Barrier_5m.fbx",
+      "Sha256": "D8D6A4912071EF25B0EE307FB4E7768BAFDD073933DD0140AC24AD5C621A54F5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Barrier_5m.fbx.meta",
+      "Sha256": "D10B7376B3F2A3962A0A4A2A64F4133648C81967558EBD73447634EBE15428FC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Bearing.fbx",
+      "Sha256": "ED68404A1A74AC4C9E3816CB2DE0589D44A471704C35D05083C72BB716E80166"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Bearing.fbx.meta",
+      "Sha256": "BC1F45A6252A8912C4EBF4FC1570EC6E9FBDF3386BD1E79C8C916AAEC4C59ED9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_ConcreteDeck_5m.fbx",
+      "Sha256": "D13539DA4F376F9076302FFB1B81F5F49862948595F6B612E225CFC7F4C9F1CD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_ConcreteDeck_5m.fbx.meta",
+      "Sha256": "424046C79D9F707CFDFDD7C56F5556CBE1804EA7E6BAD1D5B9EFF2CC4D72943A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_ExpansionJoint.fbx",
+      "Sha256": "82E2E3F4B0FB50373C9E16C6E8A6310312ED2D8660089AC43677A21736EA655A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_ExpansionJoint.fbx.meta",
+      "Sha256": "41AE31A3695AA286CC7E099BCC90EE2FA00A3202947E7028BE68A638AEA06346"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PierCap.fbx",
+      "Sha256": "9BC436D8684803DD217E0D4FDD8F4E75E4AEF03522FA92759806C60A0EEBD553"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PierCap.fbx.meta",
+      "Sha256": "2A846786BCEE8E8FE481217F563CD2E1950ADFA10F6D9E7FF191B5CC3C393C75"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PierWall.fbx",
+      "Sha256": "C4987A516530E50208708D02DA6D766ACAE1EF5B22320EA6B399AD59141B5B1B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PierWall.fbx.meta",
+      "Sha256": "9F2B59535D5959EE97C5D56BBDA7FF804889435B0B53DC30E958290305F2B00A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PrecastGirder_5m.fbx",
+      "Sha256": "14565F7687ACDA34B7A564968A05121AAF1901041295F4EB9C910CF1DAB5649A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_PrecastGirder_5m.fbx.meta",
+      "Sha256": "38B284071CB49A189C92809FF11C468FC25C34328A7D89A22770FCF2119FABC5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Railing_5m.fbx",
+      "Sha256": "CC71C1756E7E4BE4D3AD15910B0F9CFC47FBC8F936383B500007B963012AEECB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_Railing_5m.fbx.meta",
+      "Sha256": "C5026660DF3ACD7EE909BF86A2A8C00B7971B2C9FB58C34A96BF31E723D5F74C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_SteelGirder_5m.fbx",
+      "Sha256": "0209109AF03FF3370FA73607D60B9BB5CF66F3EEC1A6AAEA0FD167185310514E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_SteelGirder_5m.fbx.meta",
+      "Sha256": "12FCBCD3E4AF9386D3B431A6AC986F560E4B8D609E369A8CE6AB90D3F58959A8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_UrbanSlab_5m.fbx",
+      "Sha256": "19549C677ECAF5C03F6256B7F45287FB7C506D2772A85FDF7F3831BAA60BC62C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Bridge_UrbanSlab_5m.fbx.meta",
+      "Sha256": "17C652C68EAB9727C323B001358F077FF5E237E21797168BEEC01D0551103A0B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_Arched_5m.fbx",
+      "Sha256": "D9923AC8BF557473AAA52ADDCA19600F69DD5B2EF68F7EB9FA37E70925500067"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_Arched_5m.fbx.meta",
+      "Sha256": "402FBE7A6AE568B14794A1D744ABBA7ACF0B1BC201F6834896E0438D7AFE7827"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_CutCover_5m.fbx",
+      "Sha256": "1BA61E7F8773E93DCE8A416BFCB26D61EC31F03828BBCCE57D6189ABFE8DBB83"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_CutCover_5m.fbx.meta",
+      "Sha256": "3A40D32D928F1AB6C9BDF2B16B2867DF51B31CE4F4B7D876F7DCEC4DFAD01B5E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_LightHousing.fbx",
+      "Sha256": "45F35F7767FC600BE1F9C209099E504A22326BF16AA2C16383DB4C58A404B15F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_LightHousing.fbx.meta",
+      "Sha256": "83B8C601987BAA5D7988D6FFE1C784413F894570FB669E4B2FF56E6555CA8224"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_ServiceWalk_5m.fbx",
+      "Sha256": "574C693BE59F0823E36AB856D072F9E095084C87E7A20A1F37B0D61700F721E8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_ServiceWalk_5m.fbx.meta",
+      "Sha256": "8F6CA1E7A659FF63E58ED4239310F289FBA98E85D48E8B17B956ACEFE6F7C548"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_Underpass_5m.fbx",
+      "Sha256": "3B10FEC9E01573720033DFAEE525D04C051F6872B8BAC4A66111AC0CEA6D480A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_Underpass_5m.fbx.meta",
+      "Sha256": "8BC807FDC4E7584E4BF2143BF50C050E71F28CF5B922C7F4661EA3D0B6BB9F63"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_VentHousing.fbx",
+      "Sha256": "D3D27E8835047030DC07AD25F2DB88B53702C6C32236DB8D9352C7DF92E8B269"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Structures/Tunnel_VentHousing.fbx.meta",
+      "Sha256": "87CEB94B4B7A6581E034303AB1FD9BAFC4B099A34D163CDE8C4C12DF8D263CFF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures.meta",
+      "Sha256": "8E1B4A7B63143171BFC3E5EF8A3F7C8DE050200AA5EE7E2AFC4414971DB43C79"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v1.png",
+      "Sha256": "A840441A2897C0D58803C6A564658B4AFCF8B0B58F25633E47744D1C37CD2903"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v1.png.meta",
+      "Sha256": "7A2820B42C9027890013BBD16F7EF95CB30A98A7BD1BE14DCB854AD168589F4E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v2.png",
+      "Sha256": "F0B6D9A098AC0F7D89EE091D1BB5333EEDDF1FBF2005D4CD767B8E19004253CC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-basecolor-v2.png.meta",
+      "Sha256": "4B659A803C703BF8EE7DF8CADBADE20EDAED036AE924CF8B3B92FFA17C16A4EE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-mask-v1.png",
+      "Sha256": "1D7B9A1A7EAB086A4EA630BF2FEE04233666A3819FC7A60A7755199B1F4D1B40"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-mask-v1.png.meta",
+      "Sha256": "ABAB03EAF2775F719B2E06A4B96E00E1DF7AEB969B9188F5B1D7B433AF6EF172"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-normal-v1.png",
+      "Sha256": "7987B252152C99E05A4AEEBD17081BA5881F7D1CAF72EC40D5C6054F58F5E768"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-normal-v1.png.meta",
+      "Sha256": "4ADD0619564222EB5192109A3F2A4AA78DE7830F1CAC886BA34C1E72B049F1CA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-puddle-mask-v1.png",
+      "Sha256": "20F5AFA7C16CF206D93B1B0F8EB9169402C59505CB84D3AEF391B34324BE1630"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/asphalt-puddle-mask-v1.png.meta",
+      "Sha256": "9FE12E3165C5C421CB393D5D56D193E90E423E6BA7F4450CAB7CCB07866F5E89"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-basecolor-v1.png",
+      "Sha256": "4E43F0F733B63879082F777A6FEF37801851088D734E2EF9F8406FD355BF6ED1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-basecolor-v1.png.meta",
+      "Sha256": "680B6E76D1B82899A56C986DA6470A290A41E2DAD816C2EBE5EE61F1D821F198"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-mask-v1.png",
+      "Sha256": "850983F793CC944AF999A995BE1919D5747860A4C7C1C59D9A360A60EA580AF1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-mask-v1.png.meta",
+      "Sha256": "EC628A75B3934AEC787E709D7F5027A155ADB9F2A4EF95EDD3D6E5C04E2D8640"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-normal-v1.png",
+      "Sha256": "E4163EDE4AC2F022D9A1187C64C85B1E2BD046CB6ABF4717C4A4008AD0D1D76F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/sidewalk-normal-v1.png.meta",
+      "Sha256": "994D7FF7509C4B054ADB7DD82F2E6B0200FCA7E6B45BD49CB16ED74189B7C059"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/terrain-earth-basecolor-v1.png",
+      "Sha256": "6F41691997800619C9FCA9027DD1ADD00E9288D78596E78BE985F72AA6E83240"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Art/Textures/terrain-earth-basecolor-v1.png.meta",
+      "Sha256": "02C657A95F61C33F40BEDDDF6966A33B4C3EEDAFAF862798F31B5D58368B58B9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadBridgeKit.cs",
+      "Sha256": "40AB024DCCA6DC5752B9D8A02534B7D72EBE2611ED476C7385C479A2F8108907"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadBridgeKit.cs.meta",
+      "Sha256": "494E01EE9E5E5AD912A20DE9E92E6B810988855F2A73CA46A029E5A11BF83ED8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadBridgeSupportSettings.cs",
+      "Sha256": "E1BA8716F9BC24AE6C31ACA65EC3A5745BA9C08ACAEF93C60CDE5B8AB02E34B7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadBridgeSupportSettings.cs.meta",
+      "Sha256": "A0FFC58B6AE1A343F4D1FC61A11EB2599B7D13BC170449749B512449304F9A20"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadColliderSettings.cs",
+      "Sha256": "2D4949CA1DA4486996CD38E293D4063E69ACC8325659EE84B18EED2DADF76F23"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadColliderSettings.cs.meta",
+      "Sha256": "0DB5CBE1EB64E6FD0BD6E49D8CD4078DCC24FAAD67B3170E0284B09544A77364"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs",
+      "Sha256": "B68C69885BB7263E6BFB439E3288E1AF0D9767A4A93EED531366F44853E2390D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs.meta",
+      "Sha256": "177834A4DF4431DBB0AFD3E731D3E831B7D72760E233AFBA6C64E5CC14F9408D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadEditorChangeNotifications.cs",
+      "Sha256": "5718550F341A4609981B459FF7D169920D6F5359C5AE312C43A36661DC42A444"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadEditorChangeNotifications.cs.meta",
+      "Sha256": "1AC6866C49E05522411B2A11E78966E02F2B7996F3E7F1A2097A717EB680783F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadEndCap.cs",
+      "Sha256": "B2967119CC10256443B6E71DF522C3F4F1FD994C41B31D12C7D56918915C9020"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadEndCap.cs.meta",
+      "Sha256": "48C11EE8FA25C69B46CFCD3C21818573D8095CEF2903841F3F0952FBDBBFA257"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadGeneratedColliderTag.cs",
+      "Sha256": "8BAD481918AF91B8D57C41C026C54DDFFF566BEBF80EA5385804489DCDE2C5D0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadGeneratedColliderTag.cs.meta",
+      "Sha256": "1973D73224B46D644F4E7706FA47897B908DAD3F0FC6404B457A5D5AA59EB26E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadJunction.cs",
+      "Sha256": "0E34A3F65135FFFDA8F051EE2656738679EED130FB4A68A937445C2465678F6A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadJunction.cs.meta",
+      "Sha256": "71A84BB9EDBDB79C4E3D992E8CC9BB11FF2960B2BA2F69CD4BF76AEF398F2663"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadJunctionGeometry.cs",
+      "Sha256": "A484CEF2F8DD55243BB24B51BF95D2F0E94BFC66E94A877BD4E2E44BF2A9C158"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadJunctionGeometry.cs.meta",
+      "Sha256": "CB725A22C09F1643E999793EB46D7B9782BE1C6AD62D80CB99445525453E5A27"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadNetwork.cs",
+      "Sha256": "BFC7B1C4ED23A78F54C843BE61E538D830889151BF85D49C74D8E237ECFBAA19"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadNetwork.cs.meta",
+      "Sha256": "5946F073743B3B2BABF70FFF3D5143432BC6837020968396160DA483FB4B21E7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadNode.cs",
+      "Sha256": "ADC6B7E357EA06361ED61F651EEE62610777CC48EE379909FDB4654B8BF7E2FC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadNode.cs.meta",
+      "Sha256": "0F1A768C25BB08700EA3083FE9FD40C89DB5D90EFD0EC148B31A4F22349FB110"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadPathSample.cs",
+      "Sha256": "9A8922FD6413738B34B15E1658C93629A16FD36ECD8F6AEABDAFA12D99F03CDE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadPathSample.cs.meta",
+      "Sha256": "041F2EDBFD0044E0CA0C162A51089A27E1AD682E2E17839413E55802C3C52447"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadPathSampler.cs",
+      "Sha256": "9C3C45D3601DC2F140CCDAB26C5DE1661A302AF832BB970747DD506B5D24381B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadPathSampler.cs.meta",
+      "Sha256": "EDFDB18786232D1C8A4D33CC9D2F98B64F2CCD42EFF902B02FC6A4CCEA2969A5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadRuntimeBenchmark.cs",
+      "Sha256": "8D7AB364DDF0FA8F9383A34158E17956FDA5A76A5F3D1FE7191FF9B344E6C893"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadRuntimeBenchmark.cs.meta",
+      "Sha256": "0EB1BF12F5A8266A28CF76EC6EAB29B9399FCA34C9347674EEFABA302DDCDA27"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSection.cs",
+      "Sha256": "07206324CD45E90DD215F79A2B73495BABBD589A951F2C2F6917DD65ACBC5D71"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSection.cs.meta",
+      "Sha256": "84797300D5B1C1FB9BA9370A0869DC7E9DC97F13A8E875909FB500225E16CCBB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSectionMeshBuilder.cs",
+      "Sha256": "8DB82E129EC0E3A2B7834B298CE8C8A1EB5AE702153268276C0414F80FD645CA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSectionMeshBuilder.cs.meta",
+      "Sha256": "8008147AFCE290C996110ED8025507C5FBBBFB77CAACA16F6D6D4F79429ADB35"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSpeedLimitMeshBuilder.cs",
+      "Sha256": "872D3A40634F2A9E7732790F253F7F5E3960524E837698642CEE2C9B966E0BD5"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSpeedLimitMeshBuilder.cs.meta",
+      "Sha256": "97168158196CD9CE234F50ED98884D49371B422E91CA64826CD923579466C02B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadStructurePresets.cs",
+      "Sha256": "139B8689FC9B100EBC082A39068CF20FF481245B1BD1AA5F23A4A570AABE0C6C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadStructurePresets.cs.meta",
+      "Sha256": "5A2FFAA113AD5CE2FAE783562FBD39BBD9025500BD90CB94D499733675764463"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadStructureSpan.cs",
+      "Sha256": "982AA49A76FF5E460F6F52AF948E669076808630CFDEB5CFC5982DCC22237604"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadStructureSpan.cs.meta",
+      "Sha256": "2A36278B5D7E344EFF042BD0763E9A6F9C9A8CFA17A69EBCE87067781331A8C9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSurfaceHdrpAdapter.cs",
+      "Sha256": "D4609419B33A96F4FE8A3FBC68874CB6FAF70B5F1AF535F129DF8CA9C4766195"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSurfaceHdrpAdapter.cs.meta",
+      "Sha256": "62A1A590B7AA3C5C013244B7577C0E47D6231DD4BBA6729EBEE7949A665AEFCD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSurfaceProfile.cs",
+      "Sha256": "E4D0F662AC155850FC332E0AFABF17FA132CF966EC2360FC0FF7F2276657A469"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadSurfaceProfile.cs.meta",
+      "Sha256": "D7DF2DE50B61F623684A71B65549BA9BFE9D293AFEFBAA7D1F37790305A63583"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadTerrainExcavationSettings.cs",
+      "Sha256": "F9E3C6FC070209C886C0CFF7BB3C0D5B6808EA51950B7599ADABC8AED37D4DE2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadTerrainExcavationSettings.cs.meta",
+      "Sha256": "4596D299D6FAD53711B3ED82A9369B48C5E7480989D22C4F3BBE3C4952CAD0CC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadTunnelKit.cs",
+      "Sha256": "525542C2E06AC3934D17CC47170AB458243B35D1D3804A95E6BAA8B3803E193C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadTunnelKit.cs.meta",
+      "Sha256": "8106E1A97BB47F0FC5911B4908DD8A22DF50805B421082811B02C9C14F4B9132"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVerticalProfile.cs",
+      "Sha256": "19373FAA6A6809B99E6F424C7486F588333CA8E552E9017E4236F7A2D09C3AD2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVerticalProfile.cs.meta",
+      "Sha256": "3385045834BD0E1A4C150BF47CF5630A1FB37BE1931CE650D3C7100A1D7C1D15"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVfxController.cs",
+      "Sha256": "042CCCECAC2A83D653626C6BBBD4AD0C60957364AF8F9FF6527D5AA51E15DF44"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVfxController.cs.meta",
+      "Sha256": "02471883545365B89E14823C45C462646235AEFF0E7E038E0F2CA905F09AFA56"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVfxProfile.cs",
+      "Sha256": "4B331AF501AA87E7CC3ADB2E8208C0112C644669E142DF77CF69D928DDFFC850"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/RoadVfxProfile.cs.meta",
+      "Sha256": "F7C7F52A46B2E3DCB3EB7FCBBA8B7002024E1415D566DCEA544B7961EF4A2AA1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/TramaRoads.Runtime.asmdef",
+      "Sha256": "3B47A5D31A3A8826C59ABB00BD23D363B8AA4330A95F62EAB87F26979EBF08A0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/TramaRoads.Runtime.asmdef.meta",
+      "Sha256": "CD3CB592D5E9F740E16F51758232DF7F41F38646832EC235F477E66A6CBDA5E2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Vfx.meta",
+      "Sha256": "BFFE2624188E24FD354A039239F7F18C799919B0AFFDD485D5E13E79D6AA085B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Vfx/TramaRoadVfxCommon.hlsl",
+      "Sha256": "2B69BA1E206D44AF4C6F3C0F65C6A88D427C0F13A16FFFBB1DA404BF083A7C3D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Runtime/Vfx/TramaRoadVfxCommon.hlsl.meta",
+      "Sha256": "ACFC94FE237BB90C9D698E7B5E8990031F93E2E8CB6722A8D8FCADFC3EC78D44"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests.meta",
+      "Sha256": "DE89D8C5267C7E5A03D861CD2B38F0E587ABB66031E6D4C89052E525C632A7DB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor.meta",
+      "Sha256": "D0DD1D46F2858261FC2FFD3DDE5BB2932F18AC0E545652FBAA1200022A68A578"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadAutoRefreshEditModeTests.cs",
+      "Sha256": "562A18077031134EAFD4D8810D12755595CF0294FF343E59D2662E6A14BB225D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadAutoRefreshEditModeTests.cs.meta",
+      "Sha256": "AE7F85941C8224D03A385A6FA3067AEE37DE893124D7F1D529A660FBC84CD741"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadColliderEditModeTests.cs",
+      "Sha256": "FD4B8A8FDDDED7457D82DBDB092FDBF54C5FC2542B2F5CDE20D29704A3354289"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadColliderEditModeTests.cs.meta",
+      "Sha256": "1B402BA58BDC421ECD1270FBE29D85D9E1276D49A33B5269301EAA2B7CFC15EE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadColliderPhysicsEditModeTests.cs",
+      "Sha256": "5705FF96377074FB95764E98B4F89D0807E090F41439102784FB2D181333A03A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadColliderPhysicsEditModeTests.cs.meta",
+      "Sha256": "541EC1EF568CA8505EA191356A676800C6BB2E40C7FDE034BE3509F13277BF4B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadConnectionCreationEditModeTests.cs",
+      "Sha256": "69AD9221634CEA528E86652DE87FC86F2A8BA72385DAE2398DD30143332BABDC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadConnectionCreationEditModeTests.cs.meta",
+      "Sha256": "7C8FF5A0999A0E5881B072A8EBB50304354CBF66E9C6208BCADF06FCC4E2B6C4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadCurbEditModeTests.cs",
+      "Sha256": "C698E7264442AB808571D6282369A3F3EAFA6FC9C770A326423FD70A17C5E43A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadCurbEditModeTests.cs.meta",
+      "Sha256": "BA3B4F40B859E5D8B4234F76403434617F3A5BC69D28514F189D8BD3B56131BF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadDrivewayEditModeTests.cs",
+      "Sha256": "A1C6D2C155BF223FDED0D6766FF4274FE0C835CCD0798288A568047C6AEC8114"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadDrivewayEditModeTests.cs.meta",
+      "Sha256": "D9A2C2A1EF6A951AF5A7785C44F203A80C0BAD441A89E5E407EA6711C62E342B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadEndCapEditModeTests.cs",
+      "Sha256": "36C8B6C3E47AB3CF52D1247CAC1B2890E35C9AD2CD16AFEA3FB18EAFF874C6BA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadEndCapEditModeTests.cs.meta",
+      "Sha256": "F5D873CCB8D1F7BC1A24600A6DA98ECD1C2F06FF4E06810B5C159AD3BEC30983"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadJunctionEditModeTests.cs",
+      "Sha256": "F2ACD6DE21422505C84837DE33A0A13E777632CD5C45F2A0D0E20B2FE8ADCECE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadJunctionEditModeTests.cs.meta",
+      "Sha256": "5E89F108D92990EEE62FC306532D2A259B214459FB05101964E1B5AFD1D658C6"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadJunctionEditingEditModeTests.cs",
+      "Sha256": "2B4F7FB25A713EC0269B9A5CBD4E56595498C93D4856467E9D3C0B432E546249"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadJunctionEditingEditModeTests.cs.meta",
+      "Sha256": "358DE3D509A9724B316B0499255DA8187719FBA1E0C3EC2BE2C535CD499C571D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadNetworkDependencyTests.cs",
+      "Sha256": "B6CDC8993BE06A4B6D732CCC6304F2074CADE3C957D99DDC22A1D1E9624D7F9D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadNetworkDependencyTests.cs.meta",
+      "Sha256": "174E9028061FA35C678EEF7E91EAEFB5126FF762622D408B78FE90AFB8304AB9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadNetworkEditModeTests.cs",
+      "Sha256": "974B6344D99F4837CD060F6BF11C53E8A991B4707DFDCAF2EE6CC0B9CCF653BB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadNetworkEditModeTests.cs.meta",
+      "Sha256": "C1E766FE5D1EB1E587501DFA1683D8D9BBE94D0C4FAD7DC88DE5CB5FC7642D0D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionBatchEquivalenceEditModeTests.cs",
+      "Sha256": "9D7BCBF8CC9BA72110496B90CA128D5867A781CC0F8FA80D4EEA44830A5AFE50"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionBatchEquivalenceEditModeTests.cs.meta",
+      "Sha256": "BFB013E26F49E0A9E0AAFDB6C89543D6D3030494F189ABCD58C69D10A9B60C10"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionEditModeTests.cs",
+      "Sha256": "60FA3309C7B7AF4877E157971F3C4EFCBCD46BC882982C53E3F8F0055CE9D4FD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionEditModeTests.cs.meta",
+      "Sha256": "2B7B7A9D95D60BB9D535C7FA8C0A4C006DA4DB6D068315361B4A3747999F549F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionRendererBatchEditModeTests.cs",
+      "Sha256": "14508EE320AEFB203AE1CA578B894A94E68CEBE09670703E6FD30FF6B2EDA1F9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionRendererBatchEditModeTests.cs.meta",
+      "Sha256": "97F39176D9C02BAB915F0BF4D1C27780AC6B8FE74CD7674DA1C3AF0FC8F111D2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionUndoEditModeTests.cs",
+      "Sha256": "4AFD0425BEE9526A7DBB6804A4D50573670BD5C4AD4910178456AF656929C126"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSectionUndoEditModeTests.cs.meta",
+      "Sha256": "0E5E5278DAC8201642A188E862051D20B88988C15454FC458022388FF9FBCE85"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSidewalkMaterialEditModeTests.cs",
+      "Sha256": "891249F16DE7A9F283B370D323960B208848843CF308C04ABA074FE8752C3643"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSidewalkMaterialEditModeTests.cs.meta",
+      "Sha256": "C119AD2C77D715A07783BFC47FC3512513C33991924ED5C652EB21B029AC39AB"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSpeedLimitEditModeTests.cs",
+      "Sha256": "004132EA3E995FE446C14001F86FE761B493627B2C5B512E1D1D3B35875C38D7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSpeedLimitEditModeTests.cs.meta",
+      "Sha256": "C0F7A959AD54D3BF562558E9D3D0DA48052158A52859AECB70BD709AF003846B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadStructureEditModeTests.cs",
+      "Sha256": "D48351E85D37F053912D13EF71C467BA614D7B1BDC1C02BFE1EA02543E9F5283"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadStructureEditModeTests.cs.meta",
+      "Sha256": "5458A30AE0789BDD5E972A4355EE9E5B30843ACC0F7917F493AF6A5446CA52C4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSurfaceProfileEditModeTests.cs",
+      "Sha256": "96D9A1466298CFCDB29687A2FE5DDCF8FED89672B459D0EB0299848A3FBE8560"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadSurfaceProfileEditModeTests.cs.meta",
+      "Sha256": "776DB175D24C142BECF4CE8F1584969E9AC4866C8221537FB5145B564EA8AC82"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadTerrainPrototypeConflictTests.cs",
+      "Sha256": "4D3B62E0C3A60D8D7434B6E976F0181A212EB7E110183F9AE22E84DCA6A4FA0C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadTerrainPrototypeConflictTests.cs.meta",
+      "Sha256": "6460A817C56BF85C76F7FA73DE755E52942B1B644121DD4875E2E5EBE3921705"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadVerticalProfileEditModeTests.cs",
+      "Sha256": "6C8897251218D59FF3C34137A2E9BD2073711134F2B125762E29978512D21C58"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadVerticalProfileEditModeTests.cs.meta",
+      "Sha256": "A3A97C8905BE21864079BDBA9AD0CA40A99D104A7CB1568452B46D8426E4F518"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadVfxEditModeTests.cs",
+      "Sha256": "BB0F83E3BCC67D26906D2C7744B764B42DB63495C940D2F940350F7BC5A453F4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/RoadVfxEditModeTests.cs.meta",
+      "Sha256": "268D2DE8027F9EBFB8915294CE505870B9CB580679D97A14E11CC197B684E230"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/TramaRoads.EditModeTests.asmdef",
+      "Sha256": "517CBF5964CA55F29936F47D7F5270ECF9ECA0C72DDA8C77E9C47FEC4289629A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Tests/Editor/TramaRoads.EditModeTests.asmdef.meta",
+      "Sha256": "497483CD3622292F7BFACA7CF5032C10FDA452AD5E88A045F4331AA86705F9AF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Third Party Notices.md",
+      "Sha256": "5C71088D588880FAA801C3976AE0283CCD01EA1A6759FBF37E13DC8DB347BEAF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/Third Party Notices.md.meta",
+      "Sha256": "651938E57CB3E08C858606A5B206308B7E8C82B51566BC6F7475D15E012A9D9A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/package.json",
+      "Sha256": "83390926729AE268B47B92620D9C18A2CB8F8FE9DEC75DDFE51CB3BA3138AD9F"
+    },
+    {
+      "Path": "Packages/com.tramaroads.core/package.json.meta",
+      "Sha256": "46C167749A93F8D84B33F9DAEC56A53E4268ECE5AF42A5243565FD667A6B4634"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/LICENSE.md",
+      "Sha256": "2D31DF8CA8A7F6DDAF31FE5951E93A693D4185DBD340F2F1106E429DCD383908"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/LICENSE.md.meta",
+      "Sha256": "22B9F446897B3D079D1C5E6A57529BD5C298B44C9CB7F85C66335C2B15B88482"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/README.md",
+      "Sha256": "10F4126BC644BA98B77871F6540C99F2EC967786600A4CD12CA82D11CEDD4084"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/README.md.meta",
+      "Sha256": "D168E09B498012EF7499ED15C87543144E9BB545CB38F25D54F4ABD5A5929413"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime.meta",
+      "Sha256": "D39F98DA2A3DD0254BFCD1DC793236531D02468199D03B106D18238DC60A04E7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials.meta",
+      "Sha256": "58CB8D8A6DCCA8AC7CC744DA99908F8DE47F5D658B3F1463846F006CCCF3D405"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/AsphaltHDRP.mat",
+      "Sha256": "937CE79C0DA94712812D866038622B325CFA5FE6B0BE1BDF163C11423D95C69B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/AsphaltHDRP.mat.meta",
+      "Sha256": "DBF0EDDDAEAD90887AD58F333FD193FA3645EEEED3F8BE7CB321D3A95C556B53"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/ContextGroundHDRP.mat",
+      "Sha256": "25EF4984286F23AF61231D1ED648D4FF37498B0057479BB3CDB0005791ED39AA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/ContextGroundHDRP.mat.meta",
+      "Sha256": "2A143FB42D7A4D651EB8BB528CDF9E8376AC9D0E97F895E006A2CCAE5E051B04"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/CurbHDRP.mat",
+      "Sha256": "37CBCCAA16EFDB20EBBB2B1A8971AF56EB6BB5B5B27F81D7A9ABF96A29968CE8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/CurbHDRP.mat.meta",
+      "Sha256": "1075F2F442D37F9542F067B0B13DBF41520BD69F71C354DF119F262BB0A915C3"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/PaintWhiteHDRP.mat",
+      "Sha256": "0AC9DFF97BD755035577E72BAF21475931C7924FD52D37E475C3118960213580"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/PaintWhiteHDRP.mat.meta",
+      "Sha256": "0257D6B69F41E18537CC9CD3A01CA1FDB282F067F47D16FD62C1B3653DA1AF14"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/PaintYellowHDRP.mat",
+      "Sha256": "A21D1B1B1992008E4B10747AB36122AEEBEA146681D76CAC2E0D0376FC7611C8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/PaintYellowHDRP.mat.meta",
+      "Sha256": "86C1446F43B1396D3AD84B9E8483A0C462CAADF98F962B37A73C4B7BD861EFFD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SidewalkHDRP.mat",
+      "Sha256": "F369B06E781EFBBD5459FF3FAA71EDD21CB26AAF7E694E052F6CDF674C4B757A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SidewalkHDRP.mat.meta",
+      "Sha256": "A4214403E1F1E34A9762DFAF786379FB012B4F39DBCB21C5542A50BD9C1BBEA8"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SignRedHDRP.mat",
+      "Sha256": "4376CFF8FC21E54DEFF96133BB1282E85DCAACE0B06B515E52111AEAD87FDB67"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SignRedHDRP.mat.meta",
+      "Sha256": "5D97A9A2794F059684B1AEE41132F93209BDCB4E9BC889B9F782CCB6B822E83B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SignTextHDRP.mat",
+      "Sha256": "9B4AFC35D99123839C86D3C005380A8D907CF039B6C3E3E95E2057DCEC5508B0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Materials/SignTextHDRP.mat.meta",
+      "Sha256": "A29F058B1F72E0BD9ACC89492E9922954FCFB9FB884145D0E5EFB2789E3A4BA9"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders.meta",
+      "Sha256": "4D440ABE940026F13DC22E9A704774F455BC27C94D5D174E68D2F993F551BBBF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadPuddleResponse.hlsl",
+      "Sha256": "18AAE03C5C1AE47CD16EB2EE3691F02CEE5CCE9B08D8ED4B0E0A231557874024"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadPuddleResponse.hlsl.meta",
+      "Sha256": "95179F29E645930870A305F57A03750C8B867BBF1BECEBB4C43D11D93C2EA890"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadSurfaceHDRP.shader",
+      "Sha256": "75E0AB06B083138A96AD6D3A215541C892F0B678E81D66DC62F5403BBBA05679"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadSurfaceHDRP.shader.meta",
+      "Sha256": "2063FBD2DA64A6C2BB5A8C628486240C1920DC0E105B7A7E96F0DB461D3B92FC"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadVfxHDRP.shader",
+      "Sha256": "90664B0594AFEA1883176D008289BE9E535A460847A1CE39577FA0E66876CC1D"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Shaders/TramaRoadVfxHDRP.shader.meta",
+      "Sha256": "86EABCBF68A322AF5BFE206F5ECE7A1A283A0EA14E3FEE06DDD34AD3F3407F64"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Surfaces.meta",
+      "Sha256": "848DCC7C2FBF41912B0169B0A6CC12C46B911AAA6EEB85FEFF587FD431A7002B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Surfaces/AsphaltHDRPSurfaceProfile.asset",
+      "Sha256": "8529F9FE7E960E7E13395FE13127B97BDA389F6D32126A52FA65BF0717BD40AA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/Runtime/Surfaces/AsphaltHDRPSurfaceProfile.asset.meta",
+      "Sha256": "D3C12B35BF149B527A309C0C43C2671AE0C1759E1A82CCF98969AC7CC6407EF0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/package.json",
+      "Sha256": "76EFF4D6036E5A3F8955F4B29FC2B2A0CC669DA57BB248E7B00F84300BC50183"
+    },
+    {
+      "Path": "Packages/com.tramaroads.hdrp/package.json.meta",
+      "Sha256": "8443E74CF9CAC78A24D4BC37A2AE16F7DE174AA643AB44C7C25CBE35873AA956"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/LICENSE.md",
+      "Sha256": "2D31DF8CA8A7F6DDAF31FE5951E93A693D4185DBD340F2F1106E429DCD383908"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/LICENSE.md.meta",
+      "Sha256": "DF2E6C6167C2F032FA4C650D935CFCF56A8D7B9F8D195C54052C5DEC34A28B3E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/README.md",
+      "Sha256": "9C29F51B14F08CAD3C90C7087E6D4D7DF6E92F4540918FEF3566B06F35EF0456"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/README.md.meta",
+      "Sha256": "3DD931ED2E287EC04715F9B3D45DBE5A9208EF2B96ECE5747DFEEAC237BBF053"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime.meta",
+      "Sha256": "5B9180459053FCC49D1CE051B572B968B6322184543220D5CFE96CEF55F2593C"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials.meta",
+      "Sha256": "4126F7E7B1504FB162992A3A83BE3B90828BAFB91A26088DC17F99BE26E591BD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Asphalt.mat",
+      "Sha256": "37DDB09F2569A797900158AB89996AC91EF99007623CF894AFA4CC920FFD6711"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Asphalt.mat.meta",
+      "Sha256": "3ED34966D62148B286EF0DF9DFCD486F8564F5F13AA87F9DFAB8B8B89C423AAE"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/ContextGround.mat",
+      "Sha256": "CDD0420EF1D3103A4183B60670C1B8D491C767F453FC1F7EB968B73B8A086B1B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/ContextGround.mat.meta",
+      "Sha256": "42CDEE2100B50926FEDA50171D2D13F45849638AB2050B1E2DC49E6746A848B7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Curb.mat",
+      "Sha256": "EB440DE675B25DB618B9E6E863106DF1C1F49941AFB7C311E56B4385BE4BD40E"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Curb.mat.meta",
+      "Sha256": "D456AD1F3428044617E5C050170E0FF026F2DCF0701EEA9412A4D1F71BDF0D8A"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/PaintWhite.mat",
+      "Sha256": "C2C5C022B3A7C20AD668954D18FD8060B6E921923381316D002CAFB3B9F445C1"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/PaintWhite.mat.meta",
+      "Sha256": "FF950F774C870E1702BE0DFDBAA715C5CF6394E14D480C4475F24429D0217CDA"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/PaintYellow.mat",
+      "Sha256": "4E7C7374CA232DEC9E98D4FBBC50DC08A74A09486D1AB777DFC59C76169D8E37"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/PaintYellow.mat.meta",
+      "Sha256": "8D8558247AD36205747F1FF29AC4F1E08125645798632CE0AD977F862A7DA591"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Sidewalk.mat",
+      "Sha256": "9E8FE5869BBD2D78988C5EE50FC56ACFDDCB8FC72BA7792E96159939979842A0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/Sidewalk.mat.meta",
+      "Sha256": "435976ADBC5AC78166216598A2FC068C9F03A267BF18D23BA9829E3CDA1A0984"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/SignRed.mat",
+      "Sha256": "C4912C2E9CE05F8BF135E29CB94475F9433BFAA9E2543D72D8BC9D45938F37F2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/SignRed.mat.meta",
+      "Sha256": "FFFFFC0147684771F7B0A561ACC5C5475ADC2D4695901DFC04578AEE017C35B7"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/SignText.mat",
+      "Sha256": "608C5E325798D4C5A1987F35B181DCA4DD290CD1C283C299DD19F3FF4DC1A2A2"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Materials/SignText.mat.meta",
+      "Sha256": "AA28212067C604BD3F51FB2AF2E4BF8F1B33DBC84F901F5B5D42ADD972DC0BC0"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Shaders.meta",
+      "Sha256": "EB5E1D43665EF0B0F535AF1C4CFCCB17DA4BA9247FD560CB7F78C5AF15236A46"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Shaders/TramaRoadSurfaceURP.shader",
+      "Sha256": "437E81C99E0E81F9D61B5BED7060599BCB540B27257407538626AEDA171EB5DF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Shaders/TramaRoadSurfaceURP.shader.meta",
+      "Sha256": "A53EA737250E253465C4DDBD4CD7A47771FEDDEFD065765CAEC05F0397720D73"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Shaders/TramaRoadVfxURP.shader",
+      "Sha256": "E33B0D4A5F6BA419863EF13043DAEB9664F06ABCA22057732E39CB3DED3CCC50"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Shaders/TramaRoadVfxURP.shader.meta",
+      "Sha256": "F2A5C080023E5103A207FF2BD83F25D492710E447BDD0AF1D4B34A25762989FF"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Surfaces.meta",
+      "Sha256": "C47449E33382462E88F67C7347091295ADA5EBD60B22B4125E4130746F1A09B4"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Surfaces/AsphaltSurfaceProfile.asset",
+      "Sha256": "430F2C0C1B9AD0E43C90DAA97972FCCD5B1D5A87CFCB50437519F2295225207B"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/Runtime/Surfaces/AsphaltSurfaceProfile.asset.meta",
+      "Sha256": "E8869EA8B7B0751205EF670950F7A02241E10981F70908BCA304AE27635AFDDD"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/package.json",
+      "Sha256": "F66BAB168C46E78C4055008DDDECE29178D881C37BAAE209D19CDE14F3AA8825"
+    },
+    {
+      "Path": "Packages/com.tramaroads.urp/package.json.meta",
+      "Sha256": "EE42B16AA1C8B8B9EC0BAF40FF32ECA35AF020D6F9E8347815BE583D9A1EB494"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/HDRPDefaultResources.meta",
+      "Sha256": "31B8190DB4F62C4AC9389E1388C4AB7728292F13E08EB6BECE63C6E1370B5718"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/HDRPDefaultResources/DefaultSettingsVolumeProfile.asset",
+      "Sha256": "C73C52E0DCFE2452D122D3EFD4E70D5922302BC7BD875E5AC4752AF1743CDF2C"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/HDRPDefaultResources/DefaultSettingsVolumeProfile.asset.meta",
+      "Sha256": "6A3D47DFEF42EFB16F4015E0CFB686868DDBD6B822E7155396EE22D49F505DA0"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/HDRPDefaultResources/HDRenderPipelineGlobalSettings.asset",
+      "Sha256": "2A4D1C9290679617D16867A210D966C3017877699FE13E1F1AB1B3601C6DF602"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/HDRPDefaultResources/HDRenderPipelineGlobalSettings.asset.meta",
+      "Sha256": "EC8588F85F9F4B8F66EEC35F86254D2BFDA13A4963F722F5B30A32CB3954346F"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP.meta",
+      "Sha256": "954EE86C2BC4F8B9DE7F03F3508FDD659F752E25604B8B86DC0E1C06022A53FB"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Editor.meta",
+      "Sha256": "68CD90E2847989F00A67FEFC30BF8E883C21A0C289117CD98EB4ACB5EEC40C39"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Editor/HdrpVisualDemoBuilder.cs",
+      "Sha256": "84215FAFA0BD18749B7E29E7148BD1B2C696C6A78B609887EA63E541BDE6596E"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Editor/HdrpVisualDemoBuilder.cs.meta",
+      "Sha256": "4186AD0E82CA27D811F856A6980F0C721A21FFCE82A45A294F98DA044489E567"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials.meta",
+      "Sha256": "58CB8D8A6DCCA8AC7CC744DA99908F8DE47F5D658B3F1463846F006CCCF3D405"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/AsphaltHDRP.mat",
+      "Sha256": "74D8535EADF7BB9F86A6C5B47DB032FD60C929661E7F2B70EDA47501A3B79139"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/AsphaltHDRP.mat.meta",
+      "Sha256": "DBF0EDDDAEAD90887AD58F333FD193FA3645EEEED3F8BE7CB321D3A95C556B53"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/ContextGroundHDRP.mat",
+      "Sha256": "25EF4984286F23AF61231D1ED648D4FF37498B0057479BB3CDB0005791ED39AA"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/ContextGroundHDRP.mat.meta",
+      "Sha256": "2A143FB42D7A4D651EB8BB528CDF9E8376AC9D0E97F895E006A2CCAE5E051B04"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/CurbHDRP.mat",
+      "Sha256": "37CBCCAA16EFDB20EBBB2B1A8971AF56EB6BB5B5B27F81D7A9ABF96A29968CE8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/CurbHDRP.mat.meta",
+      "Sha256": "1075F2F442D37F9542F067B0B13DBF41520BD69F71C354DF119F262BB0A915C3"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/PaintWhiteHDRP.mat",
+      "Sha256": "0AC9DFF97BD755035577E72BAF21475931C7924FD52D37E475C3118960213580"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/PaintWhiteHDRP.mat.meta",
+      "Sha256": "0257D6B69F41E18537CC9CD3A01CA1FDB282F067F47D16FD62C1B3653DA1AF14"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/PaintYellowHDRP.mat",
+      "Sha256": "A21D1B1B1992008E4B10747AB36122AEEBEA146681D76CAC2E0D0376FC7611C8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/PaintYellowHDRP.mat.meta",
+      "Sha256": "86C1446F43B1396D3AD84B9E8483A0C462CAADF98F962B37A73C4B7BD861EFFD"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SidewalkHDRP.mat",
+      "Sha256": "9A758CAA7FA67DFCACDE2E5CC06EBBB385CBC0D5F42222C1FFF8B668B39633DD"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SidewalkHDRP.mat.meta",
+      "Sha256": "A4214403E1F1E34A9762DFAF786379FB012B4F39DBCB21C5542A50BD9C1BBEA8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SignRedHDRP.mat",
+      "Sha256": "4376CFF8FC21E54DEFF96133BB1282E85DCAACE0B06B515E52111AEAD87FDB67"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SignRedHDRP.mat.meta",
+      "Sha256": "5D97A9A2794F059684B1AEE41132F93209BDCB4E9BC889B9F782CCB6B822E83B"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SignTextHDRP.mat",
+      "Sha256": "9B4AFC35D99123839C86D3C005380A8D907CF039B6C3E3E95E2057DCEC5508B0"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Materials/SignTextHDRP.mat.meta",
+      "Sha256": "A29F058B1F72E0BD9ACC89492E9922954FCFB9FB884145D0E5EFB2789E3A4BA9"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Scenes.meta",
+      "Sha256": "A8951345A27A14887E3C09DCA72D349DB76F234E8CD7AE0FAC38CDFDC90A9AFF"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity",
+      "Sha256": "A243B4BE37359DB5F0FC8752AFB4BBFC50C3004347FFA2704450E066289FEDAD"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Scenes/VisualDemoHDRP.unity.meta",
+      "Sha256": "C018FBF52A32A7432F67666A3FAC79789E967E70AE1CAAF5D44B02C412EEDEB2"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Settings.meta",
+      "Sha256": "849330A9C91C5C0BCBFD139B9D3B4BFB990BD9200CAE5656FF18874D810A55AB"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRP.asset",
+      "Sha256": "24C33D56C4A6A8EBEBDB4600ADFE22E8C2192D5DE215E4EE92A668E8F96E3BEC"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRP.asset.meta",
+      "Sha256": "F26B8D9F80CC2690CC3FC855485157F783A62CF62C184D41D79B73697FFFBC58"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRPVolume.asset",
+      "Sha256": "69271568E8DDD9DD1D4DE994990C42C249AAD097BDB135D670461F6ECC717F95"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Settings/TramaRoadsHDRPVolume.asset.meta",
+      "Sha256": "674B61D38A9290FE27414E4438AE68A199BB545A9F334A4C48D10BDA3FE7000A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Shaders.meta",
+      "Sha256": "4D440ABE940026F13DC22E9A704774F455BC27C94D5D174E68D2F993F551BBBF"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Shaders/TramaRoadPuddleResponse.hlsl",
+      "Sha256": "DC8F80E2A74D7CBA5A9ED881FD2CB2F7CB7B38462094C21DFA0B0C13921EBBEC"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Shaders/TramaRoadPuddleResponse.hlsl.meta",
+      "Sha256": "95179F29E645930870A305F57A03750C8B867BBF1BECEBB4C43D11D93C2EA890"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Shaders/TramaRoadSurfaceHDRP.shader",
+      "Sha256": "76D6C32450CB5246CE5EC4F70EB8148DC00393AAE7550E6FA8248C5F1E357D7C"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Shaders/TramaRoadSurfaceHDRP.shader.meta",
+      "Sha256": "2063FBD2DA64A6C2BB5A8C628486240C1920DC0E105B7A7E96F0DB461D3B92FC"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Surfaces.meta",
+      "Sha256": "848DCC7C2FBF41912B0169B0A6CC12C46B911AAA6EEB85FEFF587FD431A7002B"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Surfaces/AsphaltHDRPSurfaceProfile.asset",
+      "Sha256": "2CE8814EC9F2A0EC48D29DA5C1D4B2DE43714643AC058EEDB2ABAB1467AC28BF"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Surfaces/AsphaltHDRPSurfaceProfile.asset.meta",
+      "Sha256": "D3C12B35BF149B527A309C0C43C2671AE0C1759E1A82CCF98969AC7CC6407EF0"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures.meta",
+      "Sha256": "9E9FA101492605693DF4AB795544EAFC266F81192D3C7A2E4A87C55600B24250"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated.meta",
+      "Sha256": "90E018C42F96CA6FBF57A0DE4784E9DD8735EB26CFF0B533F814961C1B75F409"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-basecolor-v1.png",
+      "Sha256": "A840441A2897C0D58803C6A564658B4AFCF8B0B58F25633E47744D1C37CD2903"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-basecolor-v1.png.meta",
+      "Sha256": "A53583B781ADA0F758383A37329FE88BDE628729FDB4E3CF64A80B965CCBDC94"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-mask-v1.png",
+      "Sha256": "1D7B9A1A7EAB086A4EA630BF2FEE04233666A3819FC7A60A7755199B1F4D1B40"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-mask-v1.png.meta",
+      "Sha256": "43A32FAFC439DA9E322A8FF368949C978BE0CC8F87AB4BB3D65D64CF8F4885F5"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-normal-v1.png",
+      "Sha256": "7987B252152C99E05A4AEEBD17081BA5881F7D1CAF72EC40D5C6054F58F5E768"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-normal-v1.png.meta",
+      "Sha256": "5324DF90E7514FA0DA35AD42A6620837FEE3856065FBCEFE96012C61809D053A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-puddle-mask-v1.png",
+      "Sha256": "20F5AFA7C16CF206D93B1B0F8EB9169402C59505CB84D3AEF391B34324BE1630"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/asphalt-puddle-mask-v1.png.meta",
+      "Sha256": "9BCB68EC683D320EC1CA6F46F151E56E0E92DF037DF0C9B445D1D22A9C65E59A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-basecolor-v1.png",
+      "Sha256": "4E43F0F733B63879082F777A6FEF37801851088D734E2EF9F8406FD355BF6ED1"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-basecolor-v1.png.meta",
+      "Sha256": "DBF4D9516298520D5BC3C62DCC8AAEEA19E9577C7230AB6D8CF2531665BB7374"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-mask-v1.png",
+      "Sha256": "850983F793CC944AF999A995BE1919D5747860A4C7C1C59D9A360A60EA580AF1"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-mask-v1.png.meta",
+      "Sha256": "74782F9EB969DC42270D50CD28F2292EAD97871B259A2BEA20FC7AF9B462A6EC"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-normal-v1.png",
+      "Sha256": "E4163EDE4AC2F022D9A1187C64C85B1E2BD046CB6ABF4717C4A4008AD0D1D76F"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsHDRP/Textures/Generated/sidewalk-normal-v1.png.meta",
+      "Sha256": "AF9BC436BD5A705B97C2649BD9D51B3D83C049188D50622E67FFB380096382CA"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork.meta",
+      "Sha256": "6805612467236A3741FFCF470DCC6D7166A94744EC9917E99C6ECDB78368D1C8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits.meta",
+      "Sha256": "3E71CC2BFBCBAF8B2C22F1EF2AD09106ABEABBDF8F5005EE56D5845C24280A91"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgePrecastGirder.asset",
+      "Sha256": "5A9054A2FEFD703A3A30FB0CF182424965C43E7DA0B9640815E71023BA98E514"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgePrecastGirder.asset.meta",
+      "Sha256": "6297BB50058BD86EF57CA6A29DD03420566D0A4B34FAB618E883B0F7577F35E8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeSlab.asset",
+      "Sha256": "52ADDFBDE6C46D56D75ED8B3FC978DD6013AF32D6F707F0EEB6614ACE290D4E4"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeSlab.asset.meta",
+      "Sha256": "FF695E82FB193679F9DA3793EB64CE2FFC46EA0F3165BD07524C6D3D92012F92"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeSteelThrough.asset",
+      "Sha256": "220C598B9301D57651307E2117E232FBE39E025412E4AFD6B9835B1E363D211B"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeSteelThrough.asset.meta",
+      "Sha256": "C384F68AAB8B063A90DFAD12C5A3C6319C312D56B4966276BE64C9C03BDF62C7"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeViaduct.asset",
+      "Sha256": "EECF55473FA4C08BE6DB1EEA022AFF4BD1B5A36B1C43866B5849FB0AED2AA0FD"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/BridgeViaduct.asset.meta",
+      "Sha256": "7476D0CCAC1D0F835B4D8DE83F9845BDDB98092E05A54CBA19C54C4CFC7EE9D4"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/HDRPNetworkVolume.asset",
+      "Sha256": "0C37331809160A9BD118507FDC71C1450A16BEE12FDDDF3E233121FD7CF3011A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/HDRPNetworkVolume.asset.meta",
+      "Sha256": "7B17CD6E9731B7FED9B2F1B625235FA508EF955F6FBF4230B2E9D8C701AD67E3"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureConcrete.mat",
+      "Sha256": "D810D8A1016EE8B315105A5142D379DF755F3E4CD6B8C91C3FE4DF33571EE852"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureConcrete.mat.meta",
+      "Sha256": "D0E44F2BEAD2D631D077702DE97651AB33CC6D1FDBB268D2BF177AAB2A2AC018"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureJoint.mat",
+      "Sha256": "903CBC2A21542EC491CC44429F718391E73D56180EF7AD495E256323DD7B5904"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureJoint.mat.meta",
+      "Sha256": "C3CD86C74AEC5FB65BA7365033847390E7118A20B489FD2C5882EDE80177F469"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureSteel.mat",
+      "Sha256": "05CCAEA93BD76FCF983D77EAEF9ED12A162E171B04C2C54ED373C6DE2EA5043F"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/StructureSteel.mat.meta",
+      "Sha256": "645BCE6947353AF5BB66B821E7052AD969185D5710325589F0FDC76A4EA01554"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelArched.asset",
+      "Sha256": "7754093EC263958F958F77E3B4E57F2C5A503D2D693FC2C2F150E88E85A5C095"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelArched.asset.meta",
+      "Sha256": "6994CD81006B6387CB9D185B221C2BE512B7977D9624359FC7BBAD4356131790"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelBox.asset",
+      "Sha256": "DF69709874B601686D6BFF303FE0CC878E602DBD5B6BC63E7EB5F5D178DAA71A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelBox.asset.meta",
+      "Sha256": "54A6A3CBDD838C155010E6E9620047E7925D14FBBDFD13352AD01631F011086A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelCutAndCover.asset",
+      "Sha256": "FD0884F6B9C39726806836D2264F8961AF7B79D4E49FF2B28AEE5206696FB73F"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Kits/TunnelCutAndCover.asset.meta",
+      "Sha256": "F8B80784AC3E0A1D299BC42D8DBB0E60D8B516696FC2FBA90F5B0ABF16B11048"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Scenes.meta",
+      "Sha256": "D8EF75CAF36D9EA37FE52441DFB64411C06E1321698D94334112D8DBF43B23AA"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity",
+      "Sha256": "55E81599B8F2B0A3211412605E01E37807B30AB42F8A0B8E2F33E9A42801C83A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity.meta",
+      "Sha256": "55E8BEB445B81C76E489ED1B39164B22D65B4DA00C7489A42345A7E0E75B83C5"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Terrain.meta",
+      "Sha256": "F84734CCFE7B69576A211B10ACD17CE86CDA2F19FEC043C73147C9F91DAE5D7E"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Terrain/DemoHill.asset",
+      "Sha256": "E0EE90B6FBD9CBD7DD1A28A1566B8046E49825A8C819E34E8FB6C20EEAAE221E"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Terrain/DemoHill.asset.meta",
+      "Sha256": "682ABAF92EACD82BECBA8800A9B4C9845B8A01C0684D0B6199A63061F39414ED"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Terrain/Soil.terrainlayer",
+      "Sha256": "8C7989985ACC0499945A180335D9A008CEF8E8848FF9DB1672819ED5091AC3A8"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Assets/TramaRoadsNetwork/Terrain/Soil.terrainlayer.meta",
+      "Sha256": "E83C6A8CDE83D9C368BD0B7653BCB3612B1FB1F09F1E62E41F7FB381DFDC18B1"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Packages/manifest.json",
+      "Sha256": "5657188FD693906E56297BF9300C7C01058268A322FD621058DE9D9195634440"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/Packages/packages-lock.json",
+      "Sha256": "053070FC569518323AA4C50D6311649F209EA078D655416FCA35A073D6A4101D"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/AudioManager.asset",
+      "Sha256": "9543C41DBFC7D3951217C4DD9481ED026EB8E529B85ECF4463969A0FEA747729"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/ClusterInputManager.asset",
+      "Sha256": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/DynamicsManager.asset",
+      "Sha256": "785919EC02924B9125BD572087D9E3CEB1844B1CCEB3FF6144C1C1F56CD79047"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/EditorBuildSettings.asset",
+      "Sha256": "1942C088DDFEEEF348FDF12390E2A2D6DA51056E197458D67969D44E7B2CBBD3"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/EditorSettings.asset",
+      "Sha256": "4B842C80C4E630B6CB5416B817ABA84B97014072E1AB555B08742344687CCDF5"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/GraphicsSettings.asset",
+      "Sha256": "94374E60CD7E0FF6FE3F57BFDA4A227A86573061DD172E0B222B46962D5F6BC5"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/HDRPProjectSettings.asset",
+      "Sha256": "60DEB6520A1ECEE0AE8C0E8C6A01B5EC5FF9FFAB866F41D6417A3C52DDC243FC"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/InputManager.asset",
+      "Sha256": "7AE5CE92FCAC97CC0F3188C52D38CF5CBCE5FB90D12365D2A7E7EDA600571C6D"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/MemorySettings.asset",
+      "Sha256": "25FB3FDD1CE94347CCDCF23D5D5E446055CA81D8B3756A7DF85D614645A71AC4"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/MultiplayerManager.asset",
+      "Sha256": "ABA89FD1A1DDAD182727AD82727E536D27372E90328A8196DA2A4560398983DD"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/NavMeshAreas.asset",
+      "Sha256": "7EBBF8F53B8033104E1878B95CA07A28D0954092D81C220F14196A42F651E658"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/PackageManagerSettings.asset",
+      "Sha256": "ABFAD6B095B48DA5D181A988DFC74BED41B0B1601510E2B192D0F71752B0C3A9"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/Physics2DSettings.asset",
+      "Sha256": "7280037AC908E26D4519825446C92C80A8520308016B171522760B535AADCBC0"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "Sha256": "BEDC5339A832C60DC3F11B84ABC4F4384DBFA20B0CD9AD6C444B907E751FC35E"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/PresetManager.asset",
+      "Sha256": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/ProjectAuditorSettings.asset",
+      "Sha256": "9E68444B9BDA981E2927A98DF9EDF69EA88362F0C6B7F3C81B39B9D515D2A416"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/ProjectSettings.asset",
+      "Sha256": "A4C432B654A1958EED7D9BE32C73B1622F1A18F19584979CDE1141FF025A7054"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/ProjectVersion.txt",
+      "Sha256": "338824F489D7EF647583E723283307AE92B3BB241D2FE874AC759DBF2F091701"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/QualitySettings.asset",
+      "Sha256": "97280ED49C9A2E8815B028541A4CB08FC1173D27BB8012D14F25A76C93038BEE"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/SceneTemplateSettings.json",
+      "Sha256": "BB9098B3BFCDE78D93E264B96F7B77B5430E64E8C57A7AAD7F5A5D9C3945E16A"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/ShaderGraphSettings.asset",
+      "Sha256": "6FEAD5A816C4EED70F224D5472340ECF1EA0B4DE4F87D5926BB17FA10FFB3DC9"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/TagManager.asset",
+      "Sha256": "996628FDC904025B83606BBFBDA4FE08C0BBE916475146110E77CDC2F22C2013"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/TimeManager.asset",
+      "Sha256": "3396F52FDC16D445024E01D7A2D99DB6F0A37569D1D73C0302E9FFB857D90287"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/UnityConnectSettings.asset",
+      "Sha256": "BFD9B4AD7BA0F6044F0957CD427DF1D8E49DCF9453FDFC35DAC74C64BBFFA8F3"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/VFXManager.asset",
+      "Sha256": "028F4DC405631249154EC31EA792A12F96884B4007BFD1276D5082EFF0C658DF"
+    },
+    {
+      "Path": "Unity/TramaRoadsHDRP/ProjectSettings/VersionControlSettings.asset",
+      "Sha256": "E199CDFA6A8F2BF33CFD47E549198F13E3EB2A5099E908FDB4E0F14D939CCC6B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/InputSystem_Actions.inputactions",
+      "Sha256": "1C6CBB519D65ECFE19A29231735B7F54741A20AC1A8AD4F46A18E1BFB28A3C39"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/InputSystem_Actions.inputactions.meta",
+      "Sha256": "3B4E424A80F5B4FA76B6ABD774884A24285EAA61F22FF9BB20E5AD505FD8B569"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Readme.asset",
+      "Sha256": "4CA7614FE45A13AC0423B2C4CED1BCD13B0F889649BD9BD70BB2D2A4CEEE5AFA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Readme.asset.meta",
+      "Sha256": "46C6B89AC1D47BD0C0D1A8B141AE3E32CD95D3E74C49381F0D9F942488C254CE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Scenes.meta",
+      "Sha256": "92598EF42AEAA7813A50E780BCEE1AD6C832B257592D09FFB0E6FB6116BB703F"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Scenes/SampleScene.unity",
+      "Sha256": "07FCE8B04804DDCCB3026DB5B43D8DC41BA138E49D50D36A5C24877081EACDCA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Scenes/SampleScene.unity.meta",
+      "Sha256": "B5815A6B12AFAF810577BC89041C4CE46516C7CD6609693F8DB616F8E5584D80"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings.meta",
+      "Sha256": "73C8E19843240273FACB0AF6BDBF430D719E397ADED705629594060CE25CE7AD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/DefaultVolumeProfile.asset",
+      "Sha256": "463776C51AE49D4FEF980E8FD268081B2F505610D79315003FAAE1ACFF8F4115"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/DefaultVolumeProfile.asset.meta",
+      "Sha256": "EFBCB026CEE6B8E32FDF27018C06B0515296A6CCBB43969E792FEA270310700A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/Mobile_RPAsset.asset",
+      "Sha256": "8D551911E1E411B063203E4EE970B4C1BCC209DC561AA7ECFE8824F85C2498F4"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/Mobile_RPAsset.asset.meta",
+      "Sha256": "53EA46647712C615FD1A3F2E0DDDFA8559EEEDC649E9A1DBF93FF913DE28544C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/Mobile_Renderer.asset",
+      "Sha256": "AA93274C9521FA941170BECEC9E87C5FA36B8587EEFD5EEB5C0EED0D1D4B1DBE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/Mobile_Renderer.asset.meta",
+      "Sha256": "A148EE2B4987B05B8FF7AE5F9BF84916184F77AEFDDC821DCEB551F5A69F8179"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/PC_RPAsset.asset",
+      "Sha256": "2B99310A25ACFF86040187DAE4C72DF3A2F049828FF64C40B203964F7659E9A6"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/PC_RPAsset.asset.meta",
+      "Sha256": "BB469B9B6F318E9E9BED29C3B2E73E79371C04743C6F95DD6603941F1CD3E53E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/PC_Renderer.asset",
+      "Sha256": "3D0B01D8DED3327263B6690BE128A3DE58D17C514943AE42FE743A3E084A9C79"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/PC_Renderer.asset.meta",
+      "Sha256": "B5DF8DDB2708C6ED4C133A5FF9EE95A75CC20E4EE3ED6181366A61AEDBAF31EC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/SampleSceneProfile.asset",
+      "Sha256": "A8677D4BAC051D24CAA11CD622E39F968155EE277BFCE132274F1DE225692FE9"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/SampleSceneProfile.asset.meta",
+      "Sha256": "2E23ABC214069F0ADBF2B2207F1DB54BE7876629EC2A3681D0F4AA5B61622EF0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset",
+      "Sha256": "E6B28084CAE6050BF984CE09B69A96287160DD19677658C259496530301DD1F9"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/Settings/UniversalRenderPipelineGlobalSettings.asset.meta",
+      "Sha256": "F61661D8BC8DBE531DAF09F6211EF978C7BA145C9207C8E76524396AE0722D7C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads.meta",
+      "Sha256": "473B01F70097E583AD4299B4DB605EF3F1003999041414F3BE9D3AA25F844FA0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials.meta",
+      "Sha256": "4126F7E7B1504FB162992A3A83BE3B90828BAFB91A26088DC17F99BE26E591BD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Asphalt.mat",
+      "Sha256": "301B674C91549089C0C9E50F33EE9F9FCE4836438AF6A12DB24E452B7061C5F4"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Asphalt.mat.meta",
+      "Sha256": "3ED34966D62148B286EF0DF9DFCD486F8564F5F13AA87F9DFAB8B8B89C423AAE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/ContextGround.mat",
+      "Sha256": "CDD0420EF1D3103A4183B60670C1B8D491C767F453FC1F7EB968B73B8A086B1B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/ContextGround.mat.meta",
+      "Sha256": "42CDEE2100B50926FEDA50171D2D13F45849638AB2050B1E2DC49E6746A848B7"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Curb.mat",
+      "Sha256": "EB440DE675B25DB618B9E6E863106DF1C1F49941AFB7C311E56B4385BE4BD40E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Curb.mat.meta",
+      "Sha256": "D456AD1F3428044617E5C050170E0FF026F2DCF0701EEA9412A4D1F71BDF0D8A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/PaintWhite.mat",
+      "Sha256": "C2C5C022B3A7C20AD668954D18FD8060B6E921923381316D002CAFB3B9F445C1"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/PaintWhite.mat.meta",
+      "Sha256": "FF950F774C870E1702BE0DFDBAA715C5CF6394E14D480C4475F24429D0217CDA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/PaintYellow.mat",
+      "Sha256": "4E7C7374CA232DEC9E98D4FBBC50DC08A74A09486D1AB777DFC59C76169D8E37"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/PaintYellow.mat.meta",
+      "Sha256": "8D8558247AD36205747F1FF29AC4F1E08125645798632CE0AD977F862A7DA591"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Sidewalk.mat",
+      "Sha256": "ED64CB2613F04647074F35512DFEEE89646D7CE18E96BF8C4D0198186E1BE417"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/Sidewalk.mat.meta",
+      "Sha256": "435976ADBC5AC78166216598A2FC068C9F03A267BF18D23BA9829E3CDA1A0984"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/SignRed.mat",
+      "Sha256": "C4912C2E9CE05F8BF135E29CB94475F9433BFAA9E2543D72D8BC9D45938F37F2"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/SignRed.mat.meta",
+      "Sha256": "FFFFFC0147684771F7B0A561ACC5C5475ADC2D4695901DFC04578AEE017C35B7"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/SignText.mat",
+      "Sha256": "608C5E325798D4C5A1987F35B181DCA4DD290CD1C283C299DD19F3FF4DC1A2A2"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Materials/SignText.mat.meta",
+      "Sha256": "AA28212067C604BD3F51FB2AF2E4BF8F1B33DBC84F901F5B5D42ADD972DC0BC0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Scenes.meta",
+      "Sha256": "1A76A23C7FE8143978F7A0FDECCCF27F3908E7ACD56735DA49E84EF8BC8C50FF"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Scenes/VisualDemo.unity",
+      "Sha256": "7E3AA2A5D2B13923BF09DD30A42CEC3EFF74653A4BB89A77EA04C09851CB1667"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Scenes/VisualDemo.unity.meta",
+      "Sha256": "E5724391D49AB3360486B662E61AB82B9D0F5DC4C14E70A1EA0809082DED4F3A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Shaders.meta",
+      "Sha256": "EB5E1D43665EF0B0F535AF1C4CFCCB17DA4BA9247FD560CB7F78C5AF15236A46"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Shaders/TramaRoadSurfaceURP.shader",
+      "Sha256": "67C16F8124F3FAAABC466BFFC43384296546875B2BA28A69CFD1ED315E21D63E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Shaders/TramaRoadSurfaceURP.shader.meta",
+      "Sha256": "A53EA737250E253465C4DDBD4CD7A47771FEDDEFD065765CAEC05F0397720D73"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Surfaces.meta",
+      "Sha256": "C47449E33382462E88F67C7347091295ADA5EBD60B22B4125E4130746F1A09B4"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Surfaces/AsphaltSurfaceProfile.asset",
+      "Sha256": "C4FABB603B5D2F1EB42676039BBBD721AA273C158FB33F16894ACB095F8EA382"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Surfaces/AsphaltSurfaceProfile.asset.meta",
+      "Sha256": "E8869EA8B7B0751205EF670950F7A02241E10981F70908BCA304AE27635AFDDD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures.meta",
+      "Sha256": "2624B0A65B2A3587E4460DB1FDFFAD567A188B6E2758EA9CB2F836B9775EE784"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated.meta",
+      "Sha256": "2FF2D47795C9E78115525E9315E083DF3E08F4F7A1085A4E3E456C805019EB6B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-basecolor-v1.png",
+      "Sha256": "A840441A2897C0D58803C6A564658B4AFCF8B0B58F25633E47744D1C37CD2903"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-basecolor-v1.png.meta",
+      "Sha256": "A53583B781ADA0F758383A37329FE88BDE628729FDB4E3CF64A80B965CCBDC94"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-mask-v1.png",
+      "Sha256": "1D7B9A1A7EAB086A4EA630BF2FEE04233666A3819FC7A60A7755199B1F4D1B40"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-mask-v1.png.meta",
+      "Sha256": "43A32FAFC439DA9E322A8FF368949C978BE0CC8F87AB4BB3D65D64CF8F4885F5"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-normal-v1.png",
+      "Sha256": "7987B252152C99E05A4AEEBD17081BA5881F7D1CAF72EC40D5C6054F58F5E768"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-normal-v1.png.meta",
+      "Sha256": "5324DF90E7514FA0DA35AD42A6620837FEE3856065FBCEFE96012C61809D053A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-puddle-mask-v1.png",
+      "Sha256": "20F5AFA7C16CF206D93B1B0F8EB9169402C59505CB84D3AEF391B34324BE1630"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/asphalt-puddle-mask-v1.png.meta",
+      "Sha256": "9BCB68EC683D320EC1CA6F46F151E56E0E92DF037DF0C9B445D1D22A9C65E59A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-basecolor-v1.png",
+      "Sha256": "4E43F0F733B63879082F777A6FEF37801851088D734E2EF9F8406FD355BF6ED1"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-basecolor-v1.png.meta",
+      "Sha256": "DBF4D9516298520D5BC3C62DCC8AAEEA19E9577C7230AB6D8CF2531665BB7374"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-mask-v1.png",
+      "Sha256": "850983F793CC944AF999A995BE1919D5747860A4C7C1C59D9A360A60EA580AF1"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-mask-v1.png.meta",
+      "Sha256": "74782F9EB969DC42270D50CD28F2292EAD97871B259A2BEA20FC7AF9B462A6EC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-normal-v1.png",
+      "Sha256": "E4163EDE4AC2F022D9A1187C64C85B1E2BD046CB6ABF4717C4A4008AD0D1D76F"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoads/Textures/Generated/sidewalk-normal-v1.png.meta",
+      "Sha256": "AF9BC436BD5A705B97C2649BD9D51B3D83C049188D50622E67FFB380096382CA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork.meta",
+      "Sha256": "B2E3201250E51748E6A899AB1F32B1D00F84EB302305A2E96DFE5AEFEF0E8EEC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits.meta",
+      "Sha256": "12F957A24827CE1842D6E627A167C011E3D33FCCD525E68408B241413E1CE98E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgePrecastGirder.asset",
+      "Sha256": "E50D11A46FC8AA3392E7F22516AF237FF4E1F539829CF262CADEABBD699234AE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgePrecastGirder.asset.meta",
+      "Sha256": "1A157724A3E5289AB79E361D7B9544B64DB8C8253A756F0C410697031113B9AC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSlab.asset",
+      "Sha256": "FBA899842E62B4C1D07B3F401CB65F377FF5A2D6595D53F2CAA0E24AE3B0B9D0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSlab.asset.meta",
+      "Sha256": "1E01114275734189546B679E6416E864F271247736B13C8446A04091DF07B3EF"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSteelThrough.asset",
+      "Sha256": "C2CCD072B2C54DAADC0AC70CFDDB65A930E02C39B8646E53D89AB3A96B34C4CF"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSteelThrough.asset.meta",
+      "Sha256": "2C42793193977AA0489E7386EF35C3F2EB112AB0558DFCE375233C8E92A6B02C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeViaduct.asset",
+      "Sha256": "94B9D98485724C3271A1D9E0A5E8CB1BAC8A92499014631EF1B4ABA9CFA1C2F8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeViaduct.asset.meta",
+      "Sha256": "9D08EE511BBA56D7A845534A9CD9E31AB47F6BAA8A47776CDC035311B4225BCE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureConcrete.mat",
+      "Sha256": "2FDCD1FD030681C4B4F5C039BA89EDE481481CB4B1B68D04ABE3C5E9A76B3C72"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureConcrete.mat.meta",
+      "Sha256": "C1CAE5C0F51CBA94BD89BD778A35B9B37D9EE71F3CD376094A5BFCE04A141E10"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureJoint.mat",
+      "Sha256": "AA290DE35EC65CAAB4A23DAE3D3591E03D1FABDA82BEFF49F13FE3931C7DB7F7"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureJoint.mat.meta",
+      "Sha256": "E097A77F84C2CDEEB571B6600CD1E56F3684657B5C1DCDFAB784F2F20DE53CB0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureSteel.mat",
+      "Sha256": "60DECAD5946C8DC806F6FD507E1035637F70DE0B6D5381971BF076477E8DDFA1"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/StructureSteel.mat.meta",
+      "Sha256": "394A4EA29E70E428BEF3E64C76028A690D9FBFBBD98B920680F9798ADF526DC8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelArched.asset",
+      "Sha256": "0CEFB91B89B0DCD5890B446C0B6DAA21E8D56FB0D90E2C2D41ABC2EB653AD6EA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelArched.asset.meta",
+      "Sha256": "7C2B5AF236E52CE43150AE16A12EEB9FA02FA7CACE0EE5BE89B059B1767F65B8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelBox.asset",
+      "Sha256": "6ED2ED45CFCE1506773A62C064D65EBF118A90F2D870FA9D490C9CE9C1E65524"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelBox.asset.meta",
+      "Sha256": "8491DDCA7976D1A108CB80A5A686CD5DAB9190D4F3AA4C7BF58D3B14B96EA238"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelCutAndCover.asset",
+      "Sha256": "69F7DA784CE1D1A96D482A0A5C1970D52F360577F08D942DAF02B52C36473B14"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/TunnelCutAndCover.asset.meta",
+      "Sha256": "A3E82218410E4D38D8AC0C1B128D3B8C7B61F67C8C30ED6B3541DF169C9F1DC7"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Scenes.meta",
+      "Sha256": "E41A4D91DEEF933E6BE4721D1083EAA369C6449FB979261F60148AEEAE88FCB5"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity",
+      "Sha256": "C71A5A8DCD89FDAB83F614A72D006E0B23001363080723B6FA07DDE473F69B16"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity.meta",
+      "Sha256": "3B4F1BA72240012D00FD98D297EC4B6DC4B83D4F74BE3B087F1197A38B0822BF"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Terrain.meta",
+      "Sha256": "44A895AEEDFAE5826E3E537C1531FEEBABBDB1BDE19EC61EDB54010574D84879"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Terrain/DemoHill.asset",
+      "Sha256": "885E5A0927F9FD5BFBD652563F350E721690331D26546C76F366147AD55A0D82"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Terrain/DemoHill.asset.meta",
+      "Sha256": "F5E493245B7F37D478DFC80B12CF07267917076472C646D1577D0A9EF3C6BBE0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Terrain/Soil.terrainlayer",
+      "Sha256": "8C7989985ACC0499945A180335D9A008CEF8E8848FF9DB1672819ED5091AC3A8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Terrain/Soil.terrainlayer.meta",
+      "Sha256": "8285054C7F5699CFE2B4664ABEB148195548EA090910C40F1177D7D0DA00D8E0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser.meta",
+      "Sha256": "0AA745A8E78591ABCA432AC68AF117B58B4E6996D118409B1C6DFFC70C8CBCAE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits.meta",
+      "Sha256": "BF69FE1DB015FF920108D46ED03D526844365C0A72899F8EAF4F51880159BADA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_Slab.asset",
+      "Sha256": "7243129EBD36E5260F1ED3A58DF3BFB95051D2A23759E55E105D00F5D996BDF8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_Slab.asset.meta",
+      "Sha256": "35715A1DB18A3DCD991BF9CAB8BE1E07C1F7C2C6F1C0B80ADDA1056875419888"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_SteelThrough.asset",
+      "Sha256": "320A189438A7D48878416ABDFC42FE84D9A613ECE0C15DC770554AD8FD8DBC02"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadBridgeKit_SteelThrough.asset.meta",
+      "Sha256": "FA451190A59BCAD8CE1368B1E87395E734DAAFF0A4A4AADF5C85C1FFF5158777"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadTunnelKit_Box.asset",
+      "Sha256": "C2EFEB821D32E57E6A34D49DE2B450630DFC25935ABF25752EA31AEB2550EFC6"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/Kits/RoadTunnelKit_Box.asset.meta",
+      "Sha256": "FB1EEAAE80A40A68402B0715E9BAFC562E7E2A9FD0D5EA2ED07FE4433867C87C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials.meta",
+      "Sha256": "0541AF2EE62CDBEE07FA60B6A2963B09B99788E4CB94C56E749B3BDB8BE2F6CD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterAsphalt.mat",
+      "Sha256": "952EE7055591D60558FACC6E412DA96CFB69F24EA369DD0084B5BDDAB5B2FBF6"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterAsphalt.mat.meta",
+      "Sha256": "0A7C8E77FD7A8B0548C381F471E7B247B2806A46ED57268808782C99AA88C84C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterCurb.mat",
+      "Sha256": "D84A61EC7219E3C8AEBA7621766312B6CDAC1F4790280BC61B8E40FFE6408140"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterCurb.mat.meta",
+      "Sha256": "E3307C2B00A0D3F7B018940CD3EE1BB8C4C6AE27102121C6B9E722D3AA3D3321"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintWhite.mat",
+      "Sha256": "7669C7205C1E6C011F1E3F8229B9A599AE0D02C0F05A3BA907ED7A8FEFE0A00C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintWhite.mat.meta",
+      "Sha256": "AAC15138D699007B35273EBED0ABE2B716EF6F63601FC6FC5236B0869E964AE8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintYellow.mat",
+      "Sha256": "F078EBD6FEA69B3A2C522D22D8C568F36118B96E438B28DFB6E9657FFC39D081"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterPaintYellow.mat.meta",
+      "Sha256": "FF97A6C1C83A2760F2F9138B9104923A0D46608EDEBDE30301E7781DEB045F2E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSidewalk.mat",
+      "Sha256": "5C864632673613572FAF11D22DC2651873E05883DD4E9546F8E8E771AF473A14"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSidewalk.mat.meta",
+      "Sha256": "30B8CDFDC9A9EA7BDA9355956A5E104FA89F7E350F3A1C94A8E3AA9794DAD8EA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignRed.mat",
+      "Sha256": "9265E821825634CF1489E5FA2D42D6E2C4253FEC5F766463FDF4B796661F7531"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignRed.mat.meta",
+      "Sha256": "5EDE11A9C050BF718BC0D15037D53B4F3862F74BDAA6FB133A6098DB1FD01517"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignText.mat",
+      "Sha256": "FB732178FBCF0FB84296B8E84454FEEDAC918CF0590AD95C9FF97C4389F65FF3"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/StarterMaterials/StarterSignText.mat.meta",
+      "Sha256": "798267235265C263C348417E59AE0834C61891F7514DE7A719BE66F616A6346B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX.meta",
+      "Sha256": "D592C93AA019A2CDE133855734435BAE49096F6CEAE0434795A6B88F4E1E4FAC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders.meta",
+      "Sha256": "A2FF62DC2099E0673D834E3546CE68CB12D71F8A4DA902FEB66F935019F4AE14"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders/TramaRoadVfxURP.shader",
+      "Sha256": "E33B0D4A5F6BA419863EF13043DAEB9664F06ABCA22057732E39CB3DED3CCC50"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/Shaders/TramaRoadVfxURP.shader.meta",
+      "Sha256": "D54291D208627FBA30B21BE417BCC8FFA431CF2322D71D6FC2A09A773B50A2DA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP.meta",
+      "Sha256": "6E40E6C688C19F278ED8519001968D8EAC16B1089C40F0A139C56BD12BD545C6"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Dust.mat",
+      "Sha256": "56CC35F160319E03667E6F72C97E0D7920BB42EE3C971B32E8259C40C318D01B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Dust.mat.meta",
+      "Sha256": "F81A547CF2D033BC2C0D84ACD2C63F9695FDA1F06559EF22077BAEBAB1D7446E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Ripple.mat",
+      "Sha256": "9C28184DD9B29C155E68B0985A719C9D72CDA9C0D6A77D59DC86D9EE408EE91B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Ripple.mat.meta",
+      "Sha256": "F9892918673060622199DD11031A628E304788CF48D003ECCE3DDB1040567C06"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/RoadVfxProfile.asset",
+      "Sha256": "A55A1251D2F81E2C77F4277ACC4E054813D5E940B41E71778D36D3B5F40D9E43"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/RoadVfxProfile.asset.meta",
+      "Sha256": "356C332E0179D372E8221AB2E7B71BDF58B28A0BB29AD34118DBF50A3F907F4A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Spray.mat",
+      "Sha256": "89E4AA1F7DB9179F64BAAE4CDA47D58D220B772EBBA8B817C20D24539D74B38A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TramaRoadsUser/VFX/URP/Spray.mat.meta",
+      "Sha256": "4619C6D42F2FF4614302323856A70FEDFDA00E697200DD8CBB1410A754E43A86"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo.meta",
+      "Sha256": "07F022E5932C833D026E020B27D73452EBD781993B616D76003494AF1E140946"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Editor.meta",
+      "Sha256": "7036BDBC8AF05799B5FD508484343B35C28A68B390198DA4673D34357D7D667F"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Editor/ReadmeEditor.cs",
+      "Sha256": "4EAA92BC653D0DFA552685C9766BE3CCD6D94715570FC709510E56D2AB299472"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Editor/ReadmeEditor.cs.meta",
+      "Sha256": "F59080B424C16FA13EDD105BF006FDBAD98C11FCE0C921043E63C8877F144CD9"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Icons.meta",
+      "Sha256": "546E7D7AF6B4D5E17D284C8F1188D05472E681911B8359905EE9B9E20769A106"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Icons/URP.png",
+      "Sha256": "1D17A9FF3537859ABE2C008603D29D90CF43191AE77AA386167CC65E53BA03D9"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Icons/URP.png.meta",
+      "Sha256": "B330F1FCFC4E6CECCC95FC34A38434141603469B135633E1C4E8A03C19F9FDBC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Layout.wlt",
+      "Sha256": "0A18BF035AA7CE914F19F7CE6B60A5A2D33E2371AF6F492A8EA7A1BC78755B8B"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Layout.wlt.meta",
+      "Sha256": "B8745A251DF078FFA75DBAAC0C4C6DEBECB61AB306B5B119A490CE6C635A11D8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Readme.cs",
+      "Sha256": "6C1D741BCCB431EF270AA99BEA9498ABD5F17191DDB022834F82582C13AA8D64"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/Readme.cs.meta",
+      "Sha256": "80A3DF9969FAB6E656583EE9BBCA884D0507E2B7DE3417F6EA3118FBA901CD60"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets.meta",
+      "Sha256": "930D0C8276CEA1559A3E315F8500EA6CA8B58D980EEE3B44AAA1D461742C47E0"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditor.uss",
+      "Sha256": "EF26F35935595D237802D5FD7EC7608DF7EC1E2EBED25BDE15AA4972C7CB55C9"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditor.uss.meta",
+      "Sha256": "0B7D3988E424498E61B8AD246996CBDEF616DFCEEEADE3D8EBE974546F13F5AE"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditorDark.uss",
+      "Sha256": "55520CCB7AB7E06C25283F608A4391F25C3A62E19F4BD8EE270BB80FB50F3FF8"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditorDark.uss.meta",
+      "Sha256": "E42F7F9DDA8A158EBE18760E1AD684EB113EF70061A046955DB87592610BD8F2"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditorLight.uss",
+      "Sha256": "5E9ACE1270007DC66B8B1C29063DE8D3A6F056485AE116DFA38D2C5519334445"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Assets/TutorialInfo/StyleSheets/ReadmeEditorLight.uss.meta",
+      "Sha256": "0E4AF29F8ADDCCEE1C225BD695B280D2E712E59B8801B574481A934F7F78C2ED"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Packages/manifest.json",
+      "Sha256": "4013B83E85670D62A081CFDE52D8D6FDE4E727BAC725B39A46F2813EAEEAAD9A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/Packages/packages-lock.json",
+      "Sha256": "A34A0E087351BCADD2D932E64AF15EB5CD302E8D766362ED77274CCA90F7623C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/AudioManager.asset",
+      "Sha256": "AEEDEB3243F07B61DBBE854AA08B5EF6F0B5274DD9852AD9F6129DDE3E105A31"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/ClusterInputManager.asset",
+      "Sha256": "40E65DD214BF254955D2C8829CA8CE2130FD3510485560CE012E9A1DDD93E623"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/DynamicsManager.asset",
+      "Sha256": "BF017B547BB77CE3443DD5287DDF2516A74FD167F4F2EE5D798340694F51776D"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/EditorBuildSettings.asset",
+      "Sha256": "8D1712535531522F729D34E843EA20772C01D002227338F8F802F472D7E8D78E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/EditorSettings.asset",
+      "Sha256": "DD4C10E93FFFCC1FDF032C6D60DD3B6E4045BA826F881C5928D3DE9ED29027ED"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/GraphicsSettings.asset",
+      "Sha256": "1AABAA3226AF3FDFDCD1BF936FF3EBF164870BF04B2FE230138634985CA62B1C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/InputManager.asset",
+      "Sha256": "7A1BB836A1008D26D0860D143E9D9DF7CA41731D30A72901B518063819C62DF2"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/MemorySettings.asset",
+      "Sha256": "1E8379A461B10AE09F3F696911088C16875D63E87ED5F2D95DF9E1892703F9FD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/MultiplayerManager.asset",
+      "Sha256": "ABA89FD1A1DDAD182727AD82727E536D27372E90328A8196DA2A4560398983DD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/NavMeshAreas.asset",
+      "Sha256": "80106CFA7E6181A1928B142C075F3E510D527441E3D79BC83590E4AC91E7CD66"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/PackageManagerSettings.asset",
+      "Sha256": "F281D96E785DF430D30CE0A515F4FE5C625EF44467125879F4B9F4CB087E1578"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/Physics2DSettings.asset",
+      "Sha256": "D57A0FE55659C33879E8B70BC01C5EA9CDF082069DAB649905C6C5138531E6EB"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/PhysicsCoreProjectSettings2D.asset",
+      "Sha256": "BEDC5339A832C60DC3F11B84ABC4F4384DBFA20B0CD9AD6C444B907E751FC35E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/PresetManager.asset",
+      "Sha256": "29C125923FE6E29F90190D4FCE1C82D660E7051546E2C9D02908D18C9CF2436C"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/ProjectAuditorSettings.asset",
+      "Sha256": "9E68444B9BDA981E2927A98DF9EDF69EA88362F0C6B7F3C81B39B9D515D2A416"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/ProjectSettings.asset",
+      "Sha256": "12AF6611AB772D99C0416C46C07E3F0DE67D2034E9CE4F860BC15109CDC7D07A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/ProjectVersion.txt",
+      "Sha256": "338824F489D7EF647583E723283307AE92B3BB241D2FE874AC759DBF2F091701"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/QualitySettings.asset",
+      "Sha256": "600BEE1DD55CC67DBDFDCF320395635175C0E762760A8504CCEAA080A18A4EBA"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/SceneTemplateSettings.json",
+      "Sha256": "BB9098B3BFCDE78D93E264B96F7B77B5430E64E8C57A7AAD7F5A5D9C3945E16A"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/ShaderGraphSettings.asset",
+      "Sha256": "CDBA1E5D65BCF6E3269D76ED3E60B6C21F98322002996642C9D74F1EB89F6B91"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/TagManager.asset",
+      "Sha256": "23FC56B484AA3D7EDF5914CD3591F7A823CCEF5E3F3496F8A51F30388EAD63DC"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/TimeManager.asset",
+      "Sha256": "1A83E54ADBBDA7C9F4851103A0C6AB7F6448A3343D4EA5B7620452FA08416ECD"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/URPProjectSettings.asset",
+      "Sha256": "C317FE22B9488785C0611F0642429922E5D324430D929BFFB41648130F30C218"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/UnityConnectSettings.asset",
+      "Sha256": "BFD9B4AD7BA0F6044F0957CD427DF1D8E49DCF9453FDFC35DAC74C64BBFFA8F3"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/VFXManager.asset",
+      "Sha256": "F066C6483919961332415EE64204F74FE52F38C02E82892EB02B7A5B2E381F0E"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/VersionControlSettings.asset",
+      "Sha256": "E7BDA45BF7A394745FEE1316E6C71FA676004D591AD1F3AA247FD3E4CEB86071"
+    },
+    {
+      "Path": "Unity/TramaRoadsURP/ProjectSettings/XRSettings.asset",
+      "Sha256": "EDD2BEB4A2E388312B4B7DA241AA51070434005D82C59363F1237DD2E567585F"
+    },
+    {
+      "Path": "Releases/com.tramaroads.core-0.1.1-preview.1.tgz",
+      "Sha256": "D57C39192100967940F972EF48B80C96E7282E11479AD15CC33EF5391D13E4DC"
+    },
+    {
+      "Path": "Releases/com.tramaroads.core-0.2.0-preview.1.tgz",
+      "Sha256": "F060BF247B3C85D9B0096AAB49F84E836FB7E1CF455A3321CD268F0A4277ABFE"
+    },
+    {
+      "Path": "Releases/com.tramaroads.hdrp-0.1.1-preview.1.tgz",
+      "Sha256": "0DCBFC86A3186ED27417ED465A9B7E484A267B6C09EE13C1EF705EEA03A58118"
+    },
+    {
+      "Path": "Releases/com.tramaroads.hdrp-0.2.0-preview.1.tgz",
+      "Sha256": "545AE46C0A20B8587402F21E3C44F16200140E0ADEB5CFF3185C248D75E84C9C"
+    },
+    {
+      "Path": "Releases/com.tramaroads.urp-0.1.1-preview.1.tgz",
+      "Sha256": "D0243FF42BB43C9BE9155909DC65401DAB6C92CF7CACBB85AE9BB72DA8718D42"
+    },
+    {
+      "Path": "Releases/com.tramaroads.urp-0.2.0-preview.1.tgz",
+      "Sha256": "379770399E98A105C66F8728FB4535C3251943B27D26175548EC0BBAC7690E29"
+    },
+    {
+      "Path": "Releases/release-manifest.json",
+      "Sha256": "EAB419CF0BF3EE8BEDB6C2B0B3A51F9C0506072D714E217D867B4B2820D04B95"
+    },
+    {
+      "Path": "Releases/TramaRoads-0.2.0-preview.1.zip",
+      "Sha256": "7EA90BC5624CEF0A39FB053D6EFBFDEAB9B8838B3F16B671D7F3B854DE3CA246"
+    }
+  ]
+}
