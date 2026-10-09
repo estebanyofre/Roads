@@ -548,7 +548,11 @@ namespace TramaRoads
                 access?.EnsureStableId();
         }
 
-        private void OnValidate() => EnsureStableIds();
+        private void OnValidate()
+        {
+            EnsureStableIds();
+            RoadEditorChangeNotifications.Notify(this);
+        }
 
         private void OnDestroy()
         {

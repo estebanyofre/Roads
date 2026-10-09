@@ -79,6 +79,7 @@ namespace TramaRoads.Tests
                 Assert.That(added.ConnectedFrom, Is.Null);
             }
             Assert.That(added.GetGeneratedMeshesSnapshot(), Is.Not.Empty);
+            AssertGeneratedRoadColliders(added);
             Assert.That(FindNetwork(), Is.Not.Null);
 
             Undo.PerformUndo();
@@ -90,6 +91,7 @@ namespace TramaRoads.Tests
             RoadSection restored = FindRoad(source, "Road Section");
             Assert.That(restored, Is.Not.Null);
             Assert.That(restored.GetGeneratedMeshesSnapshot(), Is.Not.Empty);
+            AssertGeneratedRoadColliders(restored);
             if (end == RoadConnectorEnd.End)
             {
                 AssertConnectorMatch(restored.StartConnector, source.EndConnector);
@@ -144,6 +146,243 @@ namespace TramaRoads.Tests
                 Assert.That(source.ConnectedFrom, Is.SameAs(added));
             }
             Assert.That(added.GetGeneratedMeshesSnapshot(), Is.Not.Empty);
+            AssertGeneratedRoadColliders(added);
+        }
+
+        [TestCase(RoadConnectorEnd.Start, RoadConnectionVerticalPreset.Elevation, 3f)]
+        [TestCase(RoadConnectorEnd.Start, RoadConnectionVerticalPreset.Depression, -3f)]
+        [TestCase(RoadConnectorEnd.End, RoadConnectionVerticalPreset.Elevation, 3f)]
+        [TestCase(RoadConnectorEnd.End, RoadConnectionVerticalPreset.Depression, -3f)]
+        public void VerticalPreset_ConnectsBothEndsWithContinuousGradeAndUndoRedo(
+            RoadConnectorEnd end, RoadConnectionVerticalPreset preset, float expectedOffset)
+        {
+            RoadSection source = CreateSource("Vertical preset approach", new Vector3(-5f, 6f, 9f), 43f, 2f);
+            string sourceId = source.StableId;
+            Vector3 sourcePositionBefore = source.transform.position;
+            Quaternion sourceRotationBefore = source.transform.rotation;
+            RoadConnector selectedConnector = source.GetConnector(end);
+
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, end,
+                RoadConnectionCreationType.Straight, out GameObject created, out string reason,
+                verticalPreset: preset), Is.True, reason);
+
+            RoadSection added = created.GetComponent<RoadSection>();
+            string addedId = added.StableId;
+            RoadConnector connectedConnector = end == RoadConnectorEnd.End
+                ? added.StartConnector : added.EndConnector;
+            RoadConnector freeConnector = end == RoadConnectorEnd.End
+                ? added.EndConnector : added.StartConnector;
+            AssertConnectorMatch(connectedConnector, selectedConnector);
+            Assert.That(connectedConnector.GradePercent,
+                Is.EqualTo(selectedConnector.GradePercent).Within(0.001f));
+            float connectedStation = end == RoadConnectorEnd.End ? 0f : added.PathLength;
+            float freeStation = end == RoadConnectorEnd.End ? added.PathLength : 0f;
+            RoadPathSample freeSample = added.EvaluatePath(freeStation);
+            Assert.That(Vector3.Angle(freeConnector.Tangent, freeSample.Tangent), Is.LessThan(0.001f));
+            Assert.That(freeConnector.GradePercent, Is.EqualTo(freeSample.GradePercent).Within(0.001f));
+            added.verticalProfile.Evaluate(connectedStation, added.PathLength,
+                out float connectedElevation, out float connectedGrade);
+            added.verticalProfile.Evaluate(freeStation, added.PathLength,
+                out float freeElevation, out float freeGrade);
+            Assert.That(connectedElevation, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(freeElevation - connectedElevation, Is.EqualTo(expectedOffset).Within(0.001f));
+            source.verticalProfile.Evaluate(end == RoadConnectorEnd.Start ? 0f : source.PathLength,
+                source.PathLength, out _, out float sourceResidualGrade);
+            Assert.That(connectedGrade, Is.EqualTo(sourceResidualGrade).Within(0.001f));
+            Assert.That(freeGrade, Is.EqualTo(0f).Within(0.001f));
+            Assert.That(Vector3.Distance(source.transform.position, sourcePositionBefore),
+                Is.LessThan(PositionTolerance));
+            Assert.That(Quaternion.Angle(source.transform.rotation, sourceRotationBefore),
+                Is.LessThan(0.001f));
+            AssertGeneratedRoadColliders(added);
+
+            Undo.PerformUndo();
+            Assert.That(created == null, Is.True);
+            Assert.That(source.StableId, Is.EqualTo(sourceId));
+            Assert.That(source.ConnectedFrom, Is.Null);
+
+            Undo.PerformRedo();
+            RoadSection restored = FindRoad(source, "Road Section");
+            Assert.That(restored, Is.Not.Null);
+            Assert.That(restored.StableId, Is.EqualTo(addedId));
+            AssertGeneratedRoadColliders(restored);
+            RoadConnector restoredConnected = end == RoadConnectorEnd.End
+                ? restored.StartConnector : restored.EndConnector;
+            AssertConnectorMatch(restoredConnected, selectedConnector);
+        }
+
+        [Test]
+        public void InvalidVerticalPreset_LeavesSourceGeometryIdAndSceneUntouched()
+        {
+            RoadSection source = CreateSource("Maximum grade approach", new Vector3(2f, 0f, 3f), 17f, -20f);
+            source.referencePlaneNormal = Vector3.up;
+            Assert.That(source.TryRebuild(out string rebuildReason), Is.True, rebuildReason);
+            string sourceId = source.StableId;
+            Vector3 sourcePosition = source.transform.position;
+            Quaternion sourceRotation = source.transform.rotation;
+            Mesh[] sourceMeshes = source.GetGeneratedMeshesSnapshot();
+            int rootsBefore = testScene.rootCount;
+
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, RoadConnectorEnd.End,
+                RoadConnectionCreationType.CurveLeft, out GameObject created, out string reason,
+                verticalPreset: RoadConnectionVerticalPreset.Elevation), Is.False);
+
+            Assert.That(created, Is.Null);
+            Assert.That(reason, Does.Contain("technical maximum grade"));
+            Assert.That(source.StableId, Is.EqualTo(sourceId));
+            Assert.That(source.transform.position, Is.EqualTo(sourcePosition));
+            Assert.That(Quaternion.Angle(source.transform.rotation, sourceRotation), Is.LessThan(0.001f));
+            Assert.That(source.GetGeneratedMeshesSnapshot(), Is.EqualTo(sourceMeshes));
+            Assert.That(testScene.rootCount, Is.EqualTo(rootsBefore));
+            Assert.That(FindObjects<RoadSection>(), Has.Length.EqualTo(1));
+            Assert.That(FindNetwork(), Is.Null);
+        }
+
+        [TestCase(RoadConnectorEnd.Start)]
+        [TestCase(RoadConnectorEnd.End)]
+        public void EndCapAddition_ClosesTheSelectedPortWithoutAddingTopologyAndUndoRedoRestoresIt(
+            RoadConnectorEnd end)
+        {
+            RoadSection source = CreateSource("Open road for cap", new Vector3(8f, 3f, -4f), 68f);
+            int networkCountBefore = FindObjects<RoadNetwork>().Length;
+            RoadSection originalConnection = source.ConnectedFrom;
+
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, end,
+                RoadConnectionCreationType.EndCap, out GameObject created, out string reason), Is.True, reason);
+
+            RoadEndCap cap = created.GetComponent<RoadEndCap>();
+            Assert.That(cap, Is.Not.Null);
+            Assert.That(cap.Section, Is.SameAs(source));
+            Assert.That(cap.End, Is.EqualTo(end));
+            Assert.That(cap.GeneratedRoot, Is.Not.Null);
+            Assert.That(created.scene, Is.EqualTo(testScene));
+            Assert.That(RoadConnectionCreationUtility.TryGetHandleFrame(source, end,
+                out _, out Quaternion expectedCapRotation), Is.True);
+            Assert.That(Vector3.Distance(created.transform.position, source.GetConnector(end).Position),
+                Is.LessThan(PositionTolerance));
+            Assert.That(Quaternion.Angle(created.transform.rotation, expectedCapRotation), Is.LessThan(0.001f));
+            Assert.That(source.ConnectedFrom, Is.SameAs(originalConnection));
+            Assert.That(FindObjects<RoadNetwork>(), Has.Length.EqualTo(networkCountBefore));
+            AssertGeneratedEndCapColliders(cap);
+            Assert.That(RoadConnectionCreationUtility.TryValidateSource(source, end, out string occupiedReason),
+                Is.False);
+            Assert.That(occupiedReason, Does.Contain("cerrado"));
+
+            Undo.PerformUndo();
+            Assert.That(created == null, Is.True);
+            Assert.That(FindObjects<RoadEndCap>(), Is.Empty);
+            Assert.That(source.ConnectedFrom, Is.SameAs(originalConnection));
+            Assert.That(FindObjects<RoadNetwork>(), Has.Length.EqualTo(networkCountBefore));
+            Assert.That(RoadConnectionCreationUtility.TryValidateSource(source, end, out string openReason),
+                Is.True, openReason);
+
+            Undo.PerformRedo();
+            RoadEndCap restored = FindObjects<RoadEndCap>().Single();
+            Assert.That(restored.GeneratedRoot, Is.Not.Null);
+            Assert.That(restored.Section, Is.SameAs(source));
+            Assert.That(restored.End, Is.EqualTo(end));
+            AssertGeneratedEndCapColliders(restored);
+            Assert.That(FindObjects<RoadNetwork>(), Has.Length.EqualTo(networkCountBefore));
+            Assert.That(RoadConnectionCreationUtility.TryValidateSource(source, end, out _), Is.False);
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void EndCapAddition_ReusesAnEmptyCapForTheSameSectionAndEnd(bool capIsOnRoadObject)
+        {
+            RoadSection source = CreateSource("Road with reusable cap", new Vector3(-6f, 2f, 11f), 24f);
+            GameObject capObject;
+            if (capIsOnRoadObject)
+            {
+                capObject = source.gameObject;
+            }
+            else
+            {
+                capObject = new GameObject("Reusable empty cap");
+                SceneManager.MoveGameObjectToScene(capObject, testScene);
+            }
+            RoadEndCap existingCap = capObject.AddComponent<RoadEndCap>();
+            existingCap.Section = source;
+            existingCap.End = RoadConnectorEnd.End;
+            Vector3 sourcePositionBefore = source.transform.position;
+            Quaternion sourceRotationBefore = source.transform.rotation;
+
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, RoadConnectorEnd.End,
+                RoadConnectionCreationType.EndCap, out GameObject created, out string reason), Is.True, reason);
+
+            Assert.That(created, Is.SameAs(capObject));
+            Assert.That(FindObjects<RoadEndCap>(), Has.Length.EqualTo(1));
+            Assert.That(existingCap.GeneratedRoot, Is.Not.Null);
+            Assert.That(Vector3.Distance(source.transform.position, sourcePositionBefore), Is.LessThan(PositionTolerance));
+            Assert.That(Quaternion.Angle(source.transform.rotation, sourceRotationBefore), Is.LessThan(0.001f));
+            if (!capIsOnRoadObject)
+                Assert.That(Vector3.Distance(created.transform.position,
+                    source.GetConnector(RoadConnectorEnd.End).Position), Is.LessThan(PositionTolerance));
+            AssertGeneratedEndCapColliders(existingCap);
+            Assert.That(FindObjects<RoadNetwork>(), Is.Empty);
+        }
+
+        [Test]
+        public void EndCapAddition_DuplicateEmptyCapRollsBackReusableCapTransformAndScene()
+        {
+            RoadSection source = CreateSource("Road with duplicate empty caps", new Vector3(5f, 2f, -7f), 39f);
+            string sourceId = source.StableId;
+            Vector3 sourcePosition = source.transform.position;
+            Quaternion sourceRotation = source.transform.rotation;
+            var caps = new RoadEndCap[2];
+            var capPositions = new Vector3[2];
+            var capRotations = new Quaternion[2];
+            for (int i = 0; i < caps.Length; i++)
+            {
+                var capObject = new GameObject("Empty duplicate cap " + i);
+                SceneManager.MoveGameObjectToScene(capObject, testScene);
+                capObject.transform.SetPositionAndRotation(
+                    new Vector3(100f + i * 10f, 20f, -50f), Quaternion.Euler(0f, i * 23f, 0f));
+                caps[i] = capObject.AddComponent<RoadEndCap>();
+                caps[i].Section = source;
+                caps[i].End = RoadConnectorEnd.End;
+                capPositions[i] = capObject.transform.position;
+                capRotations[i] = capObject.transform.rotation;
+            }
+            int rootCountBefore = testScene.rootCount;
+            int networkCountBefore = FindObjects<RoadNetwork>().Length;
+
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, RoadConnectorEnd.End,
+                RoadConnectionCreationType.EndCap, out GameObject created, out string reason), Is.False);
+
+            Assert.That(created, Is.Null);
+            Assert.That(reason, Does.Contain("Another road end cap"));
+            Assert.That(FindObjects<RoadEndCap>(), Has.Length.EqualTo(caps.Length));
+            Assert.That(testScene.rootCount, Is.EqualTo(rootCountBefore));
+            Assert.That(FindObjects<RoadNetwork>(), Has.Length.EqualTo(networkCountBefore));
+            Assert.That(source.StableId, Is.EqualTo(sourceId));
+            Assert.That(source.transform.position, Is.EqualTo(sourcePosition));
+            Assert.That(Quaternion.Angle(source.transform.rotation, sourceRotation), Is.LessThan(0.001f));
+            for (int i = 0; i < caps.Length; i++)
+            {
+                Assert.That(caps[i].GeneratedRoot, Is.Null);
+                Assert.That(caps[i].transform.position, Is.EqualTo(capPositions[i]));
+                Assert.That(Quaternion.Angle(caps[i].transform.rotation, capRotations[i]),
+                    Is.LessThan(0.001f));
+            }
+        }
+
+        [Test]
+        public void ClearingEndCapGeometry_FreesTheConnectorForRoadCreation()
+        {
+            RoadSection source = CreateSource("Road end cap that can reopen", Vector3.zero, 0f);
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, RoadConnectorEnd.End,
+                RoadConnectionCreationType.EndCap, out GameObject created, out string reason), Is.True, reason);
+            RoadEndCap cap = created.GetComponent<RoadEndCap>();
+
+            cap.ClearGenerated();
+
+            Assert.That(cap.GeneratedRoot, Is.Null);
+            Assert.That(RoadConnectionCreationUtility.TryValidateSource(source, RoadConnectorEnd.End,
+                out string availableReason), Is.True, availableReason);
+            Assert.That(RoadConnectionCreationUtility.TryCreate(source, RoadConnectorEnd.End,
+                RoadConnectionCreationType.Straight, out GameObject roadObject, out reason), Is.True, reason);
+            Assert.That(roadObject.GetComponent<RoadSection>().ConnectedFrom, Is.SameAs(source));
         }
 
         [TestCase(RoadConnectionCreationType.TeeLeft, 3)]
@@ -171,6 +410,8 @@ namespace TramaRoads.Tests
                 Vector3 expectedMouth = junction.transform.TransformPoint(data.Accesses[i].MouthLocalPosition);
                 Assert.That(Vector3.Distance(access.section.GetConnector(access.end).Position, expectedMouth),
                     Is.LessThan(PositionTolerance), "Access " + i + " should meet its generated mouth.");
+                if (access.section != source)
+                    AssertGeneratedRoadColliders(access.section);
             }
 
             RoadJunctionAccess sourceAccess = junction.accesses.Single(access => access.section == source);
@@ -189,6 +430,9 @@ namespace TramaRoads.Tests
             Assert.That(restored.accesses, Has.Count.EqualTo(accessCount));
             Assert.That(restored.GetGeneratedMeshesSnapshot(), Is.Not.Empty);
             Assert.That(FindNetwork().Connections.Count, Is.EqualTo(accessCount));
+            foreach (RoadJunctionAccess access in restored.accesses)
+                if (access.section != null && access.section != source)
+                    AssertGeneratedRoadColliders(access.section);
         }
 
         [Test]
@@ -286,6 +530,7 @@ namespace TramaRoads.Tests
                 Assert.That(span.Excavation.enabled, Is.False);
                 Assert.That(span.ExcavationSnapshot == null || span.ExcavationSnapshot.TerrainCount == 0,
                     Is.True, "Geometry preview must not write TerrainData.");
+                AssertGeneratedRoadColliders(created.GetComponent<RoadSection>());
             }
 
             foreach (RoadTunnelStyle style in tunnelStyles)
@@ -303,6 +548,7 @@ namespace TramaRoads.Tests
                 Assert.That(span.Excavation.enabled, Is.False);
                 Assert.That(span.ExcavationSnapshot == null || span.ExcavationSnapshot.TerrainCount == 0,
                     Is.True);
+                AssertGeneratedRoadColliders(created.GetComponent<RoadSection>());
             }
         }
 
@@ -378,9 +624,48 @@ namespace TramaRoads.Tests
         {
             Assert.That(Vector3.Distance(actual.Position, expected.Position), Is.LessThan(PositionTolerance));
             Assert.That(Vector3.Angle(actual.Tangent, expected.Tangent), Is.LessThan(0.5f));
+            Assert.That(actual.GradePercent, Is.EqualTo(expected.GradePercent).Within(0.001f));
             Assert.That(actual.LaneCount, Is.EqualTo(expected.LaneCount));
             Assert.That(actual.LeftSidewalkWidth, Is.EqualTo(expected.LeftSidewalkWidth));
             Assert.That(actual.RightSidewalkWidth, Is.EqualTo(expected.RightSidewalkWidth));
+        }
+
+        private static void AssertGeneratedRoadColliders(RoadSection section)
+        {
+            Assert.That(section, Is.Not.Null);
+            RoadColliderSettings settings = section.GetComponent<RoadColliderSettings>();
+            Assert.That(settings, Is.Not.Null, "Every created road section should own collider settings.");
+            Assert.That(settings.includeRoadSurface, Is.True);
+            Assert.That(settings.includeSidewalks, Is.True);
+            Assert.That(settings.includeCurbs, Is.True);
+
+            RoadGeneratedColliderTag[] tags = section.GetComponentsInChildren<RoadGeneratedColliderTag>(true);
+            Assert.That(tags, Is.Not.Empty, "The first rebuild should generate surface colliders.");
+            foreach (RoadGeneratedColliderTag tag in tags)
+            {
+                Assert.That(tag, Is.Not.Null);
+                Assert.That(tag.GeneratedCollider, Is.Not.Null);
+                Assert.That(tag.GeneratedCollider.enabled, Is.True);
+                Assert.That(tag.GeneratedCollider.convex, Is.False);
+                Assert.That(tag.GeneratedCollider.isTrigger, Is.False);
+                Assert.That(tag.GeneratedCollider.sharedMesh,
+                    Is.SameAs(tag.GetComponent<MeshFilter>().sharedMesh));
+            }
+        }
+
+        private static void AssertGeneratedEndCapColliders(RoadEndCap cap)
+        {
+            MeshFilter[] filters = cap.GeneratedRoot.GetComponentsInChildren<MeshFilter>(true);
+            Assert.That(filters, Is.Not.Empty);
+            foreach (MeshFilter filter in filters)
+            {
+                MeshCollider collider = filter.GetComponent<MeshCollider>();
+                Assert.That(collider, Is.Not.Null);
+                Assert.That(collider.enabled, Is.True);
+                Assert.That(collider.convex, Is.False);
+                Assert.That(collider.isTrigger, Is.False);
+                Assert.That(collider.sharedMesh, Is.SameAs(filter.sharedMesh));
+            }
         }
 
         private RoadNetwork FindNetwork() => FindObjects<RoadNetwork>().SingleOrDefault();

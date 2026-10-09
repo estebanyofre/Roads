@@ -28,6 +28,11 @@ launcher are searched on PATH.
 .PARAMETER Force
 Allow replacing existing release files when their bytes differ.
 
+.PARAMETER DevelopmentPreview
+Explicitly export an internal preview with unapproved visuals. The default final
+export requires matching production review records in approved-assets.json.
+This switch does not make the assets production quality.
+
 .EXAMPLE
 .\Tools\Export-UpmPackages.ps1
 
@@ -43,7 +48,9 @@ param(
 
     [string] $PythonPath,
 
-    [switch] $Force
+    [switch] $Force,
+
+    [switch] $DevelopmentPreview
 )
 
 Set-StrictMode -Version Latest
@@ -330,6 +337,22 @@ else {
 $taskSelectedPackages = @($taskSelectedPackages | Sort-Object -Property Name)
 
 $taskPython = Resolve-TaskPython -RequestedPath $PythonPath
+
+if (-not $DevelopmentPreview) {
+    $taskQualityArguments = @($taskPython.PrefixArguments | Where-Object { $null -ne $_ }) + @(
+        (Join-Path $PSScriptRoot 'Verify-VisualRelease.py')
+    )
+    foreach ($taskVisualPackage in $taskSelectedPackages) {
+        $taskQualityArguments += @('--package', $taskVisualPackage.Name)
+    }
+    & $taskPython.Executable @taskQualityArguments
+    if ($LASTEXITCODE -ne 0) {
+        throw 'La exportación final requiere materiales y texturas aprobados. Revisar Reports/VisualQuality/approved-assets.json. Las previews internas usan -DevelopmentPreview explícitamente.'
+    }
+}
+else {
+    Write-Warning 'Exportación de desarrollo: sus recursos visuales no se presentan como materiales/texturas finales AAA.'
+}
 if (-not (Test-Path -LiteralPath $taskOutputPath -PathType Container)) {
     New-Item -ItemType Directory -Path $taskOutputPath -Force | Out-Null
 }

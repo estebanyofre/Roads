@@ -1,0 +1,284 @@
+{
+  "date": "2026-10-08",
+  "status": "candidate-not-approved",
+  "maps": [
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-albedo.png",
+      "channel": "albedo",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.24976015090942383,
+        0.24932776391506195,
+        0.2471492439508438,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.8077389666882836,
+        "y": 0.7343634337319024
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-normal.png",
+      "channel": "normal",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.49999338388442993,
+        0.5000451803207397,
+        0.9997785091400146,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.6556008786931798,
+        "y": 0.6390403553498107
+      },
+      "meanNormalLength": 1.0003869533538818
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-mask.png",
+      "channel": "mask",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.0,
+        1.0,
+        1.0,
+        0.1999097317457199
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-height.png",
+      "channel": "height",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 16,
+      "meanRgba01": [
+        0.4994250237941742,
+        0.4994250237941742,
+        0.4994250237941742,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.836097289158412,
+        "y": 0.7239243288286501
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-albedo.png",
+      "channel": "albedo",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.5964527130126953,
+        0.5964527130126953,
+        0.5964527130126953,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.4258614870444458,
+        "y": 0.3502229557793197
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-normal.png",
+      "channel": "normal",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.5000082850456238,
+        0.5000073313713074,
+        0.9977253079414368,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.7644217054896043,
+        "y": 0.7398104358226177
+      },
+      "meanNormalLength": 1.0005333423614502
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-mask.png",
+      "channel": "mask",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.0,
+        1.0,
+        1.0,
+        0.17503726482391357
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-height.png",
+      "channel": "height",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 16,
+      "meanRgba01": [
+        0.4854734241962433,
+        0.4854734241962433,
+        0.4854734241962433,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.512792029870878,
+        "y": 0.47958327579580284
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-albedo.png",
+      "channel": "albedo",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.594772219657898,
+        0.594772219657898,
+        0.594772219657898,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.9814216628292907,
+        "y": 0.9102001684605143
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-normal.png",
+      "channel": "normal",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.500007688999176,
+        0.5000037550926208,
+        0.9999985098838806,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.8875558011814685,
+        "y": 0.8500920025685175
+      },
+      "meanNormalLength": 1.0007832050323486
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-mask.png",
+      "channel": "mask",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.0,
+        1.0,
+        1.0,
+        0.19740307331085205
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-height.png",
+      "channel": "height",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 16,
+      "meanRgba01": [
+        0.49987345933914185,
+        0.49987345933914185,
+        0.49987345933914185,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.9734141657505719,
+        "y": 0.9289073343807365
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-albedo.png",
+      "channel": "albedo",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.7497643828392029,
+        0.7523385286331177,
+        0.7604269981384277,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 1.0836134327981897,
+        "y": 0.97761011534934
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-normal.png",
+      "channel": "normal",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        0.5000013113021851,
+        0.5000014901161194,
+        1.0,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.8757023803608316,
+        "y": 0.8564060203591903
+      },
+      "meanNormalLength": 1.000015377998352
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-mask.png",
+      "channel": "mask",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 8,
+      "meanRgba01": [
+        1.0,
+        1.0,
+        1.0,
+        0.6746941208839417
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.0,
+        "y": 0.0
+      }
+    },
+    {
+      "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-height.png",
+      "channel": "height",
+      "width": 2048,
+      "height": 2048,
+      "pngBitDepth": 16,
+      "meanRgba01": [
+        0.5000019669532776,
+        0.5000019669532776,
+        0.5000019669532776,
+        1.0
+      ],
+      "edgeToAdjacentDifferenceRatio": {
+        "x": 0.9666251875731869,
+        "y": 1.0689057693983455
+      }
+    }
+  ],
+  "problems": [],
+  "note": "Image verification, hashes, resolution and channel diagnostics only. Ratios compare periodic seams to ordinary adjacent texels. Height statistics use an 8-bit diagnostic conversion; original height PNG remains 16-bit. Not artistic, measured-PBR or AAA approval."
+}

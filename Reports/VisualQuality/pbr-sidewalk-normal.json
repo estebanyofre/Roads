@@ -1,0 +1,21 @@
+{
+  "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-normal.png",
+  "sha256": "021bf843739581b2167627473904eeb35b2b6e2b5572d5d67e1e39175dd18774",
+  "width": 2048,
+  "height": 2048,
+  "meanSrgbRgb": [
+    0.5000081268012113,
+    0.5000121752421961,
+    0.9961735921724958
+  ],
+  "meanLinearRgb": [
+    0.2162178610503102,
+    0.21621823553816033,
+    0.9918320095777569
+  ],
+  "edgeMeanAbsoluteDifference01": {
+    "leftRight": 0.0058287377450980385,
+    "topBottom": 0.005646190767973854
+  },
+  "note": "Edge differences are diagnostics, not certification of seamless tiling or measured PBR. No pixels changed."
+}

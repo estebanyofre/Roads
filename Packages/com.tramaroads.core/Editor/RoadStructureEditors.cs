@@ -8,7 +8,8 @@ namespace TramaRoads.Editor
     {
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            RoadAutoRefresh.DrawControls(targets);
+            if (DrawDefaultInspector()) RoadAutoRefresh.Request(target);
             EditorGUILayout.Space(8f);
             RoadStructureSpan span = (RoadStructureSpan)target;
             using (new EditorGUILayout.HorizontalScope())
@@ -44,7 +45,8 @@ namespace TramaRoads.Editor
     {
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            RoadAutoRefresh.DrawControls(targets);
+            if (DrawDefaultInspector()) RoadAutoRefresh.Request(target);
             RoadBridgeKit kit = (RoadBridgeKit)target;
             EditorGUILayout.Space(6f);
             using (new EditorGUILayout.HorizontalScope())
@@ -55,6 +57,7 @@ namespace TramaRoads.Editor
                     Undo.RecordObject(kit, "Apply bridge preset");
                     RoadStructurePresets.Apply(kit, style);
                     EditorUtility.SetDirty(kit);
+                    RoadAutoRefresh.Request(kit);
                 }
             }
         }
@@ -65,7 +68,8 @@ namespace TramaRoads.Editor
     {
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            RoadAutoRefresh.DrawControls(targets);
+            if (DrawDefaultInspector()) RoadAutoRefresh.Request(target);
             RoadTunnelKit kit = (RoadTunnelKit)target;
             EditorGUILayout.Space(6f);
             using (new EditorGUILayout.HorizontalScope())
@@ -76,6 +80,7 @@ namespace TramaRoads.Editor
                     Undo.RecordObject(kit, "Apply tunnel preset");
                     RoadStructurePresets.Apply(kit, style);
                     EditorUtility.SetDirty(kit);
+                    RoadAutoRefresh.Request(kit);
                 }
             }
         }

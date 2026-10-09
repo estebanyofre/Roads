@@ -1,5 +1,13 @@
 # Registro de procedencia de recursos
 
+## Ciclo 2026-10-08 — candidatos y VFX
+
+Las fuentes ImageGen nuevas `ArtSource/Textures/ProductionCandidates/asphalt-albedo-v3.png` y `sidewalk-albedo-v2.png` se generaron opacas, sin referencias, mediante la herramienta integrada. Prompts exactos junto a cada archivo; hashes/diagnósticos en `Reports/VisualQuality/*-source.json`. Ambas tienen 1254 × 1254 px, sin reescalado ni aprobación de producción. No se incorporan a los paquetes ni se les atribuye altura/rugosidad física.
+
+`ArtSource/Textures/ProductionCandidates/PBR-v1` contiene cuatro conjuntos originales de Blender, independientes de las imágenes anteriores. 16 mapas nativos 2048 px, repetición de 2 m, relieve compartido por normal y acabado, máscara R metal/G AO/B detail/A smoothness y altura de 16 bits con rango documentado. Script `Tools/author_production_surfaces.py`, Blender 5.2.2 LTS; fuente editable `ArtSource/Blender/trama_roads_surfaces_v1.blend`. Sin imágenes externas ni reescalado. Manifiesto por mapa, hash y diagnóstico de integridad. AO artístico, no adquisición ni oclusión físicamente medida; candidatos sin aprobación final.
+
+Los shaders de VFX usan formas y ruido procedural originales de Trama, sin atlas ni imágenes ajenas. Código/autoría original cubiertos por MIT; dependencias oficiales conservan sus licencias. Lluvia/aerosol/polvo funcionalmente validados en URP/HDRP; iluminación, refracción y rendimiento final pendientes. El catálogo de aprobación visual permanece vacío y la entrega final rechaza materiales/texturas sin revisión registrada.
+
 ## terrain-earth-basecolor-v1.png
 
 - **Fecha:** 2026-09-30.

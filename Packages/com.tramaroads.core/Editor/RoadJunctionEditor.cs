@@ -24,6 +24,8 @@ namespace TramaRoads.Editor
 
         public override void OnInspectorGUI()
         {
+            RoadAutoRefresh.DrawControls(targets);
+            EditorGUI.BeginChangeCheck();
             serializedObject.Update();
             if (targets.Length == 1)
             {
@@ -54,6 +56,8 @@ namespace TramaRoads.Editor
                 EditorGUILayout.HelpBox("Edit lane movements on one junction at a time.", MessageType.Info);
             }
 
+            if (EditorGUI.EndChangeCheck())
+                foreach (UnityEngine.Object item in targets) RoadAutoRefresh.Request(item);
             EditorGUILayout.HelpBox(
                 "Access directions point from the junction centre toward each road section. The selected RoadSection connector must face back toward the junction and sit on the generated mouth.",
                 MessageType.Info);

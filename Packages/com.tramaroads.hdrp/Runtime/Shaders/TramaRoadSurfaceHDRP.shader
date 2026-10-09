@@ -6,6 +6,8 @@ Shader "Trama Roads/HDRP/Road Surface"
         [MainTexture] _BaseColorMap("Base Color Map", 2D) = "white" {}
         _Metallic("Metallic", Range(0,1)) = 0
         _Smoothness("Smoothness", Range(0,1)) = 0.18
+        _TramaPbrMaskEnabled("Use Trama PBR mask", Range(0,1)) = 0
+        _TramaPbrSmoothnessCenter("Authored dry smoothness center", Range(0,1)) = 0.18
         _MaskMap("Mask Map", 2D) = "white" {}
         _MetallicRemapMin("Metallic Remap Min", Float) = 0
         _MetallicRemapMax("Metallic Remap Max", Float) = 1
@@ -80,6 +82,8 @@ Shader "Trama Roads/HDRP/Road Surface"
     TEXTURE2D(_TramaPuddleMask);
     SAMPLER(sampler_TramaPuddleMask);
     float _TramaPuddleCoverage;
+    float _TramaPbrMaskEnabled;
+    float _TramaPbrSmoothnessCenter;
     float _TramaPuddleSmoothness;
     float _TramaPuddleDarkening;
     float _TramaPuddleEdgeSoftness;

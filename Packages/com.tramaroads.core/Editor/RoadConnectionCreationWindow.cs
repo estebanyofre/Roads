@@ -57,7 +57,7 @@ namespace TramaRoads.Editor
                 EditorGUILayout.HelpBox(status, MessageType.Info);
             }
             EditorGUILayout.HelpBox(
-                "Los cruces comparten el plano inclinado del tramo. Puentes y túneles muestran su geometría al crearse; el terreno no se modifica y el gálibo se configura en el inspector.",
+                "El menú ofrece Elevación +3 m y Depresión −3 m / paso bajo nivel. “Final de calle cerrado” coloca una tapa sin añadir un enlace a la red; borra la geometría de la tapa para liberar el puerto. Las opciones Túnel aparecen directamente junto a los puentes. Las calles nuevas generan colisión para calzada, aceras y bordillos, y conservan la pendiente en la unión. Puentes y túneles muestran su geometría; el terreno no se modifica y el gálibo se configura en el inspector.",
                 MessageType.None);
         }
     }

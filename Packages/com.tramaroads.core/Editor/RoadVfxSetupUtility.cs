@@ -1,0 +1,96 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace TramaRoads.Editor
+{
+    public static class RoadVfxSetupUtility
+    {
+        [MenuItem("Tools/Trama Roads/VFX/Agregar VFX al tramo seleccionado")]
+        private static void AddSelected()
+        {
+            RoadSection section = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<RoadSection>() : null;
+            if (!TryAdd(section, out _, out string reason)) Debug.LogWarning("Trama Roads VFX: " + reason);
+        }
+
+        public static bool TryAdd(RoadSection section, out RoadVfxController controller, out string reason)
+        {
+            controller = null;
+            if (section == null || EditorUtility.IsPersistent(section) || !section.gameObject.scene.IsValid() ||
+                !section.gameObject.scene.isLoaded || EditorSceneManager.IsPreviewScene(section.gameObject.scene) ||
+                PrefabStageUtility.GetPrefabStage(section.gameObject) != null)
+            { reason = "Select a road section in a loaded scene."; return false; }
+            RenderPipelineAsset pipeline = QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline;
+            bool hdrp = pipeline != null && pipeline.GetType().Name.Contains("HDRenderPipeline");
+            string suffix = hdrp ? "HDRP" : "URP";
+            Shader shader = Shader.Find("Trama Roads/" + suffix + "/Road VFX");
+            if (shader == null && RoadPackagePaths.IsWorkspaceConsumer)
+            {
+                string source = RoadPackagePaths.GetOutputPath("Packages", "com.tramaroads." + suffix.ToLowerInvariant(),
+                    "Runtime", "Shaders", "TramaRoadVfx" + suffix + ".shader");
+                EnsureFolder("Assets/TramaRoadsUser/VFX/Shaders");
+                string destination = "Assets/TramaRoadsUser/VFX/Shaders/TramaRoadVfx" + suffix + ".shader";
+                if (File.Exists(source) && !File.Exists(destination)) File.Copy(source, destination);
+                AssetDatabase.ImportAsset(destination, ImportAssetOptions.ForceSynchronousImport);
+                shader = AssetDatabase.LoadAssetAtPath<Shader>(destination);
+            }
+            if (shader == null || !shader.isSupported || ShaderUtil.ShaderHasError(shader))
+            { reason = "Install the matching Trama Roads " + suffix + " visual package; its Road VFX shader must compile."; return false; }
+
+            string folder = "Assets/TramaRoadsUser/VFX/" + suffix;
+            EnsureFolder(folder);
+            string profilePath = folder + "/RoadVfxProfile.asset";
+            RoadVfxProfile profile = AssetDatabase.LoadAssetAtPath<RoadVfxProfile>(profilePath);
+            if (profile == null)
+            {
+                profile = ScriptableObject.CreateInstance<RoadVfxProfile>();
+                profile.rippleMaterial = Material(folder, "Ripple", shader, 0f);
+                profile.sprayMaterial = Material(folder, "Spray", shader, 1f);
+                profile.dustMaterial = Material(folder, "Dust", shader, 2f);
+                AssetDatabase.CreateAsset(profile, profilePath);
+                AssetDatabase.SaveAssets();
+            }
+            if (!profile.TryValidate(out reason)) return false;
+            Undo.IncrementCurrentGroup();
+            int group = Undo.GetCurrentGroup();
+            Undo.SetCurrentGroupName("Add road VFX");
+            controller = section.GetComponent<RoadVfxController>();
+            if (controller == null) controller = Undo.AddComponent<RoadVfxController>(section.gameObject);
+            Undo.RecordObject(controller, "Configure road VFX");
+            controller.section = section;
+            controller.profile = profile;
+            Undo.FlushUndoRecordObjects();
+            Undo.CollapseUndoOperations(group);
+            EditorUtility.SetDirty(controller);
+            EditorSceneManager.MarkSceneDirty(section.gameObject.scene);
+            Selection.activeGameObject = section.gameObject;
+            reason = null;
+            return true;
+        }
+
+        private static Material Material(string folder, string name, Shader shader, float kind)
+        {
+            string path = folder + "/" + name + ".mat";
+            Material existing = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (existing != null) return existing;
+            var material = new Material(shader) { name = "Trama " + name };
+            material.SetFloat("_Effect", kind);
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
+
+        private static void EnsureFolder(string path)
+        {
+            string[] parts = path.Split('/');
+            string parent = parts[0];
+            for (int i = 1; i < parts.Length; i++)
+            {
+                if (!AssetDatabase.IsValidFolder(parent + "/" + parts[i])) AssetDatabase.CreateFolder(parent, parts[i]);
+                parent += "/" + parts[i];
+            }
+        }
+    }
+}

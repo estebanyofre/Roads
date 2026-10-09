@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-09",
+  "pipelines": [
+    {
+      "pipeline": "urp",
+      "total": 189,
+      "passed": 189,
+      "failed": 0,
+      "skipped": 0,
+      "priorTests": 135,
+      "priorTestsMissingOrNotPassed": []
+    },
+    {
+      "pipeline": "hdrp",
+      "total": 189,
+      "passed": 189,
+      "failed": 0,
+      "skipped": 0,
+      "priorTests": 135,
+      "priorTestsMissingOrNotPassed": []
+    }
+  ]
+}

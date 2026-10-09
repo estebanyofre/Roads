@@ -59,6 +59,9 @@ Desktop.ini
 
 # Logs de ejecución locales en la raíz; Reports/ conserva evidencia intencional
 /unity-*.log
+/blender-*.log
+/Reports/Validation/vfx-runtime-*.log
+/Reports/Validation/History/2026-10-08-vfx-concurrent/*.log
 # UPM conserva pruebas JSON/XML/PNG e inventarios; logs extensos se regeneran.
 /Reports/Validation/UPM/**/*.log
 /Reports/Validation/History/2026-10-04-before-upm-cycle/*.log

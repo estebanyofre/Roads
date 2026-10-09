@@ -17,10 +17,12 @@ Instalar primero Core y después el visual del proyecto. [Instrucciones completa
 Para generar archivos instalables en `Releases/`:
 
 ```powershell
-.\Tools\Export-UpmPackages.ps1
+.\Tools\Export-UpmPackages.ps1 -DevelopmentPreview
 ```
 
 La herramienta genera un `.tgz` por paquete y un manifiesto de SHA256/inventario. Se preservan `.meta`, código, arte y documentación; se excluyen cachés y backups. Los tarballs son reproducibles con la misma implementación de Python/zlib y contenido idéntico. Si una salida existente difiere, se necesita la opción explícita `-Force`. Los archivos de distribución son regenerables y se excluyen de Git.
+
+Desde el 2026-10-08, omitir `-DevelopmentPreview` solicita una **entrega final**: se verifica el catálogo de recursos aprobados y se rechaza cualquier material/textura sin revisión o modificado desde ella. El catálogo sigue vacío; los materiales históricos no pasan ese control. La preview explícita es únicamente de desarrollo. Los tarballs 0.1.1-preview.1 del cierre anterior no contienen los cambios de edición/señales/VFX de este ciclo.
 
 La preview pasó instalación real de Core + visuales y de Core solo en consumidores separados URP/HDRP, con creación, Undo/Redo, colliders y capturas verificadas; **135/135 pruebas** aprobadas desde el tarball final. [Informe de aceptación y hashes](Reports/Validation/upm-distribution-cycle.md). Para revisar los archivos sin extraerlos: `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; para repetir la aceptación de Unity: `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode Smoke` (o `hdrp`).
 

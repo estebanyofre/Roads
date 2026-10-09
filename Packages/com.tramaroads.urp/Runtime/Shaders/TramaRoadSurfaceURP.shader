@@ -9,6 +9,9 @@ Shader "Trama Roads/URP/Road Surface"
         _OcclusionMap("Occlusion Map", 2D) = "white" {}
         _OcclusionStrength("Occlusion Strength", Range(0,1)) = 1
         _Metallic("Metallic", Range(0,1)) = 0
+        _MetallicGlossMap("Trama Mask (R metal, G AO, B detail, A smoothness)", 2D) = "white" {}
+        _TramaPbrMaskEnabled("Use Trama PBR mask", Range(0,1)) = 0
+        _TramaPbrSmoothnessCenter("Authored dry smoothness center", Range(0,1)) = 0.18
         _Smoothness("Smoothness", Range(0,1)) = 0.18
         [NoScaleOffset] _TramaPuddleMask("Trama Puddle Mask", 2D) = "black" {}
         _TramaPuddleCoverage("Trama Puddle Coverage", Range(0,1)) = 0
@@ -53,6 +56,7 @@ Shader "Trama Roads/URP/Road Surface"
             TEXTURE2D(_BumpMap); SAMPLER(sampler_BumpMap);
             TEXTURE2D(_OcclusionMap); SAMPLER(sampler_OcclusionMap);
             TEXTURE2D(_TramaPuddleMask); SAMPLER(sampler_TramaPuddleMask);
+            TEXTURE2D(_MetallicGlossMap); SAMPLER(sampler_MetallicGlossMap);
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _BaseMap_ST;
@@ -63,6 +67,8 @@ Shader "Trama Roads/URP/Road Surface"
                 half _OcclusionStrength;
                 half _Metallic;
                 half _Smoothness;
+                half _TramaPbrMaskEnabled;
+                half _TramaPbrSmoothnessCenter;
                 half _TramaPuddleCoverage;
                 half _TramaPuddleSmoothness;
                 half _TramaPuddleDarkening;
@@ -121,6 +127,7 @@ Shader "Trama Roads/URP/Road Surface"
                 half3 normalTS = UnpackNormalScale(
                     SAMPLE_TEXTURE2D(_BumpMap, sampler_BumpMap, input.normalUv), _BumpScale);
                 half aoSample = SAMPLE_TEXTURE2D(_OcclusionMap, sampler_OcclusionMap, input.occlusionUv).g;
+                half4 pbrMask = SAMPLE_TEXTURE2D(_MetallicGlossMap, sampler_MetallicGlossMap, input.baseUv);
                 half coverage = saturate(_TramaPuddleCoverage);
                 half edge = max(_TramaPuddleEdgeSoftness, 0.001h);
                 half puddleSource = SAMPLE_TEXTURE2D(_TramaPuddleMask,
@@ -148,9 +155,11 @@ Shader "Trama Roads/URP/Road Surface"
                     lerp(1.0h, 1.0h - _TramaPuddleDarkening, puddle);
                 surfaceData.alpha = baseSample.a * _BaseColor.a;
                 surfaceData.normalTS = normalTS;
-                surfaceData.metallic = _Metallic;
+                surfaceData.metallic = _Metallic * lerp(1.0h, pbrMask.r, _TramaPbrMaskEnabled);
                 surfaceData.specular = half3(0.0h, 0.0h, 0.0h);
-                surfaceData.smoothness = lerp(_Smoothness, _TramaPuddleSmoothness, puddle);
+                half authoredSmoothness = saturate(_Smoothness +
+                    (pbrMask.a - _TramaPbrSmoothnessCenter) * _TramaPbrMaskEnabled);
+                surfaceData.smoothness = lerp(authoredSmoothness, _TramaPuddleSmoothness, puddle);
                 surfaceData.occlusion = lerp(1.0h, aoSample, _OcclusionStrength);
                 half3 viewDirectionWS = GetWorldSpaceNormalizeViewDir(input.positionWS);
                 // The clear-coat BRDF and URP's indirect-specular path provide reflections

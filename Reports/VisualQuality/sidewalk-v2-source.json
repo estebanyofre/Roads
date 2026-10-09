@@ -1,0 +1,21 @@
+{
+  "path": "ArtSource/Textures/ProductionCandidates/sidewalk-albedo-v2.png",
+  "sha256": "37631ed5e5e8414de5f9282a67276d468c1f3050b51037f824fbe9ddc98267b3",
+  "width": 1254,
+  "height": 1254,
+  "meanSrgbRgb": [
+    0.6765900321283355,
+    0.6649213482115137,
+    0.6487047857583734
+  ],
+  "meanLinearRgb": [
+    0.4219610786529551,
+    0.4069071406734938,
+    0.38443290236312977
+  ],
+  "edgeMeanAbsoluteDifference01": {
+    "leftRight": 0.05600796405749966,
+    "topBottom": 0.07206325379699993
+  },
+  "note": "Edge differences are diagnostics, not certification of seamless tiling or measured PBR. No pixels changed."
+}

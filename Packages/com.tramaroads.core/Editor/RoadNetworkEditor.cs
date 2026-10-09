@@ -27,8 +27,39 @@ namespace TramaRoads.Editor
         /// <summary>Rebuilds a complete scene network as one undoable editor operation.</summary>
         public static void RebuildWithUndo(RoadNetwork network)
         {
-            if (network == null)
+            if (TryRebuildWithUndo(network, true, out string reason) || network == null)
                 return;
+            Debug.LogWarning(FormatFailureWarning(reason), network);
+        }
+
+        private static string FormatFailureWarning(string reason)
+        {
+            const string topologyPrefix = "Topology validation failed: ";
+            if (reason != null && reason.StartsWith(topologyPrefix, System.StringComparison.Ordinal))
+                return "Trama Roads did not start the network rebuild because topology validation failed: " +
+                       reason.Substring(topologyPrefix.Length);
+
+            if (reason != null && reason.StartsWith("Junction ", System.StringComparison.Ordinal) &&
+                reason.Contains(" is invalid: "))
+                return "Trama Roads did not start the network rebuild because junction " +
+                       reason.Substring("Junction ".Length);
+
+            if (reason != null && reason.Contains(" is invalid: ") &&
+                !reason.StartsWith("An active road end cap", System.StringComparison.Ordinal))
+                return "Trama Roads did not start the network rebuild because " + reason;
+
+            return "Trama Roads restored the previous network after rebuild failed: " + reason;
+        }
+
+        /// <summary>Automatic previews disallow any Terrain mutation, including restoration.</summary>
+        public static bool TryRebuildWithUndo(RoadNetwork network, bool allowTerrainChanges, out string reason)
+        {
+            reason = null;
+            if (network == null)
+            {
+                reason = "Select a road network.";
+                return false;
+            }
 
             RoadSection[] sections = Object.FindObjectsByType<RoadSection>(FindObjectsInactive.Include)
                 .Where(section => section != null && section.gameObject.scene == network.gameObject.scene)
@@ -40,28 +71,36 @@ namespace TramaRoads.Editor
                 .Where(span => span != null && span.gameObject.scene == network.gameObject.scene &&
                     sections.Contains(span.EffectiveSection)).ToArray();
 
+            if (!allowTerrainChanges && structures.Any(RoadAutoRefresh.RequiresExplicitTerrainBuild))
+            {
+                reason = "La red tiene excavación activa o un respaldo de Terrain. Use Build/Update explícitamente.";
+                return false;
+            }
+
             if (!network.TryValidateTopology(out string topologyError))
             {
-                Debug.LogWarning("Trama Roads did not start the network rebuild because topology validation failed: " +
-                                 topologyError, network);
-                return;
+                reason = "Topology validation failed: " + topologyError;
+                return false;
             }
 
             foreach (RoadSection section in sections)
             {
                 if (section.TryValidateForRebuild(out string error, out _))
                     continue;
-                Debug.LogWarning("Trama Roads did not start the network rebuild because " + section.name +
-                                 " is invalid: " + error, section);
-                return;
+                reason = section.name + " is invalid: " + error;
+                return false;
             }
             foreach (RoadJunction junction in junctions)
             {
                 if (junction.TryBuildGeometry(out _, out string error))
                     continue;
-                Debug.LogWarning("Trama Roads did not start the network rebuild because junction " +
-                                 junction.name + " is invalid: " + error, junction);
-                return;
+                reason = junction.name + " is invalid: " + error;
+                return false;
+            }
+            if (!RoadSectionEditor.TryValidateActiveEndCaps(sections, out string endCapError))
+            {
+                reason = "An active road end cap is invalid: " + endCapError;
+                return false;
             }
 
             Undo.IncrementCurrentGroup();
@@ -74,19 +113,19 @@ namespace TramaRoads.Editor
                     .Append(network)
                     .ToArray();
                 Undo.RegisterCompleteObjectUndo(modifiedObjects, "Rebuild road network");
-                if (!RoadSectionEditor.TryRebuildWithUndo(out string roadError, sections))
+                if (!RoadSectionEditor.TryRebuildWithUndo(out string roadError, false, sections))
                     throw new System.InvalidOperationException(roadError);
 
                 var staged = new List<StagedJunction>(junctions.Length);
                 foreach (RoadJunction junction in junctions)
                 {
-                    if (!junction.TryBuildGeometry(out RoadJunctionGeometryData data, out string reason))
+                    if (!junction.TryBuildGeometry(out RoadJunctionGeometryData data, out string junctionReason))
                     {
-                        throw new System.InvalidOperationException("Junction " + junction.name + ": " + reason);
+                        throw new System.InvalidOperationException("Junction " + junction.name + ": " + junctionReason);
                     }
-                    if (!junction.TryCreateStagedHierarchy(data, out GameObject root, out Mesh[] meshes, out reason))
+                    if (!junction.TryCreateStagedHierarchy(data, out GameObject root, out Mesh[] meshes, out junctionReason))
                     {
-                        throw new System.InvalidOperationException("Junction staging " + junction.name + ": " + reason);
+                        throw new System.InvalidOperationException("Junction staging " + junction.name + ": " + junctionReason);
                     }
                     Undo.RegisterCreatedObjectUndo(root, "Rebuild road network");
                     foreach (Mesh mesh in meshes)
@@ -100,20 +139,24 @@ namespace TramaRoads.Editor
                 // Structures depend on the finalized section path; terrain changes share the undo group.
                 foreach (RoadStructureSpan span in structures)
                 {
-                    if (!RoadStructureBuildUtility.TryBuild(span, out string reason))
-                        throw new System.InvalidOperationException("Structure " + span.name + ": " + reason);
+                    if (!RoadStructureBuildUtility.TryBuild(span, out string structureReason))
+                        throw new System.InvalidOperationException("Structure " + span.name + ": " + structureReason);
                 }
 
                 network.SynchronizeFromLegacyConnections();
+                if (!RoadSectionEditor.TryRebuildActiveEndCapsWithUndo(out string endCapBuildError, sections))
+                    throw new System.InvalidOperationException("End cap rebuild failed: " + endCapBuildError);
                 EditorUtility.SetDirty(network);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(network);
                 EditorSceneManager.MarkSceneDirty(network.gameObject.scene);
                 SceneView.RepaintAll();
+                return true;
             }
             catch (System.Exception exception)
             {
                 Undo.RevertAllDownToGroup(undoGroup);
-                Debug.LogWarning("Trama Roads restored the previous network after rebuild failed: " + exception.Message, network);
+                reason = exception.Message;
+                return false;
             }
             finally
             {

@@ -8,6 +8,11 @@ void TramaApplyLocalizedPuddleResponse(FragInputs input, inout SurfaceData surfa
     float coverage = saturate(_TramaPuddleCoverage);
     float edge = max(_TramaPuddleEdgeSoftness, 0.001);
     float2 puddleUv = input.texCoord0.xy * _BaseColorMap_ST.xy + _BaseColorMap_ST.zw;
+    if (_TramaPbrMaskEnabled > 0.5)
+    {
+        float smoothness = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, puddleUv).a;
+        surfaceData.perceptualSmoothness = saturate(_Smoothness + smoothness - _TramaPbrSmoothnessCenter);
+    }
     float puddleSource = SAMPLE_TEXTURE2D(_TramaPuddleMask, sampler_TramaPuddleMask, puddleUv).r;
     float threshold = 1.0 - coverage;
     float puddle = step(0.0001, coverage) * smoothstep(threshold, threshold + edge, puddleSource);

@@ -24,6 +24,13 @@ namespace TramaRoads
         Right
     }
 
+    /// <summary>Travel direction along a section's station axis.</summary>
+    public enum RoadTravelDirection
+    {
+        IncreasingStation,
+        DecreasingStation
+    }
+
     /// <summary>
     /// World-space connector snapshot. Rotation.forward points away from the section.
     /// Width and sidewalk values remain in section-local metres.
@@ -101,11 +108,50 @@ namespace TramaRoads
     }
 
     [Serializable]
-    public sealed class SpeedLimitFeature
+    public sealed class SpeedLimitFeature : ISerializationCallbackReceiver
     {
+        private const int CurrentSerializationVersion = 1;
+        [SerializeField, HideInInspector] private int serializationVersion = CurrentSerializationVersion;
+
         public bool enabled = true;
         [Min(1)] public int kilometersPerHour = 40;
         [Min(0f)] public float distance = 18f;
+        [Tooltip("Generate the upright roadside speed-limit sign. Existing speed-limit features keep this enabled by default.")]
+        public bool signEnabled = true;
+        [Tooltip("Generate a white circled speed marking on the selected lane.")]
+        public bool roadMarkingEnabled;
+        [Tooltip("Roadside sign location relative to increasing station. A left-side sign faces traffic moving toward decreasing station.")]
+        public RoadSectionSide signSide = RoadSectionSide.Right;
+        [Tooltip("Outside diameter of the round sign face, in metres.")]
+        [Min(0.2f)] public float signDiameter = 1.05f;
+        [Tooltip("Height of the sign face centre above the road surface, in metres.")]
+        [Min(0.5f)] public float signCenterHeight = 2.2f;
+        [Tooltip("Zero-based lane index from the left edge when viewed toward increasing station.")]
+        [Min(0)] public int laneIndex;
+        [Tooltip("Direction the painted number faces along the section.")]
+        public RoadTravelDirection markingDirection = RoadTravelDirection.IncreasingStation;
+        [Tooltip("Outside diameter of the painted circle. It must fit inside the selected lane.")]
+        [Min(0.3f)] public float markingDiameter = 1.6f;
+
+        public void OnBeforeSerialize() { }
+
+        public void OnAfterDeserialize()
+        {
+            if (serializationVersion >= CurrentSerializationVersion)
+                return;
+
+            // Before per-feature display controls existed, every enabled speed-limit entry
+            // generated a roadside sign. Preserve that appearance when old scenes are loaded.
+            signEnabled = true;
+            roadMarkingEnabled = false;
+            signSide = RoadSectionSide.Right;
+            signDiameter = 1.05f;
+            signCenterHeight = 2.2f;
+            laneIndex = 0;
+            markingDirection = RoadTravelDirection.IncreasingStation;
+            markingDiameter = 1.6f;
+            serializationVersion = CurrentSerializationVersion;
+        }
     }
 
     /// <summary>
@@ -140,6 +186,10 @@ namespace TramaRoads
         private const float CurbHeight = 0.12f;
         private const float MinimumDrivewayWidth = 0.5f;
         private const float MinimumDrivewayTransitionLength = 0.1f;
+        private const float SpeedMarkingLaneClearance = 0.08f;
+        private const float SpeedMarkingEndClearance = 0.05f;
+        private const float SpeedMarkingOverlapClearance = 0.05f;
+        private const float SpeedMarkingSurfaceOffset = 0.025f;
         [SerializeField, HideInInspector] private List<Mesh> generatedMeshes = new List<Mesh>();
         [NonSerialized] private List<Mesh> stagingMeshSink;
         [SerializeField, HideInInspector] private RoadSection connectedFrom;
@@ -348,17 +398,8 @@ namespace TramaRoads
                     }
                 }
             }
-            if (speedLimits != null)
-            {
-                foreach (SpeedLimitFeature speedLimit in speedLimits)
-                {
-                    if (speedLimit != null && !IsFinite(speedLimit.distance))
-                    {
-                        error = "Speed sign stations must be finite.";
-                        return false;
-                    }
-                }
-            }
+            if (!TryValidateSpeedLimits(out error))
+                return false;
             if (!TryValidateDriveways(out error))
                 return false;
             if (verticalProfile != null && !verticalProfile.TryValidate(PathLength, out error, out warning))
@@ -397,6 +438,122 @@ namespace TramaRoads
                     return false;
                 if (!ProfilesMatchForContinuation(this, connectedFrom, out error))
                     return false;
+            }
+            return true;
+        }
+
+        private bool TryValidateSpeedLimits(out string error)
+        {
+            error = null;
+            if (speedLimits == null)
+                return true;
+
+            var markingIntervalsByLane = new List<Vector2>[EffectiveLaneCount];
+            float halfRoad = RoadWidth * 0.5f;
+            for (int i = 0; i < speedLimits.Count; i++)
+            {
+                SpeedLimitFeature speed = speedLimits[i];
+                if (speed == null)
+                    continue;
+                if (!IsFinite(speed.distance) || !IsFinite(speed.signDiameter) ||
+                    !IsFinite(speed.signCenterHeight) || !IsFinite(speed.markingDiameter))
+                {
+                    error = "Speed-limit stations and dimensions must be finite.";
+                    return false;
+                }
+                if (!speed.enabled)
+                    continue;
+
+                if (speed.signEnabled)
+                {
+                    if (speed.signSide != RoadSectionSide.Left && speed.signSide != RoadSectionSide.Right)
+                    {
+                        error = "Speed sign " + i + " has an invalid roadside placement.";
+                        return false;
+                    }
+                    if (speed.signDiameter < 0.2f || speed.signCenterHeight < 0.5f ||
+                        speed.signCenterHeight <= speed.signDiameter * 0.5f + 0.1f)
+                    {
+                        error = "Speed sign " + i + " needs a diameter of at least 0.2 m and its centre must sit at least 0.1 m above the sign radius.";
+                        return false;
+                    }
+                }
+
+                if (!speed.roadMarkingEnabled)
+                    continue;
+                if (speed.laneIndex < 0 || speed.laneIndex >= EffectiveLaneCount)
+                {
+                    error = "Speed marking " + i + " lane index must select one of the road's lanes.";
+                    return false;
+                }
+                if (speed.markingDirection != RoadTravelDirection.IncreasingStation &&
+                    speed.markingDirection != RoadTravelDirection.DecreasingStation)
+                {
+                    error = "Speed marking " + i + " has an invalid travel direction.";
+                    return false;
+                }
+                if (speed.markingDiameter < 0.3f ||
+                    speed.markingDiameter > EffectiveLaneWidth - SpeedMarkingLaneClearance * 2f)
+                {
+                    error = "Speed marking " + i + " must fit inside its lane with at least 0.08 m of clearance on each side.";
+                    return false;
+                }
+
+                float radius = speed.markingDiameter * 0.5f;
+                if (speed.distance - radius < SpeedMarkingEndClearance ||
+                    speed.distance + radius > PathLength - SpeedMarkingEndClearance)
+                {
+                    error = "Speed marking " + i + " circle must fit inside the section's station range.";
+                    return false;
+                }
+
+                float laneCenter = -halfRoad + (speed.laneIndex + 0.5f) * EffectiveLaneWidth;
+                if (centerLine != CenterLineStyle.None)
+                {
+                    float[] lineCenters = centerLine == CenterLineStyle.DoubleSolid
+                        ? new[] { -0.12f, 0.12f }
+                        : new[] { 0f };
+                    float lineHalfWidth = centerLine == CenterLineStyle.DoubleSolid ? 0.05f : 0.06f;
+                    foreach (float lineCenter in lineCenters)
+                    {
+                        if (Mathf.Abs(laneCenter - lineCenter) < radius + lineHalfWidth + SpeedMarkingLaneClearance)
+                        {
+                            error = "Speed marking " + i + " overlaps the road's central line; select a different lane or remove the central line.";
+                            return false;
+                        }
+                    }
+                }
+
+                if (crosswalks != null)
+                {
+                    foreach (CrosswalkFeature crossing in crosswalks)
+                    {
+                        if (crossing == null || !crossing.enabled)
+                            continue;
+                        float crossingStart = Mathf.Clamp(crossing.distance, 0f, PathLength);
+                        float crossingEnd = Mathf.Min(crossingStart + Mathf.Max(0.5f, crossing.depth), PathLength);
+                        if (speed.distance + radius + SpeedMarkingOverlapClearance > crossingStart &&
+                            speed.distance - radius - SpeedMarkingOverlapClearance < crossingEnd)
+                        {
+                            error = "Speed marking " + i + " overlaps a crosswalk.";
+                            return false;
+                        }
+                    }
+                }
+
+                List<Vector2> laneIntervals = markingIntervalsByLane[speed.laneIndex] ??
+                    (markingIntervalsByLane[speed.laneIndex] = new List<Vector2>());
+                var interval = new Vector2(speed.distance - radius, speed.distance + radius);
+                foreach (Vector2 existing in laneIntervals)
+                {
+                    if (interval.x - SpeedMarkingOverlapClearance < existing.y &&
+                        interval.y + SpeedMarkingOverlapClearance > existing.x)
+                    {
+                        error = "Speed markings cannot overlap in the same lane.";
+                        return false;
+                    }
+                }
+                laneIntervals.Add(interval);
             }
             return true;
         }
@@ -873,8 +1030,17 @@ namespace TramaRoads
                     for (int i = 0; i < speedLimits.Count; i++)
                     {
                         SpeedLimitFeature speed = speedLimits[i];
-                        if (speed != null && speed.enabled)
-                            AddSpeedSign(root.transform, i, speed, half + Mathf.Max(0.6f, rightWidth * 0.5f), safeLength);
+                        if (speed == null || !speed.enabled)
+                            continue;
+                        if (speed.signEnabled)
+                        {
+                            float sideWidth = speed.signSide == RoadSectionSide.Left ? leftWidth : rightWidth;
+                            float outwardSign = speed.signSide == RoadSectionSide.Left ? -1f : 1f;
+                            float signX = outwardSign * (half + Mathf.Max(0.6f, sideWidth * 0.5f));
+                            AddSpeedSign(root.transform, i, speed, signX, safeLength);
+                        }
+                        if (speed.roadMarkingEnabled)
+                            AddSpeedRoadMarking(root.transform, i, speed, safeLength);
                     }
                 }
 
@@ -925,7 +1091,15 @@ namespace TramaRoads
                 if (mesh != null)
                     DestroyGeneratedMeshIfUnshared(mesh, recordUndo);
             }
+#if UNITY_EDITOR
+            if (recordUndo && !Application.isPlaying)
+                UnityEditor.Undo.RecordObject(this, "Rebuild road section");
+#endif
             generatedMeshes = new List<Mesh>(stagedMeshes);
+#if UNITY_EDITOR
+            if (recordUndo && !Application.isPlaying)
+                UnityEditor.Undo.FlushUndoRecordObjects();
+#endif
         }
 
         private void DestroyStagedHierarchy(GameObject root, List<Mesh> meshes)
@@ -1175,6 +1349,11 @@ namespace TramaRoads
                     category = RenderBatchCategory.Signage;
                     return true;
                 }
+                if (current.name.StartsWith("Speed marking ", StringComparison.Ordinal))
+                {
+                    category = RenderBatchCategory.Marking;
+                    return true;
+                }
             }
 
             string name = candidate.name;
@@ -1349,7 +1528,7 @@ namespace TramaRoads
         private void OnValidate()
         {
             EnsureStableId();
-            RefreshSurfacePreview();
+            RoadEditorChangeNotifications.Notify(this);
         }
 
         private void AddSidewalkWithDriveways(Transform parent, string sideName, RoadSectionSide side,
@@ -1547,48 +1726,98 @@ namespace TramaRoads
         private void AddSpeedSign(Transform parent, int index, SpeedLimitFeature speed, float x, float length)
         {
             float z = Mathf.Clamp(speed.distance, 0f, length);
-            GetLocalPathFrame(z, out _, out Quaternion rotation);
-            RoadPathSample sample = CreatePathSampler().EvaluateLocal(z);
+            RoadPathSampler sampler = CreatePathSampler();
+            sampler.GetHorizontalPathFrame(z, out _, out Quaternion rotation);
+            RoadPathSample sample = sampler.EvaluateLocal(z);
             Vector3 center = sample.Position + sample.Lateral * x;
             GameObject sign = new GameObject("Speed limit " + index + " (km/h)");
             sign.transform.SetParent(parent, false);
             sign.transform.localPosition = center;
-            sign.transform.localRotation = rotation;
-            AddBox(sign.transform, "Post", new Vector3(0f, 1f, 0f), new Vector3(0.08f, 2f, 0.08f), curbMaterial);
-            AddBox(sign.transform, "Red border", new Vector3(0f, 2.2f, -0.03f), new Vector3(1.05f, 1.05f, 0.08f), signBorderMaterial);
-            AddBox(sign.transform, "White face", new Vector3(0f, 2.2f, -0.09f), new Vector3(0.85f, 0.85f, 0.03f), whiteMarkingMaterial);
+            sign.transform.localRotation = rotation *
+                (speed.signSide == RoadSectionSide.Left ? Quaternion.Euler(0f, 180f, 0f) : Quaternion.identity);
+            float postHeight = Mathf.Max(0.4f, speed.signCenterHeight - speed.signDiameter * 0.5f + 0.08f);
+            AddBox(sign.transform, "Post", new Vector3(0f, postHeight * 0.5f, 0.035f),
+                new Vector3(0.08f, postHeight, 0.08f), curbMaterial);
+            AddGeneratedMesh(sign.transform, "Red border",
+                RoadSpeedLimitMeshBuilder.BuildSignPlate("Red border", speed.signDiameter,
+                    speed.signCenterHeight), signBorderMaterial);
+            float faceDiameter = speed.signDiameter * 0.82f;
+            AddGeneratedMesh(sign.transform, "White face",
+                RoadSpeedLimitMeshBuilder.BuildSignFace("White face", faceDiameter,
+                    speed.signCenterHeight, -speed.signDiameter * 0.055f), whiteMarkingMaterial);
 
             string value = Mathf.Max(1, speed.kilometersPerHour).ToString();
-            float advance = 0.25f;
-            float startX = -(value.Length - 1) * advance * 0.5f;
+            float textWidth = faceDiameter * 0.78f;
+            float advance = textWidth / value.Length;
+            float digitHeight = Mathf.Min(faceDiameter * 0.68f, advance / 0.7f);
+            float digitWidth = digitHeight * 0.58f;
             for (int digit = 0; digit < value.Length; digit++)
-                AddDigit(sign.transform, value[digit] - '0', startX + digit * advance);
+            {
+                float xCenter = (digit - (value.Length - 1) * 0.5f) * advance;
+                Mesh digitMesh = RoadSpeedLimitMeshBuilder.BuildSignDigit(
+                    "Digit " + value[digit], value[digit] - '0', xCenter,
+                    speed.signCenterHeight, -speed.signDiameter * 0.074f, digitWidth, digitHeight);
+                Material digitMaterial = signTextMaterial != null ? signTextMaterial :
+                    (signBorderMaterial != null ? signBorderMaterial : whiteMarkingMaterial);
+                MeshRenderer digitRenderer = AddGeneratedMesh(sign.transform,
+                    "Digit " + value[digit], digitMesh, digitMaterial);
+                if (signTextMaterial == null)
+                {
+                    var textProperties = new MaterialPropertyBlock();
+                    digitRenderer.GetPropertyBlock(textProperties);
+                    textProperties.SetColor("_BaseColor", Color.black);
+                    textProperties.SetColor("_Color", Color.black);
+                    digitRenderer.SetPropertyBlock(textProperties);
+                }
+            }
         }
 
-        private void AddDigit(Transform parent, int digit, float x)
+        private void AddSpeedRoadMarking(Transform parent, int index, SpeedLimitFeature speed, float length)
         {
-            // Seven-segment geometry keeps the preview independent of font packages.
-            int[] masks = { 63, 6, 91, 79, 102, 109, 125, 7, 127, 111 };
-            int mask = masks[Mathf.Clamp(digit, 0, 9)];
-            Material material = signTextMaterial != null ? signTextMaterial : signBorderMaterial;
-            for (int segment = 0; segment < 7; segment++)
+            float station = Mathf.Clamp(speed.distance, 0f, length);
+            float half = RoadWidth * 0.5f;
+            float laneCenter = -half + (speed.laneIndex + 0.5f) * EffectiveLaneWidth;
+            float radius = speed.markingDiameter * 0.5f;
+            string markingName = "Speed marking " + index + " (km/h)";
+            var marking = new GameObject(markingName);
+            marking.transform.SetParent(parent, false);
+            marking.transform.localPosition = Vector3.zero;
+            marking.transform.localRotation = Quaternion.identity;
+
+            RoadPathSampler sampler = CreatePathSampler();
+            AddGeneratedMesh(marking.transform, "Circle",
+                RoadSpeedLimitMeshBuilder.BuildRoadMarkingOutline(
+                    markingName + " circle", station, laneCenter, radius,
+                    Mathf.Min(0.09f, radius * 0.16f), SpeedMarkingSurfaceOffset,
+                    sampler.EvaluateLocal), whiteMarkingMaterial);
+
+            string value = Mathf.Max(1, speed.kilometersPerHour).ToString();
+            float textArea = speed.markingDiameter * 0.72f;
+            float advance = textArea / value.Length;
+            float digitHeight = Mathf.Min(speed.markingDiameter * 0.44f, advance / 0.68f);
+            float digitWidth = digitHeight * 0.55f;
+            int direction = speed.markingDirection == RoadTravelDirection.DecreasingStation ? -1 : 1;
+            for (int digit = 0; digit < value.Length; digit++)
             {
-                if ((mask & (1 << segment)) == 0)
-                    continue;
-                Vector3 position;
-                Vector3 scale;
-                switch (segment)
-                {
-                    case 0: position = new Vector3(x, 2.44f, -0.12f); scale = new Vector3(0.17f, 0.035f, 0.01f); break;
-                    case 1: position = new Vector3(x + 0.10f, 2.32f, -0.12f); scale = new Vector3(0.035f, 0.20f, 0.01f); break;
-                    case 2: position = new Vector3(x + 0.10f, 2.08f, -0.12f); scale = new Vector3(0.035f, 0.20f, 0.01f); break;
-                    case 3: position = new Vector3(x, 1.96f, -0.12f); scale = new Vector3(0.17f, 0.035f, 0.01f); break;
-                    case 4: position = new Vector3(x - 0.10f, 2.08f, -0.12f); scale = new Vector3(0.035f, 0.20f, 0.01f); break;
-                    case 5: position = new Vector3(x - 0.10f, 2.32f, -0.12f); scale = new Vector3(0.035f, 0.20f, 0.01f); break;
-                    default: position = new Vector3(x, 2.20f, -0.12f); scale = new Vector3(0.17f, 0.035f, 0.01f); break;
-                }
-                AddBox(parent, "Digit " + digit + " segment " + segment, position, scale, material);
+                float lateralOffset = (digit - (value.Length - 1) * 0.5f) * advance;
+                Mesh digitMesh = RoadSpeedLimitMeshBuilder.BuildRoadMarkingDigit(
+                    "Digit " + value[digit], value[digit] - '0', station, laneCenter,
+                    direction, lateralOffset, digitWidth, digitHeight,
+                    SpeedMarkingSurfaceOffset + 0.002f, sampler.EvaluateLocal);
+                AddGeneratedMesh(marking.transform, "Digit " + value[digit], digitMesh,
+                    whiteMarkingMaterial);
             }
+        }
+
+        private MeshRenderer AddGeneratedMesh(Transform parent, string name, Mesh mesh, Material material)
+        {
+            RegisterGeneratedMesh(mesh);
+            var part = new GameObject(name);
+            part.transform.SetParent(parent, false);
+            part.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer renderer = part.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            return renderer;
         }
     }
 }

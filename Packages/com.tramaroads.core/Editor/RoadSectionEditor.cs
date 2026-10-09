@@ -7,11 +7,14 @@ using UnityEngine;
 namespace TramaRoads.Editor
 {
     [CustomEditor(typeof(RoadSection))]
+    [CanEditMultipleObjects]
     public sealed class RoadSectionEditor : UnityEditor.Editor
     {
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            RoadAutoRefresh.DrawControls(targets);
+            if (DrawDefaultInspector())
+                foreach (Object item in targets) RoadAutoRefresh.Request(item);
             EditorGUILayout.Space();
             if (GUILayout.Button("Rebuild section"))
             {
@@ -105,6 +108,16 @@ namespace TramaRoads.Editor
 
         public static bool TryRebuildWithUndo(out string error, params RoadSection[] requestedSections)
         {
+            return TryRebuildWithUndo(out error, true, requestedSections);
+        }
+
+        /// <summary>
+        /// Rebuilds selected sections and their active end caps as one undoable operation.
+        /// Network rebuilds defer the cap pass until junctions and graph data are also current.
+        /// </summary>
+        public static bool TryRebuildWithUndo(out string error, bool rebuildActiveEndCaps,
+            params RoadSection[] requestedSections)
+        {
             error = null;
             if (requestedSections == null || requestedSections.Length == 0)
                 return true;
@@ -130,6 +143,10 @@ namespace TramaRoads.Editor
                 return false;
             }
 
+            RoadEndCap[] activeEndCaps = CollectActiveEndCaps(affected);
+            if (rebuildActiveEndCaps && !TryValidateActiveEndCaps(activeEndCaps, out error))
+                return false;
+
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Rebuild road sections");
@@ -141,6 +158,9 @@ namespace TramaRoads.Editor
                 foreach (RoadSection root in rebuildRoots)
                     if (!root.TryRebuildWithUndo(out string rebuildError))
                         throw new System.InvalidOperationException(root.name + ": " + rebuildError);
+
+                if (rebuildActiveEndCaps && !TryRebuildActiveEndCapsWithUndo(activeEndCaps, out string capError))
+                    throw new System.InvalidOperationException(capError);
 
                 foreach (RoadSection section in affected)
                 {
@@ -158,6 +178,86 @@ namespace TramaRoads.Editor
             {
                 Undo.CollapseUndoOperations(undoGroup);
             }
+        }
+
+        /// <summary>Validates generated end caps associated with the supplied section set.</summary>
+        public static bool TryValidateActiveEndCaps(IEnumerable<RoadSection> sections, out string error)
+        {
+            return TryValidateActiveEndCaps(CollectActiveEndCaps(sections), out error);
+        }
+
+        /// <summary>
+        /// Rebuilds only end caps that already own generated content. Cleared or never-built caps
+        /// remain inactive; a failed replacement is rolled back as one nested Undo transaction.
+        /// </summary>
+        public static bool TryRebuildActiveEndCapsWithUndo(out string error,
+            IEnumerable<RoadSection> sections)
+        {
+            return TryRebuildActiveEndCapsWithUndo(CollectActiveEndCaps(sections), out error);
+        }
+
+        private static bool TryValidateActiveEndCaps(RoadEndCap[] caps, out string error)
+        {
+            error = null;
+            foreach (RoadEndCap cap in caps)
+            {
+                if (cap == null)
+                    continue;
+                if (!cap.TryValidate(out string capError))
+                {
+                    error = cap.name + " is invalid: " + capError;
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        private static bool TryRebuildActiveEndCapsWithUndo(RoadEndCap[] caps, out string error)
+        {
+            error = null;
+            if (caps.Length == 0)
+                return true;
+            if (!TryValidateActiveEndCaps(caps, out error))
+                return false;
+
+            Undo.IncrementCurrentGroup();
+            int undoGroup = Undo.GetCurrentGroup();
+            Undo.SetCurrentGroupName("Rebuild road end caps");
+            try
+            {
+                foreach (RoadEndCap cap in caps)
+                {
+                    if (cap == null || cap.GeneratedRoot == null)
+                        continue;
+                    if (!cap.TryRefreshActiveWithUndo(out string capError))
+                        throw new System.InvalidOperationException(cap.name + ": " + capError);
+                }
+                return true;
+            }
+            catch (System.Exception exception)
+            {
+                Undo.RevertAllDownToGroup(undoGroup);
+                error = exception.Message;
+                return false;
+            }
+            finally
+            {
+                Undo.CollapseUndoOperations(undoGroup);
+            }
+        }
+
+        private static RoadEndCap[] CollectActiveEndCaps(IEnumerable<RoadSection> sections)
+        {
+            var sectionSet = new HashSet<RoadSection>((sections ?? System.Array.Empty<RoadSection>())
+                .Where(section => section != null));
+            if (sectionSet.Count == 0)
+                return System.Array.Empty<RoadEndCap>();
+
+            return Object.FindObjectsByType<RoadEndCap>(FindObjectsInactive.Include)
+                .Where(cap => cap != null && cap.GeneratedRoot != null && sectionSet.Contains(cap.Section))
+                .OrderBy(cap => cap.Section.StableId, System.StringComparer.Ordinal)
+                .ThenBy(cap => cap.End)
+                .ToArray();
         }
 
         private static HashSet<RoadSection> CollectDownstreamSections(IEnumerable<RoadSection> roots)

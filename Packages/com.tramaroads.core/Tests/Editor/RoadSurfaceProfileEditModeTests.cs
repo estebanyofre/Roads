@@ -101,15 +101,21 @@ namespace TramaRoads.Tests
         [Test]
         public void TryApply_UrpLitUsesPropertyBlockAndLeavesSharedMaterialUnchanged()
         {
-            Shader shader = Shader.Find("Universal Render Pipeline/Lit");
-            Assert.That(shader, Is.Not.Null, "The test project must include the URP Lit shader.");
+            // Preserve this historical test ID while exercising the active pipeline's aliases.
+            bool hdrp = IsHdrp;
+            Shader shader = Shader.Find(hdrp ? "HDRP/Lit" : "Universal Render Pipeline/Lit");
+            Assert.That(shader, Is.Not.Null, "The test project must include the active pipeline's Lit shader.");
+            string baseProperty = hdrp ? "_BaseColorMap" : "_BaseMap";
+            string normalProperty = hdrp ? "_NormalMap" : "_BumpMap";
+            string maskProperty = hdrp ? "_MaskMap" : "_MetallicGlossMap";
+            string aoProperty = hdrp ? "_MaskMap" : "_OcclusionMap";
 
             sharedMaterial = new Material(shader);
             Assert.That(sharedMaterial.HasProperty("_BaseColor"), Is.True);
-            Assert.That(sharedMaterial.HasProperty("_BaseMap"), Is.True);
-            Assert.That(sharedMaterial.HasProperty("_BumpMap"), Is.True);
-            Assert.That(sharedMaterial.HasProperty("_MetallicGlossMap"), Is.True);
-            Assert.That(sharedMaterial.HasProperty("_OcclusionMap"), Is.True);
+            Assert.That(sharedMaterial.HasProperty(baseProperty), Is.True);
+            Assert.That(sharedMaterial.HasProperty(normalProperty), Is.True);
+            Assert.That(sharedMaterial.HasProperty(maskProperty), Is.True);
+            Assert.That(sharedMaterial.HasProperty(aoProperty), Is.True);
             Assert.That(sharedMaterial.HasProperty("_Smoothness"), Is.True);
 
             Color originalMaterialColor = new Color(0.12f, 0.24f, 0.36f, 1f);
@@ -146,16 +152,16 @@ namespace TramaRoads.Tests
 
             var appliedBlock = new MaterialPropertyBlock();
             renderer.GetPropertyBlock(appliedBlock);
-            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID("_BaseMap")), Is.SameAs(baseColorMap));
-            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID("_BumpMap")), Is.SameAs(normalMap));
-            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID("_MetallicGlossMap")), Is.SameAs(maskMap));
-            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID("_OcclusionMap")), Is.SameAs(maskMap));
+            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID(baseProperty)), Is.SameAs(baseColorMap));
+            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID(normalProperty)), Is.SameAs(normalMap));
+            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID(maskProperty)), Is.SameAs(maskMap));
+            Assert.That(appliedBlock.GetTexture(Shader.PropertyToID(aoProperty)), Is.SameAs(maskMap));
             Assert.That(Vector4.Distance(appliedBlock.GetColor(Shader.PropertyToID("_BaseColor")),
                 expectedProfileColor), Is.LessThan(0.0001f));
             Assert.That(appliedBlock.GetFloat(Shader.PropertyToID("_Smoothness")),
                 Is.EqualTo(expectedProfileSmoothness).Within(0.0001f));
 
-            Vector4 baseMapScale = appliedBlock.GetVector(Shader.PropertyToID("_BaseMap_ST"));
+            Vector4 baseMapScale = appliedBlock.GetVector(Shader.PropertyToID(baseProperty + "_ST"));
             Assert.That(baseMapScale.x, Is.EqualTo(0.5f).Within(0.0001f));
             Assert.That(baseMapScale.y, Is.EqualTo(2f).Within(0.0001f));
         }
@@ -163,8 +169,8 @@ namespace TramaRoads.Tests
         [Test]
         public void RoadSection_RebuildAppliesSharedProfileWithoutCloningMaterial()
         {
-            Shader shader = Shader.Find("Trama Roads/URP/Road Surface");
-            Assert.That(shader, Is.Not.Null, "The test project must include the Trama Roads URP surface shader.");
+            Shader shader = SurfaceShader;
+            Assert.That(shader, Is.Not.Null, "The test project must include the active Trama Roads surface shader.");
 
             sharedMaterial = new Material(shader);
             Color materialColor = new Color(0.18f, 0.19f, 0.2f, 1f);
@@ -215,7 +221,7 @@ namespace TramaRoads.Tests
             Assert.That(clamped.Wetness, Is.EqualTo(1f));
             Assert.That(clamped.PuddleCoverage, Is.Zero);
 
-            Shader shader = Shader.Find("Trama Roads/URP/Road Surface");
+            Shader shader = SurfaceShader;
             Assert.That(shader, Is.Not.Null);
             sharedMaterial = new Material(shader);
             rendererObject = new GameObject("Puddle state test renderer");
@@ -268,6 +274,10 @@ namespace TramaRoads.Tests
             property.objectReferenceValue = value;
             serializedProfile.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        private static bool IsHdrp => (QualitySettings.renderPipeline ?? UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline)
+            ?.GetType().Name.Contains("HDRenderPipeline") == true;
+        private static Shader SurfaceShader => Shader.Find("Trama Roads/" + (IsHdrp ? "HDRP" : "URP") + "/Road Surface");
 
         private static Texture2D CreateTestTexture(string name)
         {

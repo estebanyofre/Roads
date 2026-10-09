@@ -1,0 +1,21 @@
+{
+  "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-normal.png",
+  "sha256": "d54d6fd9d33f5a6030628a39bb712487b504b0b143ef017310211f8d8aa3f088",
+  "width": 2048,
+  "height": 2048,
+  "meanSrgbRgb": [
+    0.5000081576552943,
+    0.5000107288360229,
+    0.9969552058308285
+  ],
+  "meanLinearRgb": [
+    0.21593107911767004,
+    0.2159249219168975,
+    0.9931051414233866
+  ],
+  "edgeMeanAbsoluteDifference01": {
+    "leftRight": 0.008034620098039215,
+    "topBottom": 0.007825903799019608
+  },
+  "note": "Edge differences are diagnostics, not certification of seamless tiling or measured PBR. No pixels changed."
+}

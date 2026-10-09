@@ -1,8 +1,8 @@
 # Trama Roads — plan de implementación
 
 **Fuente funcional:** [TRAMA_ROADS_DISENO.md](TRAMA_ROADS_DISENO.md).  
-**Actualizado:** 2026-10-07; ciclo local de distribución UPM cerrado. Cordones, esquinas y perfiles de acceso conservan su aceptación anterior.
-**Estado general:** V0, redes/recorrido 3D/cruces/estructuras y superficies/cocheras verificados como prototipos. Cordones sin área compartida con vereda, retornos T/X redondeados y perfiles por acceso con realineación implementados. Preview UPM 0.1.1-preview.1 instalada por tarball en URP/HDRP, con y sin visuales; 135 tests desde Core final PASS. Las 52 capturas de barrio, builds y CPU de envío pertenecen al ciclo anterior; GPU/presupuesto pendientes. La aprobación AAA sigue pendiente de los gates detallados abajo.
+**Actualizado:** 2026-10-09; editor, señales, finales rectos y VFX funcionales validados. Arte final y rendimiento continúan abiertos.
+**Estado general:** V0, redes/recorrido 3D/cruces/estructuras y superficies/cocheras verificados como prototipos. Cordones sin área compartida con vereda, retornos T/X redondeados y perfiles por acceso con realineación implementados. Fuentes actuales: 189/189 pruebas en URP y HDRP, incluyendo las 135 anteriores. Preview UPM 0.1.1-preview.1 instalada por tarball conserva el código del ciclo previo; no incluye las modificaciones actuales. VFX combinables y cuatro candidatos PBR originales 2K implementados; ningún recurso visual tiene aprobación final. Build URP de 996 m con VFX y render 1080p verificados; GPU/presupuesto y aprobación AAA siguen pendientes.
 **Editor detectado actualmente:** Unity 6000.6.4f1. Ambos consumidores principales ya indican esa versión; 6000.6.3f1 conserva la evidencia histórica anterior. La instalación cambió durante la pausa del 2026-10-02. **Blender detectado:** 5.2.
 
 Este archivo es el registro para retomar el trabajo si se interrumpe la conversación. Marcar `[x]` solo con el archivo o prueba verificable correspondiente. Mantener `[ ]` para pendientes y agregar «En curso» en el texto cuando exista un avance parcial. Al terminar una sesión, actualizar «Estado actual», «Última verificación» y «Siguiente paso».
@@ -122,7 +122,8 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 - [x] Intersecciones T y X ortogonales, probadas también en plano inclinado.
 - [x] Bandas exclusivas de cordón, esquinas redondeadas y retornos asimétricos/personalizados; 23 regresiones nuevas y 624 sondas de colliders por pipeline en cuatro estados.
 - [x] Edición por acceso de carriles/ancho/veredas con realineación del componente conectado de T/X, preservación de IDs y Undo/Redo. Ajuste inicial limitado a calles rectas horizontales sin estructuras, claves verticales ni cadena heredada.
-- [ ] Finales de calle y transiciones de ancho/carriles.
+- [x] Final recto como componente independiente, menú desde conexión libre, colliders, seguimiento del extremo y Undo/Redo; no es un cul-de-sac.
+- [ ] Transiciones de ancho/cantidad de carriles.
 - [x] Varias entradas de cochera por sección/lado, rebajes/rampas 3D y colliders; seis regresiones nuevas, no certificadas para accesibilidad.
 - [ ] Tipos de vereda/materiales configurables por sección y solución de accesibilidad.
 - [ ] Perfiles argentinos documentados y valores normativos revisados.
@@ -147,19 +148,23 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 
 ## Estado actual
 
+**Cierre funcional 2026-10-08, ampliado 2026-10-09:** colliders desde conexiones libres, menú explícito de elevación/depresión/túneles, carteles circulares y pintura circular por carril, auto-refresh diferido con Undo/Redo y final recto. **189/189 pruebas en cada pipeline**, sin omisiones; las 135 anteriores siguen PASS. VFX independientes de lluvia, aerosol y polvo con pool limitado, raycast bajo techo, máscara de charcos compartida y profundidad suave. Caché del perfil vertical sin asignaciones en consultas repetidas tras inicializarlo, con detección de ediciones. Ver `CICLO_EDICION_SENALES.md`, `CICLO_VISUALES_VFX.md`, `GUIA_EDICION_CALLES.md` y `GUIA_VFX.md`.
+
+**Política visual:** entrega final solo con recursos aprobados. Los materiales históricos continúan como desarrollo; no se renombran AAA. Exportación final bloqueada mientras `Reports/VisualQuality/approved-assets.json` siga vacío. Cuatro conjuntos PBR originales de Blender, 16 mapas nativos 2K y 16 capturas URP/HDRP, permanecen fuera del paquete como candidatos. Objetivo fijado: Windows PC, URP 1080p/60 FPS; mínimo CPU/GPU y aprobación de producción pendientes.
+
 - **Completado:** V0 y prototipo de red esquema 2, migración automática, recorrido 3D, T/X ortogonales, cuatro kits de puente, tres de túnel y excavación reversible de Terrain.
 - **Conexiones:** inspector y puntos de SceneView abren menú de recta, curvas, T/X, puente o túnel. Creación, encastre, red y mallas tienen Undo/Redo; puertos ocupados se deshabilitan. Estructuras nuevas no excavan Terrain al crearse.
 - **Demos:** barrio de 16 secciones, 996 m, 9 estructuras y cinco entradas de cochera regenerado en CleanAcceptance URP/HDRP; 52 capturas. Escenas principales y cadena anterior conservadas sin sustituir sus mallas guardadas: requieren reconstrucción desde el inspector para adoptar la corrección.
-- **Pruebas:** 135/135 EditMode, cero fallos/omitidas, en URP CleanAcceptance con Unity 6000.6.4f1. Las 112 anteriores conservan sus nombres y resultado PASS, incluidas las 28 originales. Añade cinco casos de cordones, siete de geometría T/X y once de edición de perfiles. Integración real 2→4 carriles, Undo/Redo y 624 sondas de collider en cada consumidor.
+- **Pruebas:** 189/189 EditMode en URP y HDRP CleanAcceptance con Unity 6000.6.4f1, sin omisiones. Conserva las 135 anteriores, incluidas las 28 originales. XML por pipeline y comparación en `Reports/Validation/EditorSigns20261008` y `editor-signs-regression.json`. Dos casos nuevos verifican invalidación del caché y 2000 consultas sin asignaciones después de calentamiento. La integración anterior de perfiles 2→4 y 624 sondas de collider por pipeline conserva su evidencia histórica.
 - **Superficies:** ambos shaders propios ofrecen charcos por máscara, coat, suavidad y normal atenuada, con iluminación real y sin emisión artística. HDRP comparte respuesta en color/profundidad/motion vectors; comparación localizada PASS. Asfalto v2 de imagegen a 2 m integrado; fuentes/normal/AO anteriores conservados como recursos provisionales.
 - **Calidad física/editor:** reconstrucción por dependencias transaccional; Undo/Redo recupera mallas y referencias. Techo abovedado deja libre la calzada; diagnóstico de gálibo considera las caras inferiores estructurales. Restauración de Terrain persiste al guardar y rechaza conflictos externos.
 - **Complejidad del barrio:** 811 MeshRenderers y 105.400 instancias de triángulos, incluyendo fuentes/LOD/proxies; 523 mallas únicas, 4.687.176 bytes. Los retornos precisos aumentan triángulos/memoria frente a la base anterior. Reconstrucción editor: 1598,26 ms URP / 1307,76 ms HDRP; nueve estructuras: 700,68 / 658,54 ms. Muestras sin control de carga externa; no son draw calls ni coste GPU.
 - **Build y perfil:** Windows64 Development PASS en ambos y render offscreen probado. Muestra de CPU de envío y hardware en `Reports/Validation/network-runtime-validation.md`; GPU/draw calls no disponibles. No interpretar el bucle como FPS ni como presupuesto de producción.
 - **Distribución local:** Core + URP/HDRP preview 0.1.1-preview.1 exportados en `Releases/`, instalados y comprobados en consumidores UPM separados. También Core solo con fallback Lit. Metadatos MIT/mínimo 6000.6.4f1, guías, inventario, auditor independiente y Starter disponibles. Las primeras importaciones sin Library son del 2026-10-05; las variantes finales del 2026-10-07 reutilizan esas cachés y verifican el nuevo inventario. Publicación y build del consumidor con tarballs pendientes.
-- **Pendiente inmediato:** transiciones/finales y tipos de vereda; escala independiente/variación de charcos, PBR coherente/seamless y proxies finales. La noche mejoró, pero conducción/bajo puente HDRP siguen oscuros. Optimización, accesibilidad, normativa y presupuesto de hardware objetivo continúan pendientes.
+- **Pendiente inmediato:** aprobar/reemplazar arte final; revisar compresión, mipmaps, repetición, probes/día/noche y VFX iluminados/refracción/orden transparente. Final recto funcional cerrado; transiciones y tipos de vereda independientes siguen abiertos. Optimización, accesibilidad, normativa y presupuesto GPU en hardware mínimo continúan pendientes.
 - **Entorno:** Unity MCP no respondió. Unity CLI funciona al ejecutarse con acceso al servicio local de licencias fuera del sandbox; el primer intento restringido falló.
-- **Última verificación:** 2026-10-07; 135/135 desde el tarball Core final, aceptación URP/HDRP con/sin visuales, cuatro capturas Starter revisadas y auditoría de 270 archivos PASS. Cinco escenas principales y seis archivos de kits del usuario preservados frente al respaldo de esta continuación. VisualDemo URP ya estaba modificada durante la pausa y no se revirtió. La evidencia del barrio/builds permanece del 2026-10-04. Ver `Reports/Validation/upm-distribution-cycle.md`.
-- **Siguiente paso:** implementar transición con perfiles distintos en inicio/final y finales de calle, preservando firmas de conectores y reconstrucción transaccional. Para publicar, definir remoto/publisher y validar URL Git real/otro equipo. Después continuar materiales, iluminación, recorrido y presupuesto GPU. No repetir las pruebas actuales salvo cambios o nuevos fallos. La auditoría de referencias antiguas del template URP se registra por separado.
+- **Última verificación:** 2026-10-09; 189/189 desde fuentes por pipeline y build URP Windows64 Development de 996 m con VFX. Las 18 capturas editor/señales/VFX y 16 de candidatos PBR corresponden al 2026-10-08. Render 1080p confirmado en `vfx-runtime-urp-1080-cache.json`: CPU de envío medio/p95 1,040/1,358 ms, sin datos GPU ni veredicto de 60 FPS. Respecto del respaldo inicial, 27/28 archivos coinciden; NetworkDemo URP cambió durante el ciclo, se conserva y se excluye del commit. Ver `editor-signs-user-preserved.json`. Los tarballs 0.1.1-preview.1 corresponden al cierre previo.
+- **Siguiente paso:** cerrar el ciclo visual priorizado por el usuario: revisar candidatos PBR/VFX, reemplazar recursos solo tras aprobación y medir recorrido/overdraw/GPU en build. Luego implementar transición entre perfiles de inicio/final. Remoto/publisher, URL Git real/otro equipo y Asset Store Validator siguen pendientes. No repetir comprobaciones ya aprobadas salvo cambios, fallos o incertidumbre nueva.
 
 ## Gates de calidad para objetivo AAA
 
@@ -168,11 +173,11 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 | Gate | Estado | Evidencia o bloqueo |
 | --- | --- | --- |
 | Geometría, red y estructuras | PASS PROTOTIPO | Barrio de 996 m, grafo, alturas, T/X, puente/túnel y Terrain; faltan transiciones y casos arbitrarios |
-| Regresión automatizada | PASS | 135/135 pruebas EditMode en `editmode-results.xml`; las 112 anteriores conservadas |
+| Regresión automatizada | PASS | 189/189 por pipeline desde fuentes; conserva las 135 anteriores |
 | Flujo de editor | PARCIAL | Menú de conexiones, reconstrucción y estructuras con Undo/Redo; faltan dividir/unir y previsualización |
 | Física y accesibilidad | PARCIAL | Marcos/colliders 3D, estructuras y rampas de cochera probados; faltan accesibilidad y recorrido integral |
 | Render pipelines | PASS PROTOTIPO | Barrio y creación en URP/HDRP; shader HDRP propio y localización de charcos PASS |
-| Calidad visual | PENDIENTE | 52 capturas y defectos de cordones/esquinas corregidos; faltan PBR coherente/seamless, desgaste, escala de charcos, modelos e iluminación final |
+| Calidad visual | PENDIENTE | 52 capturas históricas y defectos de cordones/esquinas corregidos; cuatro candidatos PBR 2K/16 capturas nuevos, sin aprobación. Faltan repetición/desgaste, compresión, probes/noche, modelos y VFX finales |
 | Rendimiento | PARCIAL | Complejidad/builds/CPU de envío y render standalone verificados; GPU, draw calls, recorrido y presupuesto pendientes |
 | Perfil Argentina | PENDIENTE | Parámetros iniciales presentes; falta revisión normativa y de accesibilidad |
 | Distribución | PASS PREVIEW LOCAL / PÚBLICA PENDIENTE | Tres tarballs, Core neutral, Starter, guías, inventario y aceptación URP/HDRP con/sin visuales; faltan publicación real, otro equipo, actualización y API final |
@@ -191,6 +196,11 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 | `CICLO_CORDONES_CRUCES.md` | Checklist del ciclo actual de 135 pruebas, 52 capturas y perfiles por acceso |
 | `CICLO_DISTRIBUCION_UPM.md` | Checklist cerrado de distribución local y pendientes de publicación |
 | `GUIA_DISTRIBUCION_UNITY.md` | Instalación por tarball/disco/Git y requisitos de publicación |
+| `CICLO_EDICION_SENALES.md` | Checklist de colliders, menú, señales, auto-refresh y final recto |
+| `CICLO_VISUALES_VFX.md` | Checklist en curso de arte final, efectos y aceptación de rendimiento |
+| `GUIA_VFX.md` | Activación por calle, lluvia, contactos de ruedas y límites actuales |
+| `Reports/VisualQuality/REVIEW_2026-10-09.md` | Defectos visuales observados y criterios pendientes de aceptación |
+| `Tools/Verify-VisualRelease.py` | Rechaza materiales/texturas sin revisión de producción al exportar |
 | `Tools/Export-UpmPackages.ps1` | Genera los tres tarballs y su inventario con hashes |
 | `Tools/Verify-UpmRelease.py` | Audita archivos, metadatos, GUID y fuente sin extraer los tarballs |
 | `Tools/Invoke-UpmAcceptance.ps1` | Instala/verifica tarballs en consumidores de prueba separados |
@@ -209,6 +219,10 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 No ejecutar dos editores sobre el mismo proyecto. Los logs locales `unity-*.log` están ignorados por Git; los informes resumidos permanecen en `Reports`. Git local inicializado el 2026-10-04 en `main`, con exclusiones de Unity/Blender y atributos de texto/binarios; remoto pendiente de definir.
 
 ## Bitácora
+
+- **2026-10-09 — Muestreo y validación:** caché vertical no serializado, invalidación exacta por edición/orden/referencia/longitud y 2000 consultas sin asignaciones después de calentamiento. 189/189 URP y HDRP; nueva build URP VFX de 996 m y render 1080p PASS. CPU de envío 1,040/1,358 ms medio/p95; no constituye comparación controlada ni aprobación de 60 FPS. 27/28 hashes coinciden con el respaldo inicial; NetworkDemo URP cambió y se conserva fuera del commit. Arte final/GPU pendientes.
+
+- **2026-10-08 — Editor y VFX:** colliders heredados al extender, elevaciones/túneles visibles en menú, límites circulares verticales/pintados, auto-refresh y finales rectos con Undo/Redo. 187/187 URP y HDRP; auditoría inicial de 28 archivos coincidentes. VFX lluvia/aerosol/polvo con reserva limitada, oclusión por techo, profundidad suave y máscara compartida. Cuatro candidatos PBR originales de Blender/16 mapas 2K/16 capturas; exportación final rechaza recursos sin aprobación. Build URP 996 m con VFX PASS; presupuesto 1080p/60 FPS y arte final pendientes. Los instalables previos no se regeneraron.
 
 - **2026-10-07 — Distribución local:** ciclo iniciado el 2026-10-05 con Luna Max; revisión e integración principal. Core, URP y HDRP preview 0.1.1-preview.1 exportados e instalados por tarball. Core con/sin visuales PASS en ambos consumidores; Starter con Undo/Redo, red, diez colliders únicos y render. 135/135 desde el tarball final y auditoría de 270 archivos/142 GUID PASS. Escenas/kits conservados frente al respaldo al retomar; modificación previa de VisualDemo URP respetada. Sin remoto, tag ni publicación; transiciones/finales son el siguiente alcance funcional.
 

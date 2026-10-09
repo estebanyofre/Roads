@@ -10,6 +10,52 @@ namespace TramaRoads.Tests
 {
     public sealed class RoadVerticalProfileEditModeTests
     {
+        [Test]
+        public void EvaluationCacheDetectsMutableKeysReplacementOrderAndPathBounds()
+        {
+            var first = new RoadVerticalKey { station = 0, elevation = 0 };
+            var last = new RoadVerticalKey { station = 40, elevation = 2 };
+            var profile = new RoadVerticalProfile { keys = new List<RoadVerticalKey> { last, first } };
+            profile.Evaluate(20, 40, out float elevation, out _);
+            Assert.That(elevation, Is.EqualTo(1).Within(.0001f));
+            last.elevation = 4;
+            profile.Evaluate(20, 40, out elevation, out _);
+            Assert.That(elevation, Is.EqualTo(2).Within(.0001f));
+            profile.keys.Reverse();
+            profile.keys[1] = new RoadVerticalKey { station = 40, elevation = 6 };
+            profile.Evaluate(20, 40, out elevation, out _);
+            Assert.That(elevation, Is.EqualTo(3).Within(.0001f));
+            Assert.That(profile.TryValidate(30, out string error, out _), Is.False);
+            Assert.That(error, Does.Contain("outside"));
+            Assert.That(profile.TryValidate(40, out error, out _), Is.True, error);
+            profile.keys[1].station = 0;
+            Assert.That(profile.TryValidate(40, out error, out _), Is.False);
+            Assert.That(error, Does.Contain("duplicate"));
+            profile.keys.Clear();
+            profile.Evaluate(20, 40, out elevation, out float grade);
+            Assert.That(elevation, Is.Zero); Assert.That(grade, Is.Zero);
+        }
+
+        [Test]
+        public void RepeatedVerticalEvaluationDoesNotAllocateAfterWarmup()
+        {
+            var profile = new RoadVerticalProfile { keys = new List<RoadVerticalKey> {
+                new RoadVerticalKey { station = 0, elevation = 0 },
+                new RoadVerticalKey { station = 40, elevation = 2 },
+                new RoadVerticalKey { station = 80, elevation = 0 } } };
+            for (int i = 0; i < 32; i++) profile.Evaluate(i, 80, out _, out _);
+            long before = System.GC.GetAllocatedBytesForCurrentThread();
+            float checksum = 0;
+            for (int i = 0; i < 2000; i++)
+            {
+                profile.Evaluate(i % 80, 80, out float elevation, out float grade);
+                checksum += elevation + grade;
+            }
+            long allocated = System.GC.GetAllocatedBytesForCurrentThread() - before;
+            Assert.That(allocated, Is.Zero, "Stable sampling should not create a sorted list per query.");
+            Assert.That(checksum, Is.GreaterThan(0));
+        }
+
         private GameObject sectionObject;
         private RoadSection section;
 

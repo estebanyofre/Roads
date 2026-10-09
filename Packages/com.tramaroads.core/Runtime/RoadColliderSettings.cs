@@ -10,6 +10,7 @@ namespace TramaRoads
     [RequireComponent(typeof(RoadSection))]
     public sealed class RoadColliderSettings : MonoBehaviour
     {
+        private void OnValidate() => RoadEditorChangeNotifications.Notify(this);
         [Header("Collision surfaces")]
         [Tooltip("Generate a non-convex MeshCollider for the road surface.")]
         public bool includeRoadSurface = true;

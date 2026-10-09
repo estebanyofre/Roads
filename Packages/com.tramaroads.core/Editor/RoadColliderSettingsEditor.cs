@@ -10,7 +10,9 @@ namespace TramaRoads.Editor
     {
         public override void OnInspectorGUI()
         {
-            DrawDefaultInspector();
+            RoadAutoRefresh.DrawControls(targets);
+            if (DrawDefaultInspector())
+                foreach (Object item in targets) RoadAutoRefresh.Request(item);
             EditorGUILayout.Space();
 
             if (GUILayout.Button("Rebuild road colliders"))

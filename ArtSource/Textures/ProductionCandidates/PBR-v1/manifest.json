@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-not-approved",
+  "authoring": "Original Blender procedural nodes; periodic 4D torus. AI sources are visual references only.",
+  "maskChannels": "R metallic, G cavity AO, B detail, A smoothness",
+  "heightEncoding": "16-bit linear PNG. 0.5 = road datum; height=(pixel-0.5)*2*heightRangeMeters[1].",
+  "normalConvention": "Tangent +Y, Blender/OpenGL; import Unity normal map without green flip",
+  "surfaces": [
+    {
+      "id": "asphalt",
+      "size": 2048,
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "heightRangeMeters": [
+        -0.002,
+        0.002
+      ],
+      "maps": {
+        "albedo": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-albedo.png",
+          "sha256": "af2e1eda8ccfc8d7c4127181f79cc66ea076e06bfe9c08559ad06e4f5345cca3"
+        },
+        "normal": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-normal.png",
+          "sha256": "d54d6fd9d33f5a6030628a39bb712487b504b0b143ef017310211f8d8aa3f088"
+        },
+        "mask": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-mask.png",
+          "sha256": "4f8d86a855310e97498fc63a39fcdd85298d767092c4ac3c334180a77652efe9"
+        },
+        "height": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-height.png",
+          "sha256": "422e9975fb7128964a81b8b021f4cbff37fe6eb93fceea394dfdeb109bcc3a1b"
+        }
+      }
+    },
+    {
+      "id": "sidewalk",
+      "size": 2048,
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "heightRangeMeters": [
+        -0.006,
+        0.006
+      ],
+      "maps": {
+        "albedo": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-albedo.png",
+          "sha256": "9384a16482ead175d70f4f2b2f04a829628475ad0e8e92ca7444ec953169c3cd"
+        },
+        "normal": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-normal.png",
+          "sha256": "021bf843739581b2167627473904eeb35b2b6e2b5572d5d67e1e39175dd18774"
+        },
+        "mask": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-mask.png",
+          "sha256": "5b62f780ebba2fadf839433d7ae0888ff00d2f51b0efa3c00da6c1e5a17de876"
+        },
+        "height": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/sidewalk-height.png",
+          "sha256": "a594745a5899d7fd75bfd1d1e4abec4f7b0d7f2263f7e9a6e32d81c600f11e8a"
+        }
+      }
+    },
+    {
+      "id": "concrete",
+      "size": 2048,
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "heightRangeMeters": [
+        -0.0005,
+        0.0005
+      ],
+      "maps": {
+        "albedo": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-albedo.png",
+          "sha256": "188a10c7b08ab2842c470ae4e13bfdb8b99d95b31eee2fb457944f11615abe66"
+        },
+        "normal": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-normal.png",
+          "sha256": "d12ce1652b4c933c9b8507447e1cd8e23a7dc687f769084ed91731b771fa1b51"
+        },
+        "mask": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-mask.png",
+          "sha256": "00734b1f053569b416019a62fa6abf89e1e133411107b1e4995da156e5584b02"
+        },
+        "height": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/concrete-height.png",
+          "sha256": "dcf679521979d61f98079ebfce650add3629770211d13d53513345154f43acc1"
+        }
+      }
+    },
+    {
+      "id": "galvanized-metal",
+      "size": 2048,
+      "tileMeters": [
+        2.0,
+        2.0
+      ],
+      "heightRangeMeters": [
+        -0.0005,
+        0.0005
+      ],
+      "maps": {
+        "albedo": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-albedo.png",
+          "sha256": "4604ad65dcabc95ed814699065a2db5ff0c96486fc1a1766fdee92a659cc6695"
+        },
+        "normal": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-normal.png",
+          "sha256": "cbf3e60e75f961841704975bf42d6ca4aed42bac1e033416d818e2e5e36e1976"
+        },
+        "mask": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-mask.png",
+          "sha256": "205fb84c59826952f62c8d936616af3b2a8d695790d53857c567d6de45718ea7"
+        },
+        "height": {
+          "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/galvanized-metal-height.png",
+          "sha256": "09f2aae6d36f4a30e69531123351655a112db2ec28e32b4c79f5d1bfb24d7411"
+        }
+      }
+    }
+  ]
+}

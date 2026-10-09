@@ -1,0 +1,21 @@
+{
+  "path": "ArtSource/Textures/ProductionCandidates/PBR-v1/asphalt-albedo.png",
+  "sha256": "af2e1eda8ccfc8d7c4127181f79cc66ea076e06bfe9c08559ad06e4f5345cca3",
+  "width": 2048,
+  "height": 2048,
+  "meanSrgbRgb": [
+    0.25022056896992284,
+    0.24975836510257135,
+    0.24754634370487313
+  ],
+  "meanLinearRgb": [
+    0.05531520985736796,
+    0.0545914940895252,
+    0.05297934446285085
+  ],
+  "edgeMeanAbsoluteDifference01": {
+    "leftRight": 0.011998953227124182,
+    "topBottom": 0.01089218239379085
+  },
+  "note": "Edge differences are diagnostics, not certification of seamless tiling or measured PBR. No pixels changed."
+}

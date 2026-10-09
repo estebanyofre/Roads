@@ -18,13 +18,23 @@ namespace TramaRoads.Editor
         TeeRight,
         Cross,
         Bridge,
-        Tunnel
+        Tunnel,
+        EndCap
+    }
+
+    public enum RoadConnectionVerticalPreset
+    {
+        Level,
+        Elevation,
+        Depression
     }
 
     /// <summary>Creates a connected road or junction from one free RoadSection connector.</summary>
     public static class RoadConnectionCreationUtility
     {
         private const float NewSectionLength = 30f;
+        private const float NewVerticalPresetLength = 60f;
+        private const float VerticalPresetOffsetMeters = 3f;
         private const float JunctionCornerRadius = 3f;
         private const float ConnectorTolerance = 0.001f;
         private const string KitFolder = "Assets/TramaRoadsUser/Kits";
@@ -82,6 +92,23 @@ namespace TramaRoads.Editor
             RoadBridgeStyle bridgeStyle = RoadBridgeStyle.Slab,
             RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box)
         {
+            return TryCreate(source, end, creationType, out created, out reason,
+                bridgeStyle, tunnelStyle, RoadConnectionVerticalPreset.Level);
+        }
+
+        public static bool TryCreate(RoadSection source, RoadConnectorEnd end,
+            RoadConnectionCreationType creationType, out GameObject created, out string reason,
+            RoadConnectionVerticalPreset verticalPreset)
+        {
+            return TryCreate(source, end, creationType, out created, out reason,
+                RoadBridgeStyle.Slab, RoadTunnelStyle.Box, verticalPreset);
+        }
+
+        public static bool TryCreate(RoadSection source, RoadConnectorEnd end,
+            RoadConnectionCreationType creationType, out GameObject created, out string reason,
+            RoadBridgeStyle bridgeStyle, RoadTunnelStyle tunnelStyle,
+            RoadConnectionVerticalPreset verticalPreset)
+        {
             created = null;
             reason = null;
             if (!Enum.IsDefined(typeof(RoadConnectionCreationType), creationType))
@@ -95,6 +122,20 @@ namespace TramaRoads.Editor
                 reason = "El preset de estructura no es válido.";
                 return false;
             }
+            if (!Enum.IsDefined(typeof(RoadConnectionVerticalPreset), verticalPreset))
+            {
+                reason = "El preset de perfil vertical no es válido.";
+                return false;
+            }
+            if (verticalPreset != RoadConnectionVerticalPreset.Level &&
+                (creationType == RoadConnectionCreationType.EndCap ||
+                 creationType == RoadConnectionCreationType.TeeLeft ||
+                 creationType == RoadConnectionCreationType.TeeRight ||
+                 creationType == RoadConnectionCreationType.Cross))
+            {
+                reason = "Los presets verticales solo se aplican a tramos continuos, no a cruces ni tapas.";
+                return false;
+            }
             if (!TryValidateSource(source, end, out reason))
                 return false;
 
@@ -104,7 +145,10 @@ namespace TramaRoads.Editor
                     creationType, bridgeStyle, tunnelStyle, out _, out reason))
                 return false;
 
-            string undoName = GetUndoName(creationType, bridgeStyle, tunnelStyle);
+            if (creationType == RoadConnectionCreationType.EndCap)
+                _ = source.StableId;
+
+            string undoName = GetUndoName(creationType, bridgeStyle, tunnelStyle, verticalPreset);
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName(undoName);
@@ -118,46 +162,55 @@ namespace TramaRoads.Editor
                 if (!TryValidateSource(source, end, out reason))
                     throw new InvalidOperationException(reason);
 
+                bool isEndCap = creationType == RoadConnectionCreationType.EndCap;
                 // A start extension stores its link on the existing source component. Ensure a
                 // missing graph host is part of the same creation transaction before the new
                 // hierarchy is registered, so Undo can restore the complete graph on redo.
-                if (GetSceneNetworks(source.gameObject.scene).Length == 0)
+                if (!isEndCap && GetSceneNetworks(source.gameObject.scene).Length == 0)
                     CreateNetworkHost(source.gameObject.scene, state);
 
                 bool isJunction = creationType == RoadConnectionCreationType.TeeLeft ||
                                   creationType == RoadConnectionCreationType.TeeRight ||
                                   creationType == RoadConnectionCreationType.Cross;
-                if (isJunction)
+                if (isEndCap)
+                {
+                    if (!TryCreateEndCap(source, end, undoName, state, out created, out reason))
+                        throw new InvalidOperationException(reason);
+                }
+                else if (isJunction)
                 {
                     if (!TryCreateJunction(source, end, creationType, state, out created, out reason))
                         throw new InvalidOperationException(reason);
                 }
-                else if (!TryCreateSection(source, end, creationType, bridgeStyle, tunnelStyle,
+                else if (!TryCreateSection(source, end, creationType, bridgeStyle, tunnelStyle, verticalPreset,
                              state, out created, out reason))
                 {
                     throw new InvalidOperationException(reason);
                 }
 
-                if (GetSceneNetworks(source.gameObject.scene).Length == 0)
-                    CreateNetworkHost(source.gameObject.scene, state);
-                RoadNetwork[] networks = GetSceneNetworks(source.gameObject.scene);
-                foreach (RoadNetwork network in networks)
+                if (!isEndCap)
                 {
-                    if (network == null)
-                        continue;
-                    // Register after any created hierarchy has flushed earlier records. This
-                    // preserves both the pre-sync graph for Undo and the populated graph for Redo.
-                    Undo.RegisterCompleteObjectUndo(network, undoName);
-                    network.SynchronizeFromLegacyConnections();
-                    Undo.FlushUndoRecordObjects();
-                    EditorUtility.SetDirty(network);
-                    PrefabUtility.RecordPrefabInstancePropertyModifications(network);
-                }
+                    if (GetSceneNetworks(source.gameObject.scene).Length == 0)
+                        CreateNetworkHost(source.gameObject.scene, state);
+                    RoadNetwork[] networks = GetSceneNetworks(source.gameObject.scene);
+                    foreach (RoadNetwork network in networks)
+                    {
+                        if (network == null)
+                            continue;
+                        // Register after any created hierarchy has flushed earlier records. This
+                        // preserves both the pre-sync graph for Undo and the populated graph for Redo.
+                        Undo.RegisterCompleteObjectUndo(network, undoName);
+                        network.SynchronizeFromLegacyConnections();
+                        Undo.FlushUndoRecordObjects();
+                        EditorUtility.SetDirty(network);
+                        PrefabUtility.RecordPrefabInstancePropertyModifications(network);
+                    }
 
-                if (!state.UndoOwnsRoots)
-                {
-                    RegisterCreatedHierarchyUndo(state, undoName);
-                    state.UndoOwnsRoots = true;
+                    if (!state.UndoOwnsRoots)
+                    {
+                        RegisterCreatedHierarchyUndo(state, undoName);
+                        state.UndoOwnsRoots = true;
+                    }
                 }
                 RecordPrefabOverrides(source);
                 EditorUtility.SetDirty(source);
@@ -197,27 +250,34 @@ namespace TramaRoads.Editor
             }
 
             Add(menu, "Calle recta", source, end, RoadConnectionCreationType.Straight);
+            Add(menu, "Elevación +3 m (rampa de 60 m)", source, end, RoadConnectionCreationType.Straight,
+                verticalPreset: RoadConnectionVerticalPreset.Elevation);
+            Add(menu, "Depresión −3 m (paso bajo nivel, 60 m)", source, end, RoadConnectionCreationType.Straight,
+                verticalPreset: RoadConnectionVerticalPreset.Depression);
             Add(menu, "Curva izquierda", source, end, RoadConnectionCreationType.CurveLeft);
             Add(menu, "Curva derecha", source, end, RoadConnectionCreationType.CurveRight);
+            menu.AddSeparator(string.Empty);
+            Add(menu, "Final de calle cerrado", source, end, RoadConnectionCreationType.EndCap);
             menu.AddSeparator(string.Empty);
             Add(menu, "Cruce T/Izquierda", source, end, RoadConnectionCreationType.TeeLeft);
             Add(menu, "Cruce T/Derecha", source, end, RoadConnectionCreationType.TeeRight);
             Add(menu, "Cruce X", source, end, RoadConnectionCreationType.Cross);
             menu.AddSeparator(string.Empty);
-            Add(menu, "Puente/Losas", source, end, RoadConnectionCreationType.Bridge,
-                RoadBridgeStyle.Slab);
-            Add(menu, "Puente/Vigas prefabricadas", source, end, RoadConnectionCreationType.Bridge,
-                RoadBridgeStyle.PrecastGirder);
-            Add(menu, "Puente/Acero pasante", source, end, RoadConnectionCreationType.Bridge,
-                RoadBridgeStyle.SteelThrough);
-            Add(menu, "Puente/Viaducto", source, end, RoadConnectionCreationType.Bridge,
-                RoadBridgeStyle.Viaduct);
-            Add(menu, "Túnel/Caja", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, "Túnel — Caja (predeterminado)", source, end, RoadConnectionCreationType.Tunnel,
                 tunnelStyle: RoadTunnelStyle.Box);
-            Add(menu, "Túnel/Cut-and-cover", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, "Túnel — Cut-and-cover", source, end, RoadConnectionCreationType.Tunnel,
                 tunnelStyle: RoadTunnelStyle.CutAndCover);
-            Add(menu, "Túnel/Arqueado", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, "Túnel — Arqueado", source, end, RoadConnectionCreationType.Tunnel,
                 tunnelStyle: RoadTunnelStyle.Arched);
+            menu.AddSeparator(string.Empty);
+            Add(menu, "Puente — Losas", source, end, RoadConnectionCreationType.Bridge,
+                RoadBridgeStyle.Slab);
+            Add(menu, "Puente — Vigas prefabricadas", source, end, RoadConnectionCreationType.Bridge,
+                RoadBridgeStyle.PrecastGirder);
+            Add(menu, "Puente — Acero pasante", source, end, RoadConnectionCreationType.Bridge,
+                RoadBridgeStyle.SteelThrough);
+            Add(menu, "Puente — Viaducto", source, end, RoadConnectionCreationType.Bridge,
+                RoadBridgeStyle.Viaduct);
             Show(menu, screenRect);
         }
 
@@ -246,11 +306,13 @@ namespace TramaRoads.Editor
         private static void Add(GenericMenu menu, string label, RoadSection source, RoadConnectorEnd end,
             RoadConnectionCreationType creationType,
             RoadBridgeStyle bridgeStyle = RoadBridgeStyle.Slab,
-            RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box)
+            RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box,
+            RoadConnectionVerticalPreset verticalPreset = RoadConnectionVerticalPreset.Level)
         {
             menu.AddItem(new GUIContent(label), false, () =>
             {
-                if (!TryCreate(source, end, creationType, out _, out string reason, bridgeStyle, tunnelStyle))
+                if (!TryCreate(source, end, creationType, out _, out string reason,
+                        bridgeStyle, tunnelStyle, verticalPreset))
                 {
                     string message = "Trama Roads no pudo agregar la conexión: " + reason;
                     SceneView.lastActiveSceneView?.ShowNotification(new GUIContent(message), 3f);
@@ -304,6 +366,16 @@ namespace TramaRoads.Editor
                 }
             }
 
+            RoadEndCap[] endCaps = UnityEngine.Object.FindObjectsByType<RoadEndCap>(FindObjectsInactive.Include)
+                .Where(cap => cap != null && cap.gameObject.scene == source.gameObject.scene).ToArray();
+            foreach (RoadEndCap cap in endCaps)
+            {
+                if (cap.Section != source || cap.End != end || !HasGeneratedEndCapGeometry(cap))
+                    continue;
+                reason = "El puerto está cerrado por el final de calle “" + cap.name + "”. Límpialo para volver a conectarlo.";
+                return true;
+            }
+
             string portId = GetSerializedPortId(source, end);
             if (string.IsNullOrEmpty(portId))
                 return false;
@@ -330,9 +402,71 @@ namespace TramaRoads.Editor
             return false;
         }
 
+        private static bool HasGeneratedEndCapGeometry(RoadEndCap cap)
+        {
+            return cap != null && cap.GeneratedRoot != null &&
+                   cap.GetGeneratedMeshesSnapshot().Length > 0;
+        }
+
+        private static bool TryCreateEndCap(RoadSection source, RoadConnectorEnd end, string undoName,
+            CreationState state, out GameObject created, out string reason)
+        {
+            created = null;
+            reason = null;
+            Scene scene = source.gameObject.scene;
+            if (!TryGetHandleFrame(source, end, out Vector3 capPosition, out Quaternion capRotation))
+            {
+                reason = "No se pudo calcular el marco del conector para crear el final de calle.";
+                return false;
+            }
+            RoadEndCap reusableCap = UnityEngine.Object.FindObjectsByType<RoadEndCap>(FindObjectsInactive.Include)
+                .Where(cap => cap != null && cap.Section == source && cap.End == end &&
+                              cap.gameObject.scene == scene && !HasGeneratedEndCapGeometry(cap))
+                .FirstOrDefault();
+
+            RoadEndCap cap;
+            if (reusableCap != null)
+            {
+                cap = reusableCap;
+                Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[] { cap, cap.transform }, undoName);
+                if (cap.transform != source.transform)
+                {
+                    cap.transform.SetPositionAndRotation(capPosition, capRotation);
+                    cap.transform.localScale = Vector3.one;
+                }
+                cap.Section = source;
+                cap.End = end;
+                EditorUtility.SetDirty(cap);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(cap);
+                PrefabUtility.RecordPrefabInstancePropertyModifications(cap.transform);
+            }
+            else
+            {
+                var capObject = new GameObject("Road End Cap");
+                SceneManager.MoveGameObjectToScene(capObject, scene);
+                state.Roots.Add(capObject);
+                capObject.transform.SetPositionAndRotation(capPosition, capRotation);
+                RoadEndCap newCap = capObject.AddComponent<RoadEndCap>();
+                newCap.Section = source;
+                newCap.End = end;
+                Undo.RegisterCreatedObjectUndo(capObject, undoName);
+                state.UndoOwnsRoots = true;
+                cap = newCap;
+            }
+
+            if (!cap.TryRebuildWithUndo(out reason))
+                return false;
+
+            EditorUtility.SetDirty(cap);
+            EditorSceneManager.MarkSceneDirty(scene);
+            created = cap.gameObject;
+            return true;
+        }
+
         private static bool TryCreateSection(RoadSection source, RoadConnectorEnd end,
             RoadConnectionCreationType creationType, RoadBridgeStyle bridgeStyle,
-            RoadTunnelStyle tunnelStyle, CreationState state, out GameObject created, out string reason)
+            RoadTunnelStyle tunnelStyle, RoadConnectionVerticalPreset verticalPreset,
+            CreationState state, out GameObject created, out string reason)
         {
             created = null;
             reason = null;
@@ -355,10 +489,11 @@ namespace TramaRoads.Editor
             RoadSection road = roadObject.AddComponent<RoadSection>();
             CopyRoadProfile(source, road);
             road.shape = Mathf.Abs(signedCurve) > 0.01f ? RoadSectionShape.CircularCurve : RoadSectionShape.Straight;
-            road.length = NewSectionLength;
+            road.length = verticalPreset == RoadConnectionVerticalPreset.Level
+                ? NewSectionLength : NewVerticalPresetLength;
             road.curveRadius = Mathf.Max(35f, road.RoadWidth + 10f);
             road.curveAngleDegrees = signedCurve;
-            ConfigureContinuationFrame(source, connector, end, preconnect, road);
+            ConfigureContinuationFrame(source, connector, end, preconnect, road, verticalPreset);
 
             RoadStructureSpan span = null;
             ScriptableObject kit = null;
@@ -405,11 +540,12 @@ namespace TramaRoads.Editor
                 // record the source again afterward so Redo restores the object reference in order.
                 if (!state.UndoOwnsRoots)
                 {
-                    RegisterCreatedHierarchyUndo(state, GetUndoName(creationType, bridgeStyle, tunnelStyle));
+                    RegisterCreatedHierarchyUndo(state,
+                        GetUndoName(creationType, bridgeStyle, tunnelStyle, verticalPreset));
                     state.UndoOwnsRoots = true;
                 }
                 Undo.RegisterCompleteObjectUndo(new UnityEngine.Object[] { source, source.transform },
-                    GetUndoName(creationType, bridgeStyle, tunnelStyle));
+                    GetUndoName(creationType, bridgeStyle, tunnelStyle, verticalPreset));
                 Vector3 sourceBefore = source.transform.position;
                 if (!source.TryConnectStartTo(road, out reason))
                     return false;
@@ -443,7 +579,8 @@ namespace TramaRoads.Editor
                 // contributes its generated hierarchy to the same outer Undo operation.
                 if (!state.UndoOwnsRoots)
                 {
-                    RegisterCreatedHierarchyUndo(state, GetUndoName(creationType, bridgeStyle, tunnelStyle));
+                    RegisterCreatedHierarchyUndo(state,
+                        GetUndoName(creationType, bridgeStyle, tunnelStyle, verticalPreset));
                     state.UndoOwnsRoots = true;
                 }
                 if (!RoadStructureBuildUtility.TryBuild(span, out reason))
@@ -560,7 +697,8 @@ namespace TramaRoads.Editor
         }
 
         private static void ConfigureContinuationFrame(RoadSection source, RoadConnector sourceConnector,
-            RoadConnectorEnd end, bool preconnect, RoadSection created)
+            RoadConnectorEnd end, bool preconnect, RoadSection created,
+            RoadConnectionVerticalPreset verticalPreset)
         {
             float residualGrade = 0f;
             if (source.verticalProfile != null)
@@ -568,14 +706,40 @@ namespace TramaRoads.Editor
                     source.PathLength, out _, out residualGrade);
             created.referencePlaneNormal = source.referencePlaneNormal;
             created.verticalProfile = new RoadVerticalProfile();
-            if (Mathf.Abs(residualGrade) > 0.0001f)
+            if (verticalPreset == RoadConnectionVerticalPreset.Level)
             {
+                if (Mathf.Abs(residualGrade) > 0.0001f)
+                {
+                    created.verticalProfile.keys.Add(new RoadVerticalKey
+                    {
+                        station = 0f,
+                        elevation = 0f,
+                        tangentMode = RoadVerticalTangentMode.Manual,
+                        gradePercent = residualGrade
+                    });
+                }
+            }
+            else
+            {
+                // The connected end stays at relative elevation zero. The preset offset is
+                // placed at the free end, reversing key order when extending from Start because
+                // that new road's increasing station runs back toward the source.
+                float offset = verticalPreset == RoadConnectionVerticalPreset.Elevation
+                    ? VerticalPresetOffsetMeters
+                    : -VerticalPresetOffsetMeters;
                 created.verticalProfile.keys.Add(new RoadVerticalKey
                 {
                     station = 0f,
-                    elevation = 0f,
+                    elevation = preconnect ? offset : 0f,
                     tangentMode = RoadVerticalTangentMode.Manual,
-                    gradePercent = residualGrade
+                    gradePercent = preconnect ? 0f : residualGrade
+                });
+                created.verticalProfile.keys.Add(new RoadVerticalKey
+                {
+                    station = created.PathLength,
+                    elevation = preconnect ? 0f : offset,
+                    tangentMode = RoadVerticalTangentMode.Manual,
+                    gradePercent = preconnect ? residualGrade : 0f
                 });
             }
 
@@ -632,6 +796,22 @@ namespace TramaRoads.Editor
             destination.signBorderMaterial = source.signBorderMaterial;
             destination.signTextMaterial = source.signTextMaterial;
             destination.verticalProfile = new RoadVerticalProfile();
+
+            // Every newly created road should be ready for static physics immediately after its
+            // first rebuild. Keep the source physics material and cooking options when present,
+            // while enabling each generated road surface on the new component.
+            RoadColliderSettings sourceColliders = source.GetComponent<RoadColliderSettings>();
+            RoadColliderSettings destinationColliders = destination.GetComponent<RoadColliderSettings>();
+            if (destinationColliders == null)
+                destinationColliders = destination.gameObject.AddComponent<RoadColliderSettings>();
+            destinationColliders.includeRoadSurface = true;
+            destinationColliders.includeSidewalks = true;
+            destinationColliders.includeCurbs = true;
+            if (sourceColliders != null)
+            {
+                destinationColliders.physicsMaterial = sourceColliders.physicsMaterial;
+                destinationColliders.cookingOptions = sourceColliders.cookingOptions;
+            }
         }
 
         private static void CopyJunctionAppearance(RoadSection source, RoadJunction destination)
@@ -869,20 +1049,28 @@ namespace TramaRoads.Editor
         }
 
         private static string GetUndoName(RoadConnectionCreationType type, RoadBridgeStyle bridgeStyle,
-            RoadTunnelStyle tunnelStyle)
+            RoadTunnelStyle tunnelStyle, RoadConnectionVerticalPreset verticalPreset)
         {
+            string baseName;
             switch (type)
             {
-                case RoadConnectionCreationType.Straight: return "Agregar calle recta";
-                case RoadConnectionCreationType.CurveLeft: return "Agregar curva izquierda";
-                case RoadConnectionCreationType.CurveRight: return "Agregar curva derecha";
-                case RoadConnectionCreationType.TeeLeft: return "Agregar cruce T a la izquierda";
-                case RoadConnectionCreationType.TeeRight: return "Agregar cruce T a la derecha";
-                case RoadConnectionCreationType.Cross: return "Agregar cruce X";
-                case RoadConnectionCreationType.Bridge: return "Agregar puente " + bridgeStyle;
-                case RoadConnectionCreationType.Tunnel: return "Agregar túnel " + tunnelStyle;
-                default: return "Agregar conexión vial";
+                case RoadConnectionCreationType.Straight: baseName = "Agregar calle recta"; break;
+                case RoadConnectionCreationType.CurveLeft: baseName = "Agregar curva izquierda"; break;
+                case RoadConnectionCreationType.CurveRight: baseName = "Agregar curva derecha"; break;
+                case RoadConnectionCreationType.TeeLeft: baseName = "Agregar cruce T a la izquierda"; break;
+                case RoadConnectionCreationType.TeeRight: baseName = "Agregar cruce T a la derecha"; break;
+                case RoadConnectionCreationType.Cross: baseName = "Agregar cruce X"; break;
+                case RoadConnectionCreationType.Bridge: baseName = "Agregar puente " + bridgeStyle; break;
+                case RoadConnectionCreationType.Tunnel: baseName = "Agregar túnel " + tunnelStyle; break;
+                case RoadConnectionCreationType.EndCap: baseName = "Cerrar final de calle"; break;
+                default: baseName = "Agregar conexión vial"; break;
             }
+
+            if (verticalPreset == RoadConnectionVerticalPreset.Elevation)
+                return baseName + " con elevación";
+            if (verticalPreset == RoadConnectionVerticalPreset.Depression)
+                return baseName + " con depresión";
+            return baseName;
         }
     }
 }

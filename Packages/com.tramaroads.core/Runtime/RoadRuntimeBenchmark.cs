@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using Unity.Profiling;
 using UnityEngine;
@@ -17,14 +18,24 @@ namespace TramaRoads
         private const int FrameSampleCount = 240;
         private const int ProbePixelStep = 8;
         private const byte ProbeColorDifferenceThreshold = 8;
+        private const int LegacyBenchmarkWidth = 1280;
+        private const int LegacyBenchmarkHeight = 720;
+        private const int MinimumBenchmarkWidth = 320;
+        private const int MaximumBenchmarkWidth = 7680;
+        private const int MinimumBenchmarkHeight = 200;
+        private const int MaximumBenchmarkHeight = 4320;
+        private const long MaximumBenchmarkPixelCount = 33177600;
+        private const double TargetGpuFrameBudgetMs = 16.667;
 
         [Serializable]
         private sealed class Result
         {
             public string unityVersion, graphicsDevice, graphicsApi, processor, utc, renderMode;
             public string renderCapturePath, renderProbeError;
-            public int width, height, processorCount, systemMemoryMb, samples;
+            public string gpuFrameBudgetStatus = "unavailable";
+            public int width, height, requestedWidth, requestedHeight, processorCount, systemMemoryMb, samples;
             public int endCameraRenderingCallbacks, visibleStreetMeshRendererCount;
+            public int roadVfxControllers, roadVfxActiveParticles, roadVfxMaximumParticles;
             public int renderProbeSampledPixelCount, renderProbeNonUniformPixelCount;
             public int renderProbeRoadPixelDifferenceCount;
             public int drawCounterCurrentSampleCount, drawCounterCurrentPositiveSampleCount;
@@ -32,16 +43,32 @@ namespace TramaRoads
             public int submitRenderRequestCpuSamples;
             public long drawCounterCurrentLastValue = -1;
             public bool drawCallsAvailable, mainThreadTimingAvailable, gpuTimingAvailable, renderingObserved;
+            public bool windowRenderingObserved, windowResolutionMatchesTarget;
+            public bool gpuFrameBudgetAvailable, gpuFrameBudgetMet;
             public double meanFrameMs, p95FrameMs, meanMainThreadMs, meanGpuMs = -1, meanDrawCalls = -1;
+            public double p95GpuMs = -1;
             public double meanSubmitRenderRequestCpuMs = -1, p95SubmitRenderRequestCpuMs = -1;
+            public double gpuFrameBudgetMs = -1;
+            public int gpuFrameBudgetSampleCount;
             public long allocatedMemoryBytes;
-            public string limitation = "Standalone stationary overview sample; includes pipeline and scene. No AAA performance budget established.";
+            public string limitation = "Stationary overview sample. A GPU-only frame-budget check is available only when the requested real-window resolution, camera render, and GPU timing are observed; it is not a full game FPS guarantee.";
         }
 
         private IEnumerator Start()
         {
             string[] arguments = Environment.GetCommandLineArgs();
             if (Array.IndexOf(arguments, "-tramaBenchmark") < 0) yield break;
+
+            if (!TryReadDimensionArgument(arguments, "-tramaWidth", LegacyBenchmarkWidth,
+                    out int requestedWidth, out string dimensionError) ||
+                !TryReadDimensionArgument(arguments, "-tramaHeight", LegacyBenchmarkHeight,
+                    out int requestedHeight, out dimensionError) ||
+                !ValidateDimensions(requestedWidth, requestedHeight, out dimensionError))
+            {
+                Debug.LogError("Invalid Trama benchmark dimensions: " + dimensionError);
+                Application.Quit(2);
+                yield break;
+            }
 
             string output = Path.Combine(Application.persistentDataPath, "trama-road-benchmark.json");
             int reportIndex = Array.IndexOf(arguments, "-tramaReport");
@@ -62,6 +89,7 @@ namespace TramaRoads
             RenderPipeline.StandardRequest renderRequest = null;
             bool originalCameraEnabled = false;
             float originalCameraAspect = 0f;
+            bool cameraStateModified = false;
             ProfilerRecorder draw = default;
             ProfilerRecorder main = default;
             bool drawRecorderStarted = false;
@@ -73,17 +101,18 @@ namespace TramaRoads
 
             try
             {
+                benchmarkCamera = Camera.main;
                 if (offscreen)
                 {
-                    benchmarkCamera = Camera.main;
                     if (benchmarkCamera == null)
                         throw new InvalidOperationException("Benchmark requires the saved scene camera.");
 
                     originalCameraEnabled = benchmarkCamera.enabled;
                     originalCameraAspect = benchmarkCamera.aspect;
+                    cameraStateModified = true;
                     benchmarkCamera.enabled = false;
-                    benchmarkCamera.aspect = 1280f / 720f;
-                    benchmarkTarget = new RenderTexture(1280, 720, 24,
+                    benchmarkCamera.aspect = requestedWidth / (float)requestedHeight;
+                    benchmarkTarget = new RenderTexture(requestedWidth, requestedHeight, 24,
                         RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
                     if (!benchmarkTarget.Create())
                         throw new InvalidOperationException("Benchmark could not create its render target.");
@@ -94,6 +123,10 @@ namespace TramaRoads
                     if (!RenderPipeline.SupportsRenderRequest(benchmarkCamera, renderRequest))
                         throw new InvalidOperationException("The configured pipeline does not support the benchmark render request.");
 
+                }
+
+                if (benchmarkCamera != null)
+                {
                     endCameraCallback = (context, renderedCamera) =>
                     {
                         if (countRequestCallbacks && renderedCamera == benchmarkCamera)
@@ -110,8 +143,10 @@ namespace TramaRoads
 
                 var frames = new List<double>(FrameSampleCount);
                 var submitCpuSamples = new List<double>(FrameSampleCount);
-                double drawSum = 0, mainSum = 0, gpuSum = 0;
-                int drawSamples = 0, mainSamples = 0, gpuSamples = 0;
+                var gpuTimings = new List<double>(FrameSampleCount);
+                var uniqueGpuTimestamps = new HashSet<ulong>();
+                double drawSum = 0, mainSum = 0;
+                int drawSamples = 0, mainSamples = 0;
                 int currentDrawSamples = 0, currentDrawPositiveSamples = 0, currentDrawZeroSamples = 0;
                 long currentDrawLastValue = -1;
                 var timings = new FrameTiming[1];
@@ -125,7 +160,7 @@ namespace TramaRoads
                     yield return null;
                 }
 
-                countRequestCallbacks = offscreen;
+                countRequestCallbacks = benchmarkCamera != null;
                 for (int i = 0; i < FrameSampleCount; i++)
                 {
                     FrameTimingManager.CaptureFrameTimings();
@@ -161,18 +196,31 @@ namespace TramaRoads
                         mainSamples++;
                     }
                     if (!offscreen && FrameTimingManager.GetLatestTimings(1, timings) > 0 &&
-                        timings[0].gpuFrameTime > 0)
+                        timings[0].gpuFrameTime > 0 && timings[0].frameStartTimestamp > 0 &&
+                        uniqueGpuTimestamps.Add((ulong)timings[0].frameStartTimestamp))
                     {
-                        gpuSum += timings[0].gpuFrameTime;
-                        gpuSamples++;
+                        gpuTimings.Add(timings[0].gpuFrameTime);
                     }
                 }
                 countRequestCallbacks = false;
 
                 frames.Sort();
                 submitCpuSamples.Sort();
+                gpuTimings.Sort();
                 double frameSum = 0;
                 foreach (double value in frames) frameSum += value;
+
+                bool drawCallsAvailable = drawSamples > 0 && drawSum > 0;
+                bool windowResolutionMatchesTarget = !offscreen &&
+                    Screen.width == requestedWidth && Screen.height == requestedHeight;
+                bool windowRenderingObserved = !offscreen && benchmarkCamera != null &&
+                    benchmarkCamera.targetTexture == null && benchmarkCamera.targetDisplay == 0 &&
+                    windowResolutionMatchesTarget && endCameraRenderingCallbacks >= FrameSampleCount;
+                bool gpuTimingAvailable = !offscreen && windowRenderingObserved && gpuTimings.Count > 0;
+                bool gpuFrameBudgetAvailable = gpuTimingAvailable && windowResolutionMatchesTarget &&
+                    gpuTimings.Count >= FrameSampleCount / 2;
+                double meanGpuMs = gpuTimingAvailable ? Mean(gpuTimings) : -1;
+                double p95GpuMs = gpuTimingAvailable ? Percentile95(gpuTimings) : -1;
 
                 var result = new Result {
                     unityVersion = Application.unityVersion,
@@ -181,19 +229,31 @@ namespace TramaRoads
                     graphicsApi = SystemInfo.graphicsDeviceType.ToString(),
                     processor = SystemInfo.processorType,
                     utc = DateTime.UtcNow.ToString("O"),
-                    width = offscreen ? 1280 : Screen.width,
-                    height = offscreen ? 720 : Screen.height,
+                    width = offscreen ? benchmarkTarget.width : Screen.width,
+                    height = offscreen ? benchmarkTarget.height : Screen.height,
+                    requestedWidth = requestedWidth,
+                    requestedHeight = requestedHeight,
                     processorCount = SystemInfo.processorCount,
                     systemMemoryMb = SystemInfo.systemMemorySize,
                     samples = frames.Count,
-                    drawCallsAvailable = drawSamples > 0 && drawSum > 0,
+                    drawCallsAvailable = drawCallsAvailable,
                     mainThreadTimingAvailable = mainSamples > 0,
-                    gpuTimingAvailable = !offscreen && gpuSamples > 0,
+                    gpuTimingAvailable = gpuTimingAvailable,
+                    windowRenderingObserved = windowRenderingObserved,
+                    windowResolutionMatchesTarget = windowResolutionMatchesTarget,
+                    gpuFrameBudgetAvailable = gpuFrameBudgetAvailable,
+                    gpuFrameBudgetMet = gpuFrameBudgetAvailable && p95GpuMs <= TargetGpuFrameBudgetMs,
+                    gpuFrameBudgetStatus = gpuFrameBudgetAvailable
+                        ? (p95GpuMs <= TargetGpuFrameBudgetMs ? "within" : "over")
+                        : "unavailable",
+                    gpuFrameBudgetMs = gpuFrameBudgetAvailable ? TargetGpuFrameBudgetMs : -1,
+                    gpuFrameBudgetSampleCount = gpuFrameBudgetAvailable ? gpuTimings.Count : 0,
                     meanFrameMs = frames.Count > 0 ? frameSum / frames.Count : -1,
                     p95FrameMs = Percentile95(frames),
                     meanMainThreadMs = mainSamples > 0 ? mainSum / mainSamples : -1,
-                    meanGpuMs = !offscreen && gpuSamples > 0 ? gpuSum / gpuSamples : -1,
-                    meanDrawCalls = drawSamples > 0 && drawSum > 0 ? drawSum / drawSamples : -1,
+                    meanGpuMs = meanGpuMs,
+                    p95GpuMs = p95GpuMs,
+                    meanDrawCalls = drawCallsAvailable ? drawSum / drawSamples : -1,
                     submitRenderRequestCpuSamples = submitCpuSamples.Count,
                     meanSubmitRenderRequestCpuMs = Mean(submitCpuSamples),
                     p95SubmitRenderRequestCpuMs = Percentile95(submitCpuSamples),
@@ -205,9 +265,19 @@ namespace TramaRoads
                     allocatedMemoryBytes = Profiler.GetTotalAllocatedMemoryLong()
                 };
 
+                foreach (RoadVfxController effects in FindObjectsByType<RoadVfxController>(FindObjectsInactive.Exclude))
+                {
+                    result.roadVfxControllers++;
+                    result.roadVfxActiveParticles += effects.ActiveParticleCount;
+                    if (effects.profile != null) result.roadVfxMaximumParticles += effects.profile.maximumParticles;
+                }
+                if (result.gpuFrameBudgetAvailable)
+                    result.limitation += " GPU p95 is compared with the 16.667 ms frame budget; this is a GPU-only signal, not a full game FPS guarantee.";
+
                 if (offscreen)
                 {
-                    result.limitation += " Offscreen StandardRequest at 1280x720; mean/p95 frame timings describe the player loop, not render-target GPU time or presentation. SubmitRenderRequest timings measure CPU wall time inside the call, not GPU execution/completion or window presentation; GPU timing is unavailable.";
+                    result.limitation += " Offscreen StandardRequest at " + requestedWidth + "x" +
+                        requestedHeight + "; mean/p95 frame timings describe the player loop, not render-target GPU time or presentation. SubmitRenderRequest timings measure CPU wall time inside the call, not GPU execution/completion or window presentation; GPU timing and the frame-budget verdict are unavailable.";
                     result.renderCapturePath = capturePath;
                     try
                     {
@@ -230,7 +300,7 @@ namespace TramaRoads
                 }
                 else
                 {
-                    result.renderingObserved = result.drawCallsAvailable;
+                    result.renderingObserved = result.windowRenderingObserved;
                 }
 
                 File.WriteAllText(fullOutputPath, JsonUtility.ToJson(result, true));
@@ -248,7 +318,7 @@ namespace TramaRoads
                     if (benchmarkTarget.IsCreated()) benchmarkTarget.Release();
                     Destroy(benchmarkTarget);
                 }
-                if (benchmarkCamera != null)
+                if (benchmarkCamera != null && cameraStateModified)
                 {
                     benchmarkCamera.enabled = originalCameraEnabled;
                     benchmarkCamera.aspect = originalCameraAspect;
@@ -383,6 +453,37 @@ namespace TramaRoads
             double sum = 0;
             foreach (double value in samples) sum += value;
             return sum / samples.Count;
+        }
+
+        private static bool TryReadDimensionArgument(string[] arguments, string argumentName, int fallback,
+            out int value, out string error)
+        {
+            value = fallback;
+            error = null;
+            int index = Array.IndexOf(arguments, argumentName);
+            if (index < 0)
+                return true;
+            if (index + 1 >= arguments.Length ||
+                !int.TryParse(arguments[index + 1], NumberStyles.Integer, CultureInfo.InvariantCulture,
+                    out value))
+            {
+                error = argumentName + " must be followed by a positive integer.";
+                return false;
+            }
+            return true;
+        }
+
+        private static bool ValidateDimensions(int width, int height, out string error)
+        {
+            error = null;
+            if (width < MinimumBenchmarkWidth || width > MaximumBenchmarkWidth ||
+                height < MinimumBenchmarkHeight || height > MaximumBenchmarkHeight ||
+                (long)width * height > MaximumBenchmarkPixelCount)
+            {
+                error = "Dimensions must be between 320x200 and 7680x4320, with at most 33,177,600 pixels.";
+                return false;
+            }
+            return true;
         }
 
         private static double Percentile95(List<double> sortedSamples)

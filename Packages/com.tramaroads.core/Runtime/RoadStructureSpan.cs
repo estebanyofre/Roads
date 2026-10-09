@@ -17,6 +17,7 @@ namespace TramaRoads
     [DisallowMultipleComponent]
     public sealed class RoadStructureSpan : MonoBehaviour
     {
+        private void OnValidate() => RoadEditorChangeNotifications.Notify(this);
         [SerializeField] private RoadSection section;
         [SerializeField] private RoadStructureKind kind;
         [SerializeField, Min(0f)] private float startStation;

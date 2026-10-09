@@ -45,6 +45,7 @@ namespace TramaRoads
     [CreateAssetMenu(menuName = "Trama Roads/Surfaces/Road Surface Profile", fileName = "RoadSurfaceProfile")]
     public sealed class RoadSurfaceProfile : ScriptableObject
     {
+        private void OnValidate() => RoadEditorChangeNotifications.Notify(this);
         private const float MinimumTileSizeMeters = 0.01f;
         private const float MaximumTileSizeMeters = 10000f;
 
@@ -273,6 +274,8 @@ namespace TramaRoads
             SetColorIfSupported(sharedMaterial, reusableBlock, ColorId, surfaceColor);
             SetFloatIfSupported(sharedMaterial, reusableBlock, SmoothnessId, surfaceSmoothness);
             SetFloatIfSupported(sharedMaterial, reusableBlock, GlossinessId, surfaceSmoothness);
+            SetFloatIfSupported(sharedMaterial, reusableBlock, Shader.PropertyToID("_TramaPbrMaskEnabled"), maskMap != null ? 1f : 0f);
+            SetFloatIfSupported(sharedMaterial, reusableBlock, Shader.PropertyToID("_TramaPbrSmoothnessCenter"), drySmoothness);
             SetFloatIfSupported(sharedMaterial, reusableBlock, BumpScaleId, surfaceNormalStrength);
             SetFloatIfSupported(sharedMaterial, reusableBlock, NormalScaleId, surfaceNormalStrength);
 

@@ -34,6 +34,18 @@ namespace TramaRoads
 
         public List<RoadVerticalKey> keys = new List<RoadVerticalKey>();
 
+        private struct KeySnapshot
+        {
+            public RoadVerticalKey Reference;
+            public float Station, Elevation, Grade;
+            public RoadVerticalTangentMode Mode;
+        }
+        [NonSerialized] private List<RoadVerticalKey> cachedSorted;
+        [NonSerialized] private KeySnapshot[] cachedKeys;
+        [NonSerialized] private float cachedPathLength;
+        [NonSerialized] private bool cachedValid;
+        [NonSerialized] private string cachedError;
+
         public bool IsFlat
         {
             get
@@ -242,6 +254,34 @@ namespace TramaRoads
         }
 
         private bool TryGetSortedKeys(float pathLength, out List<RoadVerticalKey> sorted, out string error)
+        {
+            int count = keys != null ? keys.Count : 0;
+            bool matches = cachedSorted != null && cachedKeys != null && cachedKeys.Length == count &&
+                cachedPathLength.Equals(pathLength);
+            for (int i = 0; matches && i < count; i++)
+            {
+                RoadVerticalKey key = keys[i]; KeySnapshot previous = cachedKeys[i];
+                matches = ReferenceEquals(previous.Reference, key) && (key == null ||
+                    previous.Station.Equals(key.station) && previous.Elevation.Equals(key.elevation) &&
+                    previous.Grade.Equals(key.gradePercent) && previous.Mode == key.tangentMode);
+            }
+            if (!matches)
+            {
+                cachedValid = BuildSortedKeys(pathLength, out cachedSorted, out cachedError);
+                if (cachedKeys == null || cachedKeys.Length != count) cachedKeys = new KeySnapshot[count];
+                for (int i = 0; i < count; i++)
+                {
+                    RoadVerticalKey key = keys[i];
+                    cachedKeys[i] = key == null ? default : new KeySnapshot { Reference = key,
+                        Station = key.station, Elevation = key.elevation, Grade = key.gradePercent, Mode = key.tangentMode };
+                }
+                cachedPathLength = pathLength;
+            }
+            sorted = cachedSorted; error = cachedError;
+            return cachedValid;
+        }
+
+        private bool BuildSortedKeys(float pathLength, out List<RoadVerticalKey> sorted, out string error)
         {
             sorted = new List<RoadVerticalKey>();
             error = null;
