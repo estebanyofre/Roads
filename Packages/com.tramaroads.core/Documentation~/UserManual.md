@@ -1,7 +1,7 @@
 # Manual de usuario de Trama Roads
 
-**Versión documentada:** 0.2.0-preview.1  
-**Entorno de referencia:** Unity 6000.6.4f1, URP o HDRP 17.6.0.
+**Versión documentada:** 0.2.0-preview.2  
+**Entorno de referencia:** Unity 6000.6.7f1, URP o HDRP 17.6.0.
 
 Trama Roads crea y edita calles, cruces y estructuras dentro del Editor de Unity. Las dimensiones se expresan en metros; mantén la escala de los objetos en `(1, 1, 1)`. Esta versión es una preview de desarrollo: sus materiales son provisionales y no representa una entrega AAA, una certificación normativa ni una garantía de rendimiento.
 
@@ -10,11 +10,11 @@ Trama Roads crea y edita calles, cruces y estructuras dentro del Editor de Unity
 Elige los archivos `.tgz` de una misma versión. Core se instala primero; después instala el visual que coincida con el pipeline del proyecto.
 
 1. Abre **Window > Package Management > Package Manager** en el proyecto destino.
-2. Pulsa **+ > Install package from tarball** y selecciona `com.tramaroads.core-0.2.0-preview.1.tgz`.
+2. Pulsa **+ > Install package from tarball** y selecciona `com.tramaroads.core-0.2.0-preview.2.tgz`.
 3. Espera a que Unity termine de importar y resolver dependencias.
 4. Repite **+ > Install package from tarball** con **uno** de estos paquetes:
-   - `com.tramaroads.urp-0.2.0-preview.1.tgz` para URP 17.6.0.
-   - `com.tramaroads.hdrp-0.2.0-preview.1.tgz` para HDRP 17.6.0.
+   - `com.tramaroads.urp-0.2.0-preview.2.tgz` para URP 17.6.0.
+   - `com.tramaroads.hdrp-0.2.0-preview.2.tgz` para HDRP 17.6.0.
 
 El proyecto debe usar la versión indicada del pipeline correspondiente. Core aporta la geometría, las herramientas de edición y los componentes compartidos. El paquete visual aporta materiales y shaders de superficie y VFX; UPM resuelve su dependencia del pipeline 17.6.0. Las herramientas no configuran el asset de renderizado, la cámara, la iluminación ni los ajustes gráficos del proyecto. Preparar primero una escena URP o HDRP con cámara y luz permite ver el ejemplo.
 
@@ -110,6 +110,28 @@ Desde una conexión libre, elige un estilo de **Puente** o **Túnel**. La acció
 Para excavar un túnel, abre **Excavation**, activa **Enabled** y configura las opciones necesarias, por ejemplo **Lower Heightmap**, **Excavation Depth**, **Cut Portal Holes** o **Cut Terrain Holes**. Después pulsa **Build Structure**. La construcción explícita guarda un respaldo de las regiones de Terrain que modifica. Guarda la escena para conservar el túnel y ese respaldo juntos.
 
 Pulsa **Restore / Remove** para retirar la estructura y restaurar el terreno desde el respaldo. La restauración comprueba que las regiones afectadas todavía correspondan al resultado que generó Trama Roads. Si hubo cambios externos en esas regiones, cambió la resolución de Terrain o se sustituyeron/reordenaron prototipos de árboles o detalles, la operación se detiene con un diagnóstico para evitar sobrescribir esos cambios. Conserva la escena con el componente y su respaldo hasta completar la restauración. **Undo/Redo** también registra las acciones de construcción compatibles.
+
+## Puentes cortados
+
+El menú de una conexión libre ofrece **Puente cortado — Losas**. Crea un tramo y un `RoadStructureSpan` construido, con el corte en el extremo libre (también al extender desde el inicio). En un puente existente, configura **Bridge Cut Ends** como **None**, **Start**, **End** o **Both** y pulsa **Build / Update Structure**. Los túneles rechazan cortes.
+
+El extremo cortado omite estribo y apoyos de extremo, remata las barreras antes del borde y agrega una cara quebrada, fierros expuestos y escombros deterministas debajo. El kit permite materiales opcionales **Rubble Material**, **Rebar Material** y densidad **Cut Rubble Amount**; sin overrides usa concreto/acero existentes. Los escombros del puente son decorativos y no tienen collider. El corte no abre un hueco en la calzada de `RoadSection` ni modifica Terrain. Es geometría de prototipo, sin simulación de colapso.
+
+## Finales de calle y retorno vehicular
+
+Desde una conexión libre elige **Final de calle cerrado**, **Final de calle con escombros** o **Final de calle con retorno (cul-de-sac)**. En `RoadEndCap`, **Cap Kind** selecciona **CurbBar**, **RubbleBerm** o **CulDeSac**; usa **Build / update end cap** para reconstruir y **Clear generated end cap** para liberar el puerto. Cada creación admite una sola operación Undo/Redo y persiste al guardar la escena.
+
+**CurbBar** conserva el cierre bajo de cordón y las tapas de vereda. **RubbleBerm** añade un montículo de 0,8 m con bloques y colliders que bloquean la calzada; **Rubble Amount** regula la cantidad. **CulDeSac** genera un anillo transitable, isla elevada con collider, cordón y vereda exterior de al menos 1 m, con entrada abierta al ancho de la calle. Sigue el marco 3D del conector en curvas y pendientes. Los radios predeterminados son 9 m exterior y 3,5 m de isla. El exterior debe medir al menos 5 m, la isla al menos 1 m, y su diferencia al menos 2 m y 0,75 veces el ancho de calzada. Una configuración inválida conserva la geometría anterior.
+
+Las variantes ocupan un puerto libre sin crear nodo, enlace de red ni `ConnectedFrom`. No modifican Terrain ni comprueban espacio libre contra edificios/calles cercanas. El retorno es geometría transitable de prototipo; el paquete no calcula trayectorias ni certifica radios de giro de vehículos.
+
+## Pavimento roto por sección
+
+En `RoadSection > Damage > Damage Patches`, agrega entradas combinables con las otras listas del tramo. **Station** es el centro en metros desde el inicio; **Length**, **Width** y **Lateral Offset** delimitan el rectángulo. **Depth** admite 0,02–0,35 m y **Rubble Amount** 0–1. Activa **Severe** para profundizar el cráter (hasta 0,35 m) y elevar sus labios. **Road Damage Material** es opcional y usa **Asphalt Material** si está vacío. Reconstruye la sección o usa la actualización automática.
+
+Cada parche genera depresión, grietas y escombros deterministas por ID estable e índice. La superficie visible de asfalto se recorta para mostrar el hundimiento; la calzada física original se conserva. El daño es visual por defecto: **Block Traffic** agrega MeshColliders no convexos al parche y a sus bloques elevados. El obstáculo depende de esos bloques; no simula un pozo físico ni garantiza un cierre de todo el ancho para cualquier vehículo.
+
+Los parches habilitados deben quedar dentro del tramo y del ancho de calzada, sin solapes de sus rectángulos (tolerancia de 0,01 m). Los errores conservan la última geometría válida. No se validan contra sendas, cocheras o marcas: ubícalos manualmente para evitar pintura suspendida u otras intersecciones. El daño no modifica Terrain ni materiales compartidos y su arte es de prototipo.
 
 ## Guardar, actualizar escenas y deshacer
 

@@ -11,6 +11,8 @@
 **/sysinfo.txt
 **/crash.dmp
 *.unitypackage
+**/.workflow
+*.bak
 
 # Copias locales de validación; las fuentes son los consumidores URP/HDRP
 /Unity/TramaRoadsHDRPValidation/

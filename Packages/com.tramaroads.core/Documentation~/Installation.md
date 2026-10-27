@@ -1,6 +1,6 @@
 # Instalación de Trama Roads
 
-Versión preview: **0.2.0-preview.1**. Entorno de referencia: **Unity 6000.6.4f1**, URP/HDRP **17.6.0**. UPM resuelve las dependencias declaradas; las herramientas no configuran el asset del pipeline, cámara, iluminación o ajustes gráficos. [Manual completo](UserManual.md).
+Versión preview: **0.2.0-preview.2**. Entorno de referencia: **Unity 6000.6.7f1**, URP/HDRP **17.6.0**. UPM resuelve las dependencias declaradas; las herramientas no configuran el asset del pipeline, cámara, iluminación o ajustes gráficos. [Manual completo](UserManual.md).
 
 ## Paquetes
 
@@ -23,14 +23,14 @@ Esta instalación referencia la carpeta original. Mantenerla disponible y no cop
 
 ## Desde un archivo .tgz
 
-En Package Manager, **+ > Install package from tarball**, elegir primero `com.tramaroads.core-0.2.0-preview.1.tgz` y luego el `.tgz` del pipeline correspondiente. Instalar Core y solo uno de los dos visuales, ambos de la misma versión. El inventario y SHA256 de la distribución permiten comprobar su contenido.
+En Package Manager, **+ > Install package from tarball**, elegir primero `com.tramaroads.core-0.2.0-preview.2.tgz` y luego el `.tgz` del pipeline correspondiente. Instalar Core y solo uno de los dos visuales, ambos de la misma versión. El inventario y SHA256 de la distribución permiten comprobar su contenido.
 
 ## Desde Git
 
 Cuando exista un repositorio remoto accesible, usar **+ > Install package from git URL**. Ejemplo de formato, no un repositorio ya publicado:
 
 ```text
-https://github.com/TU_USUARIO/TU_REPOSITORIO.git?path=/Packages/com.tramaroads.core#v0.2.0-preview.1
+https://github.com/TU_USUARIO/TU_REPOSITORIO.git?path=/Packages/com.tramaroads.core#v0.2.0-preview.2
 ```
 
 Después instalar el paquete visual con el mismo formato, cambiando `com.tramaroads.core` por `com.tramaroads.urp` o `com.tramaroads.hdrp`. La etiqueta indicada tiene que existir en el remoto. Fijar una versión evita que una edición futura de la rama cambie la biblioteca instalada. Los repositorios privados requieren credenciales de Git configuradas en el equipo.

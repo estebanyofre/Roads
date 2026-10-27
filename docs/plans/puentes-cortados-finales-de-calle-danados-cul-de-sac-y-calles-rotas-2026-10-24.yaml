@@ -1,0 +1,670 @@
+schema_version: "1.0"
+plan:
+  id: FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b
+  title: Puentes cortados, finales de calle dañados/cul-de-sac y calles rotas
+  slug: puentes-cortados-finales-de-calle-danados-cul-de-sac-y-calles-rotas
+  file: docs/plans/puentes-cortados-finales-de-calle-danados-cul-de-sac-y-calles-rotas-2026-10-24.yaml
+  created_at: 2026-10-24T15:03:04.028Z
+  updated_at: 2026-10-27T12:08:15.623Z
+  version: 303
+  status: in_progress
+  objective: "Agregar al paquete com.tramaroads.core: (1) puentes con extremos cortados/rotos (borde quebrado, sin estribo
+    en el extremo cortado, escombros deterministas), (2) finales de calle nuevos: variante con escombros que bloquea la
+    calzada y cul-de-sac con retorno vehicular, y (3) calles rotas: parches de pavimento dañado por sección con
+    severidad configurable y modo severo con cráter y bloqueo físico (collider). Integración en el menú de conexiones,
+    pruebas EditMode nuevas, documentación, demo del barrio ampliada y verificación con la suite EditMode completa del
+    consumidor URP más regeneración de la demo de red."
+  analysis: "Repositorio Trama Roads: paquete fuente en Packages/com.tramaroads.core consumido por Unity/TramaRoadsURP y
+    Unity/TramaRoadsHDRP (Unity 6000.6.7f1, SRP 17.6.0). Arquitectura relevante: RoadStructureSpan (puente/túnel por
+    estaciones) + RoadBridgeKit (ScriptableObject paramétrico) construidos por Editor/RoadStructureBuildUtility.TryBuild
+    con staging, Undo transaccional y snapshot de Terrain; BuildBridge genera módulos de tablero, barreras, estribos,
+    apoyos, juntas, drenes y proxy LOD con AddPathSegmentBox/AddWorldBox. RoadEndCap ya implementa el «Final de calle
+    cerrado» (barra de cordón + cierres de vereda) en el marco 3D del conector, con TryValidate/TryRebuildWithUndo y
+    rechazo de puertos ocupados; el menú de RoadConnectionCreationUtility ofrece recta, curvas, T/X, puente (4 estilos),
+    túnel (3 estilos) y EndCap, validando escena cargada, escala unitaria, puerto libre, 1 mm / 0,5°, y creando con Undo
+    único. RoadSection admite listas combinables por sección (driveways, crosswalks, speedLimits) con rebuild
+    transaccional que conserva la última geometría válida; RoadSectionMeshBuilder genera mallas por estaciones en el
+    marco 3D; RoadAutoRefresh reconstruye con debounce fuera de la serialización. Convenciones: unidades en metros,
+    determinismo, colliders solo donde corresponde (el shading no agrega colisiones), no tocar Terrain desde OnValidate,
+    .meta versionados para cada archivo nuevo, pruebas EditMode por pieza y evidencia en Reports/Validation. Estado
+    actual: 197/197 pruebas; final recto validado; no existe retorno vehicular/cul-de-sac ni conceptos de daño/corte
+    (grep sin resultados para damage/broken/rubble/cut en Runtime)."
+  requirements:
+    - id: REQ-001
+      description: "Puente con extremos cortados: RoadStructureSpan permite cortar el tablero en inicio/fin/ambos; el extremo
+        cortado no genera estribo ni apoyos, y muestra borde quebrado determinista con fierros expuestos y escombros
+        debajo."
+      status: pending
+    - id: REQ-002
+      description: "Final de calle con escombros: nueva variante de RoadEndCap que cierra la calzada con un montículo de
+        escombros que la bloquea, mantiene los cierres de vereda y es determinista."
+      status: pending
+    - id: REQ-003
+      description: "Cul-de-sac: variante de RoadEndCap con anillo circulatorio e isla central, colliders propios, construida
+        en el marco 3D del conector, sin agregar conexión de red (mismo contrato que la tapa)."
+      status: pending
+    - id: REQ-004
+      description: "Calles rotas: feature combinable por sección (parches de pavimento dañado) con estación, largo, ancho,
+        profundidad, escombros y severidad configurables; modo severo con cráter y bloqueo físico opcional mediante
+        collider."
+      status: pending
+    - id: REQ-005
+      description: Las piezas nuevas están disponibles desde el menú de conexiones (puente cortado, final con escombros,
+        cul-de-sac) respetando validaciones existentes (puerto libre, 1 mm, 0,5°, escena cargada, escala unitaria) y
+        Undo/Redo único.
+      status: pending
+    - id: REQ-006
+      description: "Evidencia real: pruebas EditMode nuevas dentro de la suite del consumidor URP (Tools/Invoke-Unity.ps1
+        -Action Tests) con cero fallos, y demo de red regenerada (-Action Network) con las piezas nuevas; bloqueos se
+        registran sin afirmar aprobaciones."
+      status: pending
+  decisions:
+    - "2026-10-27: por instrucción posterior del usuario, todos los consumidores, paquetes y herramientas vigentes usan Unity 6000.6.7f1; las versiones de logs anteriores se conservan como evidencia histórica."
+    - "Semillas de rotura/escombros derivadas del StableId del span/cap/sección + índice: reconstrucción determinista
+      exigida por el repo."
+    - Escombros de puente sin collider (decoración bajo el borde cortado); los parches de daño son visuales por defecto
+      y solo agregan collider con blockTraffic activado, respetando el contrato de que el shading no agrega colisiones.
+    - "Cul-de-sac y escombros como variantes de RoadEndCap (kind serializado con default CurbBar): sin migración, sin
+      nodo ni conexión de red, mismo contrato de puerto libre."
+    - Ninguna pieza nueva toca TerrainData; los cortes de puente son geometría sobre el trazado.
+    - Materiales nuevos solo como campos opcionales con fallback a materiales existentes (concreto/cordón/asfalto); no
+      se crean materiales en runtime ni assets obligatorios.
+    - "Demo del barrio: cambios aditivos (calles muertas nuevas con los finales nuevos, puente cortado nuevo, parches
+      sobre una sección) sin alterar las 16 secciones verificadas."
+    - "Sin bump de package.json: el ciclo se registra en CHANGELOG como entrada no liberada; la publicación exige su
+      propio ciclo de aceptación."
+    - "Campo puente cortado: enum RoadBridgeCutEnds {None, Start, End, Both} en el span; los túneles lo rechazan con
+      validación explícita."
+    - "Gate de comando de la suite Unity con required false: corre una vez como evidencia independiente al cierre del
+      plan, no después de cada tarea; TASK-007 lo ejecuta y reporta durante el ciclo."
+  tasks:
+    - id: TASK-001
+      title: "Puente cortado: extremos rotos en RoadStructureSpan + BuildBridge"
+      agent: developer
+      objective: "CANCELADA: sus tres intentos implementaron el código (presente en el árbol) pero no emitieron el reporte
+        estructurado; el alcance continúa en TASK-008."
+      instructions:
+        - "Tarea cancelada por el orquestador el 2026-10-24: intentos agotados por falta de envelope de reporte. No
+          reabrir; continuar en TASK-008."
+      depends_on: []
+      scope:
+        - Packages/com.tramaroads.core/Runtime
+        - Packages/com.tramaroads.core/Editor
+        - Packages/com.tramaroads.core/Tests
+      acceptance_criteria:
+        - id: AC-101
+          description: "Criterio migrado a TASK-008 (AC-801): puente con bridgeCutEnds End construye sin estribos ni apoyos en la
+            estación end y contiene borde de rotura, fierros y escombros; con None el comportamiento es idéntico al
+            actual."
+          status: pending
+      status: cancelled
+      attempts: 3
+      revision: 1
+      required_gates: []
+      issues:
+        - severity: high
+          description: "Error: Worker ended without valid structured report (succeeded)"
+        - severity: high
+          description: "Error: Worker ended without valid structured report (succeeded)"
+        - severity: high
+          description: "Error: Worker ended without valid structured report (succeeded)"
+        - severity: low
+          description: Cancelada el 2026-10-24 tras agotar 3/3 intentos; el código escrito permanece en el árbol de trabajo y
+            TASK-008 continúa el alcance.
+    - id: TASK-002
+      title: Final de calle con escombros (variante RubbleBerm de RoadEndCap)
+      agent: developer
+      objective: "Cerrar TASK-002: la implementación RubbleBerm ya existe en el árbol y fue verificada por dos revisiones
+        independientes sin defectos de código (corrida dedicada Unity 25/25); este intento audita que todo sigue
+        presente y emite el envelope para aprobar los criterios con la redacción corregida."
+      instructions:
+        - "ESTADO: implementación completa y revisada dos veces sin defectos (ver issues de esta tarea: AC-201/202/203
+          observados, corrida dedicada 25/25 con exit code 0). Los intentos previos fallaron solo porque AC-204 exigía
+          la corrida final de TASK-007, imposible antes del cierre; el criterio fue corregido en este replan."
+        - "AUDITÁ el árbol (no reescribas): RoadEndCap.cs con RoadEndCapKind {CurbBar, RubbleBerm, CulDeSac} +
+          BuildGeometry por kind + montículo RubbleBerm determinista (FNV-1a de StableId|end, sin UnityEngine.Random)
+          con colliders no convexos; RoadConnectionCreationUtility con menú 'Final de calle con escombros' y
+          TryCreateEndCap asignando CapKind; Tests/Editor/RoadEndCapVariantsEditModeTests.cs + .meta (GUID
+          0da416d0bc610e43a19c5b76c3069d5f) presentes."
+        - "Si algo se perdió del árbol, restauralo con el cambio mínimo. Si todo está, no modifiques código: solo
+          verificá coherencia estática (grep) y emití el envelope."
+        - "Evidencia de este intento: podés referenciar la evidencia existente del intento anterior
+          (docs/plans/evidence/... de TASK-002) o generar una corrida dedicada nueva con filtro de los fixtures
+          RoadEndCapVariantsEditModeTests + RoadEndCapEditModeTests. No ejecutes la suite completa (eso es TASK-007)."
+        - "PASO FINAL OBLIGATORIO: emití el reporte estructurado del assignment (TASK_RESULT con el YAML del envelope:
+          summary, status, acceptance_criteria con id/status/reason, changed_files, evidence, findings). AC-204 con la
+          redacción nueva se verifica con la corrida dedicada del intento."
+      depends_on: []
+      scope:
+        - Packages/com.tramaroads.core/Runtime
+        - Packages/com.tramaroads.core/Editor
+        - Packages/com.tramaroads.core/Tests
+      acceptance_criteria:
+        - id: AC-201
+          description: RoadEndCap con capKind RubbleBerm genera montículo de escombros que cubre la calzada (bounds ≥ ancho de
+            calzada, altura > 0,3 m) con colliders, más cierres de vereda; CurbBar existente no cambia (regresión).
+          status: pending
+        - id: AC-202
+          description: Rebuilds consecutivos son deterministas; un fallo de generación conserva el cap anterior.
+          status: pending
+        - id: AC-203
+          description: El menú ofrece 'Final de calle con escombros', asigna el kind, construye con Undo único y respeta puerto
+            ocupado/escena/escala; capKind sobrevive guardar y recargar la escena.
+          status: pending
+        - id: AC-204
+          description: Los casos de RoadEndCapVariantsEditModeTests existen completos y una corrida dedicada con filtro de los
+            fixtures nuevos más legacy figura aprobada en la evidencia de este intento (la suite completa se reconfirma
+            en TASK-007 mediante AC-701).
+          status: pending
+      status: in_progress
+      attempts: 4
+      revision: 4
+      required_gates: []
+      issues:
+        - severity: low
+          description: "Intentos 1-2: implementación completa verificada por revisión independiente (AC-201/202/203 observados,
+            corrida dedicada 25/25); rechazada solo por la redacción previa de AC-204 que exigía la evidencia de
+            TASK-007. Intento 3: mismo resultado. Este intento 4 audita y cierra con la redacción corregida."
+      assignment:
+        id: ASG-c1b68679-75a8-4540-b96e-67f65c2da2c7
+        revision: 4
+        attempt: 4
+        session_id: ses_e8eea6494ffe7wZprvrAG44pOV
+        message_id: msg_171159b6b0028dTlVbz7T5gD5D
+        issued_plan_version: 295
+        directory: D:/PROYECTOS/Games/Roads
+        base_revision: working-tree
+        started_at: 2026-10-25T03:23:23.897Z
+        status: running
+        phase: implementation
+    - id: TASK-003
+      title: "Cul-de-sac: retorno vehicular como variante de RoadEndCap"
+      agent: developer
+      objective: Final de calle con anillo circulatorio e isla central (retorno vehicular), sin conexión de red, con colliders
+        y construido en el marco 3D del conector (curvas y pendientes incluidas).
+      instructions:
+        - Trabajar sobre la versión de RoadEndCap.cs que deje TASK-002 (RoadEndCapKind ya introducido) para evitar
+          conflictos.
+        - "Campos serializados nuevos en RoadEndCap: culDeSacOuterRadius (default 9 m, Min 5) y culDeSacIslandRadius
+          (default 3.5 m, Min 1). Validación en TryValidate: radios finitos, island < outer, ancho de anillo (outer −
+          island) ≥ 2 m y ≥ 0.75 × RoadWidth de la sección (si no, error con diagnóstico claro; mensajes en inglés como
+          el resto del archivo)."
+        - "Geometría CulDeSac más allá del marco del conector (EvaluatePath del extremo): (1) anillo de calzada entre
+          island y outer en el plano local del marco (sin aplanar a Vector3.up), (2) isla central con cordón (0.12 m) y
+          tapa, (3) cordón exterior + anillo de vereda exterior (mínimo 1 m), (4) relleno de transición entre la cara
+          del conector y el anillo. Nombres: 'Cul-de-sac ring', 'Cul-de-sac island', 'Cul-de-sac outer curb',
+          'Cul-de-sac outer sidewalk'."
+        - "Colliders: anillo no convexo transitable; isla con collider que impide cruzarla. UVs en metros. Sin conexión
+          de red, sin nodo, sin ConnectedFrom. No tocar Terrain. Determinismo total (geometría paramétrica pura)."
+        - "Editor RoadConnectionCreationUtility: menú 'Final de calle con retorno (cul-de-sac)' (capKind CulDeSac)
+          reutilizando TryCreateEndCap; presets verticales no aplican a tapas."
+        - "Pruebas: nuevo Tests/Editor/RoadCulDeSacEditModeTests.cs (+ .meta). Casos: recta plana (anillo + isla +
+          colliders, sin hueco calle-anillo ≤ 1 mm), curva 35° y pendiente (marco 3D sin excepción), radios inválidos
+          conservan geometría anterior, Undo/Redo, persistencia, menú con puerto ocupado rechazado."
+        - "Evidencia de aceptación: ejecutá una corrida dedicada con filtro de los fixtures nuevos (más el legacy de end
+          caps) y registrá XML/log en la evidencia del intento; la suite completa se reconfirma en TASK-007."
+        - "PASO FINAL OBLIGATORIO: al terminar, emití el reporte estructurado del assignment (TASK_RESULT con el YAML
+          del envelope: summary, status, acceptance_criteria, changed_files, evidence, findings). Sin envelope el
+          intento falla aunque el código esté correcto."
+      depends_on:
+        - TASK-002
+      scope:
+        - Packages/com.tramaroads.core/Runtime
+        - Packages/com.tramaroads.core/Editor
+        - Packages/com.tramaroads.core/Tests
+      acceptance_criteria:
+        - id: AC-301
+          description: Cul-de-sac genera anillo circulatorio transitable + isla central con collider, en el marco 3D del conector
+            (recta, curva y pendiente sin excepción), sin crear conexión de red.
+          status: pending
+        - id: AC-302
+          description: Radios inválidos o anillo insuficiente para el ancho de la calle producen diagnóstico y conservan la última
+            geometría válida.
+          status: pending
+        - id: AC-303
+          description: Menú 'Final de calle con retorno (cul-de-sac)' crea, asigna kind, construye con Undo único y persiste tras
+            guardar/recargar.
+          status: pending
+        - id: AC-304
+          description: Los casos de RoadCulDeSacEditModeTests existen completos y una corrida dedicada con filtro figura aprobada
+            en la evidencia de este intento (la suite completa se reconfirma en TASK-007 mediante AC-701).
+          status: pending
+      status: pending
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+    - id: TASK-004
+      title: "Calles rotas: parches de daño por sección con severidad y bloqueo opcional"
+      agent: developer
+      objective: Feature combinable RoadDamagePatchFeature en RoadSection que genera parches de pavimento agrietado/hundido
+        con escombros, deterministas, con modo severo (cráter) y collider opcional de bloqueo.
+      instructions:
+        - "Runtime RoadSection.cs: clase serializable RoadDamagePatchFeature { enabled, station (centro, Min 0), length
+          (Min 0.3, default 3), lateralOffset, width (Min 0.3, default 2.5), depth [Range 0.02..0.35] default 0.08,
+          rubbleAmount [Range 0..1] default 0.5, severe (bool, default false), blockTraffic (bool, default false) } y
+          lista pública damagePatches con Header 'Damage' cerca de Driveways. Campo opcional Material roadDamageMaterial
+          (fallback asphaltMaterial)."
+        - "Runtime nuevo Runtime/RoadDamageMeshBuilder.cs (+ .meta): builder estático puro: (1) malla de parche sobre
+          grilla determinista (p. ej. 8×6) con altura = superficie − profundidad×máscara determinista (hash de
+          section.StableId + índice), rim irregular con labios levemente levantados (más altos si severe), offset 0.02 m
+          sobre el asfalto, (2) grietas: 2–4 ranuras delgadas hundidas desde el centro, (3) escombros: bloques
+          proporcionales a rubbleAmount, (4) severe amplifica el cráter (hasta 0.35 m) con paredes inclinadas. Vértices
+          en el marco 3D (EvaluateLocal). Validaciones con ArgumentException coherentes con RoadSectionMeshBuilder."
+        - "Integración en el rebuild de RoadSection (patrón driveways): hijos con MeshFilter/MeshRenderer
+          (roadDamageMaterial o asphaltMaterial), sin collider salvo blockTraffic=true (MeshCollider no convexo sobre el
+          parche; escombros con collider solo si blockTraffic). Nombres 'Damage patch {índice}', 'Damage crack
+          {índice}.{n}', 'Damage rubble {índice}.{n}'."
+        - "Validación antes de generar: parche dentro de [0, PathLength], ancho contenido en la calzada (con
+          lateralOffset), sin solapamiento entre parches habilitados (tolerancia 0.01 m). Fallo: diagnóstico y conservar
+          la última geometría válida. No validar contra crosswalks/driveways (documentar como límite)."
+        - "Undo/serialización: la lista viaja con el componente siguiendo el camino de driveways (generatedMeshes +
+          staging); RoadAutoRefresh reconstruye al editar campos."
+        - "Editor: nuevo Editor/RoadDamagePatchFeatureDrawer.cs (+ .meta) siguiendo RoadDrivewayFeatureDrawer.
+          RoadSectionEditor dibuja la lista por defecto; no reordenar campos existentes."
+        - "Pruebas: nuevo Tests/Editor/RoadDamagePatchEditModeTests.cs (+ .meta). Casos: bounds del parche, profundidad
+          bajo superficie con rim sobre 0, severe profundiza, blockTraffic agrega collider y sin él no hay colliders,
+          solapamiento conserva geometría previa, determinismo, save/reload conserva lista y geometría, rebuild de
+          sección sin regresión (Asphalt/sidewalk/curb intactos)."
+        - "Evidencia de aceptación: ejecutá una corrida dedicada con filtro de los fixtures nuevos (más un fixture de
+          regresión de sección) y registrá XML/log en la evidencia del intento; la suite completa se reconfirma en
+          TASK-007."
+        - "PASO FINAL OBLIGATORIO: al terminar, emití el reporte estructurado del assignment (TASK_RESULT con el YAML
+          del envelope: summary, status, acceptance_criteria, changed_files, evidence, findings). Sin envelope el
+          intento falla aunque el código esté correcto."
+      depends_on: []
+      scope:
+        - Packages/com.tramaroads.core/Runtime
+        - Packages/com.tramaroads.core/Editor
+        - Packages/com.tramaroads.core/Tests
+      acceptance_criteria:
+        - id: AC-401
+          description: Los parches habilitados generan geometría hundida con rim determinista dentro de sus bounds; severe
+            amplifica el cráter; sin blockTraffic no se crean colliders y con blockTraffic el parche y los escombros
+            tienen MeshCollider no convexo.
+          status: pending
+        - id: AC-402
+          description: Parches fuera de rango, más anchos que la calzada o solapados producen diagnóstico y conservan la última
+            geometría válida sin excepción.
+          status: pending
+        - id: AC-403
+          description: La lista es serializable (save/reload conserva features y geometría), convive con
+            driveways/crosswalks/speedLimits y el rebuild de la sección mantiene calzada/veredas/cordones sin regresión.
+          status: pending
+        - id: AC-404
+          description: Los casos de RoadDamagePatchEditModeTests existen completos y una corrida dedicada con filtro figura
+            aprobada en la evidencia de este intento (la suite completa se reconfirma en TASK-007 mediante AC-701).
+          status: pending
+      status: ready
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+    - id: TASK-008
+      title: Completar puente cortado y emitir reporte (sucesor de TASK-001)
+      agent: developer
+      objective: Auditar y completar la implementación del puente cortado ya presente en el árbol de trabajo
+        (RoadStructureSpan, RoadBridgeKit, RoadStructurePresets, RoadStructureBuildUtility,
+        RoadConnectionCreationUtility y Tests/Editor/RoadBridgeCutEditModeTests.cs) y cerrar el intento con el envelope
+        de reporte estructurado.
+      instructions:
+        - "Contexto: tres sesiones previas dejaron ~333 líneas aplicadas en el árbol (ver git diff): enum
+          RoadBridgeCutEnds + campo bridgeCutEnds en RoadStructureSpan; rubbleMaterial/rebarMaterial/cutRubbleAmount en
+          RoadBridgeKit y presets; lógica de corte en RoadStructureBuildUtility.BuildBridge (omisión de estribo/apoyos,
+          borde de rotura, fierros, escombros); menú 'Puente cortado — Losas' en RoadConnectionCreationUtility; test
+          nuevo RoadBridgeCutEditModeTests.cs con .meta. PARTIR DE ESE ESTADO: no reescribir desde cero."
+        - "Auditar y completar contra estos requisitos: corte en End omite AddAbutment/AddBearingLine en esa estación y
+          genera 'Bridge cut break edge', 'Bridge cut rebar', 'Bridge cut rubble' con materiales correctos; corte Both;
+          barreras rematadas antes del borde; semilla determinista desde span.StableId + extremo (sin
+          UnityEngine.Random); proxy LOD cubre [start,end]; Tunnel con cut != None produce diagnóstico; menú crea
+          sección + span con corte en el extremo libre (End, o Start si preconnect) y TryBuild exitoso con Undo único."
+        - "Verificación estática sin Unity: grep de coherencia (nombres de piezas, campos serializados, presets), el
+          test nuevo cubre los casos requeridos y usa las convenciones de RoadStructureEditModeTests (carpeta temporal,
+          teardown). No ejecutes la suite completa (eso es TASK-007)."
+        - Completar lo que falte o esté a medio hacer; si algo del trabajo previo es incorrecto, corregirlo con el
+          cambio mínimo preservando lo aprobado.
+        - "PASO FINAL OBLIGATORIO: emitir el reporte estructurado del assignment (TASK_RESULT con el YAML del envelope:
+          summary, status submitted/passed, acceptance_criteria con id/status/reason, changed_files, evidence con rutas
+          reales relativas, findings). Sin este envelope el intento se registra como fallido aunque el código esté
+          completo."
+      depends_on: []
+      scope:
+        - Packages/com.tramaroads.core/Runtime
+        - Packages/com.tramaroads.core/Editor
+        - Packages/com.tramaroads.core/Tests
+      acceptance_criteria:
+        - id: AC-801
+          description: Un puente con bridgeCutEnds End construye sin estribos ni apoyos en la estación end, y contiene piezas de
+            borde de rotura, fierros y escombros con materiales correctos; con None el comportamiento es idéntico al
+            actual (regresión).
+          status: pending
+        - id: AC-802
+          description: Dos reconstrucciones consecutivas con la misma entrada generan geometría idéntica (determinismo) y el test
+            RoadBridgeCutEditModeTests lo cubre junto con Tunnel rechazado, menú y Undo/Redo.
+          status: pending
+        - id: AC-803
+          description: "El menú ofrece 'Puente cortado — Losas': crea sección + span con corte en el extremo libre; puertos
+            ocupados deshabilitados; creación en una sola transacción Undo."
+          status: pending
+        - id: AC-804
+          description: El código nuevo no referencia APIs inexistentes (grep de coherencia) y los archivos nuevos tienen .meta con
+            GUID propio.
+          status: pending
+        - id: AC-805
+          description: El intento cierra con envelope TASK_RESULT emitido por el mecanismo de reporte del workflow (condición que
+            canceló a TASK-001).
+          status: pending
+      status: ready
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+    - id: TASK-005
+      title: Documentación y changelog del ciclo
+      agent: developer
+      objective: Documentar las tres familias de piezas nuevas con su alcance, límites y flujo de uso, y registrar el ciclo en
+        el changelog sin promover versiones.
+      instructions:
+        - "Documentation~/UserManual.md: sección por familia — puentes cortados (bridgeCutEnds en RoadStructureSpan +
+          Build/Update), finales de calle (cerrado existente, escombros, cul-de-sac con radios), parches de daño (lista
+          por sección, severidad, blockTraffic). Límites honestos: escombros de puente decorativos sin collider,
+          cul-de-sac no crea conexión de red, parches sin validar contra crosswalks/driveways, arte de prototipo."
+        - "README.NetworkStructures.md: ampliar con el corte de puente y los finales nuevos; tono prototipo, sin
+          afirmaciones AAA."
+        - "CHANGELOG.md: entrada 'No liberado / Unreleased' al tope; NO cambiar package.json."
+        - "README.md raíz: una línea en el párrafo de extensión de redes mencionando las piezas nuevas."
+        - "Documentation~/API.md: entradas breves de RoadBridgeCutEnds, RoadEndCapKind, RoadDamagePatchFeature.
+          Documentation~ sin .meta. Verificar con grep que no queden referencias a APIs inexistentes."
+        - "PASO FINAL OBLIGATORIO: emitir el reporte estructurado del assignment (TASK_RESULT con el YAML del envelope).
+          Sin envelope el intento falla."
+      depends_on:
+        - TASK-002
+        - TASK-003
+        - TASK-004
+        - TASK-008
+      scope:
+        - Packages/com.tramaroads.core/Documentation~
+        - Packages/com.tramaroads.core/CHANGELOG.md
+        - README.md
+      acceptance_criteria:
+        - id: AC-501
+          description: UserManual y README.NetworkStructures documentan las tres familias con flujo de uso y límites reales (sin
+            afirmar AAA ni normativa).
+          status: pending
+        - id: AC-502
+          description: CHANGELOG tiene la entrada del ciclo sin cambiar package.json; README raíz menciona las piezas nuevas.
+          status: pending
+        - id: AC-503
+          description: API.md documenta los tipos nuevos y ninguna referencia apunta a APIs inexistentes.
+          status: pending
+      status: pending
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+    - id: TASK-006
+      title: "Demo del barrio: integrar las piezas nuevas de forma aditiva"
+      agent: developer
+      objective: Mostrar las piezas nuevas en NetworkDemo.unity sin alterar las secciones verificadas existentes.
+      instructions:
+        - "Editor/NetworkDemoBuilder.cs: SOLO aditivos: (1) calle muerta corta con final de escombros (RubbleBerm), (2)
+          calle muerta corta con cul-de-sac (radios default, ubicación despejada), (3) sección recta nueva con puente de
+          losas y bridgeCutEnds End construido (span + TryBuild como los otros puentes), (4) dos parches de daño (uno
+          normal, uno severe con blockTraffic) sobre una calle muerta nueva."
+        - Actualizar el resumen del cartel si enumera conteos; sin afirmaciones de calidad. No modificar las 16
+          secciones existentes, kits existentes ni el fingerprint de línea central. Si hay conflicto de validación,
+          ajustar ubicación; nunca silenciar validaciones.
+        - "PASO FINAL OBLIGATORIO: emitir el reporte estructurado del assignment (TASK_RESULT con el YAML del envelope).
+          Sin envelope el intento falla."
+      depends_on:
+        - TASK-002
+        - TASK-003
+        - TASK-004
+        - TASK-008
+      scope:
+        - Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs
+      acceptance_criteria:
+        - id: AC-601
+          description: "La demo regenerada contiene al menos: 1 final con escombros, 1 cul-de-sac, 1 puente cortado construido y 2
+            parches de daño, sin modificar las secciones preexistentes."
+          status: pending
+        - id: AC-602
+          description: La regeneración de la demo (verificada en TASK-007 con -Action Network) termina sin errores y con las
+            piezas presentes en la escena.
+          status: pending
+      status: pending
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+    - id: TASK-007
+      title: "Verificación: suite EditMode completa URP y demo de red"
+      agent: tester
+      objective: Ejecutar la verificación real del ciclo en el consumidor URP y registrar evidencia honesta en Reports/Validation.
+      instructions:
+        - "Precondiciones: Unity cerrado para Unity/TramaRoadsURP (si está abierto, registrar el bloqueo en el YAML en
+          lugar de forzar nada), licencia accesible, editor 6000.6.x por ProjectVersion.txt."
+        - "Ejecutar .\\Tools\\Invoke-Unity.ps1 -Action Tests (URP). Esperar Reports/Validation/editmode-results.xml y
+          contar total/pass/fail del XML. Criterio: cero fallos; las suites nuevas (bridge cut, end cap variants,
+          cul-de-sac, damage patches) aprobadas. Esta corrida completa es la que reconfirma los criterios AC-204/304/404
+          de las tareas de implementación."
+        - "Si hay fallos: reportarlos como issues (no marcar tareas aprobadas); los desarrolladores corrigen y se repite
+          la verificación."
+        - Ejecutar .\Tools\Invoke-Unity.ps1 -Action Network para regenerar y validar la demo con las piezas nuevas;
+          verificar ausencia de shaders de error y presencia de las piezas nuevas en el resumen.
+        - "Registrar en el reporte: rutas de evidencia reales, números de pruebas, y pasos no ejecutados con su motivo.
+          Si un paso excede el tiempo del intento, registrar el bloqueo con diagnóstico y evidencia parcial en lugar de
+          afirmar aprobaciones."
+        - "PASO FINAL OBLIGATORIO: emitir el reporte estructurado del assignment (VALIDATION_REPORT/TASK_RESULT con el
+          YAML del envelope). Sin envelope el intento falla."
+      depends_on:
+        - TASK-005
+        - TASK-006
+      scope:
+        - Tools
+        - Reports
+        - Unity/TramaRoadsURP
+      acceptance_criteria:
+        - id: AC-701
+          description: Reports/Validation/editmode-results.xml reciente con cero fallos e incluye las suites nuevas aprobadas.
+          status: pending
+        - id: AC-702
+          description: La demo de red se regenera sin errores con evidencia en Reports y las piezas nuevas figuran en la escena.
+          status: pending
+        - id: AC-703
+          description: Si algún paso no pudo ejecutarse, queda registrado como bloqueo con diagnóstico concreto y las tareas
+            dependientes no se marcan aprobadas.
+          status: pending
+      status: pending
+      attempts: 0
+      revision: 4
+      required_gates: []
+      issues: []
+  quality_gates:
+    - id: editmode-tests
+      kind: command
+      command: pwsh -NoProfile -ExecutionPolicy Bypass -File Tools/Invoke-Unity.ps1 -Action Tests
+      required: false
+      status: pending
+    - id: independent-review
+      kind: review
+      required: true
+      status: pending
+  execution:
+    max_parallel: 2
+    run_timeout_ms: 10800000
+    attempt_timeout_ms: 1800000
+    max_attempts: 4
+    max_reflections: 1
+    max_replans: 3
+    max_optimizations: 1
+    max_steps_per_session: 80
+    max_model_requests: 500
+    stagnation_limit: 3
+    reflections: 1
+    replans: 3
+    optimizations: 0
+    model_requests: 6
+    no_progress: 0
+    run_id: RUN-5d6a0246-e512-44b2-9b71-035e08cdb8dd
+    started_at: 2026-10-25T03:23:14.202Z
+    request_counts:
+      ses_e8eea6494ffe7wZprvrAG44pOV: 6
+  next_action: "implementation: TASK-002"
+  history:
+    - at: 2026-10-24T15:03:04.017Z
+      event: created
+      detail: Plan validated before implementation
+    - at: 2026-10-24T15:03:19.857Z
+      event: run_started
+      detail: RUN-c3d9728f-438a-4f48-8342-92838340c7de
+    - at: 2026-10-24T15:08:58.242Z
+      event: repository_reconciled
+      detail: 7ba670bed19d4edc68e2afd5a78afcd39632467b6a7450ba544f0ebb579cb978
+    - at: 2026-10-24T15:08:58.421Z
+      event: assignment_prepared
+      detail: TASK-001 implementation ses_e918ac75effeg9s899GnITZi9E
+    - at: 2026-10-24T15:28:05.041Z
+      event: attempt_failed
+      detail: "TASK-001: Error: Worker ended without valid structured report (succeeded)"
+    - at: 2026-10-24T15:28:05.212Z
+      event: assignment_prepared
+      detail: TASK-001 implementation ses_e917947b0ffeFTeJyqhE4bnmlz
+    - at: 2026-10-24T15:42:15.193Z
+      event: attempt_failed
+      detail: "TASK-001: Error: Worker ended without valid structured report (succeeded)"
+    - at: 2026-10-24T15:42:15.356Z
+      event: assignment_prepared
+      detail: TASK-001 implementation ses_e916c4eceffeHDeMl67sIxU3Hh
+    - at: 2026-10-24T15:55:34.673Z
+      event: attempt_failed
+      detail: "TASK-001: Error: Worker ended without valid structured report (succeeded)"
+    - at: 2026-10-24T15:56:19.239Z
+      event: run_stopped
+      detail: "Error: Fingerprint exceeds 50000 files; configure project scope"
+    - at: 2026-10-24T16:04:55.564Z
+      event: external_reconciliation
+      detail: External YAML validated; evidence will be rechecked
+    - at: 2026-10-24T16:04:55.627Z
+      event: replanned
+      detail: Accepted validated plan changes
+    - at: 2026-10-24T16:18:08.305Z
+      event: run_started
+      detail: RUN-4d819e97-24c9-4ee7-9071-328aea0ca878
+    - at: 2026-10-24T16:18:09.038Z
+      event: repository_reconciled
+      detail: 56018aab0066c7a38e9907b3bdfd4b5228ae27429d0c1c84d69321658ebc0d26
+    - at: 2026-10-24T16:18:09.188Z
+      event: run_stopped
+      detail: "Error: Stagnation budget exhausted"
+    - at: 2026-10-24T16:23:30.506Z
+      event: external_reconciliation
+      detail: External YAML validated; evidence will be rechecked
+    - at: 2026-10-24T16:23:30.577Z
+      event: replanned
+      detail: Accepted validated plan changes
+    - at: 2026-10-24T16:23:48.519Z
+      event: run_started
+      detail: RUN-ac9eb4ad-3b93-406b-9690-d615425b6bfa
+    - at: 2026-10-24T16:23:49.487Z
+      event: assignment_prepared
+      detail: TASK-002 implementation ses_e91464023ffeG55ODIDm60f4Hv
+    - at: 2026-10-24T16:41:46.602Z
+      event: attempt_failed
+      detail: "TASK-002: Error: Worker ended without valid structured report (succeeded)"
+    - at: 2026-10-24T16:41:46.764Z
+      event: assignment_prepared
+      detail: TASK-002 implementation ses_e9135cffeffeFfOaiqy9W5hit2
+    - at: 2026-10-24T16:54:07.391Z
+      event: assignment_prepared
+      detail: TASK-002 review ses_e912a82ecfferkG4LlLzc1VZSS
+    - at: 2026-10-24T17:01:23.753Z
+      event: attempt_failed
+      detail: "TASK-002: Error: Independent review failed: Review TASK-002 (RubbleBerm) verificado de forma independiente
+        sobre código, pruebas y evidencia real. AC-201 OBSERVADO: RoadEndCap.cs agrega RoadEndCapKind {CurbBar,
+        RubbleBerm, CulDeSac} serializado (default CurbBar); BuildGeometry despacha por kind; RubbleBerm agrega
+        BuildCurbClosure + base de tierra CreateTaperedBoxMesh que cubre [−RoadWidth/2−cordón, +RoadWidth/2+cordón] (≥
+        ancho de calzada), 1,4 m de fondo, 0,8 m de alto (>0,3 m) con MeshCollider no convexo no-trigger, y 3–15 bloques
+        deterministas (FNV-1a de StableId|end + mulberry32, tamaños 0,2–0,8 m, count por rubbleAmount Range(0,1) default
+        0.7, materiales opcionales con fallback curbMaterial), cada bloque con su MeshCollider no convexo; cierres 'Road
+        end curb' y 'Left/Right sidewalk end' conservados. Regresión CurbBar verificada en el diff: BuildCurbClosure es
+        el cuerpo legado intacto y CreateBoxMesh delega a CreateTaperedBoxMesh con estaciones top==bottom (vértices/UV
+        idénticos); 14/14 tests legacy aprobados. AC-202 OBSERVADO: staging confirma solo tras generar todo; el catch
+        destruye lo staged y conserva GeneratedRoot/meshes previos; TryValidate reutilizada (rubbleAmount no finito
+        rechazado); determinismo probado vértice a vértice (1e-4). AC-203 OBSERVADO: menú 'Final de calle con escombros'
+        (RoadConnectionCreationUtility, llama TryCreate con capKind RubbleBerm) y 'Final de calle cerrado' intacto;
+        TryCreateEndCap asigna CapKind en caps nuevos y reutilizados sin geometría antes de TryRebuildWithUndo;
+        validaciones de escena cargada/escala unitaria/puerto ocupado reutilizadas (TryValidateSource + TryValidate);
+        capKind fuera de EndCap rechazado; Undo único/Redo y persistencia save/reload probados. Evidencia de ejecución
+        autenticada: unity-tests-task002.log muestra Unity 6000.6.5f1 (3ff58d469c8a) batchmode con -testFilter,
+        2026-10-24T16:51Z, exit code 0; editmode-endcap-variants-task002.xml registra 25/25 aprobados (11/11 de
+        RoadEndCapVariantsEditModeTests + 14/14 legacy RoadEndCapEditModeTests); .meta del test nuevo con GUID
+        0da416d0bc610e43a19c5b76c3069d5f, único en el repo. AC-204 NO OBSERVADO: TASK-007 sigue pending (attempts 0,
+        depende de TASK-005/006), no existe docs/plans/evidence/.../TASK-007/ y editmode-results.xml es de 2026-10-09
+        (191 tests, anterior a estas suites), por lo que el criterio literal ('figuran como aprobados en la evidencia de
+        TASK-007') no puede darse por cumplido; el run dedicado de TASK-002 lo respalda y deberá reconfirmarlo TASK-007
+        (AC-701). Status submitted: los tres criterios verificables en este ámbito están observados, pero AC-204 queda
+        pendiente de la corrida de TASK-007 por diseño del plan."
+    - at: 2026-10-24T17:01:23.917Z
+      event: assignment_prepared
+      detail: TASK-002 implementation ses_e9123d9beffeKCLfNo98zctUt4
+    - at: 2026-10-24T17:06:17.104Z
+      event: assignment_prepared
+      detail: TASK-002 review ses_e911f607affeapppXne11hI4wb
+    - at: 2026-10-24T17:11:39.468Z
+      event: attempt_failed
+      detail: "TASK-002: Error: Independent review failed: Review independiente de TASK-002 (RubbleBerm) sobre código, pruebas
+        y evidencia real, intento 3 sin cambios de código (fuentes 13:34–13:50 locales, corrida autenticada 16:51Z: la
+        evidencia cubre exactamente este árbol). AC-201 OBSERVADO en RoadEndCap.cs: enum RoadEndCapKind {CurbBar,
+        RubbleBerm, CulDeSac} con campo serializado capKind default CurbBar; BuildGeometry despacha por kind; RubbleBerm
+        = BuildCurbClosure (cierres 'Road end curb' y 'Left/Right sidewalk end' intactos) + base de tierra
+        CreateTaperedBoxMesh que abarca [-RoadWidth/2−cordón izq., +RoadWidth/2+cordón der.] ≥ ancho de calzada, 1,4 m
+        de fondo y 0,8 m de alto (>0,3 m) con MeshCollider convex=false isTrigger=false, y 3–15 bloques deterministas
+        (FNV-1a de StableId|end + mulberry32, tamaños Lerp 0,2–0,8 m, count por rubbleAmount Range(0,1) default 0.7,
+        rubbleMaterial/earthMaterial con fallback curbMaterial) cada uno con su propio MeshCollider no convexo.
+        Regresión CurbBar verificada: BuildCurbClosure es el cuerpo legado intacto y CreateBoxMesh delega a
+        CreateTaperedBoxMesh con estaciones top==bottom (geometría idéntica). Corroborado por tests reales:
+        RubbleBerm_CoversCarriagewayWithCollidersAndKeepsSidewalkClosures y
+        CurbBar_IsTheDefaultKindAndKeepsLegacyGeometry…, 14/14 legacy aprobados. AC-202 OBSERVADO: PRNG mulberry32
+        sembrado con FNV-1a, sin UnityEngine.Random; TryRebuildInternal construye en staging y CommitStagedHierarchy
+        corre solo tras generar todas las mallas; el catch destruye lo staged y conserva GeneratedRoot/meshes previos;
+        TryValidate reutilizada (rubbleAmount no finito rechazado antes de tocar geometría). Tests de determinismo
+        (vértice a vértice, 1e-4), de fallo que conserva el cap y de rubbleAmount inválido aprobados en el XML. AC-203
+        OBSERVADO en RoadConnectionCreationUtility.cs: menú 'Final de calle con escombros' (capKind RubbleBerm) presente
+        y 'Final de calle cerrado' intacto; TryCreate valida enums y rechaza capKind≠CurbBar en creaciones que no son
+        EndCap; TryCreateEndCap asigna CapKind en caps nuevos y reutilizados sin geometría antes de TryRebuildWithUndo;
+        escena cargada/escala unitaria/puerto ocupado por TryValidateSource + TryValidate; Undo único (un Undo elimina
+        toda la creación, Redo la restaura — test aprobado) y RubbleBerm_CapKindSurvivesSaveAndReload aprobado (capKind
+        y rubbleAmount 0.7 sobreviven SaveScene/OpenScene). .meta del test nuevo con GUID
+        0da416d0bc610e43a19c5b76c3069d5f, única ocurrencia en el repo. Evidencia autenticada:
+        editmode-endcap-variants-task002.xml (25/25 aprobados: 11/11 RoadEndCapVariantsEditModeTests + 14/14 legacy,
+        testcasecount coincide con los [Test] declarados) y unity-tests-task002.log (Unity 6000.6.5f1 batchmode,
+        -testFilter con ambos fixtures, ExitCode 0). AC-204 FAILED/NO OBSERVADO: no existe
+        docs/plans/evidence/…/TASK-007 (verificado), TASK-007 sigue pending con attempts 0 (depende de TASK-005/006) y
+        editmode-results.xml es del 2026-10-09, anterior a estas suites; el criterio literal exige esa corrida, que el
+        plan ejecuta una única vez al cierre. La corrida dedicada de TASK-002 (25/25, exit 0) respalda el criterio pero
+        no sustituye la evidencia de TASK-007; queda condicionado a TASK-007 (AC-701). Sin defectos obligatorios en el
+        código del alcance; status submitted por el criterio no observado."
+    - at: 2026-10-24T17:11:39.577Z
+      event: run_stopped
+      detail: "Error: Stagnation budget exhausted"
+    - at: 2026-10-25T03:23:06.263Z
+      event: external_reconciliation
+      detail: External YAML validated; evidence will be rechecked
+    - at: 2026-10-25T03:23:06.351Z
+      event: replanned
+      detail: Accepted validated plan changes
+    - at: 2026-10-25T03:23:14.202Z
+      event: run_started
+      detail: RUN-5d6a0246-e512-44b2-9b71-035e08cdb8dd
+    - at: 2026-10-25T03:23:23.723Z
+      event: repository_reconciled
+      detail: 4c739b2e1165bb45b0aed4655137f8a719241d2e0cac0ee32cd9d295de8ed9fa
+    - at: 2026-10-25T03:23:23.897Z
+      event: assignment_prepared
+      detail: TASK-002 implementation ses_e8eea6494ffe7wZprvrAG44pOV
+    - at: 2026-10-27T12:08:15.623Z
+      event: environment_migrated
+      detail: Unity 6000.6.7f1 en consumidores y paquetes; 249/249 pruebas en URP y HDRP; evidencia en Reports/Validation/unity-6000.6.7f1-migration-2026-10-27.md
+  owner_session: ses_e91a3103affe8xwv7tVmZM56Tk
+  repository_fingerprint: 4c739b2e1165bb45b0aed4655137f8a719241d2e0cac0ee32cd9d295de8ed9fa

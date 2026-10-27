@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="5" result="Failed(Child)" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1,0431077">
+  <test-suite type="TestSuite" id="1000" name="com.unity.template.urp-blank" fullname="com.unity.template.urp-blank" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1.043108" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1300" name="TramaRoads.EditModeTests.dll" fullname="D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP/Library/ScriptAssemblies/TramaRoads.EditModeTests.dll" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1.024954" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19568" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1301" name="TramaRoads" fullname="TramaRoads" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1.022592" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1302" name="Tests" fullname="TramaRoads.Tests" runstate="Runnable" testcasecount="254" result="Failed" site="Child" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1.020697" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestFixture" id="1067" name="RoadCulDeSacEditModeTests" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" testcasecount="16" result="Failed" site="Child" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="1.001039" total="5" passed="0" failed="5" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-case id="1081" name="TileSize_MatchesTheRoadOnOuterSidewalkAndIsland" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileSize_MatchesTheRoadOnOuterSidewalkAndIsland" methodname="TileSize_MatchesTheRoadOnOuterSidewalkAndIsland" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" seed="723357010" result="Failed" start-time="2026-10-27 12:30:11Z" end-time="2026-10-27 12:30:12Z" duration="0.323521" asserts="0">
+              <properties>
+                <property name="retryIteration" value="0" />
+                <property name="repeatIteration" value="0" />
+              </properties>
+              <failure>
+                <message><![CDATA[  Cul-de-sac outer sidewalk must use the street's physical tile scale.
+  Expected: 3.00000048f +/- 9.99999975E-05f
+  But was:  1.00000036f
+]]></message>
+                <stack-trace><![CDATA[at TramaRoads.Tests.RoadCulDeSacEditModeTests.TileSize_MatchesTheRoadOnOuterSidewalkAndIsland () [0x00135] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadCulDeSacEditModeTests.cs:182
+]]></stack-trace>
+              </failure>
+            </test-case>
+            <test-suite type="ParameterizedMethod" id="1086" name="TileUvs_MeetBothRoadSidewalksWithoutASeam" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" testcasecount="4" result="Failed" site="Child" start-time="2026-10-27 12:30:12Z" end-time="2026-10-27 12:30:12Z" duration="0.657635" total="4" passed="0" failed="4" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-case id="1082" name="TileUvs_MeetBothRoadSidewalksWithoutASeam(Start,False)" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam(Start,False)" methodname="TileUvs_MeetBothRoadSidewalksWithoutASeam" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" seed="835016538" result="Failed" start-time="2026-10-27 12:30:12Z" end-time="2026-10-27 12:30:12Z" duration="0.159098" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The tile grid must continue at Left sidewalk / Start
+  Expected: less than 9.99999975E-05f
+  But was:  3.33333492f
+]]></message>
+                  <stack-trace><![CDATA[at TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam (TramaRoads.RoadConnectorEnd end, System.Boolean curveAndSlope) [0x002b2] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadCulDeSacEditModeTests.cs:221
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1083" name="TileUvs_MeetBothRoadSidewalksWithoutASeam(End,False)" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam(End,False)" methodname="TileUvs_MeetBothRoadSidewalksWithoutASeam" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" seed="592586541" result="Failed" start-time="2026-10-27 12:30:12Z" end-time="2026-10-27 12:30:12Z" duration="0.169404" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The tile grid must continue at Left sidewalk / End
+  Expected: less than 9.99999975E-05f
+  But was:  9.28559208f
+]]></message>
+                  <stack-trace><![CDATA[at TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam (TramaRoads.RoadConnectorEnd end, System.Boolean curveAndSlope) [0x002b2] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadCulDeSacEditModeTests.cs:221
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1084" name="TileUvs_MeetBothRoadSidewalksWithoutASeam(Start,True)" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam(Start,True)" methodname="TileUvs_MeetBothRoadSidewalksWithoutASeam" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" seed="965999263" result="Failed" start-time="2026-10-27 12:30:12Z" end-time="2026-10-27 12:30:12Z" duration="0.163469" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The tile grid must continue at Left sidewalk / Start
+  Expected: less than 9.99999975E-05f
+  But was:  3.33333588f
+]]></message>
+                  <stack-trace><![CDATA[at TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam (TramaRoads.RoadConnectorEnd end, System.Boolean curveAndSlope) [0x002b2] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadCulDeSacEditModeTests.cs:221
+]]></stack-trace>
+                </failure>
+              </test-case>
+              <test-case id="1085" name="TileUvs_MeetBothRoadSidewalksWithoutASeam(End,True)" fullname="TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam(End,True)" methodname="TileUvs_MeetBothRoadSidewalksWithoutASeam" classname="TramaRoads.Tests.RoadCulDeSacEditModeTests" runstate="Runnable" seed="449302771" result="Failed" start-time="2026-10-27 12:30:12Z" end-time="2026-10-27 12:30:12Z" duration="0.155831" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <failure>
+                  <message><![CDATA[  The tile grid must continue at Left sidewalk / End
+  Expected: less than 9.99999975E-05f
+  But was:  8.80056858f
+]]></message>
+                  <stack-trace><![CDATA[at TramaRoads.Tests.RoadCulDeSacEditModeTests.TileUvs_MeetBothRoadSidewalksWithoutASeam (TramaRoads.RoadConnectorEnd end, System.Boolean curveAndSlope) [0x002b2] in D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core\Tests\Editor\RoadCulDeSacEditModeTests.cs:221
+]]></stack-trace>
+                </failure>
+                <output><![CDATA[Saving results to: C:/Users/Esteban/AppData/LocalLow/Unity Technologies/com.unity.template.urp-blank\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

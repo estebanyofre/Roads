@@ -116,7 +116,7 @@ def audit_package(record, definitions, references):
     metadata = json.loads(files["package.json"])
     require(metadata["name"] == name and metadata["version"] == record["version"],
             "Package identity differs from release manifest", issues)
-    require(metadata.get("unity") == "6000.6" and metadata.get("unityRelease") == "4f1",
+    require(metadata.get("unity") == "6000.6" and metadata.get("unityRelease") == "7f1",
             "Declared Unity minimum differs", issues)
     require(metadata.get("license") == "MIT", "License differs", issues)
     dependencies = metadata.get("dependencies", {})
@@ -157,9 +157,12 @@ def verify_external_references(used):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", required=True, help="Client date YYYY-MM-DD, used in the report filename.")
+    parser.add_argument("--label", default="", help="Optional report suffix for separate releases on the same date.")
     args = parser.parse_args()
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
         parser.error("--date must be YYYY-MM-DD")
+    if args.label and not re.fullmatch(r"[A-Za-z0-9.-]+", args.label):
+        parser.error("--label must contain only letters, numbers, periods or hyphens")
     manifest_bytes = (ROOT / "Releases/release-manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes.decode("utf-8-sig"))
     issues, definitions, references = [], defaultdict(list), []
@@ -193,7 +196,8 @@ def main():
                             "internalReferenceCount": len(internal), "externalReferenceCount": len(external),
                             "builtinReferenceCount": len(builtin), "externalDependencies": external_checks,
                             "unresolvedReferences": unresolved}, "issues": issues}
-    output = ROOT / "Reports/Validation" / ("upm-archive-integrity-" + args.date + ".json")
+    suffix = "-" + args.label if args.label else ""
+    output = ROOT / "Reports/Validation" / ("upm-archive-integrity-" + args.date + suffix + ".json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({"status": report["status"], "report": str(output), "files": sum(p.get("fileCount", 0) for p in packages),

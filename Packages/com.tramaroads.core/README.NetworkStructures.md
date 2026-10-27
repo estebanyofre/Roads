@@ -52,6 +52,18 @@ Los kits admiten módulos FBX opcionales y generación geométrica de respaldo. 
 
 Los túneles incluyen envolvente, portales, pasos de servicio, alojamientos de iluminación/ventilación y puertas técnicas cerradas opcionales. Las puertas permiten seleccionar lado, dimensiones, separación y prefab; son módulos visuales sin corredor interior. Los colliders de la envolvente dejan libre la calzada. La iluminación de la muestra es un ejemplo; la configuración de luminarias de producción pertenece a cada pipeline.
 
+## Puentes cortados, finales y pavimento dañado
+
+El menú agrega **Puente cortado — Losas**, **Final de calle con escombros** y **Final de calle con retorno (cul-de-sac)**. Respeta puertos libres, escenas cargadas, escala unitaria y la transacción Undo/Redo existente. Los finales no agregan nodos ni conexiones de red.
+
+En `RoadStructureSpan.BridgeCutEnds`, elegir `None`, `Start`, `End` o `Both` y ejecutar **Build / Update Structure**. Los extremos cortados omiten estribos/apoyos de extremo, acortan barreras y muestran borde quebrado, fierros y escombros deterministas. `RoadBridgeKit` admite materiales opcionales de escombros/fierros y `cutRubbleAmount`. Los escombros son decorativos sin collider; el corte no recorta la calzada física del tramo. Un túnel rechaza cortes. No se modifica Terrain.
+
+`RoadEndCap.CapKind` permite `CurbBar`, `RubbleBerm` y `CulDeSac`. Construir/actualizar desde el inspector del final. El montículo con escombros bloquea la calzada y mantiene cierres de vereda. El retorno tiene anillo transitable, isla con collider, cordón y vereda exterior; sigue el marco 3D de curvas y pendientes. Radios exterior/isla por defecto: 9/3,5 m, mínimos 5/1 m. El anillo debe tener al menos 2 m y 0,75 veces el ancho de calzada. No se comprueba espacio libre ni trayectorias vehiculares.
+
+En `RoadSection.damagePatches`, configurar centro `station`, `length`, `width`, `lateralOffset`, `depth`, `rubbleAmount` y `severe`; reconstruir la sección. Los rectángulos deben caber en el tramo/calzada sin solaparse (tolerancia 0,01 m). Depresión, grietas y bloques usan el ID estable e índice para reconstrucciones deterministas. `roadDamageMaterial` usa el asfalto existente como fallback. El daño visual conserva la colisión base; `blockTraffic` agrega colliders al parche y a sus bloques, sin simular un pozo físico. No valida intersecciones con crosswalks, driveways o pintura longitudinal.
+
+La demo añade cuatro calles independientes, un final con escombros, un retorno, un puente cortado y dos parches (uno severo con bloqueo). Su verificación conserva el fingerprint de las 16 calles previas. Las piezas y superficies siguen siendo arte de prototipo. Consultar el [manual](Documentation~/UserManual.md) para parámetros y límites.
+
 ## Terrain reversible
 
 Activar `Excavation.enabled` para modificar Terrain al ejecutar Build explícitamente. `cutPortalHoles` abre los extremos; `cutTerrainHoles` abre el corredor completo. `lowerHeightmap`, profundidad y longitud de rampa controlan el rebaje de accesos. No se excava desde `OnValidate`.

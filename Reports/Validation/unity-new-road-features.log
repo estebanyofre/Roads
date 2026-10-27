@@ -1,0 +1,1436 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 32348)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 14144)
+VBCSCompiler prewarm took 21.04 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban" at "2026-10-27T11:47:47.3235632Z"
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'es' Physical Memory: 32173 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-27T11:47:47Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 2340, path: "C:/Program Files/Unity Hub/UnityLicensingClient_V1/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              0721a272c17343418331e8d808523d29
+  Correlation Id:          df9b1d3f9caa1854b4ef2bc9b2515129
+  External correlation Id: 2730398051879083568
+  Machine Id:              JdyNiEo0TBSeFUwjnUxqDEDFVMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Esteban" (connect: 0.00s, validation: 0.00s, handshake: 0.07s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban-notifications" at "2026-10-27T11:47:47.3964504Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4045105-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Module] Licensing Background thread has ended after 0.08s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+-projectPath
+D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP
+-runTests
+-testPlatform
+EditMode
+-testFilter
+TramaRoads.Tests.RoadBridgeCutEditModeTests;TramaRoads.Tests.RoadEndCapVariantsEditModeTests;TramaRoads.Tests.RoadEndCapEditModeTests;TramaRoads.Tests.RoadCulDeSacEditModeTests;TramaRoads.Tests.RoadDamagePatchEditModeTests;TramaRoads.Tests.RoadSectionEditModeTests
+-testResults
+D:\PROYECTOS\Games\Roads\Reports\Validation\editmode-new-road-features.xml
+-logFile
+D:\PROYECTOS\Games\Roads\Reports\Validation\unity-new-road-features.log
+Successfully changed project path to: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP
+D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [20888]  Target information:
+
+Player connection [20888]  * "[IP] 172.19.80.1 [Port] 55504 [Flags] 2 [Guid] 265023718 [EditorId] 265023718 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20888]  * "[IP] 192.168.250.156 [Port] 55504 [Flags] 2 [Guid] 265023718 [EditorId] 265023718 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20888]  * "[IP] 10.42.29.6 [Port] 55504 [Flags] 2 [Guid] 265023718 [EditorId] 265023718 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20888]  * "[IP] 10.45.15.6 [Port] 55504 [Flags] 2 [Guid] 265023718 [EditorId] 265023718 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20888]  * "[IP] 192.168.68.58 [Port] 55504 [Flags] 2 [Guid] 265023718 [EditorId] 265023718 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [20888] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [20888] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Package Manager] Connected to IPC stream "Upm-25444" after 0.3 seconds.
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURPUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   NVIDIA
+    VRAM:     3964 MB
+    Driver:   32.0.15.6607
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56444
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.002523 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.964 seconds
+Domain Reload Profiling: 1744ms
+	BeginReloadAssembly (220ms)
+		CreateAndSetChildDomain (10ms)
+	RebuildCommonClasses (7ms)
+	RebuildNativeTypeToScriptingClass (22ms)
+	initialDomainReloadingComplete (104ms)
+	LoadAllAssembliesAndSetupDomain (424ms)
+		LoadAssemblies (205ms)
+		TypeCache.Refresh (290ms)
+			TypeCache.ScanAssembly (271ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (966ms)
+		SetupLoadedEditorAssemblies (0ms)
+			BeforeProcessingInitializeOnLoad (150ms)
+			ProcessInitializeOnLoadAttributes (185ms)
+			ProcessInitializeOnLoadMethodAttributes (296ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 24 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.modules.physics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.uielements@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.ui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.animation)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.terrain@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.graph-authoring@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.test-framework@1.8.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.test-framework.performance@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+    com.unity.ext.nunit@2.1.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Local packages:
+    com.tramaroads.core@file:D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core (location: D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.01 seconds
+[ScriptCompilation] Requested script compilation because: AssetDatabase observed changes in script compilation related files
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 2s399ms
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheMiss abca34b339e7582e5dedf4feae9ea61100000000000000000000000000000006]
+[516/650    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+[646/650    1s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others)
+[           0s] Csc Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll (+2 others) [CacheWrite abca34b339e7582e5dedf4feae9ea61100000000000000000000000000000006]
+[647/650    0s] ILPostProcess Library/Bee/artifacts/1900b0aE.dag/post-processed/TramaRoads.EditModeTests.dll (+pdb)
+Processing assembly Library/Bee/artifacts/1900b0aE.dag/TramaRoads.EditModeTests.dll, with 146 defines and 299 references
+
+processors: Unity.Jobs.CodeGen.JobsILPostProcessor, zzzUnity.Burst.CodeGen.BurstILPostProcessor
+
+1 processor(s) skipped this assembly
+
+running Unity.Jobs.CodeGen.JobsILPostProcessor
+[648/650    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.pdb
+[649/650    0s] CopyFiles Library/ScriptAssemblies/TramaRoads.EditModeTests.dll
+*** Tundra build success (2.36 seconds), 5 items updated, 650 evaluated
+AssetDatabase: script compilation time: 3.374918s
+Total cache size 268798384
+Total cache size after purge 267488164, took 00:00:00.4792108
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  1.090 seconds
+Domain Reload Profiling: 2142ms
+	BeginReloadAssembly (390ms)
+		DisableScriptedObjects (37ms)
+		CreateAndSetChildDomain (72ms)
+	RebuildCommonClasses (15ms)
+	RebuildNativeTypeToScriptingClass (22ms)
+	initialDomainReloadingComplete (99ms)
+	LoadAllAssembliesAndSetupDomain (525ms)
+		LoadAssemblies (411ms)
+		TypeCache.Refresh (95ms)
+			TypeCache.ScanAssembly (86ms)
+		AnalyzeDomain (40ms)
+			BuildScriptInfoCaches (32ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (1092ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (187ms)
+			ProcessInitializeOnLoadAttributes (169ms)
+			ProcessInitializeOnLoadMethodAttributes (119ms)
+			AfterProcessingInitializeOnLoad (11ms)
+		AwakeInstancesAfterBackupRestoration (35ms)
+Starting new worker id: 0 with log in D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=474212266803a144ebc9a1dd6dd39c42): Total: 6.945 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=2177 ms
+		Asset DB Callback time: managed=186 ms, native=19 ms
+		Scripting: domain reloads=1, domain reload time=1132 ms, compile time=3378 ms, other=50 ms
+		Project Asset Count: scripts=689, non-scripts=1475
+		Asset File Changes: new=0, changed=1, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 19.067ms
+	ApplyChangesToAssetFolders: 1.141ms
+	Scan: 97.607ms
+	Collect global state as custom dependencies: 26.746ms
+	OnSourceAssetsModified: 0.867ms
+	CategorizeScriptCompilationAssets: 16.141ms
+	ProcessAssetsWithTransientArtifactChanges: 55.658ms
+	CategorizeAssets: 44.948ms
+	CompileScripts: 3377.965ms
+	ImportOutOfDateAssets: 1108.637ms (1093.913ms without children)
+		UnloadImportedAssets: 0.864ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.489ms
+		ImportSchedulerStart: 13.319ms
+	PostProcessAllAssets: 187.896ms
+		VCAutoAddAssetPostprocess 1.129ms
+		PostProcessCallbackCreateDeferredMaterials 0.084ms
+		MonoPostProcessAllAssets: 185.765ms
+			AssetPostprocessor.OnPostprocessAllAssets 80.861ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 25.676ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 20.573ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 8.190ms
+			AssetChangedListener.OnPostprocessAllAssets 4.228ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 3.856ms
+			SyncVS.PostprocessSyncProject 3.367ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 3.085ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 3.061ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.992ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 2.057ms
+			MaterialPostprocessor.OnPostprocessAllAssets 1.561ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.118ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.942ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 0.882ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 0.725ms
+			PostProcessor.OnPostprocessAllAssets 0.681ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.515ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 0.483ms
+			AssetEvents.OnPostprocessAllAssets 0.465ms
+			ThemePostprocessor.OnPostprocessAllAssets 0.399ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.385ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 0.267ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.256ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.232ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.227ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.131ms
+	PostAssetChangesProfiler: 1.892ms
+	UnloadStreamsBegin: 3.276ms
+	PersistCurrentRevisions: 0.059ms
+	GenerateScriptTypeHashes: 1.517ms
+	GenerateScriptTypeSerializationHashes: 2.641ms
+	Untracked: 1968.204ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Scanning for USB devices : 2.391ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-com.unity.template.urp-blank
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2875 unused Assets / (6.3 MB). Loaded Objects now: 3895.
+Memory consumption went from 314.0 MB to 307.7 MB.
+Total: 13.937300 ms (FindLiveObjects: 0.498400 ms CreateObjectMapping: 0.253900 ms MarkObjects: 9.255000 ms  DeleteObjects: 3.724600 ms)
+
+[Project] Loading completed in 12.231 seconds
+	Project init time: 				11.771 seconds
+		Template init time: 		0.000 seconds
+		Package Manager init time: 		0.302 seconds
+		Asset Database init time: 		0.690 seconds
+		Global illumination init time: 	0.003 seconds
+		Assemblies load time: 			1.826 seconds
+		Unity extensions init time: 	0.011 seconds
+		Asset Database refresh time: 	6.945 seconds
+	Scene opening time: 			0.173 seconds
+##utp:{"type":"ProjectInfo","version":2,"phase":"Immediate","time":1793101679521,"processId":25444,"projectLoad":12.2307951,"projectInit":11.7707217,"templateInit":0.0,"packageManagerInit":0.3023033,"assetDatabaseInit":0.6904022,"globalIlluminationInit":0.0029425,"assembliesLoad":1.8264603,"unityExtensionsInit":0.0114624,"assetDatabaseRefresh":6.9449867,"sceneOpening":0.1727274}
+##utp:{"type":"EditorInfo","version":2,"phase":"Immediate","time":1793101679521,"processId":25444,"editorVersion":"6000.6.7f1 (b22767f04f04)","branch":"6000.6/staging","buildType":"Release","platform":"Windows"}
+[Licensing::Client] Successfully resolved entitlement details
+Running tests for ExecutionSettings with details:
+targetPlatform = 
+playerHeartbeatTimeout = 600
+filters[0] = 
+   Filter with settings:
+   testMode = EditMode
+   targetPlatform = 
+   testNames = null
+   groupNames = TramaRoads.Tests.RoadBridgeCutEditModeTests, TramaRoads.Tests.RoadEndCapVariantsEditModeTests, TramaRoads.Tests.RoadEndCapEditModeTests, TramaRoads.Tests.RoadCulDeSacEditModeTests, TramaRoads.Tests.RoadDamagePatchEditModeTests, TramaRoads.Tests.RoadSectionEditModeTests
+   categoryNames = null
+   assemblyNames = null
+ignoreTests = {}
+featureFlags = null
+
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:InitializeAndExecuteRun (string[]) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/Executer.cs:53)
+UnityEditor.TestTools.TestRunner.CommandLineTest.TestStarter:InitializeAndExecuteRun () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/TestStarter.cs:64)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 53)
+
+Start Indexing on Editor startup
+[Indexing] Starting Initial Indexing for Assets
+[UnityConnectServicesConfig] config is NOT valid, switching to default
+Created GICache directory at C:/Users/Esteban/AppData/LocalLow/Unity/Caches/GiCache. Took: 0.026s, timestamps: [12.236 - 12.263]
+Unloading 8 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 6 unused Assets / (214.9 KB). Loaded Objects now: 4056.
+Memory consumption went from 322.6 MB to 322.4 MB.
+Total: 10.806700 ms (FindLiveObjects: 0.321200 ms CreateObjectMapping: 0.084700 ms MarkObjects: 9.862400 ms  DeleteObjects: 0.293100 ms)
+
+Executing IPrebuildSetup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPrebuildSetup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4050.
+Memory consumption went from 324.2 MB to 324.2 MB.
+Total: 8.885600 ms (FindLiveObjects: 0.275400 ms CreateObjectMapping: 0.060000 ms MarkObjects: 8.403000 ms  DeleteObjects: 0.010900 ms)
+
+Importing 'GUID: fb4df4d0be48736449ca646cf494a416 - Path: Assets/TramaRoadsBridgeCutTests_60558768a48341d0b03b96df415d63f1' with importer (DefaultImporter)
+Worker ready: AssetImportWorkerHW0 0
+Imported 'GUID: fb4df4d0be48736449ca646cf494a416' -> (Import Result ID: 'b1ceb2b835286f407f22c56c8fe6b238') in 0.018 seconds [static dependencies only]. Details - ImportResultOutputID=9ad4a40d35abbca06c9ce92867960bfb DependenciesID=25982b4de5227ac9a925c502e79c88bd StaticDependenciesID=3fa32b434683ca85e33f1b0582f5836f 
+Asset Pipeline Refresh (id=e02b6f8d17174d143aca61d4ff02ebbd): Total: 0.118 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Bridge span has -1,3 m estimated structural soffit clearance above road 'Bridge cut source End' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:ValidateBridgeClearance (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:776)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildBridge (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:377)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:175)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreateSection (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.Editor.RoadConnectionCreationUtility/CreationState,UnityEngine.GameObject&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:636)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.RoadEndCapKind) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:219)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:121)
+TramaRoads.Tests.RoadBridgeCutEditModeTests:BridgeCutCreation_BuildsSectionWithCutAtTheFreeEndAndUndoRedo (TramaRoads.RoadConnectorEnd,TramaRoads.RoadBridgeCutEnds) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Tests/Editor/RoadBridgeCutEditModeTests.cs:288)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execute>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/EditModeRunTask.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 776)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (22.6 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.2 MB to 322.2 MB.
+Total: 10.658800 ms (FindLiveObjects: 0.322400 ms CreateObjectMapping: 0.087500 ms MarkObjects: 10.046100 ms  DeleteObjects: 0.056000 ms)
+
+Asset Pipeline Refresh (id=39d6283ccc0805b4c9b8657224f240d5): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=7f951922b91510e4690c00d067a305b5): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=80d9114e712895a419d624e12e683411): Total: 0.016 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 321.8 MB to 321.8 MB.
+Total: 12.174400 ms (FindLiveObjects: 0.292400 ms CreateObjectMapping: 0.076000 ms MarkObjects: 11.624800 ms  DeleteObjects: 0.019100 ms)
+
+Importing 'GUID: 6b6ff2c4066003d49b8504f0b37c3ac5 - Path: Assets/TramaRoadsBridgeCutTests_953f7294e2f54cd0943af6541f8dc15b' with importer (DefaultImporter)
+Imported 'GUID: 6b6ff2c4066003d49b8504f0b37c3ac5' -> (Import Result ID: '35e0b1c41216b91cb20bd3ddeb88bf9d') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=7d4a65585bea6630a3e2532149c7a777 DependenciesID=a8a8e53ce89f020e053feb410f460942 StaticDependenciesID=fc49075748a8c31f9312f74f0c1dc2e8 
+Asset Pipeline Refresh (id=7df2050fb37f9484ab9a203bca68e12c): Total: 0.065 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Bridge span has -1,5 m estimated structural soffit clearance above road 'Bridge cut source Start' near station 30,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:ValidateBridgeClearance (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:776)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildBridge (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:377)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:175)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreateSection (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.Editor.RoadConnectionCreationUtility/CreationState,UnityEngine.GameObject&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:636)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.RoadEndCapKind) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:219)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:121)
+TramaRoads.Tests.RoadBridgeCutEditModeTests:BridgeCutCreation_BuildsSectionWithCutAtTheFreeEndAndUndoRedo (TramaRoads.RoadConnectorEnd,TramaRoads.RoadBridgeCutEnds) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Tests/Editor/RoadBridgeCutEditModeTests.cs:288)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execute>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/EditModeRunTask.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 776)
+
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (14.6 KB). Loaded Objects now: 4051.
+Memory consumption went from 321.9 MB to 321.9 MB.
+Total: 10.271100 ms (FindLiveObjects: 0.284100 ms CreateObjectMapping: 0.050900 ms MarkObjects: 9.687200 ms  DeleteObjects: 0.087800 ms)
+
+Asset Pipeline Refresh (id=fdb0681f2f9521b4ca379aaf559f7f9f): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=13fb95fcd79b1e4418b153d8c3e38cb3): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=9c5e5c5e64a05cf469a7053add2a3471): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 322.0 MB to 322.0 MB.
+Total: 10.099500 ms (FindLiveObjects: 0.360900 ms CreateObjectMapping: 0.091700 ms MarkObjects: 9.468500 ms  DeleteObjects: 0.018600 ms)
+
+Importing 'GUID: f97de1419b4ef04418d1daebc16332f8 - Path: Assets/TramaRoadsBridgeCutTests_37c9f98999a847ac8c88c3de611428e8' with importer (DefaultImporter)
+Imported 'GUID: f97de1419b4ef04418d1daebc16332f8' -> (Import Result ID: '5af1fe6555b95d02721f0915a3ea1630') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=fae5b572dc482a5fd240b7eb1b12f7ac DependenciesID=86e536d760c370b90fb01b5e75ee2d50 StaticDependenciesID=d974bb9e584dbbaaf5cebdb698c0f4cf 
+Asset Pipeline Refresh (id=e8cfdde758b62024ba647b2bbd6dd94d): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Bridge span has -1,3 m estimated structural soffit clearance above road 'Occupied bridge cut source' near station 0,0 m; advisory warning threshold is 5,5 m. This estimate includes the deck, girders, bearings, abutments, and generated pier caps; it is diagnostic only and does not certify structural adequacy or code clearance. Raise the bridge profile or lower/realign the crossing road.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object,UnityEngine.Object)
+UnityEngine.Debug:LogWarning (object,UnityEngine.Object)
+TramaRoads.Editor.RoadStructureBuildUtility:ValidateBridgeClearance (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:776)
+TramaRoads.Editor.RoadStructureBuildUtility:BuildBridge (TramaRoads.Editor.RoadStructureBuildUtility/BuildContext,single,single,TramaRoads.RoadBridgeKit) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:377)
+TramaRoads.Editor.RoadStructureBuildUtility:TryBuild (TramaRoads.RoadStructureSpan,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs:175)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreateSection (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.Editor.RoadConnectionCreationUtility/CreationState,UnityEngine.GameObject&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:636)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,TramaRoads.Editor.RoadConnectionVerticalPreset,bool,TramaRoads.RoadEndCapKind) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:219)
+TramaRoads.Editor.RoadConnectionCreationUtility:TryCreate (TramaRoads.RoadSection,TramaRoads.RoadConnectorEnd,TramaRoads.Editor.RoadConnectionCreationType,UnityEngine.GameObject&,string&,TramaRoads.RoadBridgeStyle,TramaRoads.RoadTunnelStyle,bool) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs:121)
+TramaRoads.Tests.RoadBridgeCutEditModeTests:BridgeCutCreation_RejectsOccupiedPortsAndNonBridgeTypes () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Tests/Editor/RoadBridgeCutEditModeTests.cs:322)
+System.Reflection.RuntimeMethodInfo:Invoke (object,System.Reflection.BindingFlags,System.Reflection.Binder,object[],System.Globalization.CultureInfo)
+System.Reflection.MethodBase:Invoke (object,object[])
+NUnit.Framework.Internal.Reflect:InvokeMethod (System.Reflection.MethodInfo,object,object[])
+NUnit.Framework.Internal.MethodWrapper:Invoke (object,object[])
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunNonAsyncTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:RunTestMethod (NUnit.Framework.Internal.ITestExecutionContext)
+NUnit.Framework.Internal.Commands.TestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext)
+UnityEngine.TestTools.UnityTestMethodCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/UnityTestMethodCommand.cs:19)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<>c__DisplayClass3_0:<Execute>b__0 () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:CaptureException (NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:93)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:ExecuteAndCheckLog (UnityEngine.TestTools.Logging.LogScope,NUnit.Framework.Internal.TestResult,System.Action) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:104)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:32)
+UnityEngine.TestRunner.NUnitExtensions.Runner.UnityLogCheckDelegatingCommand/<ExecuteEnumerable>d__4:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/UnityLogCheckDelegatingCommand.cs:43)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<NUnit.Framework.ITestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.ImmediateEnumerableCommand:Execute (NUnit.Framework.Internal.ITestExecutionContext) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/ImmediateEnumerableCommand.cs:18)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:220)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<System.Reflection.MethodInfo>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.BeforeAfterTestCommandBase`1/<ExecuteEnumerable>d__16<UnityEngine.TestTools.IOuterUnityTestAction>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/BeforeAfterTestCommandBase.cs:213)
+UnityEngine.TestTools.RetryCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RetryCommand.cs:37)
+UnityEngine.TestTools.RepeatCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/RepeatCommand.cs:36)
+UnityEngine.TestTools.IgnoreTestCommand/<ExecuteEnumerable>d__3:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/IgnoreTestCommand.cs:42)
+UnityEngine.TestTools.StrictCheckCommand/<ExecuteEnumerable>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Commands/StrictCheckCommand.cs:29)
+UnityEngine.TestRunner.NUnitExtensions.Runner.DefaultTestWorkItem/<PerformWork>d__2:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/DefaultTestWorkItem.cs:58)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<RunChildren>d__17:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:209)
+UnityEngine.TestRunner.NUnitExtensions.Runner.CompositeWorkItem/<PerformWork>d__13:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEngine.TestRunner/NUnitExtensions/Runner/CompositeWorkItem.cs:83)
+UnityEditor.TestTools.TestRunner.EditModeRunner:MoveNextAndUpdateYieldObject () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:180)
+UnityEditor.TestTools.TestRunner.EditModeRunner:TestConsumer (UnityEditor.TestTools.TestRunner.TestRunnerStateSerializer) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRunner/EditModeRunner.cs:220)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.EditModeRunTask/<Execute>d__1:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/EditModeRunTask.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs Line: 776)
+
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (19.8 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.1 MB to 322.1 MB.
+Total: 10.700400 ms (FindLiveObjects: 0.315400 ms CreateObjectMapping: 0.095700 ms MarkObjects: 10.069300 ms  DeleteObjects: 0.060100 ms)
+
+Asset Pipeline Refresh (id=ddded5f3db93628438cc550cea6ccba8): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=96573441106c86d4699e9c9ecce64933): Total: 0.038 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=ac56d777c7418d747bb9b32dfa1b1a2b): Total: 0.016 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.1 MB to 322.1 MB.
+Total: 10.454500 ms (FindLiveObjects: 0.312200 ms CreateObjectMapping: 0.097700 ms MarkObjects: 9.869400 ms  DeleteObjects: 0.018400 ms)
+
+Importing 'GUID: c26b791a09f30464dbea1edcedb62428 - Path: Assets/TramaRoadsBridgeCutTests_75d43e079c3a41209923650ba5b1d43d' with importer (DefaultImporter)
+Imported 'GUID: c26b791a09f30464dbea1edcedb62428' -> (Import Result ID: '43a458ad113068b325c5c5dfdf621aab') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=64a04643726da83b6b459c3c6de363d1 DependenciesID=9f7a495e14a5fbe1b96fd208141cd39a StaticDependenciesID=1721f9481f2694d42501178c92cfc10d 
+Asset Pipeline Refresh (id=d4b36fffec5eea94294306c6c1657ebd): Total: 0.067 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (14.0 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.3 MB to 322.3 MB.
+Total: 10.036700 ms (FindLiveObjects: 0.385200 ms CreateObjectMapping: 0.111300 ms MarkObjects: 9.320000 ms  DeleteObjects: 0.066000 ms)
+
+Asset Pipeline Refresh (id=b1b1d8b235debd74db3db16c1b031a02): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=61f8519edd9b0dd4896adf22db4ee03c): Total: 0.035 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c68134304fccbc04ab819799404447da): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.3 MB to 322.3 MB.
+Total: 10.674300 ms (FindLiveObjects: 0.300300 ms CreateObjectMapping: 0.064800 ms MarkObjects: 10.142500 ms  DeleteObjects: 0.015500 ms)
+
+Importing 'GUID: 6edbe9c51af11fe45b1c7dd7a7d5a2cc - Path: Assets/TramaRoadsBridgeCutTests_6790fef4eca64b96a01d5074290707a6' with importer (DefaultImporter)
+Imported 'GUID: 6edbe9c51af11fe45b1c7dd7a7d5a2cc' -> (Import Result ID: '57e4d2f9ddaebdfa0449dbf2abdc25d7') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=1a19038ba032aa6c4f2dbf4df6003ddb DependenciesID=00df602743cedbfd531f44213d96dbf7 StaticDependenciesID=8030fa8914e64b545f6fca9f66aabac6 
+Asset Pipeline Refresh (id=f01ee826dad9565439859f48fec46df9): Total: 0.069 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (13.0 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.5 MB to 322.5 MB.
+Total: 9.321700 ms (FindLiveObjects: 0.301600 ms CreateObjectMapping: 0.053700 ms MarkObjects: 8.760900 ms  DeleteObjects: 0.055500 ms)
+
+Asset Pipeline Refresh (id=ae80d21441704b547b0966db46b73245): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=7ce1ac033445a0c4b9d34479d7ee3a5b): Total: 0.035 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=1177bd0b88655b24192d7b4c7b9b5c12): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.4 MB to 322.4 MB.
+Total: 10.485600 ms (FindLiveObjects: 0.301300 ms CreateObjectMapping: 0.067300 ms MarkObjects: 9.884000 ms  DeleteObjects: 0.073700 ms)
+
+Importing 'GUID: 75f203cf474283c4e98d812b788252d3 - Path: Assets/TramaRoadsBridgeCutTests_95ac7dfb26284100836f571010e64b53' with importer (DefaultImporter)
+Imported 'GUID: 75f203cf474283c4e98d812b788252d3' -> (Import Result ID: 'a58ff66554b0068a85e814aab98db6ba') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=3b08591a1dcf487287bf015aacbf9ee8 DependenciesID=efe9ee44b0443cfe2b9b8c824a94a341 StaticDependenciesID=fd56d80f4b3fe8ebe8c6fecdac760cde 
+Asset Pipeline Refresh (id=c28d1f6ce9d374a4cb984842460cc17a): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (15.0 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.5 MB to 322.5 MB.
+Total: 10.338500 ms (FindLiveObjects: 0.329900 ms CreateObjectMapping: 0.057000 ms MarkObjects: 9.730800 ms  DeleteObjects: 0.054500 ms)
+
+Asset Pipeline Refresh (id=9832a730b00832e49948d482486b6930): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=d5b11ab2fa046e54394bff20fe4230c9): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=03d10a3a2d0986a4f9a927fd58e186a2): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.5 MB to 322.5 MB.
+Total: 9.637900 ms (FindLiveObjects: 0.278300 ms CreateObjectMapping: 0.055500 ms MarkObjects: 9.132200 ms  DeleteObjects: 0.018600 ms)
+
+Importing 'GUID: f9cd6273d853c2b4aabf3c9c772a6989 - Path: Assets/TramaRoadsBridgeCutTests_62691fba99ca46e8be5f2f27e81397c5' with importer (DefaultImporter)
+Imported 'GUID: f9cd6273d853c2b4aabf3c9c772a6989' -> (Import Result ID: '9a2f295e4b91f66653d173d73f3be01c') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=326f33097121b63fbf3fd1afa5f0c9fc DependenciesID=4a006fce3a2cd49a47b315272133c88f StaticDependenciesID=fc6153f46144e85cb507024de2782088 
+Asset Pipeline Refresh (id=773f3f79f21eb1646b405648a5ea6736): Total: 0.066 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (11.0 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 18.587500 ms (FindLiveObjects: 0.487300 ms CreateObjectMapping: 0.166300 ms MarkObjects: 17.526400 ms  DeleteObjects: 0.127400 ms)
+
+Asset Pipeline Refresh (id=ecefeb8a4dc035048a0fb615c8f3a3cb): Total: 0.015 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c5a35d114a5af714d9d5238e2ae293b1): Total: 0.041 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=6870025446a6bf64a9bfa0adfbc7543e): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.6 MB to 322.6 MB.
+Total: 10.793000 ms (FindLiveObjects: 0.373000 ms CreateObjectMapping: 0.129000 ms MarkObjects: 10.103700 ms  DeleteObjects: 0.020000 ms)
+
+Importing 'GUID: a529db4b74ea6554b990f9bcc1236b2f - Path: Assets/TramaRoadsBridgeCutTests_e9bce6ff63ca4ec6b84590224abe0415' with importer (DefaultImporter)
+Imported 'GUID: a529db4b74ea6554b990f9bcc1236b2f' -> (Import Result ID: '6bc3fe165f2ba7593905001ee4fdcf01') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=c72c14393734e366c6752c3a2be19815 DependenciesID=83ad0a06854ef4066d78e2a3f3264511 StaticDependenciesID=5ed0bb803666336264edfc4d41858a06 
+Asset Pipeline Refresh (id=8f90a631f7a260642b39368afacfc7da): Total: 0.068 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (14.9 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 12.365700 ms (FindLiveObjects: 0.435400 ms CreateObjectMapping: 0.096500 ms MarkObjects: 11.582300 ms  DeleteObjects: 0.072900 ms)
+
+Asset Pipeline Refresh (id=3cd380366824b3647bb80c7eae207992): Total: 0.012 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=85feb498125d1ce4489d9ed949f4543e): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=61dfbdff90f20de4f8f52701535d0e3d): Total: 0.015 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 10.801300 ms (FindLiveObjects: 0.350700 ms CreateObjectMapping: 0.100900 ms MarkObjects: 10.165300 ms  DeleteObjects: 0.017900 ms)
+
+Importing 'GUID: 1766870e087c4e148b5855f5890f5542 - Path: Assets/TramaRoadsBridgeCutTests_71e2a48674ca4699a63e6b3f3506b075' with importer (DefaultImporter)
+Imported 'GUID: 1766870e087c4e148b5855f5890f5542' -> (Import Result ID: '2b308f141fb03c023e5d0dea47f61a7b') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=75e402b47b497ac18c8e2473d554958b DependenciesID=a580dc1468bd025eccd3c6dfaa55a61a StaticDependenciesID=cc0011767ad306d3873a35171e702367 
+Asset Pipeline Refresh (id=cbe531bff1122394b9e6cf94784fec2b): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (11.9 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 9.368200 ms (FindLiveObjects: 0.292500 ms CreateObjectMapping: 0.055100 ms MarkObjects: 8.782000 ms  DeleteObjects: 0.070900 ms)
+
+Asset Pipeline Refresh (id=dc09510230f1268439e3f98cb7c6dc15): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=ebf79630e57d3cd4aadee3bff1eb4721): Total: 0.036 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=526ce35e129056f48a95088085c18c19): Total: 0.014 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 9.637800 ms (FindLiveObjects: 0.345500 ms CreateObjectMapping: 0.115800 ms MarkObjects: 8.996200 ms  DeleteObjects: 0.016000 ms)
+
+Importing 'GUID: 53d541b49c185c64d8b59f68c2d6feb3 - Path: Assets/TramaRoadsBridgeCutTests_bbc401308d6c44eca1db53137b286774' with importer (DefaultImporter)
+Imported 'GUID: 53d541b49c185c64d8b59f68c2d6feb3' -> (Import Result ID: '68c1908baa59a9e62473b493bb7da1ca') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=6f4dde4a84071d3b97b9dd0e1b58255f DependenciesID=fd5f8e86f1b28cde599727c0aaaca933 StaticDependenciesID=27c2390f84c99958da69b6f5752d984a 
+Asset Pipeline Refresh (id=07a34aac53c70c54792447587fa67069): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (19.3 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 10.367200 ms (FindLiveObjects: 0.307300 ms CreateObjectMapping: 0.061200 ms MarkObjects: 9.781200 ms  DeleteObjects: 0.056800 ms)
+
+Asset Pipeline Refresh (id=ca6c3bc4f6863be40a46441c5bd9ed12): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=253680f047648e34bb8a6307c1e82bc5): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=befafda9ab9414740be631fd4ed165bf): Total: 0.014 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.7 MB to 322.7 MB.
+Total: 11.390900 ms (FindLiveObjects: 0.341500 ms CreateObjectMapping: 0.063900 ms MarkObjects: 10.768000 ms  DeleteObjects: 0.021100 ms)
+
+Importing 'GUID: 18ca1650d84ab3746b2d089ab7ea76ba - Path: Assets/TramaRoadsBridgeCutTests_4b93097ad6dd44c5a2d4403958a7b6c5' with importer (DefaultImporter)
+Imported 'GUID: 18ca1650d84ab3746b2d089ab7ea76ba' -> (Import Result ID: '23fbdcee0f5eaad324defae8a9794fa7') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=2c70607cf6e224fd2f14f279d9ea3d3a DependenciesID=0f01130c91d9a964740c55ce5250e3a1 StaticDependenciesID=960d25a82ccf7570bd9085f2f640f560 
+Asset Pipeline Refresh (id=c2ab7f57843b0b04b862df53adb28235): Total: 0.069 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (19.1 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 11.659100 ms (FindLiveObjects: 0.447800 ms CreateObjectMapping: 0.149400 ms MarkObjects: 10.710900 ms  DeleteObjects: 0.104400 ms)
+
+Asset Pipeline Refresh (id=c513499b3431dff4ea94f5d26087bc36): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=9351bf63553327648ae682d612c4fbdd): Total: 0.045 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=c35709c7f3a417d44874994cfa73fa51): Total: 0.024 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.8 MB to 322.8 MB.
+Total: 14.388400 ms (FindLiveObjects: 0.387200 ms CreateObjectMapping: 0.097600 ms MarkObjects: 13.704700 ms  DeleteObjects: 0.018200 ms)
+
+Importing 'GUID: 3790cb6d1ab12b74f824460b0fb12ecc - Path: Assets/TramaRoadsBridgeCutTests_c30ac5f6382c419f9c35eadbeddf7872' with importer (DefaultImporter)
+Imported 'GUID: 3790cb6d1ab12b74f824460b0fb12ecc' -> (Import Result ID: 'b548ae76b56cb8f39e10ee79a32f97ff') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=04c84b87be494e79c854a44620ab185f DependenciesID=041c6d614b17d2225aced57171e9f968 StaticDependenciesID=be595994ac1bf4b7a8800a661d3176aa 
+Asset Pipeline Refresh (id=22aea6df60be90648a65248eaf2a9026): Total: 0.077 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 5 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 5 unused Assets / (18.3 KB). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 10.818700 ms (FindLiveObjects: 0.347600 ms CreateObjectMapping: 0.096200 ms MarkObjects: 10.123300 ms  DeleteObjects: 0.070400 ms)
+
+Asset Pipeline Refresh (id=8fa67407840ca1545a0fc780dadb0315): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=9f1c23d0fed52a14f8e8c5fc04456a81): Total: 0.040 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=fb85b04fe83bb284db8678d60e11a607): Total: 0.016 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 9.599700 ms (FindLiveObjects: 0.263300 ms CreateObjectMapping: 0.051400 ms MarkObjects: 9.078600 ms  DeleteObjects: 0.023200 ms)
+
+Importing 'GUID: 51e228332fc3aa741b857e962d4fa3df - Path: Assets/TramaRoadsCulDeSacTests_7e773e22726d45979e1c008599369db7' with importer (DefaultImporter)
+Imported 'GUID: 51e228332fc3aa741b857e962d4fa3df' -> (Import Result ID: '7c1b6cde8edd196153ea85a104bf8907') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=65b5c0a44c4d05947d642a76006b6280 DependenciesID=4f0f6d1f58d2032a2bf3cee91203104b StaticDependenciesID=0994373ffda12e66b00cdf844b446842 
+Asset Pipeline Refresh (id=a7692f53adc80f748891d3a7eb1424d8): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 11.857400 ms (FindLiveObjects: 0.371700 ms CreateObjectMapping: 0.079400 ms MarkObjects: 11.184300 ms  DeleteObjects: 0.016600 ms)
+
+Asset Pipeline Refresh (id=8366480b920f83245ba691508db82037): Total: 0.109 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 14.259900 ms (FindLiveObjects: 0.408200 ms CreateObjectMapping: 0.142600 ms MarkObjects: 13.506200 ms  DeleteObjects: 0.018300 ms)
+
+Importing 'GUID: 5b6a9cd441ce6a94986da0d5a5c3b473 - Path: Assets/TramaRoadsCulDeSacTests_973d14e5ec8049339e377e6d29d8c103' with importer (DefaultImporter)
+Imported 'GUID: 5b6a9cd441ce6a94986da0d5a5c3b473' -> (Import Result ID: '29d4cf177000dda7f0cf3b09eb15c977') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=41bccebb91e219cebfdf5a9e55ebe4d0 DependenciesID=3c6aca26b5dad7f0391f92a1e9e78c32 StaticDependenciesID=e9e166eaa99bf45fc99b4e29d979d79f 
+Asset Pipeline Refresh (id=91640e2bbf52a6c4a940ebfb12699072): Total: 0.082 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 10.850200 ms (FindLiveObjects: 0.325300 ms CreateObjectMapping: 0.083900 ms MarkObjects: 10.241600 ms  DeleteObjects: 0.022200 ms)
+
+Asset Pipeline Refresh (id=69ef978d28780dc43b834cb7cb34b45c): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 10.681000 ms (FindLiveObjects: 0.300400 ms CreateObjectMapping: 0.077400 ms MarkObjects: 10.095000 ms  DeleteObjects: 0.018100 ms)
+
+Importing 'GUID: bc1da84ae09945a40bb44a3566f0e23b - Path: Assets/TramaRoadsCulDeSacTests_137085b7d5674f1b8962e043cb95deed' with importer (DefaultImporter)
+Imported 'GUID: bc1da84ae09945a40bb44a3566f0e23b' -> (Import Result ID: '00c10daf765210c8173e48164d617339') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=4e546728df37ccc731ecee95bd27a8b6 DependenciesID=2447b7a5b10719deadea45d01e6256c9 StaticDependenciesID=4cf53dbec8e7bacadaba03178ffcc574 
+Asset Pipeline Refresh (id=5a88d883d90fbae44ba44b4116432aa1): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 10.547500 ms (FindLiveObjects: 0.285500 ms CreateObjectMapping: 0.052300 ms MarkObjects: 10.033900 ms  DeleteObjects: 0.013500 ms)
+
+Asset Pipeline Refresh (id=d217a8a922b2398448f26bf25ca8cdf7): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 322.9 MB to 322.9 MB.
+Total: 10.203600 ms (FindLiveObjects: 0.346000 ms CreateObjectMapping: 0.054700 ms MarkObjects: 9.595600 ms  DeleteObjects: 0.018400 ms)
+
+Importing 'GUID: ec19c4dd72311bb45aa76b11f3818098 - Path: Assets/TramaRoadsCulDeSacTests_c8fc837d5a4a4fc3b6298778e81d6970' with importer (DefaultImporter)
+Imported 'GUID: ec19c4dd72311bb45aa76b11f3818098' -> (Import Result ID: 'da43d8139c6428385f42c65882d0e890') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=1e40b9b1ee290202e9cf169587c62cd0 DependenciesID=519f7fa8f2ad0908650e6596b1022179 StaticDependenciesID=f3cd897167bec9bcfa17dec71f25ac10 
+Asset Pipeline Refresh (id=da6369a5d60d7234f886a96c915469f7): Total: 0.062 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 323.0 MB to 323.0 MB.
+Total: 9.955700 ms (FindLiveObjects: 0.342900 ms CreateObjectMapping: 0.075900 ms MarkObjects: 9.353400 ms  DeleteObjects: 0.012800 ms)
+
+Asset Pipeline Refresh (id=15377c12314670349ac1e2a3071acd7f): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 323.0 MB to 323.0 MB.
+Total: 9.750200 ms (FindLiveObjects: 0.290800 ms CreateObjectMapping: 0.057500 ms MarkObjects: 9.223800 ms  DeleteObjects: 0.017500 ms)
+
+Importing 'GUID: 815c5c2a9d51e4545addd0b8a1044026 - Path: Assets/TramaRoadsCulDeSacTests_2c609739cd39478f8ca59496124a51b2' with importer (DefaultImporter)
+Imported 'GUID: 815c5c2a9d51e4545addd0b8a1044026' -> (Import Result ID: '761db1c5ff4ecc59b819220424f5a6a1') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=ca570f0dfb5be963daf9f1770b48c5e1 DependenciesID=83d3ae4365e11755e0b17df5a73641d8 StaticDependenciesID=07471d67c05fa7882152ad791cc8eb14 
+Asset Pipeline Refresh (id=2a50a30836c2cf1409dcba315a45fa3b): Total: 0.063 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 323.0 MB to 323.0 MB.
+Total: 9.687300 ms (FindLiveObjects: 0.321600 ms CreateObjectMapping: 0.078300 ms MarkObjects: 9.104400 ms  DeleteObjects: 0.013700 ms)
+
+Asset Pipeline Refresh (id=d805f89ae85c01245910d7481e5f455b): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 323.0 MB to 323.0 MB.
+Total: 11.501400 ms (FindLiveObjects: 0.310900 ms CreateObjectMapping: 0.065300 ms MarkObjects: 10.929800 ms  DeleteObjects: 0.013000 ms)
+
+Importing 'GUID: 1e76cacb67e229549a66a01fa1aa4048 - Path: Assets/TramaRoadsCulDeSacTests_7729a5b45dc147938b635941c52503c1' with importer (DefaultImporter)
+Imported 'GUID: 1e76cacb67e229549a66a01fa1aa4048' -> (Import Result ID: '3dd65e2f06f12c40d01457b5c11b3df0') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=a2de70ab02ba59987d34762e699a0c77 DependenciesID=4485f2afec2a4b755cf3b9acccb9c2ef StaticDependenciesID=831abb76b129cc0503f428ebb8f50075 
+Asset Pipeline Refresh (id=24edce9dca62d7f4fb51fa6ad023d8ec): Total: 0.065 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 323.1 MB to 323.1 MB.
+Total: 8.997600 ms (FindLiveObjects: 0.286100 ms CreateObjectMapping: 0.060800 ms MarkObjects: 8.474300 ms  DeleteObjects: 0.012500 ms)
+
+Asset Pipeline Refresh (id=4a65fbbac0df7ef408db18af07ec3ea7): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 323.1 MB to 323.1 MB.
+Total: 9.500600 ms (FindLiveObjects: 0.316800 ms CreateObjectMapping: 0.071400 ms MarkObjects: 8.926500 ms  DeleteObjects: 0.018500 ms)
+
+Importing 'GUID: eb2dc48887844f645950dc140fc237ea - Path: Assets/TramaRoadsCulDeSacTests_847193e0d5d54d408e7965e832a1eb79' with importer (DefaultImporter)
+Imported 'GUID: eb2dc48887844f645950dc140fc237ea' -> (Import Result ID: '2799f03d7286cf1756c7ee91aff8cd89') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=676a627ed44a5f8d10d2f1f1399a5855 DependenciesID=7adf88f8ad34254b8ff769afed2f1693 StaticDependenciesID=db22ab37375f60a8234a0d8e534e67b2 
+Asset Pipeline Refresh (id=7091582422b4c5f46825851a7d700474): Total: 0.062 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: cce594a2d69d2c640879242ef44bd750 - Path: Assets/TramaRoadsCulDeSacTests_847193e0d5d54d408e7965e832a1eb79/CulDeSac.unity' with importer (DefaultImporter)
+Imported 'GUID: cce594a2d69d2c640879242ef44bd750' -> (Import Result ID: 'b5e106f5e8fbe7ede639630127d527e0') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=e49c656bed04d488662f494807f67240 DependenciesID=4bb829fcc51b67e6f2cd5ceeeb29169e StaticDependenciesID=fbee65aaa430b0adc6cc70d2141aea45 
+Asset Pipeline Refresh (id=a5ed0d9bc25320f4e9f3266c46729838): Total: 0.050 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsCulDeSacTests_847193e0d5d54d408e7965e832a1eb79/CulDeSac.unity'
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsCulDeSacTests_847193e0d5d54d408e7965e832a1eb79/CulDeSac.unity'
+	Deserialize:            3.443 ms
+	Integration:            49.694 ms
+	Integration of assets:  0.844 ms
+	Thread Wait Time:       0.037 ms
+	Total Operation Time:   54.017 ms
+Unloading 147 unused Assets / (1.1 MB). Loaded Objects now: 4098.
+Memory consumption went from 336.3 MB to 335.2 MB.
+Total: 10.779500 ms (FindLiveObjects: 0.357800 ms CreateObjectMapping: 0.112500 ms MarkObjects: 9.760100 ms  DeleteObjects: 0.367400 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 330.4 MB to 330.4 MB.
+Total: 12.363400 ms (FindLiveObjects: 0.423900 ms CreateObjectMapping: 0.131500 ms MarkObjects: 11.582600 ms  DeleteObjects: 0.018400 ms)
+
+Asset Pipeline Refresh (id=67acd8e1bc49c3741a219c0960816ea0): Total: 0.070 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.2 MB to 328.2 MB.
+Total: 10.688900 ms (FindLiveObjects: 0.333600 ms CreateObjectMapping: 0.078900 ms MarkObjects: 10.030100 ms  DeleteObjects: 0.012900 ms)
+
+Importing 'GUID: 4f9d081f24b15c24ba4700eebf3e4175 - Path: Assets/TramaRoadsCulDeSacTests_63eebb05bc6d41059e64e2680e1e5ffd' with importer (DefaultImporter)
+Imported 'GUID: 4f9d081f24b15c24ba4700eebf3e4175' -> (Import Result ID: '1c951efd60b7054980452b97b3787b7c') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=f634b69254c69e2759ab300d253a53a3 DependenciesID=43dc5de9db1621779b0d704eaa3a057c StaticDependenciesID=a0565a4429aaefba7555dbdba2121c3f 
+Asset Pipeline Refresh (id=786fdde3b5386c940b730f92124c1e76): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.4 MB to 328.4 MB.
+Total: 10.520600 ms (FindLiveObjects: 0.297500 ms CreateObjectMapping: 0.092000 ms MarkObjects: 9.908500 ms  DeleteObjects: 0.048400 ms)
+
+Asset Pipeline Refresh (id=7a29e778270374847bda7297569cb9db): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.3 MB to 328.3 MB.
+Total: 10.647700 ms (FindLiveObjects: 0.357500 ms CreateObjectMapping: 0.136700 ms MarkObjects: 9.962100 ms  DeleteObjects: 0.013800 ms)
+
+Importing 'GUID: 1fb2004b8eb317c4b8faf0448dd1adc3 - Path: Assets/TramaRoadsCulDeSacTests_545766d3985f4b81bcf558272285317b' with importer (DefaultImporter)
+Imported 'GUID: 1fb2004b8eb317c4b8faf0448dd1adc3' -> (Import Result ID: '653314337e96b44ebbaf621561ac19fd') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=d3aa723120fe6a12e252ce29fe73925e DependenciesID=81be2e534be25df66243c1767d77d31e StaticDependenciesID=4a41b67c4307088e5e9e35dbdbeecd5f 
+Asset Pipeline Refresh (id=5c609d064fbe52d478253d9aeb80382e): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 9.770800 ms (FindLiveObjects: 0.277700 ms CreateObjectMapping: 0.055700 ms MarkObjects: 9.220800 ms  DeleteObjects: 0.016400 ms)
+
+Asset Pipeline Refresh (id=1602e2a1cfc84044887c8d0a363cc009): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 9.181600 ms (FindLiveObjects: 0.338400 ms CreateObjectMapping: 0.054800 ms MarkObjects: 8.572100 ms  DeleteObjects: 0.013800 ms)
+
+Importing 'GUID: 12aa6458b94718b45bc7aa2a94728fce - Path: Assets/TramaRoadsCulDeSacTests_3e67c517a5b545d7b459da3c2f1bd4b4' with importer (DefaultImporter)
+Imported 'GUID: 12aa6458b94718b45bc7aa2a94728fce' -> (Import Result ID: '34d0384a2a06fac7508b865a195332c0') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=b79685b18117f6ba124bb8bae424ab95 DependenciesID=c71306ade9ab98e2cf5b48b8e2e4840a StaticDependenciesID=8a6eda7118052fae91e0b1c106530983 
+Asset Pipeline Refresh (id=e0aa9fad8d66af34bb8b3602c99a735e): Total: 0.067 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (32.9 KB). Loaded Objects now: 4060.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 23.473600 ms (FindLiveObjects: 0.434400 ms CreateObjectMapping: 0.136700 ms MarkObjects: 22.605500 ms  DeleteObjects: 0.025800 ms)
+
+Asset Pipeline Refresh (id=9d2a0f1a1b168884ab9c152895418da2): Total: 0.060 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 10.433200 ms (FindLiveObjects: 0.307900 ms CreateObjectMapping: 0.071400 ms MarkObjects: 9.856700 ms  DeleteObjects: 0.015400 ms)
+
+Importing 'GUID: 8128019026cc6db48979e1d8db57778b - Path: Assets/TramaRoadsCulDeSacTests_2ff7df103d0d4f28b7e3dedf62060b51' with importer (DefaultImporter)
+Imported 'GUID: 8128019026cc6db48979e1d8db57778b' -> (Import Result ID: 'b4a3dc9e2f9b2cd464b7ed60bf9cbdfb') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=3a794848a1c53abe209cedfb2d095b8d DependenciesID=b2c05cc122c8043a61ca850fbe0c94f0 StaticDependenciesID=01fabf7a671b394f2dc8eba0dfc34608 
+Asset Pipeline Refresh (id=42868b5f47edbd449a1858b19753041f): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 9.290300 ms (FindLiveObjects: 0.366000 ms CreateObjectMapping: 0.050200 ms MarkObjects: 8.620200 ms  DeleteObjects: 0.017900 ms)
+
+Asset Pipeline Refresh (id=fe523860a0aadb840bfdb461611959ca): Total: 0.046 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 9 unused Assets / (6.3 KB). Loaded Objects now: 4051.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 10.448400 ms (FindLiveObjects: 0.371500 ms CreateObjectMapping: 0.087000 ms MarkObjects: 9.272400 ms  DeleteObjects: 0.532500 ms)
+
+Importing 'GUID: 9e086bc15cf52cc46a88148f6cc39100 - Path: Assets/__TramaDamageTests_3b9f923908a442c1a7cfac11de54d208' with importer (DefaultImporter)
+Imported 'GUID: 9e086bc15cf52cc46a88148f6cc39100' -> (Import Result ID: '01f84bd0119a52aeeeba9e7b0020be44') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=7f46dfd6471733ebfe76a7aef42eacf8 DependenciesID=6d0f1e35598ab21354386692eb801854 StaticDependenciesID=72411779b4d9f90d49803f1f96456899 
+Asset Pipeline Refresh (id=44c869c36ec4e2d4cadc4b12af6c5fa7): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 9.641800 ms (FindLiveObjects: 0.303200 ms CreateObjectMapping: 0.067700 ms MarkObjects: 9.086100 ms  DeleteObjects: 0.012900 ms)
+
+Asset Pipeline Refresh (id=4717e56dd23ecab43a0bf72afdc3bf45): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.5 MB to 328.5 MB.
+Total: 10.386500 ms (FindLiveObjects: 0.310800 ms CreateObjectMapping: 0.061500 ms MarkObjects: 9.793000 ms  DeleteObjects: 0.019500 ms)
+
+Importing 'GUID: 8596ebe80bbdb154a85948f666504c2e - Path: Assets/__TramaDamageTests_81d73665c58c4b1598e644e66506f000' with importer (DefaultImporter)
+Imported 'GUID: 8596ebe80bbdb154a85948f666504c2e' -> (Import Result ID: '1c6e872865ec845488e449bdd9b9031e') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=d1f8fc98dde082eeec8136b365ab3a06 DependenciesID=aef2e768bca4f2276f305babcde1a8e2 StaticDependenciesID=39631d48688022ebdac548983cf1d25d 
+Asset Pipeline Refresh (id=11eaec84bb1c26345b85259f9597354a): Total: 0.067 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (10 B). Loaded Objects now: 4051.
+Memory consumption went from 328.6 MB to 328.6 MB.
+Total: 10.753500 ms (FindLiveObjects: 0.306200 ms CreateObjectMapping: 0.059500 ms MarkObjects: 10.196700 ms  DeleteObjects: 0.013800 ms)
+
+Asset Pipeline Refresh (id=39fd9ca4ed887c34487c26ddc417e5e6): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.6 MB to 328.6 MB.
+Total: 10.289700 ms (FindLiveObjects: 0.385600 ms CreateObjectMapping: 0.078300 ms MarkObjects: 9.609800 ms  DeleteObjects: 0.016600 ms)
+
+Importing 'GUID: ca7fe56e120549d4687b2309f946114a - Path: Assets/__TramaDamageTests_55ceda1eabb64097987c0f595e5c3a07' with importer (DefaultImporter)
+Imported 'GUID: ca7fe56e120549d4687b2309f946114a' -> (Import Result ID: 'b26d6d3824338feba7d9bf0a7ec501a1') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=7950c5a8c26fd06ed3643dd3d0f2ea0a DependenciesID=aacd5d42af7fdfcafa901e27f7ad9eed StaticDependenciesID=66e8ca640806478f29d1e11cf618d118 
+Asset Pipeline Refresh (id=6a0ccad87351fc747adc6a7f284a9bf0): Total: 0.063 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.988200 ms (FindLiveObjects: 0.279000 ms CreateObjectMapping: 0.063000 ms MarkObjects: 9.447800 ms  DeleteObjects: 0.020600 ms)
+
+Asset Pipeline Refresh (id=10a3b66e8beb42249bbec1b60bc1e106): Total: 0.052 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.6 MB to 328.6 MB.
+Total: 11.436300 ms (FindLiveObjects: 0.307000 ms CreateObjectMapping: 0.074300 ms MarkObjects: 10.832600 ms  DeleteObjects: 0.021400 ms)
+
+Importing 'GUID: 90de41884f4024942964e2334dc0974e - Path: Assets/__TramaDamageTests_7aba624d433144caae5fb3eb1015e3a6' with importer (DefaultImporter)
+Imported 'GUID: 90de41884f4024942964e2334dc0974e' -> (Import Result ID: 'b16cc06c7ffbdb76b14aa61a80e7c003') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=86815672b67f623625bb3d74e01ccf30 DependenciesID=a9b559484a831ff5355d7e58b03e594e StaticDependenciesID=f1e09181237dfb0a4edeaac031560129 
+Asset Pipeline Refresh (id=0dad32a63e52ae049bb007e3db0b1ec3): Total: 0.072 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 12.799000 ms (FindLiveObjects: 0.512500 ms CreateObjectMapping: 0.111400 ms MarkObjects: 11.961300 ms  DeleteObjects: 0.021200 ms)
+
+Asset Pipeline Refresh (id=d8f0d125bedbfb647a23b45c9cb15376): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 11.408600 ms (FindLiveObjects: 0.328600 ms CreateObjectMapping: 0.124600 ms MarkObjects: 10.754900 ms  DeleteObjects: 0.017300 ms)
+
+Importing 'GUID: 1586f79fde7551c4aa7aab773c417d0e - Path: Assets/__TramaDamageTests_2121988355e747e9b23deb7ac1cb026a' with importer (DefaultImporter)
+Imported 'GUID: 1586f79fde7551c4aa7aab773c417d0e' -> (Import Result ID: '17e25b1b594aa36dbdd74ce5d92120d5') in 0.013 seconds [static dependencies only]. Details - ImportResultOutputID=7db89672a4cd57ff8fc7ade6028c90d2 DependenciesID=eddda51e0d9a40236a16698853184e6a StaticDependenciesID=3f4c0c4b98004cf0a84b04f729e050cc 
+Asset Pipeline Refresh (id=3f7c494819c99a5438e8710119246672): Total: 0.073 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.809300 ms (FindLiveObjects: 0.268300 ms CreateObjectMapping: 0.050600 ms MarkObjects: 9.264700 ms  DeleteObjects: 0.021800 ms)
+
+Asset Pipeline Refresh (id=eda3778a0bd312b49a29f5b01dace5bd): Total: 0.052 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 11.152400 ms (FindLiveObjects: 0.333000 ms CreateObjectMapping: 0.067800 ms MarkObjects: 10.551500 ms  DeleteObjects: 0.016900 ms)
+
+Importing 'GUID: 177b0979941fa574d91b5e1759eaf0a0 - Path: Assets/__TramaDamageTests_18125abeb3af47c1837ba560f63e07d9' with importer (DefaultImporter)
+Imported 'GUID: 177b0979941fa574d91b5e1759eaf0a0' -> (Import Result ID: 'cf3f876531aa552d821c7e2155c175e9') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=8882fc6e7882899681cf9128bef596d9 DependenciesID=a3c6ead5b0d5d4aa1c1a073f03823052 StaticDependenciesID=12b6e3ba46789057f74333562beecf02 
+Asset Pipeline Refresh (id=590b30f7461c45c4cb9399781f8f6029): Total: 0.070 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.040400 ms (FindLiveObjects: 0.303100 ms CreateObjectMapping: 0.068800 ms MarkObjects: 9.477500 ms  DeleteObjects: 0.019100 ms)
+
+Asset Pipeline Refresh (id=79c5851144fbf3c4a9c932c6592cd525): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.284200 ms (FindLiveObjects: 0.413200 ms CreateObjectMapping: 0.109500 ms MarkObjects: 9.336100 ms  DeleteObjects: 0.031500 ms)
+
+Importing 'GUID: aba8a2640332a0b4387571139f728338 - Path: Assets/__TramaDamageTests_2b0dd10cade948c4b462ee90319298b0' with importer (DefaultImporter)
+Imported 'GUID: aba8a2640332a0b4387571139f728338' -> (Import Result ID: 'cb55ffd2030dcf82924ab414a64d14fa') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=22ec91bddf476be2750d64c84d27a987 DependenciesID=f93a3efe6e733fcf516e84da3ec84cc1 StaticDependenciesID=abfdf1b5ed365e0a27520c80dd709cce 
+Asset Pipeline Refresh (id=2e5e832fdd0df6f49a8a799b62c6789d): Total: 0.059 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.521400 ms (FindLiveObjects: 0.356900 ms CreateObjectMapping: 0.069600 ms MarkObjects: 8.871000 ms  DeleteObjects: 0.042700 ms)
+
+Asset Pipeline Refresh (id=ef4d05015634cb04f9a7c446d69d4465): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 12.661100 ms (FindLiveObjects: 0.408100 ms CreateObjectMapping: 0.146400 ms MarkObjects: 11.889300 ms  DeleteObjects: 0.016300 ms)
+
+Importing 'GUID: fde9fb73a05594c4e952443e1b9e35d7 - Path: Assets/__TramaDamageTests_60497f35b8a54c829366f79ff6e0ec3b' with importer (DefaultImporter)
+Imported 'GUID: fde9fb73a05594c4e952443e1b9e35d7' -> (Import Result ID: '99677a3fb2a67326331d75c7241d710d') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=a53493342856335f130d91f808a6be1e DependenciesID=a919375394bdec4bd1bba331626959fd StaticDependenciesID=18fb2aa4fddad813c2ea3d5fc3bb8de0 
+Asset Pipeline Refresh (id=86e412abed9101a43ae12b00d5d4f30e): Total: 0.070 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.893300 ms (FindLiveObjects: 0.306500 ms CreateObjectMapping: 0.071200 ms MarkObjects: 9.300100 ms  DeleteObjects: 0.017000 ms)
+
+Asset Pipeline Refresh (id=d0d3f44332932034290501a03c0852ef): Total: 0.047 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.278100 ms (FindLiveObjects: 0.302900 ms CreateObjectMapping: 0.053800 ms MarkObjects: 9.742600 ms  DeleteObjects: 0.013400 ms)
+
+Importing 'GUID: 34f358b6298c5b44bab9d3802707dbd4 - Path: Assets/__TramaDamageTests_419325dd9aa44a59b7374f09d4234b24' with importer (DefaultImporter)
+Imported 'GUID: 34f358b6298c5b44bab9d3802707dbd4' -> (Import Result ID: '8704fc4522961e8338b79e94bfccf25e') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=8ce040896d71d6316184edbca5f78daf DependenciesID=3242e3fe8ad47b4078cb0bd447bf4453 StaticDependenciesID=0918b42a55f546ce1356c11bf5ac6963 
+Asset Pipeline Refresh (id=d524748adaa3c7345b4d6486e892c21a): Total: 0.059 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.587800 ms (FindLiveObjects: 0.268000 ms CreateObjectMapping: 0.054900 ms MarkObjects: 9.061500 ms  DeleteObjects: 0.017700 ms)
+
+Asset Pipeline Refresh (id=e1c70d04457f11e45a438350a0c16863): Total: 0.056 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.847700 ms (FindLiveObjects: 0.320300 ms CreateObjectMapping: 0.066600 ms MarkObjects: 9.272000 ms  DeleteObjects: 0.013500 ms)
+
+Importing 'GUID: 9897fc6c2b33daa449273ceefcc6def1 - Path: Assets/__TramaDamageTests_9f83e31d117d4b54bbd7668a27715e98' with importer (DefaultImporter)
+Imported 'GUID: 9897fc6c2b33daa449273ceefcc6def1' -> (Import Result ID: '4530c7dc5d122e2393269dfb2398a0c3') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=9f4f637675bf54c9c9cd8d750f006ffd DependenciesID=b899b611a60b491ec91dbd7d7d9c58f2 StaticDependenciesID=9fc31a991692f7b835e482da0b7413f4 
+Asset Pipeline Refresh (id=ca262c06da24e3b46ba5a9115945ca8e): Total: 0.065 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 9.930200 ms (FindLiveObjects: 0.321200 ms CreateObjectMapping: 0.067300 ms MarkObjects: 9.358900 ms  DeleteObjects: 0.015100 ms)
+
+Asset Pipeline Refresh (id=055350bc0d343794c8cdc2b7faf046c9): Total: 0.044 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.103900 ms (FindLiveObjects: 0.341700 ms CreateObjectMapping: 0.095500 ms MarkObjects: 9.474800 ms  DeleteObjects: 0.013100 ms)
+
+Importing 'GUID: 036169e4a6ecbdc4b9398fdc91802685 - Path: Assets/__TramaDamageTests_839c54e3ec234ce4873eb40117f19aef' with importer (DefaultImporter)
+Imported 'GUID: 036169e4a6ecbdc4b9398fdc91802685' -> (Import Result ID: '24bc67cb996723b3ecd205f82efa7fce') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=5bfde820ae9aa55b00a7e5b3ebde83c2 DependenciesID=540d21458a00a278f29a25a12c229b73 StaticDependenciesID=fe3282d8d981e5b5a511d3826cc3336c 
+Asset Pipeline Refresh (id=8021adcb6b215ee4bba9060d11e9ec10): Total: 0.070 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.831100 ms (FindLiveObjects: 0.302900 ms CreateObjectMapping: 0.061200 ms MarkObjects: 10.267000 ms  DeleteObjects: 0.018800 ms)
+
+Asset Pipeline Refresh (id=e20c24e46a22fc8418d79bec77cc43bf): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.307700 ms (FindLiveObjects: 0.358500 ms CreateObjectMapping: 0.078600 ms MarkObjects: 9.675100 ms  DeleteObjects: 0.016100 ms)
+
+Importing 'GUID: 3195934bd534b4944b8e34fbed341988 - Path: Assets/__TramaDamageTests_d1b444f263b641dcb3cb4814704c29a4' with importer (DefaultImporter)
+Imported 'GUID: 3195934bd534b4944b8e34fbed341988' -> (Import Result ID: '3d6024db700c37f52bc72aafa9684b27') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=cdc183af6383fda974656b1c44bd852a DependenciesID=07b4f88265c41e25a5727656ad94a54e StaticDependenciesID=8c9c1f3593bb06d549764543ed60a0d7 
+Asset Pipeline Refresh (id=d2f0ed5ac2e999b4380c5c74fa3c045d): Total: 0.069 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.951200 ms (FindLiveObjects: 0.309300 ms CreateObjectMapping: 0.062100 ms MarkObjects: 10.392300 ms  DeleteObjects: 0.018000 ms)
+
+Asset Pipeline Refresh (id=973d92466a0a8614f9d5efadf6d188c0): Total: 0.048 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4051.
+Memory consumption went from 328.7 MB to 328.7 MB.
+Total: 10.077800 ms (FindLiveObjects: 0.299800 ms CreateObjectMapping: 0.055500 ms MarkObjects: 9.480900 ms  DeleteObjects: 0.015300 ms)
+
+Importing 'GUID: cc746e0bc023308449edbfe4cec8070a - Path: Assets/__TramaDamageTests_b97b2563398b4950b25bc4464ea278dd' with importer (DefaultImporter)
+Imported 'GUID: cc746e0bc023308449edbfe4cec8070a' -> (Import Result ID: '54e63c662dc652a4fa266f0a99c4ed24') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=e7f0443953cedb025e154411a68d5856 DependenciesID=c6a488b61831967a23c0af09d5e58bf0 StaticDependenciesID=dea553c713814a47d5b345b5a7688b6b 
+Asset Pipeline Refresh (id=490c36bba3b984640bb85bd200e7dd3e): Total: 0.064 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1daa1c9de8d7d714187f47d399eaf05d - Path: Assets/__TramaDamageTests_b97b2563398b4950b25bc4464ea278dd/DamagePersistence.unity' with importer (DefaultImporter)
+Imported 'GUID: 1daa1c9de8d7d714187f47d399eaf05d' -> (Import Result ID: 'fedf9d3f21c43589c3686093da5c0f15') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=34c25752dedb54c4349ceb52d3dc2672 DependenciesID=e3a36cb02e81df867db9efba0350fa10 StaticDependenciesID=e01d3592e80124b61a0e0df88813c866 
+Asset Pipeline Refresh (id=28da1a4f3b108bd4b8314a888ace4c70): Total: 0.053 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/__TramaDamageTests_b97b2563398b4950b25bc4464ea278dd/DamagePersistence.unity'
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/__TramaDamageTests_b97b2563398b4950b25bc4464ea278dd/DamagePersistence.unity'
+	Deserialize:            2.974 ms
+	Integration:            28.931 ms
+	Integration of assets:  0.646 ms
+	Thread Wait Time:       0.043 ms
+	Total Operation Time:   32.594 ms
+Unloading 147 unused Assets / (1.1 MB). Loaded Objects now: 4195.
+Memory consumption went from 337.5 MB to 336.3 MB.
+Total: 12.355600 ms (FindLiveObjects: 0.362100 ms CreateObjectMapping: 0.084000 ms MarkObjects: 11.338800 ms  DeleteObjects: 0.363500 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 331.6 MB to 331.6 MB.
+Total: 10.104300 ms (FindLiveObjects: 0.286200 ms CreateObjectMapping: 0.051300 ms MarkObjects: 9.576400 ms  DeleteObjects: 0.017600 ms)
+
+Asset Pipeline Refresh (id=1566295cbeb530c418a75f22abeabcb9): Total: 0.062 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 12.170900 ms (FindLiveObjects: 0.445100 ms CreateObjectMapping: 0.152600 ms MarkObjects: 11.325600 ms  DeleteObjects: 0.016600 ms)
+
+Importing 'GUID: 419923f4591258c49943537743375056 - Path: Assets/__TramaDamageTests_317adb22d334493395763f360e07d3b7' with importer (DefaultImporter)
+Imported 'GUID: 419923f4591258c49943537743375056' -> (Import Result ID: '1b50112b2e086551cc0f35f4b8e7e3b8') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=22b2ca9e99a30999413087f037be93b5 DependenciesID=21005238946d9804ced3ce90fe5f1d9d StaticDependenciesID=dc6d7e18ab4e88b98891d78122e43e2d 
+Asset Pipeline Refresh (id=bb42fc22c4b2c0244a9cee59cf725718): Total: 0.072 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.8 MB to 328.8 MB.
+Total: 10.165000 ms (FindLiveObjects: 0.293300 ms CreateObjectMapping: 0.059100 ms MarkObjects: 9.619800 ms  DeleteObjects: 0.018200 ms)
+
+Asset Pipeline Refresh (id=f60618dbeebf30f469a06695c350fb71): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 328.8 MB to 328.8 MB.
+Total: 10.882700 ms (FindLiveObjects: 0.295700 ms CreateObjectMapping: 0.082400 ms MarkObjects: 10.319000 ms  DeleteObjects: 0.012700 ms)
+
+Importing 'GUID: a63f5cbd73d50084d9a41a7e50f9e4aa - Path: Assets/__TramaDamageTests_f73f8051c0924856898f18ca005495ff' with importer (DefaultImporter)
+Imported 'GUID: a63f5cbd73d50084d9a41a7e50f9e4aa' -> (Import Result ID: 'da7eb2869430eb022f59af9d0f0225c1') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=f1b0c57d80224f42c6de1ac3cc1a3cb6 DependenciesID=49dd620c5a93738a08c6796aa7c180a5 StaticDependenciesID=068b37a7106df0d3590636739b0e47bb 
+Asset Pipeline Refresh (id=306381d9512bbec4590a047a6854507c): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 328.8 MB to 328.8 MB.
+Total: 9.774900 ms (FindLiveObjects: 0.393300 ms CreateObjectMapping: 0.066500 ms MarkObjects: 9.068500 ms  DeleteObjects: 0.018300 ms)
+
+Asset Pipeline Refresh (id=b09634056da4e4b4fa8f017bf04a680f): Total: 0.060 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 328.8 MB to 328.8 MB.
+Total: 14.208900 ms (FindLiveObjects: 0.454600 ms CreateObjectMapping: 0.210600 ms MarkObjects: 13.320400 ms  DeleteObjects: 0.016900 ms)
+
+Importing 'GUID: 068aae0ebf5e55c41b21303bb6f13b22 - Path: Assets/__TramaDamageTests_126ecfd5268b41b1a4cbef965082ba89' with importer (DefaultImporter)
+Imported 'GUID: 068aae0ebf5e55c41b21303bb6f13b22' -> (Import Result ID: '46d6999dcea39fa3c58b76f72108d80e') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=6990527a6366934ec9955fa07c11c996 DependenciesID=5afffad5336930ba459f41600c7b78e2 StaticDependenciesID=4b1096e9afd0aa6f4a4c4c151928172f 
+Asset Pipeline Refresh (id=c43987e739d2b2d48b8f9fd645cdf2c6): Total: 0.066 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 328.8 MB to 328.8 MB.
+Total: 11.249600 ms (FindLiveObjects: 0.348900 ms CreateObjectMapping: 0.118800 ms MarkObjects: 10.584200 ms  DeleteObjects: 0.015800 ms)
+
+Asset Pipeline Refresh (id=1cb36941919de524f932d5e67b945a46): Total: 0.049 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.0 MB to 329.0 MB.
+Total: 10.878900 ms (FindLiveObjects: 0.327400 ms CreateObjectMapping: 0.063500 ms MarkObjects: 10.270600 ms  DeleteObjects: 0.012600 ms)
+
+Importing 'GUID: e670fbf3b1d94db49a4b2fb0ee0834d3 - Path: Assets/TramaRoadsEndCapVariantTests_f17cf545b3f44b348cd59d4f78641ae3' with importer (DefaultImporter)
+Imported 'GUID: e670fbf3b1d94db49a4b2fb0ee0834d3' -> (Import Result ID: '44669b74136dcf9681616ea3b8570a9a') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=490a12885d49b2831ea954a8d5a3a9e3 DependenciesID=58da969dfccb5753855554f525280cdb StaticDependenciesID=0b10fed0f70981e825822f44671958f1 
+Asset Pipeline Refresh (id=a1410d2394ff25748bad4a5db779929d): Total: 0.066 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.0 MB to 329.0 MB.
+Total: 11.596500 ms (FindLiveObjects: 0.350300 ms CreateObjectMapping: 0.153200 ms MarkObjects: 10.882400 ms  DeleteObjects: 0.019100 ms)
+
+Asset Pipeline Refresh (id=ff8d59d6f2b97434bb6571a4e3bee0c8): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=ab28eaf5d8c36db468b74ba5431303e3): Total: 0.039 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=473eb6fa953ca7f4fa0cfa5f59909833): Total: 0.014 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.0 MB to 329.0 MB.
+Total: 10.835100 ms (FindLiveObjects: 0.376800 ms CreateObjectMapping: 0.113100 ms MarkObjects: 10.116500 ms  DeleteObjects: 0.016200 ms)
+
+Importing 'GUID: d084397eb7498ea45a440b0b0e43f34a - Path: Assets/TramaRoadsEndCapVariantTests_f34fb82f71034110a646612dd2405e99' with importer (DefaultImporter)
+Imported 'GUID: d084397eb7498ea45a440b0b0e43f34a' -> (Import Result ID: '66dede2e643a56f4af3c0b74371686e3') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=e0585f4b93bc1d5569e5dfcf7a0d2633 DependenciesID=e7b65b3cbfefa9c39624a7a2b4a2c372 StaticDependenciesID=384a73d6f58116e7f598d4a7035b121b 
+Asset Pipeline Refresh (id=35c72c1bb91f92e449f68e9fabee65fe): Total: 0.058 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.052000 ms (FindLiveObjects: 0.302300 ms CreateObjectMapping: 0.058200 ms MarkObjects: 8.496000 ms  DeleteObjects: 0.014100 ms)
+
+Asset Pipeline Refresh (id=a5604f5dc4edca547a7d8e8cba5e8ca5): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=461480cb878a39a4b9b45910b29b491d): Total: 0.031 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=28f7c52241bd6d34da1c108af55a6dda): Total: 0.011 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.634900 ms (FindLiveObjects: 0.396300 ms CreateObjectMapping: 0.180100 ms MarkObjects: 8.812000 ms  DeleteObjects: 0.012400 ms)
+
+Importing 'GUID: 33e48ded0d7756146b10e2bee50a5634 - Path: Assets/TramaRoadsEndCapVariantTests_6a4d9c19d70443fa9ac5bd66cdb6599d' with importer (DefaultImporter)
+Imported 'GUID: 33e48ded0d7756146b10e2bee50a5634' -> (Import Result ID: '2a2d26e71d734603227813e9513066d6') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=40dcfc703e37fb0363e399276bff17da DependenciesID=09e0440582446316a78982d7ee086fe0 StaticDependenciesID=e9e8f9b4c36a822691eaf4656c198300 
+Asset Pipeline Refresh (id=368b43af6ff9c244ca952b2b7a251ec7): Total: 0.060 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.885200 ms (FindLiveObjects: 0.315900 ms CreateObjectMapping: 0.091200 ms MarkObjects: 9.287400 ms  DeleteObjects: 0.015900 ms)
+
+Asset Pipeline Refresh (id=00cc3363775393c48a56dbf1fabf1a77): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=5349a131f4047144abfe07c94339394f): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=2d6e1c594765b9d4ca207906673e9358): Total: 0.012 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.400900 ms (FindLiveObjects: 0.294300 ms CreateObjectMapping: 0.051400 ms MarkObjects: 8.813100 ms  DeleteObjects: 0.013100 ms)
+
+Importing 'GUID: 7fda40a30a77ee94daeddb45343a6a56 - Path: Assets/TramaRoadsEndCapVariantTests_0e7f069592534b16935a6bd6145dcf9e' with importer (DefaultImporter)
+Imported 'GUID: 7fda40a30a77ee94daeddb45343a6a56' -> (Import Result ID: '3d1218ff80eb3f22bc60aa8a8e1701c5') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=2da67e4d9789947c82a54bbaf8706533 DependenciesID=10ac928c171fa00f44ee52fde64ad22e StaticDependenciesID=55e67a374f945c4050a06a8b616662f1 
+Asset Pipeline Refresh (id=80f672df3d038e44e8988e3d6ede8a2f): Total: 0.058 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 12.219200 ms (FindLiveObjects: 0.316000 ms CreateObjectMapping: 0.110600 ms MarkObjects: 11.592300 ms  DeleteObjects: 0.018300 ms)
+
+Asset Pipeline Refresh (id=7d9d54277e7781b4eb0950c98a555d38): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=3ba988a63b15c994a971447fe0b54460): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=19a0643d8543ff94dbd5bd50f24e0245): Total: 0.014 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 10.072200 ms (FindLiveObjects: 0.335300 ms CreateObjectMapping: 0.095800 ms MarkObjects: 9.447700 ms  DeleteObjects: 0.015200 ms)
+
+Importing 'GUID: 84a5ea94b050510429bf4e3f3b8f8174 - Path: Assets/TramaRoadsEndCapVariantTests_1cc6796669754d34b06cd4800a538c66' with importer (DefaultImporter)
+Imported 'GUID: 84a5ea94b050510429bf4e3f3b8f8174' -> (Import Result ID: '50c26b35ade65706d5bf727de0293dc2') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=b80b2d2621b9163650a71572ced4ffd6 DependenciesID=48c09eacad00d02c3a9418592b468058 StaticDependenciesID=ae13bfe59fbd7977306190a5b0a6c686 
+Asset Pipeline Refresh (id=f8fd4e2892f754c489e8d695d48b58f2): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.806900 ms (FindLiveObjects: 0.360500 ms CreateObjectMapping: 0.088200 ms MarkObjects: 9.157400 ms  DeleteObjects: 0.016900 ms)
+
+Asset Pipeline Refresh (id=7b609984097c276478d8dd5d9c5380b1): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=8d12566d20336a44a81a375f7b8920ef): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=46a71b2efd8c1684fbc144a708016c5e): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 10.096200 ms (FindLiveObjects: 0.315600 ms CreateObjectMapping: 0.062700 ms MarkObjects: 9.517100 ms  DeleteObjects: 0.018100 ms)
+
+Importing 'GUID: 8385696cfafe00c4a8c0f99bc4e18f96 - Path: Assets/TramaRoadsEndCapVariantTests_5e666503a4894a73a8a6750b5657d779' with importer (DefaultImporter)
+Imported 'GUID: 8385696cfafe00c4a8c0f99bc4e18f96' -> (Import Result ID: '42f73db37a30a3b8d886e743a430bae1') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=44658b361f9be4bb133cda76ed17f4a5 DependenciesID=563d0da5c9ab269bdd2e404cee0815e6 StaticDependenciesID=d245c93227f7399013fdca191f4ae1f5 
+Asset Pipeline Refresh (id=5f5535821a369d64cbfa676d0273fc29): Total: 0.065 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 11.507500 ms (FindLiveObjects: 0.366600 ms CreateObjectMapping: 0.122900 ms MarkObjects: 10.816900 ms  DeleteObjects: 0.014200 ms)
+
+Asset Pipeline Refresh (id=90281dee9ccad64499bd3fd9dfca52c4): Total: 0.011 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=f23a715ce50f1204a89ce3f4aad02252): Total: 0.037 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=8cae90fddf408e6479a0fe4a791453cc): Total: 0.016 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 11.054900 ms (FindLiveObjects: 0.317500 ms CreateObjectMapping: 0.072000 ms MarkObjects: 10.399400 ms  DeleteObjects: 0.015000 ms)
+
+Importing 'GUID: a66cb90b6aea1b248a1034594aabbd7b - Path: Assets/TramaRoadsEndCapVariantTests_c9a5e8d46054409e8d33586a44b5181a' with importer (DefaultImporter)
+Imported 'GUID: a66cb90b6aea1b248a1034594aabbd7b' -> (Import Result ID: '76654f6596e44020f3a91dd3f6691fe2') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=31a1b4a2bb35c303cc1c18233d2b8576 DependenciesID=d44990605f08e0e27b03f65572da1542 StaticDependenciesID=6b7bf4059b019717fc0ff5de97f1c7ad 
+Asset Pipeline Refresh (id=a170f93aad284d84782368a54b8fabe2): Total: 0.075 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (1.1 KB). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 10.776100 ms (FindLiveObjects: 0.346400 ms CreateObjectMapping: 0.093800 ms MarkObjects: 10.083700 ms  DeleteObjects: 0.016800 ms)
+
+Asset Pipeline Refresh (id=58d4d9318e01af84a8cbb22f1d2a584d): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=89598b5d38b661b479a87ad335c84958): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=355fec6186b90ee469c353bd4469c0e9): Total: 0.012 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.994100 ms (FindLiveObjects: 0.333900 ms CreateObjectMapping: 0.080500 ms MarkObjects: 9.368900 ms  DeleteObjects: 0.022200 ms)
+
+Importing 'GUID: 22541c353da59fa48b7f1eb89f4a5667 - Path: Assets/TramaRoadsEndCapVariantTests_323142253ea4452697e61a7ff1d5864b' with importer (DefaultImporter)
+Imported 'GUID: 22541c353da59fa48b7f1eb89f4a5667' -> (Import Result ID: '66a5e48a5378def9a4c6b0d92a1f36f2') in 0.011 seconds [static dependencies only]. Details - ImportResultOutputID=bf237e9042688d3ad5896c01cd6d4d2d DependenciesID=3ab54da8ce7afa38562a51d7e4cd7c64 StaticDependenciesID=496435d869a11871d352ab18e19bbdda 
+Asset Pipeline Refresh (id=caeb113d20fa26b4491ce25749e40a23): Total: 0.062 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.861100 ms (FindLiveObjects: 0.312800 ms CreateObjectMapping: 0.057900 ms MarkObjects: 9.236700 ms  DeleteObjects: 0.020500 ms)
+
+Asset Pipeline Refresh (id=fade0abced21bea4db4195801dedc940): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=b503b1f6eeb33864894e00205ebf4912): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=6761e66b8c2e52a4da86eedfc428dcc0): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 11.093300 ms (FindLiveObjects: 0.319800 ms CreateObjectMapping: 0.094900 ms MarkObjects: 10.483600 ms  DeleteObjects: 0.015200 ms)
+
+Importing 'GUID: bf4d626647d46b04dbbd28542ce7cfd3 - Path: Assets/TramaRoadsEndCapVariantTests_bbc43ee2cb7a4adfbc1b155e9654ca72' with importer (DefaultImporter)
+Imported 'GUID: bf4d626647d46b04dbbd28542ce7cfd3' -> (Import Result ID: 'df28a91029f6a1726ec494d3ac19ebbe') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=0415f2c590cb56dc2610ddaa537e3d17 DependenciesID=513a7a0e1a1569b962965daf03325bef StaticDependenciesID=06e8f62089623a02d63ca4b49cbd7e0c 
+Asset Pipeline Refresh (id=796fff7ca1a588a48b11887ef0ba5cda): Total: 0.061 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5176e08b0d09f2b4792279e1d9dad5f6 - Path: Assets/TramaRoadsEndCapVariantTests_bbc43ee2cb7a4adfbc1b155e9654ca72/EndCapVariantPersistence.unity' with importer (DefaultImporter)
+Imported 'GUID: 5176e08b0d09f2b4792279e1d9dad5f6' -> (Import Result ID: 'fe7b36e506f5436ffca1908c073de1f6') in 0.001 seconds [static dependencies only]. Details - ImportResultOutputID=73f3e613012a75ed182fc07deb14d45c DependenciesID=2f03585759380791c891b541800ea96e StaticDependenciesID=90727061f44c42eaefc87a43ddb76514 
+Asset Pipeline Refresh (id=7c44fbd1ff6a8b246a7ac44b575d10d2): Total: 0.063 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsEndCapVariantTests_bbc43ee2cb7a4adfbc1b155e9654ca72/EndCapVariantPersistence.unity'
+Unloading 22 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsEndCapVariantTests_bbc43ee2cb7a4adfbc1b155e9654ca72/EndCapVariantPersistence.unity'
+	Deserialize:            2.152 ms
+	Integration:            26.933 ms
+	Integration of assets:  0.396 ms
+	Thread Wait Time:       0.045 ms
+	Total Operation Time:   29.526 ms
+Unloading 147 unused Assets / (1.1 MB). Loaded Objects now: 4158.
+Memory consumption went from 338.1 MB to 336.9 MB.
+Total: 9.946500 ms (FindLiveObjects: 0.327800 ms CreateObjectMapping: 0.065300 ms MarkObjects: 9.025400 ms  DeleteObjects: 0.326000 ms)
+
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 332.2 MB to 332.2 MB.
+Total: 9.386100 ms (FindLiveObjects: 0.329500 ms CreateObjectMapping: 0.062600 ms MarkObjects: 8.800600 ms  DeleteObjects: 0.014500 ms)
+
+Asset Pipeline Refresh (id=5d7b4775a421c254c9de116443cb8690): Total: 0.056 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=d29d5c9377ba9cf42b73884f498d143c): Total: 0.042 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=a7108d12f3d21554ba07241809be739d): Total: 0.012 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.672600 ms (FindLiveObjects: 0.322900 ms CreateObjectMapping: 0.078500 ms MarkObjects: 9.006700 ms  DeleteObjects: 0.092700 ms)
+
+Importing 'GUID: bec2e1c061e53d547b2f3fed7c460e03 - Path: Assets/TramaRoadsEndCapVariantTests_c39a9f7677b1403fad7d2fecdcedc85f' with importer (DefaultImporter)
+Imported 'GUID: bec2e1c061e53d547b2f3fed7c460e03' -> (Import Result ID: '9a5d38b0b889fb5b9dacf8315e2a112e') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=e0d2998191af8274ef830e9e198f9596 DependenciesID=a332faa340c37086d25a5d8eb5adcbcd StaticDependenciesID=f1c5f1830db066cba2bcc7fcbe707cb9 
+Asset Pipeline Refresh (id=906cb413bea2b4144b63e40a657ee640): Total: 0.057 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.727300 ms (FindLiveObjects: 0.358900 ms CreateObjectMapping: 0.070500 ms MarkObjects: 9.055900 ms  DeleteObjects: 0.011600 ms)
+
+Asset Pipeline Refresh (id=1fc8df245e54f6946a2641efd2d0e7a4): Total: 0.008 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=5cf2224b9678407458260beb6054ac59): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=93c89807e1bf4a149ae13805b3291e6d): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (1.7 KB). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.372400 ms (FindLiveObjects: 0.305400 ms CreateObjectMapping: 0.053700 ms MarkObjects: 8.797700 ms  DeleteObjects: 0.020900 ms)
+
+Importing 'GUID: 734051b554e223d408ec1c93102adb3d - Path: Assets/TramaRoadsEndCapVariantTests_9eb7832c2be24d1791c6ea0d1e0896c0' with importer (DefaultImporter)
+Imported 'GUID: 734051b554e223d408ec1c93102adb3d' -> (Import Result ID: 'd4df4cdb399e8d7794c54972846123ab') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=3d46706243277871c7b26a0bd19f3d71 DependenciesID=ab3e2ae88a92b08190c5e9f2ace829f7 StaticDependenciesID=bc0d30e2445f9e2c33222483c39958a5 
+Asset Pipeline Refresh (id=d50ed48eea56340458407cddd10776a7): Total: 0.057 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.709400 ms (FindLiveObjects: 0.333700 ms CreateObjectMapping: 0.062500 ms MarkObjects: 9.118000 ms  DeleteObjects: 0.016300 ms)
+
+Asset Pipeline Refresh (id=4540f50e08e44044baec9688c99c9470): Total: 0.009 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=97a4cd27af193324abd0c45cd7aa8403): Total: 0.033 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=e59e995777d28ac47b3049344c9864f9): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.369200 ms (FindLiveObjects: 0.288000 ms CreateObjectMapping: 0.072100 ms MarkObjects: 8.809400 ms  DeleteObjects: 0.018500 ms)
+
+Importing 'GUID: d348e106a87b4c54688b6ceee1f62eca - Path: Assets/TramaRoadsEndCapVariantTests_8219c170e2284a22b24ab649d10f2084' with importer (DefaultImporter)
+Imported 'GUID: d348e106a87b4c54688b6ceee1f62eca' -> (Import Result ID: '512878acb26bb865944ab8da7d94a7a9') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=9063d7b13b5384563576d99155a330e0 DependenciesID=b6d75b7c2b5ed34a11509d19176d1149 StaticDependenciesID=bd697655fbea653220b11c37565f938e 
+Asset Pipeline Refresh (id=95c99541ddef80e40ba3ca5689c2b9b1): Total: 0.058 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 9.998300 ms (FindLiveObjects: 0.292600 ms CreateObjectMapping: 0.058000 ms MarkObjects: 9.454700 ms  DeleteObjects: 0.015600 ms)
+
+Asset Pipeline Refresh (id=d4558b353a45f934585c1cb7feb46014): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=e1379676be752d644bf070de975e0d0a): Total: 0.035 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=f2de991d93d6b404c98d18e49cb8627d): Total: 0.013 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.4 MB to 329.4 MB.
+Total: 12.529100 ms (FindLiveObjects: 0.352900 ms CreateObjectMapping: 0.076500 ms MarkObjects: 11.891600 ms  DeleteObjects: 0.016600 ms)
+
+Importing 'GUID: 33fc5116068b2c84c88a727e0c2de306 - Path: Assets/TramaRoadsEndCapVariantTests_6b033820f1164b3cb96c2d40da75f896' with importer (DefaultImporter)
+Imported 'GUID: 33fc5116068b2c84c88a727e0c2de306' -> (Import Result ID: '39987bb23fc4d4fe0fee6fd042b54ba2') in 0.012 seconds [static dependencies only]. Details - ImportResultOutputID=6c76919d640c981a6b4496d4cfb76313 DependenciesID=d38640571e9714571c939a33c75caf4f StaticDependenciesID=b18afd3171785332a578ca2660d279cd 
+Asset Pipeline Refresh (id=64101d25c9dc03e4f8c22ca395308496): Total: 0.069 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 4060.
+Memory consumption went from 329.5 MB to 329.5 MB.
+Total: 10.799300 ms (FindLiveObjects: 0.614400 ms CreateObjectMapping: 0.136500 ms MarkObjects: 9.840600 ms  DeleteObjects: 0.015700 ms)
+
+Asset Pipeline Refresh (id=64579a21accadb84d8bc2b5283a28015): Total: 0.010 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=794189afca740784fb19156b097f7927): Total: 0.034 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=bca73f3cc4c76cc43b90e2427551a870): Total: 0.012 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Saving results to: C:/Users/Esteban/AppData/LocalLow/Unity Technologies/com.unity.template.urp-blank\TestResults.xml
+Saving results to: D:\PROYECTOS\Games\Roads\Reports\Validation\editmode-new-road-features.xml
+Executing IPostBuildCleanup for: Unity.PerformanceTesting.Editor.TestRunBuilder.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<ExecuteMethods>d__8<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:48)
+UnityEditor.TestTools.TestRunner.TestRun.Tasks.BuildActionTaskBase`1/<Execute>d__7<UnityEngine.TestTools.IPostBuildCleanup>:MoveNext () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs:34)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteStep () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:194)
+UnityEditor.TestTools.TestRunner.TestRun.TestJobRunner:ExecuteCallback () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/TestJobRunner.cs:129)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/TestRun/Tasks/BuildActionTaskBase.cs Line: 48)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 9 unused Assets / (5.0 KB). Loaded Objects now: 4057.
+Memory consumption went from 330.3 MB to 330.3 MB.
+Total: 10.191300 ms (FindLiveObjects: 0.321700 ms CreateObjectMapping: 0.073200 ms MarkObjects: 9.525600 ms  DeleteObjects: 0.075900 ms)
+
+DisplayProgressbar: Undo
+Test run completed. Exiting with code 0 (Ok). Run completed.
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitApplication (UnityEditor.TestTools.TestRunner.CommandLineTest.Executer/ReturnCodes,string) (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/Executer.cs:81)
+UnityEditor.TestTools.TestRunner.CommandLineTest.Executer:ExitIfRunIsCompleted () (at ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/Executer.cs:74)
+UnityEditor.EditorApplication:Internal_CallUpdateFunctions ()
+
+(Filename: ./Library/PackageCache/com.unity.test-framework@ee3fe9477490/UnityEditor.TestRunner/CommandLineTest/Executer.cs Line: 81)
+
+MonoPathRemapper: Attempts to remap: 21462; Successful remaps: 11330
+Serialized file version minimum: 22, current 23
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Esteban-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Esteban channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+VBCSCompilerPreWarmer: requested VBCSCompiler shutdown
+Checking for leaked weakptr:
+  Found no leaked weakptrs.
+[Package Manager] Server process was shutdown
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1793101693348,"processId":25444,"allocatedMemory":13208605,"memoryLabels":[{"Default":162465},{"Permanent":15516},{"NewDelete":71655},{"Thread":4197944},{"Manager":34653},{"VertexData":8},{"Geometry":824},{"Texture":24},{"Shader":839847},{"Material":132},{"GfxDevice":55968},{"Animation":952},{"Audio":696},{"FreeType":8},{"FontEngine":736},{"Physics":1970},{"Physics2D":16},{"Serialization":16768},{"Input":42840},{"JobScheduler":256},{"TextLib":336},{"Mono":48},{"MonoCode":64},{"ScriptingNativeRuntime":1271592},{"BaseObject":49296},{"Resource":1444},{"Renderer":2504},{"Transform":4781},{"File":22258},{"WebCam":616},{"Culling":32},{"Terrain":11442},{"Wind":24},{"STL":40},{"String":501865},{"StaticString":3808},{"Utility":2674806},{"Curl":2579},{"PoolAlloc":2264},{"AI":80},{"TypeTree":14869},{"ScriptManager":12656},{"CodeReload":448},{"RuntimeInitializeOnLoadManager":64},{"Sprites":102},{"SpriteAtlas":120},{"GI":7816},{"Director":8296},{"CloudService":288},{"WebRequest":552},{"VR":49650},{"SceneManager":608},{"Video":208},{"LazyScriptCache":32},{"Camera":729},{"Secure":2377},{"SerializationCache":9256},{"APIUpdating":10320},{"Subsystems":336},{"VirtualTexturing":57888},{"StaticSafetyDebugInfo":278528},{"Analytics":464},{"Hierarchy":1188},{"UIElements":40},{"CoreStats":14456},{"Identifiers":7152},{"EntityIdStore":33088},{"Gui":128},{"EditorUtility":119496},{"VersionControl":8},{"Undo":931},{"AssetDatabase":2514121},{"AssetImporter":40},{"EditorGi":328},{"UnityConnect":40465},{"Upm":1912},{"UpmDiagnostics":8},{"AssetCompliance":96},{"DrivenProperties":72},{"LocalIPC":264},{"ProfilerEditor":9746},{"CoreBusinessMetrics":3208},{"Windowing":456},{"Licensing":12574},{"AssetReference":32},{"IPCStream":32}]}

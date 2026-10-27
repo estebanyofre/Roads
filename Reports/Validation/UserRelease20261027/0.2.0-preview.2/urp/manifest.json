@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "com.tramaroads.core": "file:../../../Releases/com.tramaroads.core-0.2.0-preview.2.tgz",
+    "com.tramaroads.urp": "file:../../../Releases/com.tramaroads.urp-0.2.0-preview.2.tgz",
+    "com.unity.render-pipelines.universal": "17.6.0"
+  },
+  "testables": [
+    "com.tramaroads.core"
+  ]
+}

@@ -1,0 +1,118 @@
+schema_version: "1.0"
+message:
+  id: MSG-658a3e0f-7238-4b9d-b5ee-ed35595780c3
+  type: TASK_RESULT
+  workflow_id: FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b
+  correlation_id: ASG-23282260-a333-49ec-89e6-9c3e6b2aa177
+  from: developer
+  to: orchestrator
+plan:
+  file: docs/plans/puentes-cortados-finales-de-calle-danados-cul-de-sac-y-calles-rotas-2026-10-24.yaml
+  version: 255
+  task_id: TASK-002
+  assignment_id: ASG-23282260-a333-49ec-89e6-9c3e6b2aa177
+  assignment_revision: 3
+  attempt: 3
+payload:
+  summary: "TASK-002 (RubbleBerm) implementado y verificado sobre el árbol de trabajo actual, sin cambios de código en
+    este intento: la inspección confirmó que la implementación ya estaba completa y que la última modificación de fuente
+    (13:50:54 local) es anterior a la corrida de pruebas autenticada (13:51:35-38 local = 16:51Z), por lo que la
+    evidencia cubre exactamente este árbol; tocar código la invalidaría sin beneficio. AC-201 OBSERVADO en
+    RoadEndCap.cs: enum RoadEndCapKind {CurbBar, RubbleBerm, CulDeSac} serializado con default CurbBar; BuildGeometry
+    despacha por kind; RubbleBerm = BuildCurbClosure + montículo CreateTaperedBoxMesh (lateral [-RoadWidth/2-cordón,
+    +RoadWidth/2+cordón] ≥ ancho de calzada, 1,4 m de fondo, 0,8 m de alto >0,3 m) con MeshCollider no convexo
+    no-trigger, y 3-15 bloques deterministas (FNV-1a de StableId|end + mulberry32, tamaños 0,2-0,8 m, count por
+    rubbleAmount Range(0,1) default 0.7, rubbleMaterial/earthMaterial con fallback curbMaterial) cada uno con su
+    MeshCollider no convexo; cierres 'Road end curb' y 'Left/Right sidewalk end' conservados; regresión CurbBar
+    verificada (BuildCurbClosure es el cuerpo legado intacto, CreateBoxMesh delega a CreateTaperedBoxMesh con estaciones
+    top==bottom, 14/14 legacy aprobados). AC-202 OBSERVADO: staging confirma solo tras generar todo
+    (CommitStagedHierarchy post-BuildGeometry), el catch destruye lo staged y conserva GeneratedRoot/meshes previos;
+    TryValidate reutilizada (rubbleAmount no finito rechazado); determinismo probado vértice a vértice (1e-4). AC-203
+    OBSERVADO en RoadConnectionCreationUtility.cs: menú 'Final de calle con escombros' con capKind RubbleBerm y 'Final
+    de calle cerrado' intacto; TryCreateEndCap asigna CapKind en caps nuevos y reutilizados sin geometría antes de
+    TryRebuildWithUndo; capKind fuera de EndCap rechazado; escena cargada / escala unitaria / puerto ocupado
+    reutilizadas (TryValidateSource + TryValidate); Undo único/Redo y persistencia save/reload probados. Evidencia de
+    ejecución autenticada: unity-tests-task002.log (Unity 6000.6.5f1 batchmode, -testFilter, ExitCode 0, Duration
+    3s392ms) y Reports/Validation/editmode-endcap-variants-task002.xml con 25/25 aprobados (11/11
+    RoadEndCapVariantsEditModeTests + 14/14 legacy RoadEndCapEditModeTests, 2026-10-24T16:51Z); .meta del test nuevo con
+    GUID 0da416d0bc610e43a19c5b76c3069d5f único en el repo; el fixture declara exactamente 11 [Test], coincidente con el
+    testcasecount del XML. AC-204 FAILED/NO OBSERVADO: TASK-007 sigue pending (attempts 0, depende de TASK-005/006), no
+    existe docs/plans/evidence/.../TASK-007/ y editmode-results.xml es de 2026-10-09 (191 tests, anterior a estas
+    suites); el criterio literal exige la evidencia de TASK-007, imposible de satisfacer en este intento por diseño del
+    plan (el gate de suite completa corre una única vez al cierre, decisión registrada); la corrida dedicada de TASK-002
+    (25/25) lo respalda y TASK-007 debe reconfirmarlo vía AC-701. Sin bloqueos: los cuatro archivos del alcance existen,
+    compilan (assembly corrió 25 tests) y las pruebas pasan."
+  status: submitted
+  acceptance_criteria:
+    - id: AC-201
+      status: passed
+      reason: "Verificado en código y evidencia: la base del montículo cubre [-RoadWidth/2-cordón, +RoadWidth/2+cordón] (≥
+        ancho de calzada) con 1,4 m de fondo y 0,8 m de alto (>0,3 m) y MeshCollider no convexo no-trigger; 3-15 bloques
+        deterministas (FNV-1a de StableId|end + mulberry32, 0,2-0,8 m, rubbleAmount Range(0,1) default 0.7, materiales
+        opcionales con fallback curbMaterial) cada uno con su MeshCollider no convexo; 'Road end curb' y 'Left/Right
+        sidewalk end' presentes. CurbBar sin regresión: BuildCurbClosure es el cuerpo legado intacto y CreateBoxMesh
+        produce geometría idéntica vía CreateTaperedBoxMesh (top==bottom). Tests
+        RubbleBerm_CoversCarriagewayWithCollidersAndKeepsSidewalkClosures y
+        CurbBar_IsTheDefaultKindAndKeepsLegacyGeometryWithoutRubblePieces aprobados; 14/14 legacy aprobados en
+        editmode-endcap-variants-task002.xml (25/25, exit 0)."
+    - id: AC-202
+      status: passed
+      reason: "Verificado: PRNG mulberry32 sembrado con FNV-1a de StableId|end, sin UnityEngine.Random; TryRebuildInternal
+        construye en staging y CommitStagedHierarchy corre solo tras generar todas las mallas, el catch destruye lo
+        staged y conserva el cap anterior; TryValidate reutilizada (rubbleAmount no finito rechazado antes de tocar
+        geometría). Tests RubbleBerm_ConsecutiveRebuildsAreDeterministic (vértices idénticos, 1e-4),
+        RubbleBerm_FailedRebuildKeepsThePreviousGeometry y RubbleBerm_InvalidRubbleAmountIsRejectedWithoutLosingTheCap
+        aprobados en el XML."
+    - id: AC-203
+      status: passed
+      reason: "Verificado en RoadConnectionCreationUtility: menú 'Final de calle con escombros' (capKind RubbleBerm) y 'Final
+        de calle cerrado' intacto; TryCreate valida el enum y rechaza capKind fuera de EndCap; TryCreateEndCap asigna
+        CapKind en caps nuevos y reutilizados sin geometría antes de TryRebuildWithUndo; escena cargada / escala
+        unitaria / puerto ocupado validadas por TryValidateSource + TryValidate. Tests
+        MenuCreation_AssignsRubbleBermKindWithSingleUndoAndRedo (un Undo elimina todo, Redo restaura),
+        MenuCreation_AssignsTheKindWhenReusingACapWithoutGeometry, MenuCreation_RejectsAnOccupiedPort ('cerrado'),
+        MenuCreation_RejectsCapKindsOnNonEndCapCreations y RubbleBerm_CapKindSurvivesSaveAndReload (capKind y
+        rubbleAmount 0.7 tras SaveScene/OpenScene) aprobados."
+    - id: AC-204
+      status: failed
+      reason: "No observable en este intento: TASK-007 está pending (attempts 0, depende de TASK-005/006) y no existe
+        docs/plans/evidence/FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b/TASK-007; editmode-results.xml es de 2026-10-09
+        (191 tests, previo a las suites nuevas). El criterio literal ('figuran como aprobados en la evidencia de
+        TASK-007') exige esa corrida, que por decisión del plan corre una única vez al cierre del ciclo. La corrida
+        dedicada de TASK-002 sí muestra 11/11 RoadEndCapVariantsEditModeTests aprobados
+        (editmode-endcap-variants-task002.xml, 25/25, exit 0), pero ese artefacto no sustituye la evidencia de TASK-007;
+        queda condicionado a TASK-007 (AC-701)."
+  changed_files:
+    - Packages/com.tramaroads.core/Runtime/RoadEndCap.cs
+    - Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs
+    - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs
+    - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs.meta
+  evidence:
+    - Reports/Validation/editmode-endcap-variants-task002.xml
+    - unity-tests-task002.log
+    - Packages/com.tramaroads.core/Runtime/RoadEndCap.cs
+    - Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs
+    - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs
+    - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs.meta
+    - docs/plans/evidence/FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b/TASK-002/ASG-08e5608a-498f-4860-8d43-bb570e5ea72d.yaml
+    - docs/plans/evidence/FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b/TASK-002/ASG-2fc35c87-fce2-4a0c-9a9d-8aa0a82ae44b.yaml
+  findings:
+    - severity: medium
+      description: "AC-204 queda estructuralmente pendiente: la evidencia de TASK-007 no existe (tarea pending, depende de
+        TASK-005/006) y editmode-results.xml está desactualizado (2026-10-09). El run dedicado de TASK-002 (25/25, exit
+        0) respalda el criterio; TASK-007 debe reconfirmarlo al ejecutar la suite completa del URP (AC-701)."
+    - severity: medium
+      description: RoadBridgeCutEditModeTests.cs (alcance TASK-001/008, no TASK-002) recibió fixes mecánicos de compilación
+        necesarios para que el asmdef de pruebas compile (GeneratedRoot GameObject→.transform, Is.SameAs sobre
+        .gameObject, Object.FindObjectsByType calificado; aserciones intactas). El run filtrado de TASK-002 no ejecutó
+        ese fixture, por lo que su estado de aprobación sigue sin validar; TASK-008/TASK-007 deben ejecutarlo.
+    - severity: medium
+      description: "Entorno: el working tree cambió ProjectVersion.txt del URP de 6000.6.4f1 a 6000.6.5f1 y el run real usó
+        6000.6.5f1 (verificado en unity-tests-task002.log), mientras las precondiciones de TASK-007 aún indican
+        6000.6.4f1; el controlador debe conciliar TASK-007 con el editor disponible antes del gate final."
+    - severity: low
+      description: El texto de ayuda de RoadEndCapEditor.cs (línea 21) sigue describiendo solo la variante CurbBar ('low
+        straight dead-end cap') sin mencionar RubbleBerm ni el selector capKind. Cosmético, sin impacto en
+        comportamiento; se dejó intacto para que la evidencia de pruebas (posterior a la última modificación de fuente)
+        siga cubriendo el árbol exacto. Sugiero corregirlo en TASK-003, que edita el mismo archivo, antes del gate de
+        TASK-007.

@@ -37,6 +37,9 @@ namespace TramaRoads
             kit.drainSpacing = 8f;
             kit.minimumPierLength = 1.5f;
             kit.lod1ScreenRelativeHeight = 0.12f;
+            kit.rubbleMaterial = null;
+            kit.rebarMaterial = null;
+            kit.cutRubbleAmount = 0.6f;
 
             switch (style)
             {

@@ -17,7 +17,11 @@ Esta referencia describe el código actual, con prioridad de uso en el editor. N
 | `RoadJunction` | T/X ortogonal con lista de accesos, señalización por acceso y movimientos de carriles identificados. No simula tráfico. |
 | `RoadStructureSpan` | Intervalo de una sección y kit de puente/túnel. |
 | `RoadStructureBuildUtility.TryBuild(span, out error)` | Construcción explícita con Undo y respaldo reversible de Terrain cuando esté configurado. |
-| `RoadEndCap` | Cierre recto de un puerto libre, sin crear un enlace topológico. `ClearGeneratedWithUndo` lo libera. |
+| `RoadBridgeCutEnds` | `None`, `Start`, `End`, `Both`; asignar a `RoadStructureSpan.BridgeCutEnds`. Los túneles solo admiten `None`. |
+| `RoadEndCapKind` | `CurbBar` (valor predeterminado), `RubbleBerm`, `CulDeSac`. Selecciona `RoadEndCap.CapKind`. |
+| `RoadEndCap` | Cierre de puerto libre sin enlace topológico. `CulDeSacOuterRadius` / `CulDeSacIslandRadius` configuran el retorno; `TryRebuild`, `TryRebuildWithUndo` y `ClearGeneratedWithUndo` administran geometría y colliders propios. |
+| `RoadDamagePatchFeature` | Entrada serializable en `RoadSection.damagePatches`: `enabled`, `station`, `length`, `lateralOffset`, `width`, `depth`, `rubbleAmount`, `severe`, `blockTraffic`. Material opcional `RoadSection.roadDamageMaterial`. |
+| `RoadDamageMeshBuilder` | Builder puro de parches, grietas, bloques y superficie recortada, con muestreo local 3D. El llamador posee las mallas devueltas; entradas inválidas producen `ArgumentException`. |
 | `RoadColliderSettings` | Superficies transitables y opciones de cocción/material físico. Los colliders siguen las mallas nuevas. |
 | `SpeedLimitFeature` | Valor, estación, cartel circular y/o pintura en un carril; representaciones combinables. |
 | `RoadAutoRefresh` | Cola de edición diferida. `Request` solicita actualización; `Observe` establece el estado inicial sin construir. |

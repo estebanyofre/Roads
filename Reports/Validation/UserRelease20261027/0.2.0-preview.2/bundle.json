@@ -1,0 +1,106 @@
+{
+  "version": "0.2.0-preview.2",
+  "kind": "development-preview",
+  "zip": "TramaRoads-0.2.0-preview.2.zip",
+  "bytes": 25071135,
+  "sha256": "1228ece8125f8d401d507a19ca9832c2cb3b5ae8b4a909a63f4f02c82ff307e7",
+  "fileCount": 20,
+  "documentationLinks": "PASS",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 3658,
+      "sha256": "768439c7cc51aaa5c3cafb92dd81e800c40bf0a1108a6cbf7f67bb89b18024a2"
+    },
+    {
+      "path": "Documentation~/API.md",
+      "bytes": 8850,
+      "sha256": "35a291bc933cbad2d7cd35badbd629dbd15ce83fe081945945ab2b9a921f9d49"
+    },
+    {
+      "path": "Documentation~/Editing.md",
+      "bytes": 2215,
+      "sha256": "cc5bbce55ebcc718452afacec074e82411aa95a56f9573c043988b7d8ebb8ded"
+    },
+    {
+      "path": "Documentation~/Installation.md",
+      "bytes": 5123,
+      "sha256": "66684f10a3a540dd7f4d02c04642e4cc0c79f8942ba93eb93c86768b1486c56a"
+    },
+    {
+      "path": "Documentation~/SidewalkMaterials.md",
+      "bytes": 1191,
+      "sha256": "c86cb274617d6d55a38e5e25b54c5447cbf6a8c5a8cbc80459433ede544e5f90"
+    },
+    {
+      "path": "Documentation~/UserManual.md",
+      "bytes": 23371,
+      "sha256": "2cac0d86392bc8aa59150384bbf975556b28d8054db4f1e0fa4ce30db9a90a75"
+    },
+    {
+      "path": "LEEME.md",
+      "bytes": 1372,
+      "sha256": "6fe338799d2fed05f7b4e56df1f488974eb79a881ee4f07bb61d70c1778b62eb"
+    },
+    {
+      "path": "LICENSE.md",
+      "bytes": 1081,
+      "sha256": "2d31df8ca8a7f6ddaf31fe5951e93a693d4185dbd340f2f1106e429dcd383908"
+    },
+    {
+      "path": "Packages/com.tramaroads.core-0.2.0-preview.2.tgz",
+      "bytes": 24986447,
+      "sha256": "eac28a4f1c7068900a81cb94eb991b6787b44f3195b9881c88143621e265231b"
+    },
+    {
+      "path": "Packages/com.tramaroads.hdrp-0.2.0-preview.2.tgz",
+      "bytes": 10681,
+      "sha256": "fb8ff491fa1ba43a7645f5d8e35160389c73af57dd52d3fdd1585f057c36e514"
+    },
+    {
+      "path": "Packages/com.tramaroads.urp-0.2.0-preview.2.tgz",
+      "bytes": 8535,
+      "sha256": "db3cea6d9e888c4d1a71b806e521f3f512180b8169df08e630118e3f80d4f5bd"
+    },
+    {
+      "path": "README.Driveways.md",
+      "bytes": 3060,
+      "sha256": "e89736ce134d8b821ec962812898f63548d51a0227c81b0af37b280f650f6a3f"
+    },
+    {
+      "path": "README.HDRP.md",
+      "bytes": 6226,
+      "sha256": "6d74cf327bb22870a388fdef4d9b88407a3db324754e9255e3a39f737089c80d"
+    },
+    {
+      "path": "README.JunctionProfiles.md",
+      "bytes": 4505,
+      "sha256": "2a7b78df20b6761467623a603f0257efbe29f4404ed42c30c73d8ce9e3bc9876"
+    },
+    {
+      "path": "README.NetworkStructures.md",
+      "bytes": 11500,
+      "sha256": "cbc26c2186d5ff25c46a61a45cf9e693e54c59bf00d81bbad0c7a5a8548d77d3"
+    },
+    {
+      "path": "README.SurfaceProfiles.md",
+      "bytes": 5242,
+      "sha256": "751aa219a7e5dd34b46c45c9b4f76e72ade529d6e9a0e583702d735055cb3c03"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4623,
+      "sha256": "53702c28cc4463d69681309254eb86e12ba2172d7115ded09c4c58ced77d48f4"
+    },
+    {
+      "path": "Third Party Notices.md",
+      "bytes": 2530,
+      "sha256": "5c71088d588880faa801c3976ae0283ccd01ea1a6759fbf37e13dc8db347beaf"
+    },
+    {
+      "path": "release-manifest.json",
+      "bytes": 64427,
+      "sha256": "d40116060ac557dd157bbee388e3eb55d0096fffa730df18221e8ad810140fbc"
+    }
+  ]
+}

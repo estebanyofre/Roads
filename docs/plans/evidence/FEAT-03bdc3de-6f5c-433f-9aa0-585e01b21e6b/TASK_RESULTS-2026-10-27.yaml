@@ -1,0 +1,152 @@
+schema_version: "1.0"
+message:
+  type: VALIDATION_REPORT
+  workflow_id: FEAT-03bdc3de-6f5c-433f-9aa0-585e01b21e6b
+  from: codex
+  to: user
+payload:
+  summary: "Implementado y verificado el plan: 249/249 EditMode URP, demo regenerada y revisión independiente cerrada."
+  status: passed
+  date: "2026-10-27"
+  unity: "6000.6.7f1"
+  original_workflow_snapshot_preserved: true
+  note: "Cierre manual de esta sesión; no se inventan assignment_id ni aprobaciones de sesiones antiguas. TASK-001 sigue cancelada y la sustituye TASK-008."
+  requirements:
+    - { id: REQ-001, status: passed, reason: "Cortes de puente y fixture 12/12 aprobado." }
+    - { id: REQ-002, status: passed, reason: "RubbleBerm y fixture 13/13 más legacy 14/14 aprobado." }
+    - { id: REQ-003, status: passed, reason: "Cul-de-sac 11/11, incluyendo raycasts de entrada/veredas en ambos extremos y curvas/pendientes." }
+    - { id: REQ-004, status: passed, reason: "Damage patches 16/16, con geometría, bloqueo, transacciones, Undo y persistencia." }
+    - { id: REQ-005, status: passed, reason: "Menú, puertos ocupados, escenas, escala, Undo/Redo y persistencia verificados." }
+    - { id: REQ-006, status: passed, reason: "Suite completa 249/249 y Network con salida 0, capturas y fingerprint base conservado." }
+  task_results:
+    - task_id: TASK-002
+      type: TASK_RESULT
+      summary: "Auditado RubbleBerm; corregidas caras degeneradas y orientación de bloques en el marco del conector."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-201, status: passed, reason: "Cobertura de calzada, altura, colliders y cierres legacy probados." }
+        - { id: AC-202, status: passed, reason: "Determinismo y conservación de geometría ante fallo aprobados." }
+        - { id: AC-203, status: passed, reason: "Creación, reutilización, puerto ocupado, Undo/Redo y persistencia aprobados." }
+        - { id: AC-204, status: passed, reason: "Corrida dedicada y completa: variantes 13/13, legacy 14/14." }
+      changed_files:
+        - Packages/com.tramaroads.core/Runtime/RoadEndCap.cs
+        - Packages/com.tramaroads.core/Editor/RoadEndCapEditor.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadEndCapVariantsEditModeTests.cs.meta
+      evidence: [Reports/Validation/editmode-new-road-features.xml, Reports/Validation/editmode-results.xml]
+      findings: []
+    - task_id: TASK-003
+      type: TASK_RESULT
+      summary: "Cul-de-sac con isla, anillo, cordones, vereda y transición abierta, sin topología nueva."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-301, status: passed, reason: "Anillo e isla sondeados con colliders reales en ambos extremos, recta y curva de 35 grados con pendiente." }
+        - { id: AC-302, status: passed, reason: "Radios no finitos, mínimos, isla excesiva y anillo insuficiente conservan geometría anterior." }
+        - { id: AC-303, status: passed, reason: "Menú, una operación Undo/Redo, rechazo de puerto ocupado y save/reload aprobados." }
+        - { id: AC-304, status: passed, reason: "RoadCulDeSacEditModeTests 11/11 en dedicada y completa." }
+      changed_files:
+        - Packages/com.tramaroads.core/Runtime/RoadEndCap.cs
+        - Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadCulDeSacEditModeTests.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadCulDeSacEditModeTests.cs.meta
+      evidence: [Reports/Validation/editmode-new-road-features.xml, Reports/Validation/editmode-results.xml, Reports/VisualQA/network-urp-day-cul-de-sac.png]
+      findings: []
+    - task_id: TASK-004
+      type: TASK_RESULT
+      summary: "Parches 3D deterministas con cráter, grietas, escombros, validación transaccional y bloqueo opcional."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-401, status: passed, reason: "Bounds, depresión, labio elevado, severidad y MeshColliders opcionales probados." }
+        - { id: AC-402, status: passed, reason: "Rango, ancho, profundidad, finitud y solape rechazan rebuild conservando jerarquía/mallas." }
+        - { id: AC-403, status: passed, reason: "Persistencia real, coexistencia con features existentes, Undo/Redo y superficies legacy aprobados." }
+        - { id: AC-404, status: passed, reason: "RoadDamagePatchEditModeTests 16/16; sección legacy 9/9; suite completa aprobada." }
+      changed_files:
+        - Packages/com.tramaroads.core/Runtime/RoadSection.cs
+        - Packages/com.tramaroads.core/Runtime/RoadDamageMeshBuilder.cs
+        - Packages/com.tramaroads.core/Runtime/RoadDamageMeshBuilder.cs.meta
+        - Packages/com.tramaroads.core/Editor/RoadDamagePatchFeatureDrawer.cs
+        - Packages/com.tramaroads.core/Editor/RoadDamagePatchFeatureDrawer.cs.meta
+        - Packages/com.tramaroads.core/Tests/Editor/RoadDamagePatchEditModeTests.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadDamagePatchEditModeTests.cs.meta
+      evidence: [Reports/Validation/editmode-new-road-features.xml, Reports/Validation/editmode-results.xml, Reports/VisualQA/network-urp-day-road-damage.png]
+      findings:
+        - "La superficie visual de asfalto se recorta; su fuente semántica y colisión original se conservan. El bloqueo depende del parche/bloques con collider, sin simular un pozo físico."
+        - "No se valida contra crosswalks/driveways/pintura, conforme al alcance; documentado."
+    - task_id: TASK-008
+      type: TASK_RESULT
+      summary: "Completado y auditado el puente cortado previo; borde corregido en marcos girados y pruebas reforzadas."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-801, status: passed, reason: "End/Both omiten apoyos de extremo; materiales, barreras, escombros y regresión None aprobados." }
+        - { id: AC-802, status: passed, reason: "Vértices mundiales y triángulos idénticos; túnel rechazado; menú y Undo/Redo aprobados, incluida restauración de malla al segundo rebuild." }
+        - { id: AC-803, status: passed, reason: "Menú crea extremo libre End o Start, rechaza ocupados y deshace la transacción completa." }
+        - { id: AC-804, status: passed, reason: "Compilación real exitosa; fixture 12/12 y GUID propio verificado." }
+        - { id: AC-805, status: passed, reason: "Envelope TASK_RESULT guardado en este archivo; cierre manual sin asignación externa inventada." }
+      changed_files:
+        - Packages/com.tramaroads.core/Runtime/RoadStructureSpan.cs
+        - Packages/com.tramaroads.core/Runtime/RoadBridgeKit.cs
+        - Packages/com.tramaroads.core/Runtime/RoadStructurePresets.cs
+        - Packages/com.tramaroads.core/Editor/RoadStructureBuildUtility.cs
+        - Packages/com.tramaroads.core/Editor/RoadConnectionCreationUtility.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadBridgeCutEditModeTests.cs
+        - Packages/com.tramaroads.core/Tests/Editor/RoadBridgeCutEditModeTests.cs.meta
+      evidence: [Reports/Validation/editmode-new-road-features.xml, Reports/Validation/editmode-results.xml, Reports/VisualQA/network-urp-day-cut-bridge.png]
+      findings: []
+    - task_id: TASK-005
+      type: TASK_RESULT
+      summary: "Documentadas las tres familias, APIs, uso y límites, con changelog no liberado."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-501, status: passed, reason: "Manual y guía de redes explican las tres familias y sus límites reales." }
+        - { id: AC-502, status: passed, reason: "CHANGELOG Unreleased y README raíz actualizados; package.json intacto." }
+        - { id: AC-503, status: passed, reason: "API enumera tipos y propiedades implementados y compilados." }
+      changed_files:
+        - Packages/com.tramaroads.core/Documentation~/UserManual.md
+        - Packages/com.tramaroads.core/Documentation~/API.md
+        - Packages/com.tramaroads.core/README.NetworkStructures.md
+        - Packages/com.tramaroads.core/CHANGELOG.md
+        - README.md
+      evidence: [Reports/Validation/road-damage-cycle-2026-10-27.md]
+      findings: []
+    - task_id: TASK-006
+      type: TASK_RESULT
+      summary: "Demo ampliada con cuatro calles independientes y todas las piezas nuevas."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-601, status: passed, reason: "Escena regenerada: final con escombros, retorno, puente cortado y dos parches; 16 secciones base conservadas." }
+        - { id: AC-602, status: passed, reason: "Network finalizó con salida 0; resumen, escena y capturas revisados." }
+      changed_files:
+        - Packages/com.tramaroads.core/Editor/NetworkDemoBuilder.cs
+        - Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Scenes/NetworkDemo.unity
+        - Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSlabCut.asset
+        - Unity/TramaRoadsURP/Assets/TramaRoadsNetwork/Kits/BridgeSlabCut.asset.meta
+      evidence: [Reports/Validation/network-structures-urp.md, Reports/Validation/unity-road-damage-network.log, Reports/VisualQA/network-urp-day-road-damage.png]
+      findings: []
+    - task_id: TASK-007
+      type: TASK_RESULT
+      summary: "Verificación real URP: suite completa, demo de red y revisión independiente."
+      status: passed
+      acceptance_criteria:
+        - { id: AC-701, status: passed, reason: "XML de 2026-10-27, 249/249, cero fallos/omisiones, incluye todas las suites nuevas." }
+        - { id: AC-702, status: passed, reason: "Network regeneró y validó escena de 20 secciones, 10 estructuras, piezas nuevas y ausencia de materiales/shaders de error." }
+        - { id: AC-703, status: passed, reason: "Bloqueo inicial por Unity abierto resuelto tras cierre del usuario; ningún paso requerido pendiente. HDRP y QA de vehículos no forman parte del ciclo." }
+      changed_files:
+        - Reports/Validation/editmode-results.xml
+        - Reports/Validation/network-structures-urp.md
+        - Reports/Validation/network-complexity-urp.md
+        - Reports/Validation/road-damage-cycle-2026-10-27.md
+        - Reports/Validation/road-damage-independent-review-2026-10-27.md
+      evidence: [Reports/Validation/editmode-results.xml, Reports/Validation/unity-road-damage-full-tests.log, Reports/Validation/unity-road-damage-network.log, Reports/Validation/road-damage-independent-review-2026-10-27.md]
+      findings: []
+  quality_gates:
+    - { id: editmode-tests, status: passed, command: "Tools/Invoke-Unity.ps1 -Action Tests", total: 249, passed: 249, failed: 0, skipped: 0 }
+    - { id: independent-review, status: passed, evidence: Reports/Validation/road-damage-independent-review-2026-10-27.md }
+  evidence:
+    - Reports/Validation/road-damage-cycle-2026-10-27.md
+    - Reports/Validation/editmode-results.xml
+    - Reports/Validation/editmode-new-road-features.xml
+    - Reports/Validation/unity-road-damage-full-tests.log
+    - Reports/Validation/unity-road-damage-network.log
+  findings:
+    - "Arte de prototipo; sin simulación de tráfico, QA vehicular ni publicación."
+    - "Verificación del consumidor URP; HDRP no ejecutado en esta sesión."

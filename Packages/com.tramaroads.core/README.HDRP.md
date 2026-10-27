@@ -1,6 +1,6 @@
 # Adaptador HDRP para perfiles de superficie
 
-El workspace incluye dos consumidores separados del mismo paquete: `Unity/TramaRoadsURP` y `Unity/TramaRoadsHDRP`, ambos actualmente con Unity 6000.6.4f1 y SRP 17.6.0. La evidencia previa de 6000.6.3f1 se conserva en el registro del ciclo. El consumidor HDRP contiene un `HDRenderPipelineAsset`, el shader de asfalto `Trama Roads/HDRP/Road Surface`, materiales auxiliares `HDRP/Lit`, una escena lógica equivalente y una validación reproducible. Ejecutar:
+El workspace incluye dos consumidores separados del mismo paquete: `Unity/TramaRoadsURP` y `Unity/TramaRoadsHDRP`, ambos actualmente con Unity 6000.6.7f1 y SRP 17.6.0. La evidencia previa de 6000.6.3f1 se conserva en el registro del ciclo. El consumidor HDRP contiene un `HDRenderPipelineAsset`, el shader de asfalto `Trama Roads/HDRP/Road Surface`, materiales auxiliares `HDRP/Lit`, una escena lógica equivalente y una validación reproducible. Ejecutar:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Tools\Invoke-Unity-HDRP.ps1 -Action Verify

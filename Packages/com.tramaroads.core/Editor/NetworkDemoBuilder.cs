@@ -141,6 +141,26 @@ namespace TramaRoads.Editor
                 road.Rebuild();
                 Tunnel(road, 0, 30, (RoadTunnelStyle)i, concrete, steel, false);
             }
+            RoadSection rubbleEnd = Road(networkObject.transform, "08 - Final con escombros",
+                new Vector3(-170, 0, 10), Quaternion.identity, 26, 2, materials, surface);
+            rubbleEnd.Rebuild();
+            EndCap(rubbleEnd, RoadEndCapKind.RubbleBerm);
+            RoadSection turnaround = Road(networkObject.transform, "09 - Retorno cul-de-sac",
+                new Vector3(-130, 0, 15), Quaternion.identity, 26, 2, materials, surface);
+            turnaround.Rebuild();
+            EndCap(turnaround, RoadEndCapKind.CulDeSac);
+            RoadSection cutBridge = Road(networkObject.transform, "10 - Puente cortado",
+                new Vector3(-170, 6, 80), Quaternion.identity, 30, 2, materials, surface);
+            cutBridge.Rebuild();
+            Bridge(cutBridge, 0, 30, RoadBridgeStyle.Slab, concrete, steel, dark,
+                cutEnds: RoadBridgeCutEnds.End);
+            RoadSection damaged = Road(networkObject.transform, "11 - Calle con pavimento roto",
+                new Vector3(-90, 0, 15), Quaternion.identity, 28, 2, materials, surface);
+            damaged.damagePatches.Add(new RoadDamagePatchFeature { station = 8, length = 3, width = 2.5f });
+            damaged.damagePatches.Add(new RoadDamagePatchFeature { station = 19, length = 4,
+                width = 5.5f, depth = 0.2f, severe = true, blockTraffic = true, rubbleAmount = 1f });
+            damaged.centerLine = CenterLineStyle.None;
+            damaged.Rebuild();
             network.SynchronizeFromLegacyConnections();
             AddDemoLights(networkObject.transform, steel);
             GameObject ground = GameObject.Find("Context ground");
@@ -149,7 +169,12 @@ namespace TramaRoads.Editor
                 Material groundMaterial = ground.GetComponent<Renderer>().sharedMaterial;
                 Object.DestroyImmediate(ground);
                 // A flat context plane would bury the depressed road. Leave a corridor for it.
-                GroundPatch(-255, 119, -215, 385, -0.1f, groundMaterial);
+                // Leave clearance below the additive damaged street so context does not fill its craters.
+                GroundPatch(-255, -96, -215, 385, -0.1f, groundMaterial);
+                GroundPatch(-84, 119, -215, 385, -0.1f, groundMaterial);
+                GroundPatch(-96, -84, -215, 14, -0.1f, groundMaterial);
+                GroundPatch(-96, -84, 44, 385, -0.1f, groundMaterial);
+                GroundPatch(-96, -84, 14, 44, -0.65f, groundMaterial);
                 GroundPatch(141, 345, -215, 385, -0.1f, groundMaterial);
                 GroundPatch(119, 141, -215, 45, -0.1f, groundMaterial);
                 GroundPatch(119, 141, 185, 385, -0.1f, groundMaterial);
@@ -164,6 +189,13 @@ namespace TramaRoads.Editor
 
         private static RoadVerticalKey Key(float station, float elevation) => new RoadVerticalKey {
             station = station, elevation = elevation, tangentMode = RoadVerticalTangentMode.Manual, gradePercent = 0 };
+
+        private static void EndCap(RoadSection road, RoadEndCapKind kind)
+        {
+            RoadEndCap cap = road.gameObject.AddComponent<RoadEndCap>();
+            cap.Section = road; cap.End = RoadConnectorEnd.End; cap.CapKind = kind;
+            if (!cap.TryRebuild(out string error)) throw new InvalidOperationException(error);
+        }
 
         private static void GroundPatch(float minX, float maxX, float minZ, float maxZ, float top, Material material)
         {
@@ -236,9 +268,10 @@ namespace TramaRoads.Editor
         }
 
         private static void Bridge(RoadSection road, float start, float end, RoadBridgeStyle style,
-            Material concrete, Material steel, Material dark, Bounds? exclusion = null)
+            Material concrete, Material steel, Material dark, Bounds? exclusion = null,
+            RoadBridgeCutEnds cutEnds = RoadBridgeCutEnds.None)
         {
-            string path = Root + "/Kits/Bridge" + style + ".asset";
+            string path = Root + "/Kits/Bridge" + style + (cutEnds == RoadBridgeCutEnds.None ? "" : "Cut") + ".asset";
             RoadBridgeKit kit = AssetDatabase.LoadAssetAtPath<RoadBridgeKit>(path);
             if (kit == null) { kit = ScriptableObject.CreateInstance<RoadBridgeKit>(); AssetDatabase.CreateAsset(kit, path); }
             kit.ApplyPreset(style); kit.concreteMaterial = kit.deckMaterial = concrete;
@@ -257,6 +290,7 @@ namespace TramaRoads.Editor
             RoadStructureSpan span = road.gameObject.AddComponent<RoadStructureSpan>();
             span.Section = road; span.Kind = RoadStructureKind.Bridge;
             span.StartStation = start; span.EndStation = end; span.BridgeKit = kit;
+            span.BridgeCutEnds = cutEnds;
             if (exclusion.HasValue) span.BridgeSupportSettings.worldExclusionZones.Add(exclusion.Value);
             if (!RoadStructureBuildUtility.TryBuild(span, out string error)) throw new InvalidOperationException(error);
         }
@@ -400,7 +434,16 @@ namespace TramaRoads.Editor
             RoadSection[] roads = Object.FindObjectsByType<RoadSection>(FindObjectsInactive.Include).OrderBy(r => r.name).ToArray();
             RoadJunction[] junctions = Object.FindObjectsByType<RoadJunction>(FindObjectsInactive.Include);
             RoadStructureSpan[] structures = Object.FindObjectsByType<RoadStructureSpan>(FindObjectsInactive.Include);
-            Require(junctions.Length == 2 && structures.Length == 9, "Expected T/X and nine structure samples.");
+            Require(junctions.Length == 2 && structures.Length == 10, "Expected T/X and ten structure samples.");
+            RoadSection[] baselineRoads = roads.Where(r => string.CompareOrdinal(r.name, "08 -") < 0).ToArray();
+            Require(roads.Length == 20 && baselineRoads.Length == 16, "Expected sixteen baseline roads and four additive samples.");
+            RoadEndCap[] caps = Object.FindObjectsByType<RoadEndCap>(FindObjectsInactive.Include);
+            Require(caps.Any(c => c.CapKind == RoadEndCapKind.RubbleBerm && c.GeneratedRoot != null), "Missing rubble end cap.");
+            Require(caps.Any(c => c.CapKind == RoadEndCapKind.CulDeSac && c.GeneratedRoot != null), "Missing cul-de-sac.");
+            Require(structures.Any(s => s.BridgeCutEnds == RoadBridgeCutEnds.End && s.GeneratedRoot != null), "Missing cut bridge.");
+            int damageCount = roads.Sum(r => r.damagePatches?.Count(p => p != null && p.enabled) ?? 0);
+            Require(damageCount == 2 && roads.Any(r => r.damagePatches.Any(p => p.severe && p.blockTraffic)),
+                "Expected two damage patches, including a severe physical blockage.");
             RoadNetwork network = Object.FindAnyObjectByType<RoadNetwork>();
             Require(network != null && network.SchemaVersion == RoadNetwork.CurrentSchemaVersion &&
                 network.TryValidateTopology(out _), "Network schema/topology invalid");
@@ -418,16 +461,21 @@ namespace TramaRoads.Editor
                 HdrpBuilder.GetMethod("ValidateLightingAfterReload").Invoke(null, null);
             }
             var fingerprint = new StringBuilder();
-            foreach (RoadSection road in roads) {
+            foreach (RoadSection road in baselineRoads) {
                 fingerprint.Append(road.name).Append('|').Append(road.EffectiveLaneCount).Append('|');
                 for (int i = 0; i <= 10; i++) {
                     RoadPathSample sample = road.EvaluatePath(road.PathLength * i / 10);
                     fingerprint.AppendFormat(System.Globalization.CultureInfo.InvariantCulture, "{0:F4},{1:F4},{2:F4};", sample.Position.x, sample.Position.y, sample.Position.z); }
             }
             string hash; using (SHA256 sha = SHA256.Create()) hash = BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(fingerprint.ToString()))).Replace("-", "");
+            Require(hash == "0BD02E43C8EFA81F0E1C5A94CF1A45CD1D929B39230B255A2EB19771B43EB83E",
+                "The sixteen baseline road centrelines changed.");
             string report = "# Red y estructuras — " + Pipeline.ToUpperInvariant() + "\n\n- Resultado: PASS.\n- Unity: " + Application.unityVersion +
                 "\n- Secciones: " + roads.Length + "\n- Longitud horizontal: " + roads.Sum(r => r.PathLength).ToString("F1", System.Globalization.CultureInfo.InvariantCulture) +
-                " m\n- Cruces: T y X.\n- Estructuras: " + structures.Length + "\n- Entradas de cochera: " + drivewayCount + "\n- Fingerprint centrolinea: " + hash + "\n\nAlcance: prototipo funcional. Arte final, QA de circulacion, accesibilidad y presupuestos de GPU pendientes. La respuesta localizada HDRP se verifica por separado.\n";
+                " m\n- Cruces: T y X.\n- Estructuras: " + structures.Length + "\n- Entradas de cochera: " + drivewayCount +
+                "\n- Final con escombros: 1\n- Cul-de-sac: 1\n- Puente cortado: 1\n- Parches de daño: " + damageCount +
+                " (uno severo con bloqueo)\n- Secciones base conservadas: " + baselineRoads.Length +
+                "\n- Fingerprint centrolinea (base): " + hash + "\n\nAlcance: prototipo funcional. Arte final, QA de circulacion, accesibilidad y presupuestos de GPU pendientes. La respuesta localizada HDRP se verifica por separado.\n";
             string folder = RepositoryPath("Reports", "Validation"); Directory.CreateDirectory(folder);
             WritePerformanceEvidence(network, structures, folder);
             RoadGeometryAcceptance.ValidateAndWrite(Pipeline, folder);
@@ -451,7 +499,7 @@ namespace TramaRoads.Editor
             int renderers = Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include).Length;
             string report = "# Complejidad de red — " + Pipeline + "\n\n" +
                 "- Reconstrucción de red con dependencias y Undo (una muestra editor): " + roadsMs.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + " ms.\n" +
-                "- Reconstrucción explícita de 9 estructuras/excavación: " + clock.Elapsed.TotalMilliseconds.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + " ms.\n" +
+                "- Reconstrucción explícita de " + structures.Length + " estructuras/excavación: " + clock.Elapsed.TotalMilliseconds.ToString("F2", System.Globalization.CultureInfo.InvariantCulture) + " ms.\n" +
                 "- MeshRenderers, incluyendo LOD/proxies: " + renderers + ".\n- Instancias de triángulos, incluyendo geometría fuente y todos los LOD: " + instantiatedTriangles +
                 ".\n- Mallas únicas: " + unique.Length + ".\n- Memoria de mallas únicas registrada por Unity: " + memory + " bytes.\n\n" +
                 "Conteos de escena, no draw calls ni GPU. Una muestra editor sin control de carga externa; los tiempos no constituyen un presupuesto AAA. El perfil en build registra hardware y disponibilidad de contadores.\n";
@@ -531,6 +579,10 @@ namespace TramaRoads.Editor
             CaptureAt(camera, time + "-cross-corner", new Vector3(101, 1.6f, 7), new Vector3(96.9f, 0.12f, 3.9f));
             CaptureAt(camera, time + "-bridge", new Vector3(46.5f, 1.7f, 105), new Vector3(45, 3, 117));
             CaptureAt(camera, time + "-tunnel", new Vector3(130, -1.3f, 106), new Vector3(130, -1.3f, 135));
+            CaptureAt(camera, time + "-rubble-end", new Vector3(-163, 4, 29), new Vector3(-170, 0.5f, 36));
+            CaptureAt(camera, time + "-cul-de-sac", new Vector3(-112, 22, 29), new Vector3(-130, 0, 48));
+            CaptureAt(camera, time + "-cut-bridge", new Vector3(-157, 11, 122), new Vector3(-170, 5, 110));
+            CaptureAt(camera, time + "-road-damage", new Vector3(-83, 10, 24), new Vector3(-90, 0, 29));
             RoadSection drivewayRoad = Object.FindObjectsByType<RoadSection>(FindObjectsInactive.Include)
                 .Single(section => section.name == "04 - Via bajo puente sin conexion");
             RoadPathSample driveway = drivewayRoad.EvaluatePath(18f);

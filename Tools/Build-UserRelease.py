@@ -1,5 +1,6 @@
 """Bundle the already exported preview, its documentation and license for a user."""
 import argparse
+from datetime import date
 import hashlib
 import io
 import json
@@ -18,7 +19,10 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def build(development_preview, force):
+def build(development_preview, force, report_date):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", report_date):
+        raise ValueError("Report date must be YYYY-MM-DD.")
+    date.fromisoformat(report_date)
     manifest_bytes = (ROOT / "Releases/release-manifest.json").read_bytes()
     manifest = json.loads(manifest_bytes.decode("utf-8-sig"))
     records = manifest["packages"]
@@ -80,7 +84,7 @@ def build(development_preview, force):
 Preview instalable para evaluación. Materiales de desarrollo; arte AAA, normativa y rendimiento final pendientes.
 
 1. Extraer este ZIP completo y conservar la carpeta.
-2. Abrir un proyecto Unity 6000.6.4f1 con URP o HDRP 17.6.0, cámara y luz configuradas.
+2. Abrir un proyecto Unity 6000.6.7f1 con URP o HDRP 17.6.0, cámara y luz configuradas.
 3. En Window > Package Management > Package Manager, usar + > Install package from tarball.
 4. Instalar primero Packages/com.tramaroads.core-{version}.tgz.
 5. Instalar después SOLO el visual correspondiente: com.tramaroads.urp-{version}.tgz o com.tramaroads.hdrp-{version}.tgz.
@@ -113,7 +117,7 @@ La instalación no configura cámara, luces ni el asset del pipeline. Core solo 
     report = {"version": version, "kind": "development-preview", "zip": output.name,
               "bytes": len(data), "sha256": digest(data), "fileCount": len(files),
               "documentationLinks": "PASS", "files": inventory["files"]}
-    evidence = ROOT / "Reports/Validation/UserRelease20261009"
+    evidence = ROOT / "Reports/Validation" / ("UserRelease" + report_date.replace("-", "")) / version
     evidence.mkdir(parents=True, exist_ok=True)
     (evidence / "bundle.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({key: report[key] for key in ("version", "zip", "bytes", "sha256", "fileCount")}, ensure_ascii=False))
@@ -123,5 +127,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--development-preview", action="store_true")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--date", default=date.today().isoformat(), help="Evidence date YYYY-MM-DD.")
     args = parser.parse_args()
-    build(args.development_preview, args.force)
+    build(args.development_preview, args.force, args.date)

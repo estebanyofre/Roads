@@ -46,6 +46,13 @@ namespace TramaRoads
         public Material deckMaterial;
         public Material jointMaterial;
         public Material drainMaterial;
+        [Header("Bridge cut ends")]
+        [Tooltip("Material for the rubble pile under a cut deck end. Falls back to concreteMaterial when empty.")]
+        public Material rubbleMaterial;
+        [Tooltip("Material for the exposed rebar sticking out of a cut deck end. Falls back to steelMaterial when empty.")]
+        public Material rebarMaterial;
+        [Tooltip("Amount of rubble and exposed rebar generated at each cut end (0 = sparse, 1 = dense).")]
+        [Range(0f, 1f)] public float cutRubbleAmount = 0.6f;
 
         public RoadBridgeKit ApplyPreset(RoadBridgeStyle preset)
         {

@@ -145,7 +145,10 @@ namespace TramaRoads.Editor
 
             Transform existing = span.transform.Find(GeneratedRootName);
             if (existing != null)
+            {
+                DestroyStaleCutEdgeMeshes(existing, undoName);
                 Undo.DestroyObjectImmediate(existing.gameObject);
+            }
 
             RoadTerrainExcavationSnapshot snapshot = null;
             if (!RoadTerrainExcavationUtility.TryBuild(road, start, end, span.Kind, span.Excavation, undoName,
@@ -215,12 +218,18 @@ namespace TramaRoads.Editor
             }
 
             if (span.GeneratedRoot != null)
+            {
+                DestroyStaleCutEdgeMeshes(span.GeneratedRoot.transform, "Restore road structure");
                 Undo.DestroyObjectImmediate(span.GeneratedRoot);
+            }
             else
             {
                 Transform generated = span.transform.Find(GeneratedRootName);
                 if (generated != null)
+                {
+                    DestroyStaleCutEdgeMeshes(generated, "Restore road structure");
                     Undo.DestroyObjectImmediate(generated.gameObject);
+                }
             }
             // As in TryBuild, record the serialized reference update after the hierarchy's
             // Undo operation so Redo leaves a null root after the deleted object is removed.
@@ -234,6 +243,23 @@ namespace TramaRoads.Editor
             return true;
         }
 
+        /// <summary>Destroys the generated cut break edge meshes before their hierarchy is
+        /// destroyed. The meshes are standalone scene objects created with <c>new Mesh</c>, so
+        /// destroying the generated root alone would leave orphaned meshes behind on rebuild,
+        /// restore and Undo/Redo.</summary>
+        private static void DestroyStaleCutEdgeMeshes(Transform root, string undoName)
+        {
+            if (root == null)
+                return;
+            MeshFilter[] filters = root.GetComponentsInChildren<MeshFilter>(true);
+            for (int i = 0; i < filters.Length; i++)
+            {
+                Mesh mesh = filters[i].sharedMesh;
+                if (mesh != null && mesh.name.StartsWith("Bridge cut break edge", StringComparison.Ordinal))
+                    Undo.DestroyObjectImmediate(mesh);
+            }
+        }
+
         private static void BuildBridge(BuildContext context, float start, float end, RoadBridgeKit kit)
         {
             RoadSection road = context.Road;
@@ -242,6 +268,14 @@ namespace TramaRoads.Editor
             float moduleLength = Mathf.Clamp(kit.moduleLength, 1f, 80f);
             // Keep the structure top below the procedural asphalt so markings remain visible.
             float deckTopOffset = -0.02f;
+            RoadBridgeCutEnds cutEnds = context.Span.BridgeCutEnds;
+            if (!Enum.IsDefined(typeof(RoadBridgeCutEnds), cutEnds))
+                cutEnds = RoadBridgeCutEnds.None;
+            bool cutStart = cutEnds == RoadBridgeCutEnds.Start || cutEnds == RoadBridgeCutEnds.Both;
+            bool cutEnd = cutEnds == RoadBridgeCutEnds.End || cutEnds == RoadBridgeCutEnds.Both;
+            // A cut end keeps the deck but breaks it off: barriers stop short of the break face
+            // and no abutment or bearing line is generated on that station.
+            float barrierTrim = Mathf.Min(0.45f, moduleLength * 0.4f);
             bool hasRigidModulePrefabs = kit.deckModulePrefab != null ||
                                          (kit.style == RoadBridgeStyle.SteelThrough
                                              ? kit.railingModulePrefab != null || kit.steelGirderPrefab != null
@@ -252,7 +286,9 @@ namespace TramaRoads.Editor
             for (float station = start; station < end - 0.001f;)
             {
                 float next = Mathf.Min(end, station + moduleLength);
-                float span = next - station;
+                float barrierStart = cutStart && station <= start + 0.001f ? station + barrierTrim : station;
+                float barrierEnd = cutEnd && next >= end - 0.001f ? next - barrierTrim : next;
+                bool hasBarrierRange = barrierEnd - barrierStart > 0.05f;
                 AddPathSegmentBox(context, "Deck module", station, next, 0f,
                     -Mathf.Max(0.2f, kit.deckThickness) * 0.5f + deckTopOffset,
                     deckWidth, Mathf.Max(0.2f, kit.deckThickness), 0.08f,
@@ -277,52 +313,67 @@ namespace TramaRoads.Editor
                             0.32f, 0.7f, 0.08f, kit.steelMaterial, false, kit.steelGirderPrefab);
                 }
 
-                for (int side = -1; side <= 1; side += 2)
+                if (hasBarrierRange)
                 {
-                    float x = side * (deckWidth * 0.5f - kit.barrierWidth * 0.5f);
-                    bool steelRail = kit.style == RoadBridgeStyle.SteelThrough;
-                    Material railMaterial = steelRail ? kit.steelMaterial : kit.concreteMaterial;
-                    float railHeight = Mathf.Max(0.5f, kit.barrierHeight);
-                    if (!steelRail)
+                    for (int side = -1; side <= 1; side += 2)
                     {
-                        AddPathSegmentBox(context, "Concrete safety barrier", station, next, x,
-                            deckTopOffset + railHeight * 0.5f, kit.barrierWidth, railHeight,
-                            0.08f, railMaterial, false, kit.barrierModulePrefab);
-                    }
-                    else
-                    {
-                        if (kit.railingModulePrefab != null)
+                        float x = side * (deckWidth * 0.5f - kit.barrierWidth * 0.5f);
+                        bool steelRail = kit.style == RoadBridgeStyle.SteelThrough;
+                        Material railMaterial = steelRail ? kit.steelMaterial : kit.concreteMaterial;
+                        float railHeight = Mathf.Max(0.5f, kit.barrierHeight);
+                        if (!steelRail)
                         {
-                            AddPathSegmentBox(context, "Steel railing module", station, next, x,
-                                deckTopOffset + railHeight * 0.5f, 0.16f, railHeight,
-                                0.08f, railMaterial, false, kit.railingModulePrefab);
+                            AddPathSegmentBox(context, "Concrete safety barrier", barrierStart, barrierEnd, x,
+                                deckTopOffset + railHeight * 0.5f, kit.barrierWidth, railHeight,
+                                0.08f, railMaterial, false, kit.barrierModulePrefab);
                         }
                         else
                         {
-                            AddPathSegmentBox(context, "Steel barrier top rail", station, next, x,
-                                deckTopOffset + railHeight, 0.12f, 0.16f, 0.08f, railMaterial, false);
-                            AddPathSegmentBox(context, "Steel barrier lower rail", station, next, x,
-                                deckTopOffset + railHeight * 0.45f, 0.1f, 0.12f, 0.08f, railMaterial, false);
-                            int posts = Mathf.Max(1, Mathf.CeilToInt(span / 2f));
-                            for (int post = 0; post <= posts; post++)
+                            if (kit.railingModulePrefab != null)
                             {
-                                float s = Mathf.Lerp(station, next, post / (float)posts);
-                                AddPathBox(context, "Steel rail post", s, x,
-                                    deckTopOffset + railHeight * 0.5f, 0.12f, railHeight, 0.14f, railMaterial, false);
+                                AddPathSegmentBox(context, "Steel railing module", barrierStart, barrierEnd, x,
+                                    deckTopOffset + railHeight * 0.5f, 0.16f, railHeight,
+                                    0.08f, railMaterial, false, kit.railingModulePrefab);
+                            }
+                            else
+                            {
+                                AddPathSegmentBox(context, "Steel barrier top rail", barrierStart, barrierEnd, x,
+                                    deckTopOffset + railHeight, 0.12f, 0.16f, 0.08f, railMaterial, false);
+                                AddPathSegmentBox(context, "Steel barrier lower rail", barrierStart, barrierEnd, x,
+                                    deckTopOffset + railHeight * 0.45f, 0.1f, 0.12f, 0.08f, railMaterial, false);
+                                float postRange = barrierEnd - barrierStart;
+                                int posts = Mathf.Max(1, Mathf.CeilToInt(postRange / 2f));
+                                for (int post = 0; post <= posts; post++)
+                                {
+                                    float s = Mathf.Lerp(barrierStart, barrierEnd, post / (float)posts);
+                                    AddPathBox(context, "Steel rail post", s, x,
+                                        deckTopOffset + railHeight * 0.5f, 0.12f, railHeight, 0.14f, railMaterial, false);
+                                }
                             }
                         }
                     }
-                }
 
-                if (kit.style == RoadBridgeStyle.SteelThrough)
-                    AddSteelTrussBay(context, station, next, deckWidth, kit);
+                    if (kit.style == RoadBridgeStyle.SteelThrough)
+                        AddSteelTrussBay(context, barrierStart, barrierEnd, deckWidth, kit);
+                }
                 station = next;
             }
 
-            AddAbutment(context, start, -1f, deckWidth, kit);
-            AddAbutment(context, end, 1f, deckWidth, kit);
-            AddBearingLine(context, start, deckWidth, kit);
-            AddBearingLine(context, end, deckWidth, kit);
+            if (!cutStart)
+            {
+                AddAbutment(context, start, -1f, deckWidth, kit);
+                AddBearingLine(context, start, deckWidth, kit);
+            }
+            if (!cutEnd)
+            {
+                AddAbutment(context, end, 1f, deckWidth, kit);
+                AddBearingLine(context, end, deckWidth, kit);
+            }
+            float rubbleAmount = Mathf.Clamp01(kit.cutRubbleAmount);
+            if (cutStart)
+                AddCutEndPieces(context, start, false, deckWidth, kit, rubbleAmount);
+            if (cutEnd)
+                AddCutEndPieces(context, end, true, deckWidth, kit, rubbleAmount);
             ValidateBridgeClearance(context, start, end, deckWidth, kit);
             AddPiers(context, start, end, deckWidth, kit);
             AddBridgeJoints(context, start, end, deckWidth, kit);
@@ -337,6 +388,196 @@ namespace TramaRoads.Editor
                     -kit.deckThickness * 0.5f, deckWidth, Mathf.Max(0.3f, kit.deckThickness),
                     0.12f, kit.deckMaterial != null ? kit.deckMaterial : kit.concreteMaterial, true);
                 station = next;
+            }
+        }
+
+        /// <summary>Generates the broken-off edge of a cut deck end: irregular break face,
+        /// exposed rebar and a rubble pile resting on the ground below.</summary>
+        private static void AddCutEndPieces(BuildContext context, float station, bool atEnd,
+            float deckWidth, RoadBridgeKit kit, float rubbleAmount)
+        {
+            int seed = GetStableCutSeed(context.Span.StableId, atEnd);
+            Material edgeMaterial = kit.concreteMaterial;
+            AddCutBreakEdge(context, atEnd ? "Bridge cut break edge (end)" : "Bridge cut break edge (start)",
+                context.Road, station, atEnd, deckWidth, Mathf.Max(0.2f, kit.deckThickness), edgeMaterial, seed);
+            int rebarCount = Mathf.Clamp(Mathf.RoundToInt(2f + 4f * rubbleAmount), 2, 6);
+            AddCutRebar(context, context.Road, station, atEnd, deckWidth,
+                Mathf.Max(0.2f, kit.deckThickness),
+                kit.rebarMaterial != null ? kit.rebarMaterial : kit.steelMaterial, rebarCount, seed);
+            AddCutRubblePile(context, context.Road, station, atEnd, deckWidth, kit, rubbleAmount, seed);
+        }
+
+        private static int GetStableCutSeed(string stableId, bool atEnd)
+        {
+            unchecked
+            {
+                string text = (stableId ?? string.Empty) + "|" + (atEnd ? "end" : "start");
+                uint hash = 2166136261u;
+                for (int i = 0; i < text.Length; i++)
+                {
+                    hash ^= text[i];
+                    hash *= 16777619u;
+                }
+                return (int)hash;
+            }
+        }
+
+        private static float Hash01(uint state)
+        {
+            // xorshift32: deterministic pseudo-random float in [0, 1] without UnityEngine.Random.
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            return state * (1f / 4294967295f);
+        }
+
+        private static uint HashChannel(int seed, int index, int channel)
+        {
+            unchecked
+            {
+                return (uint)seed ^ (uint)(index * 747796405) ^ (uint)(channel * 1431655765);
+            }
+        }
+
+        private static void AddCutBreakEdge(BuildContext context, string name, RoadSection road,
+            float station, bool atEnd, float deckWidth, float deckThickness, Material material, int seed)
+        {
+            // The deck modules overlap the end station by their seam, so the break face sits
+            // slightly beyond it and still fully covers the open deck cross-section.
+            float faceOffset = atEnd ? 0.06f : -0.06f;
+            RoadPathSample face = road.EvaluatePath(station);
+            int columns = Mathf.Clamp(Mathf.RoundToInt(deckWidth / 0.5f), 5, 16);
+            float depth = Mathf.Min(0.24f, Mathf.Max(0.12f, deckThickness * 0.35f));
+            Vector3 inward = atEnd ? -face.Tangent : face.Tangent;
+
+            var frontBottom = new Vector3[columns + 1];
+            var frontTop = new Vector3[columns + 1];
+            var backBottom = new Vector3[columns + 1];
+            var backTop = new Vector3[columns + 1];
+            for (int i = 0; i <= columns; i++)
+            {
+                float lateral = Mathf.Lerp(-deckWidth * 0.5f, deckWidth * 0.5f, i / (float)columns) +
+                                (Hash01(HashChannel(seed, i, 1)) - 0.5f) * 0.12f;
+                float topDrop = deckThickness * (0.1f + 0.45f * Hash01(HashChannel(seed, i, 2)));
+                float bottomLift = deckThickness * 0.08f * Hash01(HashChannel(seed, i, 3));
+                float backLateral = (Hash01(HashChannel(seed, i, 4)) - 0.5f) * 0.1f;
+                float backTopDrop = deckThickness * (0.05f + 0.3f * Hash01(HashChannel(seed, i, 5)));
+                frontBottom[i] = face.Lateral * lateral + face.Normal * (-deckThickness + bottomLift);
+                frontTop[i] = face.Lateral * lateral + face.Normal * (-topDrop);
+                backBottom[i] = face.Lateral * (lateral + backLateral) +
+                                face.Normal * (-deckThickness + bottomLift) + inward * depth;
+                backTop[i] = face.Lateral * (lateral + backLateral) + face.Normal * (-backTopDrop) + inward * depth;
+            }
+
+            var vertices = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var uvs = new List<Vector2>();
+            var triangles = new List<int>();
+            // Quads are emitted double-sided so the jagged face stays visible from both sides
+            // regardless of the winding handedness at each end of the deck.
+            void AddQuad(Vector3 a, Vector3 b, Vector3 c, Vector3 d, Vector2 uvA, Vector2 uvB,
+                Vector2 uvC, Vector2 uvD, Vector3 normal)
+            {
+                int first = vertices.Count;
+                vertices.Add(a); vertices.Add(b); vertices.Add(c); vertices.Add(d);
+                normals.Add(normal); normals.Add(normal); normals.Add(normal); normals.Add(normal);
+                uvs.Add(uvA); uvs.Add(uvB); uvs.Add(uvC); uvs.Add(uvD);
+                triangles.Add(first); triangles.Add(first + 1); triangles.Add(first + 2);
+                triangles.Add(first); triangles.Add(first + 2); triangles.Add(first + 3);
+                first = vertices.Count;
+                vertices.Add(a); vertices.Add(d); vertices.Add(c); vertices.Add(b);
+                normals.Add(-normal); normals.Add(-normal); normals.Add(-normal); normals.Add(-normal);
+                uvs.Add(uvA); uvs.Add(uvD); uvs.Add(uvC); uvs.Add(uvB);
+                triangles.Add(first); triangles.Add(first + 1); triangles.Add(first + 2);
+                triangles.Add(first); triangles.Add(first + 2); triangles.Add(first + 3);
+            }
+
+            for (int i = 0; i < columns; i++)
+            {
+                float u0 = i / (float)columns;
+                float u1 = (i + 1) / (float)columns;
+                AddQuad(frontBottom[i], frontBottom[i + 1], frontTop[i + 1], frontTop[i],
+                    new Vector2(u0, 0f), new Vector2(u1, 0f), new Vector2(u1, 1f), new Vector2(u0, 1f), inward);
+                AddQuad(backBottom[i], backBottom[i + 1], backTop[i + 1], backTop[i],
+                    new Vector2(u0, 0f), new Vector2(u1, 0f), new Vector2(u1, 1f), new Vector2(u0, 1f), -inward);
+                AddQuad(frontTop[i], frontTop[i + 1], backTop[i + 1], backTop[i],
+                    new Vector2(u0, 1f), new Vector2(u1, 1f), new Vector2(u1, 1f), new Vector2(u0, 1f), face.Normal);
+                AddQuad(backBottom[i], backBottom[i + 1], frontBottom[i + 1], frontBottom[i],
+                    new Vector2(u0, 0f), new Vector2(u1, 0f), new Vector2(u1, 0f), new Vector2(u0, 0f), -face.Normal);
+            }
+            AddQuad(backBottom[0], backTop[0], frontTop[0], frontBottom[0],
+                new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f), -face.Lateral);
+            AddQuad(frontBottom[columns], frontTop[columns], backTop[columns], backBottom[columns],
+                new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(1f, 0f), face.Lateral);
+
+            var mesh = new Mesh { name = name + " mesh" };
+            mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
+            mesh.SetUVs(0, uvs);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+
+            GameObject part = new GameObject(name);
+            part.transform.SetParent(context.Root, false);
+            part.transform.position = face.Position + face.Tangent * faceOffset;
+            // Vertices and normals above already use the world-space road frame.
+            part.transform.rotation = Quaternion.identity;
+            part.AddComponent<MeshFilter>().sharedMesh = mesh;
+            MeshRenderer renderer = part.AddComponent<MeshRenderer>();
+            renderer.sharedMaterial = material;
+            context.Detailed.Add(renderer);
+            Undo.RegisterCreatedObjectUndo(part, context.UndoName);
+            Undo.RegisterCreatedObjectUndo(mesh, context.UndoName);
+        }
+
+        private static void AddCutRebar(BuildContext context, RoadSection road, float station, bool atEnd,
+            float deckWidth, float deckThickness, Material material, int count, int seed)
+        {
+            RoadPathSample sample = road.EvaluatePath(station);
+            float protrusion = 0.55f;
+            float outward = atEnd ? 1f : -1f;
+            for (int i = 0; i < count; i++)
+            {
+                float lateral = Mathf.Lerp(-deckWidth * 0.42f, deckWidth * 0.42f,
+                    count <= 1 ? 0.5f : i / (float)(count - 1)) +
+                    (Hash01(HashChannel(seed, i, 6)) - 0.5f) * 0.3f;
+                float vertical = -deckThickness * (0.25f + 0.6f * Hash01(HashChannel(seed, i, 7)));
+                float tilt = (Hash01(HashChannel(seed, i, 8)) - 0.5f) * 50f;
+                Vector3 center = sample.Position + sample.Lateral * lateral +
+                                 sample.Normal * vertical +
+                                 sample.Tangent * (outward * (0.06f + protrusion * 0.5f));
+                Quaternion rotation = sample.Rotation * Quaternion.Euler(0f, tilt,
+                    (Hash01(HashChannel(seed, i, 9)) - 0.5f) * 40f);
+                AddWorldBox(context, atEnd ? "Bridge cut rebar (end) " + i : "Bridge cut rebar (start) " + i,
+                    center, rotation, new Vector3(0.05f, 0.05f, protrusion), material, false, null, false);
+            }
+        }
+
+        private static void AddCutRubblePile(BuildContext context, RoadSection road, float station, bool atEnd,
+            float deckWidth, RoadBridgeKit kit, float amount, int seed)
+        {
+            Material material = kit.rubbleMaterial != null ? kit.rubbleMaterial : kit.concreteMaterial;
+            RoadBridgeSupportSettings settings = context.Span.BridgeSupportSettings;
+            int count = Mathf.Clamp(Mathf.RoundToInt(4f + 12f * amount), 4, 16);
+            for (int i = 0; i < count; i++)
+            {
+                float along = (Hash01(HashChannel(seed, i, 10)) - 0.5f) * 2.4f;
+                float lateral = (Hash01(HashChannel(seed, i, 11)) - 0.5f) * (deckWidth + 0.8f);
+                float stationOffset = along * (atEnd ? 1f : -1f);
+                RoadPathSample sample = road.EvaluatePath(Mathf.Clamp(station + stationOffset, 0f, road.PathLength));
+                float size = 0.2f + 0.6f * Hash01(HashChannel(seed, i, 12));
+                if (!TryGetBaseSurfaceHeight(sample.Position, settings, out float ground))
+                    ground = settings != null ? settings.fallbackBaseElevation : 0f;
+                Vector3 center = new Vector3(sample.Position.x, ground + size * 0.5f - 0.05f, sample.Position.z) +
+                                 sample.Lateral * lateral;
+                Quaternion rotation = sample.Rotation * Quaternion.Euler(
+                    (Hash01(HashChannel(seed, i, 13)) - 0.5f) * 20f,
+                    Hash01(HashChannel(seed, i, 14)) * 360f,
+                    (Hash01(HashChannel(seed, i, 15)) - 0.5f) * 20f);
+                AddWorldBox(context, atEnd ? "Bridge cut rubble (end) " + i : "Bridge cut rubble (start) " + i,
+                    center, rotation,
+                    new Vector3(size, size * (0.5f + 0.5f * Hash01(HashChannel(seed, i, 16))), size),
+                    material, false, null, false);
             }
         }
 

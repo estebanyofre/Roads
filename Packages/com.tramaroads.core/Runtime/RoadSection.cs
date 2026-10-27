@@ -174,6 +174,22 @@ namespace TramaRoads
         [Range(0f, 0.12f)] public float height = 0.12f;
     }
 
+    /// <summary>A deterministic pavement depression. Station is its centre on the section.</summary>
+    [Serializable]
+    public sealed class RoadDamagePatchFeature
+    {
+        public bool enabled = true;
+        [Min(0f)] public float station = 10f;
+        [Min(0.3f)] public float length = 3f;
+        public float lateralOffset;
+        [Min(0.3f)] public float width = 2.5f;
+        [Range(0.02f, 0.35f)] public float depth = 0.08f;
+        [Range(0f, 1f)] public float rubbleAmount = 0.5f;
+        public bool severe;
+        [Tooltip("Adds static, non-convex colliders to the damaged patch and rubble. Visual damage otherwise preserves the ordinary road collision surface.")]
+        public bool blockTraffic;
+    }
+
     /// <summary>
     /// Parametric road section with straight and fixed-radius circular layouts.
     /// Dimensions are metres. Generated children can be rebuilt in the editor.
@@ -232,6 +248,12 @@ namespace TramaRoads
         [Header("Driveways")]
         [Tooltip("Optional driveway curb cuts and sidewalk aprons. Station is the opening centre; the transition extends on both ends. Left and right are relative to increasing station.")]
         public List<RoadDrivewayFeature> driveways = new List<RoadDrivewayFeature>();
+
+        [Header("Damage")]
+        [Tooltip("Optional pavement damage. Active rectangles must fit inside the road and cannot overlap. Intersections with markings or driveways are not checked.")]
+        public List<RoadDamagePatchFeature> damagePatches = new List<RoadDamagePatchFeature>();
+        [Tooltip("Optional material for pavement damage and rubble; falls back to Asphalt Material.")]
+        public Material roadDamageMaterial;
 
         [Header("Markings")]
         public CenterLineStyle centerLine = CenterLineStyle.Dashed;
@@ -415,6 +437,8 @@ namespace TramaRoads
             if (!TryValidateSpeedLimits(out error))
                 return false;
             if (!TryValidateDriveways(out error))
+                return false;
+            if (!TryValidateDamagePatches(out error))
                 return false;
             if (verticalProfile != null && !verticalProfile.TryValidate(PathLength, out error, out warning))
                 return false;
@@ -637,6 +661,37 @@ namespace TramaRoads
             return true;
         }
 
+        private bool TryValidateDamagePatches(out string error)
+        {
+            error = null;
+            if (damagePatches == null) return true;
+            for (int i = 0; i < damagePatches.Count; i++)
+            {
+                RoadDamagePatchFeature patch = damagePatches[i];
+                if (patch == null || !patch.enabled) continue;
+                if (!RoadDamageMeshBuilder.TryValidate(patch, PathLength, RoadWidth, out string reason))
+                {
+                    error = "Damage patch " + i + ": " + reason;
+                    return false;
+                }
+                for (int j = 0; j < i; j++)
+                {
+                    RoadDamagePatchFeature previous = damagePatches[j];
+                    if (previous == null || !previous.enabled) continue;
+                    float stationOverlap = (patch.length + previous.length) * 0.5f -
+                                           Mathf.Abs(patch.station - previous.station);
+                    float lateralOverlap = (patch.width + previous.width) * 0.5f -
+                                           Mathf.Abs(patch.lateralOffset - previous.lateralOffset);
+                    if (stationOverlap > 0.01f && lateralOverlap > 0.01f)
+                    {
+                        error = "Damage patches " + j + " and " + i + " overlap (tolerance 0.01 m).";
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
         private static bool HasOverlappingDrivewayIntervals(List<Vector2> intervals)
         {
             intervals.Sort((left, right) => left.x.CompareTo(right.x));
@@ -745,7 +800,7 @@ namespace TramaRoads
                 return;
             foreach (MeshRenderer renderer in generated.GetComponentsInChildren<MeshRenderer>(true))
             {
-                if (renderer.name == "Asphalt")
+                if (renderer.name == "Asphalt" || renderer.name == "Asphalt with damage")
                     ApplyAsphaltSurfaceProperties(renderer);
             }
         }
@@ -991,6 +1046,7 @@ namespace TramaRoads
                     Debug.LogWarning(curveWarning, this);
 
                 AddSurface(root.transform, "Asphalt", -half, half, 0f, safeLength, 0f, asphaltMaterial);
+                AddDamagePatches(root.transform, half, safeLength);
 
                 float leftWidth = EffectiveLeftSidewalkWidth;
                 float rightWidth = EffectiveRightSidewalkWidth;
@@ -1455,6 +1511,51 @@ namespace TramaRoads
             renderer.sharedMaterial = material;
             if (name == "Asphalt")
                 ApplyAsphaltSurfaceProperties(renderer);
+        }
+
+        private void AddDamagePatches(Transform parent, float halfRoad, float sectionLength)
+        {
+            if (damagePatches == null || !damagePatches.Exists(patch => patch != null && patch.enabled))
+                return;
+
+            RoadPathSampler sampler = CreatePathSampler();
+            // Keep the original semantic source for RoadColliderUtility. Visual damage must not
+            // silently punch holes in ordinary road collision when blockTraffic is disabled.
+            parent.Find("Asphalt").GetComponent<MeshRenderer>().enabled = false;
+            Mesh asphalt = RoadDamageMeshBuilder.BuildSurfaceWithCutouts("Asphalt with damage",
+                GetSampleStations(0f, sectionLength), sampler.EvaluateLocal, halfRoad, damagePatches);
+            MeshRenderer asphaltRenderer = AddGeneratedMesh(parent, "Asphalt with damage", asphalt, asphaltMaterial);
+            ApplyAsphaltSurfaceProperties(asphaltRenderer);
+            Material material = roadDamageMaterial != null ? roadDamageMaterial : asphaltMaterial;
+            for (int i = 0; i < damagePatches.Count; i++)
+            {
+                RoadDamagePatchFeature patch = damagePatches[i];
+                if (patch == null || !patch.enabled) continue;
+                uint seed = RoadDamageMeshBuilder.GetSeed(StableId, i);
+                MeshRenderer renderer = AddGeneratedMesh(parent, "Damage patch " + i,
+                    RoadDamageMeshBuilder.BuildPatch("Damage patch " + i, patch, seed, sampler.EvaluateLocal), material);
+                if (patch.blockTraffic) AddDamageCollider(renderer);
+                int crackCount = RoadDamageMeshBuilder.GetCrackCount(seed);
+                for (int crack = 0; crack < crackCount; crack++)
+                    AddGeneratedMesh(parent, "Damage crack " + i + "." + crack,
+                        RoadDamageMeshBuilder.BuildCrack("Damage crack " + i + "." + crack,
+                            patch, seed, crack, sampler.EvaluateLocal), material);
+                int rubbleCount = RoadDamageMeshBuilder.GetRubbleCount(patch);
+                for (int rubble = 0; rubble < rubbleCount; rubble++)
+                {
+                    MeshRenderer block = AddGeneratedMesh(parent, "Damage rubble " + i + "." + rubble,
+                        RoadDamageMeshBuilder.BuildRubble("Damage rubble " + i + "." + rubble,
+                            patch, seed, rubble, sampler.EvaluateLocal), material);
+                    if (patch.blockTraffic) AddDamageCollider(block);
+                }
+            }
+        }
+
+        private static void AddDamageCollider(MeshRenderer renderer)
+        {
+            MeshCollider collider = renderer.gameObject.AddComponent<MeshCollider>();
+            collider.convex = false;
+            collider.sharedMesh = renderer.GetComponent<MeshFilter>().sharedMesh;
         }
 
         private void ApplyAsphaltSurfaceProperties(MeshRenderer renderer)

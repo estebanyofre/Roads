@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0-preview.2 — 2026-10-27
+
+- Baldosas del cul-de-sac con la misma escala y continuidad de textura que las veredas de la calle; tangentes de sombreado regeneradas.
+- Entorno unificado en Unity 6000.6.7f1: consumidores, mínimo declarado en Core/URP/HDRP, herramientas de aceptación y guías de instalación.
+- Puentes cortados en inicio/final/ambos, con borde quebrado, fierros y escombros deterministas; omisión de estribos/apoyos de extremo y menú de creación con Undo/Redo.
+- Final con montículo de escombros y retorno cul-de-sac con isla, anillo transitable y colliders propios en el marco 3D del conector.
+- Parches combinables de pavimento roto, cráter severo, material opcional y bloqueo físico activable, con validación transaccional y persistencia.
+- Demo de red ampliada de forma aditiva; nuevas pruebas EditMode y documentación de uso y límites.
+- Paquetes Core, URP y HDRP con versión coordinada y archivos instalables separados de la preview anterior.
+
 ## 0.2.0-preview.1 — 2026-10-09
 
 - Colliders heredados al extender desde conexiones libres, incluidos accesos de cruces y estructuras.

@@ -10,6 +10,15 @@ namespace TramaRoads
         Tunnel
     }
 
+    /// <summary>Which deck ends of a bridge span are cut (broken) instead of supported.</summary>
+    public enum RoadBridgeCutEnds
+    {
+        None,
+        Start,
+        End,
+        Both
+    }
+
     /// <summary>
     /// Station-bounded bridge or tunnel attached to a RoadSection. Structure generation is an
     /// explicit editor action; this component never edits terrain from OnValidate.
@@ -26,6 +35,7 @@ namespace TramaRoads
         [SerializeField] private RoadTunnelKit tunnelKit;
         [SerializeField] private RoadTerrainExcavationSettings excavation = new RoadTerrainExcavationSettings();
         [SerializeField] private RoadBridgeSupportSettings bridgeSupportSettings = new RoadBridgeSupportSettings();
+        [SerializeField] private RoadBridgeCutEnds bridgeCutEnds = RoadBridgeCutEnds.None;
         [SerializeField, HideInInspector] private string stableId;
 
         [SerializeField, HideInInspector] private GameObject generatedRoot;
@@ -37,6 +47,7 @@ namespace TramaRoads
         public float EndStation { get => endStation; set => endStation = Mathf.Max(0f, value); }
         public RoadBridgeKit BridgeKit { get => bridgeKit; set => bridgeKit = value; }
         public RoadTunnelKit TunnelKit { get => tunnelKit; set => tunnelKit = value; }
+        public RoadBridgeCutEnds BridgeCutEnds { get => bridgeCutEnds; set => bridgeCutEnds = value; }
         public string StableId => EnsureStableId();
         public RoadTerrainExcavationSettings Excavation => excavation ?? (excavation = new RoadTerrainExcavationSettings());
         public RoadBridgeSupportSettings BridgeSupportSettings => bridgeSupportSettings ?? (bridgeSupportSettings = new RoadBridgeSupportSettings());
@@ -57,6 +68,16 @@ namespace TramaRoads
             if (!Enum.IsDefined(typeof(RoadStructureKind), kind))
             {
                 reason = "Select a valid bridge or tunnel structure kind.";
+                return false;
+            }
+            if (!Enum.IsDefined(typeof(RoadBridgeCutEnds), bridgeCutEnds))
+            {
+                reason = "Select a valid bridge cut ends value (None, Start, End or Both).";
+                return false;
+            }
+            if (kind == RoadStructureKind.Tunnel && bridgeCutEnds != RoadBridgeCutEnds.None)
+            {
+                reason = "Cut ends only apply to bridge spans. Set Bridge Cut Ends to None or change the structure kind to Bridge.";
                 return false;
             }
             RoadSection road = EffectiveSection;

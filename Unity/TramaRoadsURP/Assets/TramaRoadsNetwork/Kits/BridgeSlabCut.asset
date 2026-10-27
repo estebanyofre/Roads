@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c018538fd7c1ebc429bdaa3cd0c6302c, type: 3}
+  m_Name: BridgeSlabCut
+  m_EditorClassIdentifier: TramaRoads.Runtime::TramaRoads.RoadBridgeKit
+  style: 0
+  deckThickness: 0.8
+  deckOverhang: 0.55
+  moduleLength: 8
+  expansionJointSpacing: 24
+  barrierHeight: 1.05
+  barrierWidth: 0.28
+  supportSpacing: 18
+  pierWidth: 1.2
+  pierDepth: 1.1
+  bearingHeight: 0.25
+  abutmentLength: 2.5
+  drainSpacing: 8
+  minimumPierLength: 1.5
+  lod1ScreenRelativeHeight: 0.12
+  deckModulePrefab: {fileID: 919132149155446097, guid: f79fd0a7a92464c41a9a1936e9ed9da4, type: 3}
+  barrierModulePrefab: {fileID: 919132149155446097, guid: ab419dd3ae75491419e85095ee672962, type: 3}
+  railingModulePrefab: {fileID: 919132149155446097, guid: ad4d200ea9f2e624cbfff0688ce08583, type: 3}
+  precastGirderPrefab: {fileID: 919132149155446097, guid: fa2a8e6339e0b74458a66ede368e9de9, type: 3}
+  steelGirderPrefab: {fileID: 919132149155446097, guid: 9b51609ed839dd84d85aaceddfd660da, type: 3}
+  abutmentPrefab: {fileID: 919132149155446097, guid: 092cc733898821c4a8ad93d70bf86385, type: 3}
+  pierCapPrefab: {fileID: 919132149155446097, guid: 9910bb9b7b754f14daf7facf4463ce1e, type: 3}
+  pierPrefab: {fileID: 919132149155446097, guid: 1d75dbb3b5a5cc44eae49240741f9ed2, type: 3}
+  bearingPrefab: {fileID: 919132149155446097, guid: 654239dcd8044c04281b32210064357b, type: 3}
+  expansionJointPrefab: {fileID: 919132149155446097, guid: 0be67f371a778af4d92a980488eddf89, type: 3}
+  concreteMaterial: {fileID: 2100000, guid: 9bcdd2926b13a2b48ac6d0538b337b95, type: 2}
+  steelMaterial: {fileID: 2100000, guid: 14df58f8e9ef5864d97e306600fca0d7, type: 2}
+  deckMaterial: {fileID: 2100000, guid: 9bcdd2926b13a2b48ac6d0538b337b95, type: 2}
+  jointMaterial: {fileID: 2100000, guid: 0d06b80ad3c587848a324404347f1248, type: 2}
+  drainMaterial: {fileID: 2100000, guid: 14df58f8e9ef5864d97e306600fca0d7, type: 2}
+  rubbleMaterial: {fileID: 0}
+  rebarMaterial: {fileID: 0}
+  cutRubbleAmount: 0.6

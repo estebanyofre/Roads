@@ -18,7 +18,7 @@ namespace TramaRoads.Editor
             RoadEndCap cap = (RoadEndCap)target;
             bool valid = cap.TryValidate(out string reason);
             EditorGUILayout.HelpBox(valid
-                ? "This creates a low straight dead-end cap at the selected open connector. It does not create a turnaround or edit the Terrain."
+                ? "Build the selected curb closure, rubble blockage or circular turnaround at this open connector. No network connection or Terrain edit is added."
                 : reason, valid ? MessageType.Info : MessageType.Error);
 
             using (new EditorGUI.DisabledScope(!valid))

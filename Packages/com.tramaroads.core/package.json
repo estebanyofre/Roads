@@ -1,10 +1,10 @@
 {
   "name": "com.tramaroads.core",
-  "version": "0.2.0-preview.1",
+  "version": "0.2.0-preview.2",
   "displayName": "Trama Roads Core",
   "description": "Editor-first modular road networks, T/X junctions, vertical profiles, bridges and reversible Terrain tunnels. Preview with optional URP/HDRP visuals.",
   "unity": "6000.6",
-  "unityRelease": "4f1",
+  "unityRelease": "7f1",
   "license": "MIT",
   "dependencies": {
     "com.unity.modules.physics": "1.0.0",

@@ -104,10 +104,29 @@ namespace TramaRoads.Editor
                 RoadBridgeStyle.Slab, RoadTunnelStyle.Box, verticalPreset);
         }
 
+        /// <summary>End-cap convenience: creates a cap of the requested kind at an open connector.</summary>
+        public static bool TryCreate(RoadSection source, RoadConnectorEnd end,
+            RoadConnectionCreationType creationType, out GameObject created, out string reason,
+            RoadEndCapKind capKind)
+        {
+            return TryCreate(source, end, creationType, out created, out reason,
+                RoadBridgeStyle.Slab, RoadTunnelStyle.Box, RoadConnectionVerticalPreset.Level,
+                false, capKind);
+        }
+
+        public static bool TryCreate(RoadSection source, RoadConnectorEnd end,
+            RoadConnectionCreationType creationType, out GameObject created, out string reason,
+            RoadBridgeStyle bridgeStyle, RoadTunnelStyle tunnelStyle, bool bridgeCut)
+        {
+            return TryCreate(source, end, creationType, out created, out reason,
+                bridgeStyle, tunnelStyle, RoadConnectionVerticalPreset.Level, bridgeCut);
+        }
+
         public static bool TryCreate(RoadSection source, RoadConnectorEnd end,
             RoadConnectionCreationType creationType, out GameObject created, out string reason,
             RoadBridgeStyle bridgeStyle, RoadTunnelStyle tunnelStyle,
-            RoadConnectionVerticalPreset verticalPreset)
+            RoadConnectionVerticalPreset verticalPreset, bool bridgeCut = false,
+            RoadEndCapKind capKind = RoadEndCapKind.CurbBar)
         {
             created = null;
             reason = null;
@@ -120,6 +139,21 @@ namespace TramaRoads.Editor
                 (creationType == RoadConnectionCreationType.Tunnel && !Enum.IsDefined(typeof(RoadTunnelStyle), tunnelStyle)))
             {
                 reason = "El preset de estructura no es válido.";
+                return false;
+            }
+            if (bridgeCut && creationType != RoadConnectionCreationType.Bridge)
+            {
+                reason = "El corte de puente solo aplica a la creación de puentes.";
+                return false;
+            }
+            if (!Enum.IsDefined(typeof(RoadEndCapKind), capKind))
+            {
+                reason = "La variante del final de calle no es válida.";
+                return false;
+            }
+            if (capKind != RoadEndCapKind.CurbBar && creationType != RoadConnectionCreationType.EndCap)
+            {
+                reason = "La variante del final de calle solo aplica a la creación de finales de calle.";
                 return false;
             }
             if (!Enum.IsDefined(typeof(RoadConnectionVerticalPreset), verticalPreset))
@@ -174,7 +208,7 @@ namespace TramaRoads.Editor
                                   creationType == RoadConnectionCreationType.Cross;
                 if (isEndCap)
                 {
-                    if (!TryCreateEndCap(source, end, undoName, state, out created, out reason))
+                    if (!TryCreateEndCap(source, end, undoName, capKind, state, out created, out reason))
                         throw new InvalidOperationException(reason);
                 }
                 else if (isJunction)
@@ -183,7 +217,7 @@ namespace TramaRoads.Editor
                         throw new InvalidOperationException(reason);
                 }
                 else if (!TryCreateSection(source, end, creationType, bridgeStyle, tunnelStyle, verticalPreset,
-                             state, out created, out reason))
+                             bridgeCut, state, out created, out reason))
                 {
                     throw new InvalidOperationException(reason);
                 }
@@ -258,6 +292,10 @@ namespace TramaRoads.Editor
             Add(menu, "Curva derecha", source, end, RoadConnectionCreationType.CurveRight);
             menu.AddSeparator(string.Empty);
             Add(menu, "Final de calle cerrado", source, end, RoadConnectionCreationType.EndCap);
+            Add(menu, "Final de calle con escombros", source, end, RoadConnectionCreationType.EndCap,
+                capKind: RoadEndCapKind.RubbleBerm);
+            Add(menu, "Final de calle con retorno (cul-de-sac)", source, end, RoadConnectionCreationType.EndCap,
+                capKind: RoadEndCapKind.CulDeSac);
             menu.AddSeparator(string.Empty);
             Add(menu, "Cruce T/Izquierda", source, end, RoadConnectionCreationType.TeeLeft);
             Add(menu, "Cruce T/Derecha", source, end, RoadConnectionCreationType.TeeRight);
@@ -278,6 +316,8 @@ namespace TramaRoads.Editor
                 RoadBridgeStyle.SteelThrough);
             Add(menu, "Puente — Viaducto", source, end, RoadConnectionCreationType.Bridge,
                 RoadBridgeStyle.Viaduct);
+            Add(menu, "Puente cortado — Losas", source, end, RoadConnectionCreationType.Bridge,
+                RoadBridgeStyle.Slab, bridgeCut: true);
             Show(menu, screenRect);
         }
 
@@ -307,12 +347,14 @@ namespace TramaRoads.Editor
             RoadConnectionCreationType creationType,
             RoadBridgeStyle bridgeStyle = RoadBridgeStyle.Slab,
             RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box,
-            RoadConnectionVerticalPreset verticalPreset = RoadConnectionVerticalPreset.Level)
+            RoadConnectionVerticalPreset verticalPreset = RoadConnectionVerticalPreset.Level,
+            bool bridgeCut = false,
+            RoadEndCapKind capKind = RoadEndCapKind.CurbBar)
         {
             menu.AddItem(new GUIContent(label), false, () =>
             {
                 if (!TryCreate(source, end, creationType, out _, out string reason,
-                        bridgeStyle, tunnelStyle, verticalPreset))
+                        bridgeStyle, tunnelStyle, verticalPreset, bridgeCut, capKind))
                 {
                     string message = "Trama Roads no pudo agregar la conexión: " + reason;
                     SceneView.lastActiveSceneView?.ShowNotification(new GUIContent(message), 3f);
@@ -409,7 +451,7 @@ namespace TramaRoads.Editor
         }
 
         private static bool TryCreateEndCap(RoadSection source, RoadConnectorEnd end, string undoName,
-            CreationState state, out GameObject created, out string reason)
+            RoadEndCapKind capKind, CreationState state, out GameObject created, out string reason)
         {
             created = null;
             reason = null;
@@ -436,6 +478,7 @@ namespace TramaRoads.Editor
                 }
                 cap.Section = source;
                 cap.End = end;
+                cap.CapKind = capKind;
                 EditorUtility.SetDirty(cap);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(cap);
                 PrefabUtility.RecordPrefabInstancePropertyModifications(cap.transform);
@@ -449,6 +492,7 @@ namespace TramaRoads.Editor
                 RoadEndCap newCap = capObject.AddComponent<RoadEndCap>();
                 newCap.Section = source;
                 newCap.End = end;
+                newCap.CapKind = capKind;
                 Undo.RegisterCreatedObjectUndo(capObject, undoName);
                 state.UndoOwnsRoots = true;
                 cap = newCap;
@@ -466,7 +510,7 @@ namespace TramaRoads.Editor
         private static bool TryCreateSection(RoadSection source, RoadConnectorEnd end,
             RoadConnectionCreationType creationType, RoadBridgeStyle bridgeStyle,
             RoadTunnelStyle tunnelStyle, RoadConnectionVerticalPreset verticalPreset,
-            CreationState state, out GameObject created, out string reason)
+            bool bridgeCut, CreationState state, out GameObject created, out string reason)
         {
             created = null;
             reason = null;
@@ -511,6 +555,12 @@ namespace TramaRoads.Editor
                 {
                     span.Kind = RoadStructureKind.Bridge;
                     span.BridgeKit = (RoadBridgeKit)kit;
+                    if (bridgeCut)
+                    {
+                        // The cut belongs at the free end of the new stretch: the end that
+                        // points away from the source (End normally, Start on preconnect).
+                        span.BridgeCutEnds = preconnect ? RoadBridgeCutEnds.Start : RoadBridgeCutEnds.End;
+                    }
                 }
                 else
                 {
