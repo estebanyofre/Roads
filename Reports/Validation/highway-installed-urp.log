@@ -1,0 +1,448 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 13120)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 20604)
+VBCSCompiler prewarm took 18.71 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+[Licensing::IpcConnector] Channel LicenseClient-Esteban doesn't exist
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26300) Core' Language: 'es' Physical Memory: 32173 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-28T09:23:59Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 10684)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe
+-batchmode
+-force-d3d11
+-burst-disable-compilation
+-projectPath
+D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b
+-executeMethod
+TramaRoads.Editor.HighwayDemoBuilder.CreateValidateCapture
+-logFile
+D:\PROYECTOS\Games\Roads\Reports\Validation\highway-installed-urp.log
+-quit
+Successfully changed project path to: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b
+D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPHighway030b
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [9888]  Target information:
+
+Player connection [9888]  * "[IP] 172.19.80.1 [Port] 55504 [Flags] 2 [Guid] 3675025510 [EditorId] 3675025510 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9888]  * "[IP] 192.168.68.102 [Port] 55504 [Flags] 2 [Guid] 3675025510 [EditorId] 3675025510 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [9888] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [9888] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban" at "2026-10-28T09:23:59.6211405Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 10684, path: "C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-2820" after 0.4 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              70878609edf1435192a0553e52704ba2
+  Correlation Id:          ab3147b168e413180bb9c29e5e86c40e
+  External correlation Id: 8446472345792682726
+  Machine Id:              JdyNiEo0TBSeFUwjnUxqDEDFVMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Esteban" (connect: 0.37s, validation: 0.19s, handshake: 0.07s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban-notifications" at "2026-10-28T09:23:59.877784Z"
+[Licensing::Module] Connected to LicensingClient (PId: 10684, launch time: 0.00, total connection time: 0.63s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4045105-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.02
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.71s
+[Licensing::Module] Licensing is initialized (took 0.14s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPHighway030bUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPHighway030b/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   NVIDIA
+    VRAM:     3964 MB
+    Driver:   32.0.15.6607
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56820
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.003117 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:False
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.636 seconds
+Domain Reload Profiling: 1342ms
+	BeginReloadAssembly (176ms)
+		CreateAndSetChildDomain (12ms)
+	RebuildCommonClasses (6ms)
+	RebuildNativeTypeToScriptingClass (22ms)
+	initialDomainReloadingComplete (94ms)
+	LoadAllAssembliesAndSetupDomain (406ms)
+		LoadAssemblies (159ms)
+		TypeCache.Refresh (273ms)
+			TypeCache.ScanAssembly (256ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (638ms)
+		SetupLoadedEditorAssemblies (0ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (145ms)
+			ProcessInitializeOnLoadAttributes (131ms)
+			ProcessInitializeOnLoadMethodAttributes (238ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 21 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.modules.physics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.terrain@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.graph-authoring@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.test-framework@1.8.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.test-framework.performance@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+    com.unity.ext.nunit@2.1.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+    com.unity.modules.imgui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.unity.modules.imgui)
+  Local Tarball packages:
+    com.tramaroads.core@file:D:\PROYECTOS\Games\Roads\Releases\com.tramaroads.core-0.3.0-preview.1.tgz (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.tramaroads.core@586881b5a70c)
+    com.tramaroads.urp@file:D:\PROYECTOS\Games\Roads\Releases\com.tramaroads.urp-0.3.0-preview.1.tgz (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsUPMURPHighway030b\Library\PackageCache\com.tramaroads.urp@a32ac7d81f81)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.02 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPHighway030b
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s379ms
+[510/640    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.26 seconds), 1 items updated, 640 evaluated
+AssetDatabase: script compilation time: 0.959245s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  0.802 seconds
+Domain Reload Profiling: 1864ms
+	BeginReloadAssembly (459ms)
+		DisableScriptedObjects (50ms)
+		CreateAndSetChildDomain (164ms)
+	RebuildCommonClasses (12ms)
+	RebuildNativeTypeToScriptingClass (23ms)
+	initialDomainReloadingComplete (74ms)
+	LoadAllAssembliesAndSetupDomain (491ms)
+		LoadAssemblies (368ms)
+		TypeCache.Refresh (96ms)
+			TypeCache.ScanAssembly (86ms)
+		AnalyzeDomain (41ms)
+			BuildScriptInfoCaches (33ms)
+			ResolveRequiredComponents (6ms)
+	FinalizeReload (804ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			BeforeProcessingInitializeOnLoad (135ms)
+			ProcessInitializeOnLoadAttributes (129ms)
+			ProcessInitializeOnLoadMethodAttributes (112ms)
+			AfterProcessingInitializeOnLoad (10ms)
+			EditorAssembliesLoaded (5ms)
+		AwakeInstancesAfterBackupRestoration (32ms)
+Starting new worker id: 0 with log in D:/PROYECTOS/Games/Roads/Unity/TramaRoadsUPMURPHighway030b/Logs/AssetImportWorkerHW0.log
+
+Asset Pipeline Refresh (id=189aad366d516df4b8e7538eaa61f94a): Total: 3.508 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=0 (actual=0, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=1289 ms
+		Asset DB Callback time: managed=41 ms, native=40 ms
+		Scripting: domain reloads=1, domain reload time=1127 ms, compile time=963 ms, other=47 ms
+		Project Asset Count: scripts=672, non-scripts=1442
+		Asset File Changes: new=0, changed=0, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 100.257ms
+	ApplyChangesToAssetFolders: 0.612ms
+	Scan: 106.919ms
+	Collect global state as custom dependencies: 24.136ms
+	CategorizeScriptCompilationAssets: 16.550ms
+	ProcessAssetsWithTransientArtifactChanges: 45.700ms
+	CategorizeAssets: 44.061ms
+	CompileScripts: 962.510ms
+	ImportOutOfDateAssets: 819.470ms (806.496ms without children)
+		UnloadImportedAssets: 0.637ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.352ms
+		ImportSchedulerStart: 11.942ms
+	PostProcessAllAssets: 41.113ms
+		MonoPostProcessAllAssets: 40.998ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 18.849ms
+			SyncVS.PostprocessSyncProject 2.658ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 2.352ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 2.281ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 1.148ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.885ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 0.695ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 0.365ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 0.310ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.228ms
+	UnloadStreamsBegin: 2.528ms
+	PersistCurrentRevisions: 0.061ms
+	GenerateScriptTypeHashes: 1.892ms
+	GenerateScriptTypeSerializationHashes: 3.313ms
+	Untracked: 1318.647ms
+
+Application.AssetDatabase Initial Refresh End
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.02 seconds
+Scanning for USB devices : 3.012ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-com.unity.template.urp-blank
+Unloading 28 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2897 unused Assets / (5.8 MB). Loaded Objects now: 3876.
+Memory consumption went from 300.0 MB to 294.2 MB.
+Total: 11.985900 ms (FindLiveObjects: 0.609200 ms CreateObjectMapping: 0.372700 ms MarkObjects: 7.997800 ms  DeleteObjects: 2.850200 ms)
+
+Importing 'GUID: f838f1d71dc8bab4ca4cfcfddef5ef38 - Path: Assets/TramaRoadsHighway' with importer (DefaultImporter)
+Imported 'GUID: f838f1d71dc8bab4ca4cfcfddef5ef38' -> (Import Result ID: '0f02754733118c6fad16951ff84e3b6c') in 0.020 seconds [static dependencies only]. Details - ImportResultOutputID=44f92632c7966cce3f280278dfa68b61 DependenciesID=2a2c15c6e04b6793fdefdb31770dd17a StaticDependenciesID=4e0680826102ad65eda2f61a5ce712b7 
+Asset Pipeline Refresh (id=ef8b38acc78e30c4eb44f7915e286b1f): Total: 0.208 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a36e216e83a50874a9527a1aefcfd26b - Path: Assets/TramaRoadsHighway/Scenes' with importer (DefaultImporter)
+Imported 'GUID: a36e216e83a50874a9527a1aefcfd26b' -> (Import Result ID: '4dbbce0fe2ef1f27ea5e587d93c1b357') in 0.009 seconds [static dependencies only]. Details - ImportResultOutputID=16bd1466f816a6b6ce32674fa234dc14 DependenciesID=639e7cf9aa9d5facf81ff7f16941db0e StaticDependenciesID=958f83a5e9d7488b1a3e3c86d97afc25 
+Asset Pipeline Refresh (id=6bbc3eeaea34f564d99ebe7e5f2a90bb): Total: 0.052 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (0 B). Loaded Objects now: 3885.
+Memory consumption went from 291.4 MB to 291.4 MB.
+Total: 7.476700 ms (FindLiveObjects: 0.276500 ms CreateObjectMapping: 0.064800 ms MarkObjects: 6.973000 ms  DeleteObjects: 0.014100 ms)
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type)
+UnityEngine.GameObject:AddComponent<UnityEngine.MeshCollider> ()
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:164)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1015)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,bool,TramaRoads.RoadSection[]) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadSectionEditor.cs:189)
+TramaRoads.Editor.RoadNetworkEditor:TryRebuildWithUndo (TramaRoads.RoadNetwork,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadNetworkEditor.cs:119)
+TramaRoads.Editor.HighwayDemoBuilder:Create () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:84)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs line 1050]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.MeshCollider:set_cookingOptions (UnityEngine.MeshColliderCookingOptions)
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:195)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1015)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,bool,TramaRoads.RoadSection[]) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadSectionEditor.cs:189)
+TramaRoads.Editor.RoadNetworkEditor:TryRebuildWithUndo (TramaRoads.RoadNetwork,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadNetworkEditor.cs:119)
+TramaRoads.Editor.HighwayDemoBuilder:Create () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:84)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs line 1050]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type)
+UnityEngine.GameObject:AddComponent<UnityEngine.MeshCollider> ()
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:164)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1015)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,bool,TramaRoads.RoadSection[]) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadSectionEditor.cs:189)
+TramaRoads.Editor.RoadNetworkEditor:TryRebuildWithUndo (TramaRoads.RoadNetwork,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadNetworkEditor.cs:119)
+TramaRoads.Editor.HighwayDemoBuilder:Create () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:84)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs line 1050]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.MeshCollider:set_cookingOptions (UnityEngine.MeshColliderCookingOptions)
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:195)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuildWithUndo (string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs:1015)
+TramaRoads.Editor.RoadSectionEditor:TryRebuildWithUndo (string&,bool,TramaRoads.RoadSection[]) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadSectionEditor.cs:189)
+TramaRoads.Editor.RoadNetworkEditor:TryRebuildWithUndo (TramaRoads.RoadNetwork,bool,string&) (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/RoadNetworkEditor.cs:119)
+TramaRoads.Editor.HighwayDemoBuilder:Create () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:84)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Runtime/RoadSection.cs line 1050]
+
+Importing 'GUID: bc97f0167c4536b46bcfe1381fcf45b7 - Path: Assets/TramaRoadsHighway/Scenes/HighwayDemo.unity' with importer (DefaultImporter)
+Imported 'GUID: bc97f0167c4536b46bcfe1381fcf45b7' -> (Import Result ID: 'f72b1602b3b27691fbe7ff1d0dcfa65c') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=c23042266a245ede6f1efced999ffb35 DependenciesID=f47d7af627bd03c92550fb3118ce8bbb StaticDependenciesID=cbc99ae4bc30eeb537a64e1dc454a08b 
+Asset Pipeline Refresh (id=6f5335e617ded0145842c1c6b64c02e6): Total: 0.098 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsHighway/Scenes/HighwayDemo.unity'
+Worker ready: AssetImportWorkerHW0 0
+Unloading 24 Unused Serialized files (Serialized files now loaded: 0)
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+TramaRoads.Editor.HighwayDemoBuilder:Validate () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:91)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs line 91]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+TramaRoads.Editor.HighwayDemoBuilder:Validate () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:91)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs line 91]
+
+Loaded scene 'Assets/TramaRoadsHighway/Scenes/HighwayDemo.unity'
+	Deserialize:            262.182 ms
+	Integration:            29.941 ms
+	Integration of assets:  75.617 ms
+	Thread Wait Time:       -74.412 ms
+	Total Operation Time:   293.329 ms
+Unloading 148 unused Assets / (3.3 MB). Loaded Objects now: 14384.
+Memory consumption went from 366.8 MB to 363.5 MB.
+Total: 10.922500 ms (FindLiveObjects: 2.085100 ms CreateObjectMapping: 0.543400 ms MarkObjects: 7.490800 ms  DeleteObjects: 0.424900 ms)
+
+Opening scene 'Assets/TramaRoadsHighway/Scenes/HighwayDemo.unity'
+Unloading 1 Unused Serialized files (Serialized files now loaded: 0)
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+TramaRoads.Editor.HighwayDemoBuilder:Capture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:111)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs line 111]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string,UnityEditor.SceneManagement.OpenSceneMode)
+UnityEditor.SceneManagement.EditorSceneManager:OpenScene (string)
+TramaRoads.Editor.HighwayDemoBuilder:Capture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:111)
+TramaRoads.Editor.HighwayDemoBuilder:CreateValidateCapture () (at ./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs:107)
+
+[./Library/PackageCache/com.tramaroads.core@586881b5a70c/Editor/HighwayDemoBuilder.cs line 111]
+
+Loaded scene 'Assets/TramaRoadsHighway/Scenes/HighwayDemo.unity'
+	Deserialize:            250.133 ms
+	Integration:            31.190 ms
+	Integration of assets:  60.186 ms
+	Thread Wait Time:       -55.863 ms
+	Total Operation Time:   285.646 ms
+Unloading 1 unused Assets / (2.6 KB). Loaded Objects now: 14384.
+Memory consumption went from 328.2 MB to 328.2 MB.
+Total: 11.053200 ms (FindLiveObjects: 2.408700 ms CreateObjectMapping: 0.525800 ms MarkObjects: 7.751900 ms  DeleteObjects: 0.043100 ms)
+
+GPU Resident Drawer created.
+Batchmode quit successfully invoked - shutting down!
+Importing 'GUID: 00000000000000009000000000000000 - Path: ProjectSettings/QualitySettings.asset' with importer (LibraryAssetImporter)
+Imported 'GUID: 00000000000000009000000000000000' -> (Import Result ID: '8151b601d05d3e12de314c2aa1f82962') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=2a108b3da874f726c62fbe5f12be4a8a DependenciesID=6180c49ef29638684367d2893c04e070 StaticDependenciesID=5b19720d9149525484b40148944c8e26 
+Asset Pipeline Refresh (id=396e0bc8962094742acd21422bbf27da): Total: 0.014 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+GPU Resident Drawer disposed.
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Esteban-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Esteban channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

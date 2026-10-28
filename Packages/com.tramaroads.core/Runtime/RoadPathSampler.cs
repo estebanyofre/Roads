@@ -19,15 +19,20 @@ namespace TramaRoads
         private readonly float curveAngleRadians;
         private readonly RoadVerticalProfile verticalProfile;
         private readonly Vector3 localReferencePlaneNormal;
+        private readonly RoadAlignment alignment;
+        private readonly RoadCrossSectionProfile crossSection;
 
         /// <param name="referencePlaneNormalInLocalSpace">
         /// Upward plane normal expressed in the section's yaw-only local frame.
         /// </param>
         public RoadPathSampler(float pathLength, RoadSectionShape shape, float curveRadius,
             float curveAngleDegrees, RoadVerticalProfile verticalProfile,
-            Vector3 referencePlaneNormalInLocalSpace)
+            Vector3 referencePlaneNormalInLocalSpace, RoadAlignment alignment = null,
+            RoadCrossSectionProfile crossSection = null)
         {
             this.pathLength = pathLength;
+            this.alignment = alignment;
+            this.crossSection = crossSection;
             usesCircularCurve = shape == RoadSectionShape.CircularCurve &&
                                 Mathf.Abs(curveAngleDegrees) >= 0.1f;
             this.curveRadius = Mathf.Max(0.5f, curveRadius);
@@ -78,11 +83,23 @@ namespace TramaRoads
                 1f,
                 -gradient.y - profileGrade * heading.z).normalized;
             lateral = Vector3.Cross(normal, tangent).normalized;
+            if (crossSection != null && crossSection.HasKeys)
+            {
+                float bank = crossSection.Evaluate(clampedStation, 1, 3f).BankDegrees;
+                Quaternion roll = Quaternion.AngleAxis(bank, tangent);
+                lateral = roll * lateral;
+                normal = roll * normal;
+            }
         }
 
         public void GetHorizontalPathFrame(float station, out Vector3 position, out Quaternion rotation)
         {
             float clampedDistance = Mathf.Clamp(station, 0f, pathLength);
+            if (alignment != null)
+            {
+                alignment.Evaluate(clampedDistance, out position, out rotation);
+                return;
+            }
             if (!usesCircularCurve)
             {
                 position = new Vector3(0f, 0f, clampedDistance);
@@ -103,13 +120,20 @@ namespace TramaRoads
         public int GetSampleCount(float start, float end)
         {
             float span = Mathf.Max(0f, end - start);
-            int byDistance = usesCircularCurve ? Mathf.CeilToInt(span / 2f) : 1;
+            int byDistance = usesCircularCurve || alignment != null || (crossSection != null && crossSection.HasKeys)
+                ? Mathf.CeilToInt(span / 2f) : 1;
             int byAngle = usesCircularCurve
                 ? Mathf.CeilToInt(span / curveRadius / (5f * Mathf.Deg2Rad))
                 : 1;
             int byVerticalProfile = verticalProfile != null && !verticalProfile.IsFlat
                 ? Mathf.CeilToInt(span)
                 : 1;
+            if (alignment != null)
+            {
+                // <=1 cm chord error at the largest curvature, shared by every consumer.
+                float k = alignment.MaximumCurvature;
+                if (k > 0f) byAngle = Mathf.CeilToInt(span / Mathf.Sqrt(0.08f / k));
+            }
             return Mathf.Clamp(Mathf.Max(1, Mathf.Max(byVerticalProfile, Mathf.Max(byDistance, byAngle))),
                 1, 8192);
         }
@@ -130,6 +154,11 @@ namespace TramaRoads
                         stations.Add(key.station);
                 }
             }
+
+            if (crossSection != null && crossSection.keys != null)
+                foreach (var key in crossSection.keys)
+                    if (key != null && key.station > start + StationTolerance && key.station < end - StationTolerance)
+                        stations.Add(key.station);
 
             stations.Sort();
             var uniqueStations = new List<float>(stations.Count);
@@ -221,7 +250,8 @@ namespace TramaRoads
             boundaries.Sort();
 
             Vector2 gradient = GetReferencePlaneGradient();
-            float curveGradeDerivativeBound = usesCircularCurve
+            float curveGradeDerivativeBound = alignment != null
+                ? gradient.magnitude * alignment.MaximumCurvature * 100f : usesCircularCurve
                 ? gradient.magnitude / curveRadius * 100f
                 : 0f;
             for (int i = 0; i + 1 < boundaries.Count; i++)

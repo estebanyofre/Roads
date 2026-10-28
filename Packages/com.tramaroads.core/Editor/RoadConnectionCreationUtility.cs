@@ -235,6 +235,7 @@ namespace TramaRoads.Editor
                         // preserves both the pre-sync graph for Undo and the populated graph for Redo.
                         Undo.RegisterCompleteObjectUndo(network, undoName);
                         network.SynchronizeFromLegacyConnections();
+                        if(!network.TryRebuildLaneGraph(out string graphError))throw new InvalidOperationException(graphError);
                         Undo.FlushUndoRecordObjects();
                         EditorUtility.SetDirty(network);
                         PrefabUtility.RecordPrefabInstancePropertyModifications(network);
@@ -531,7 +532,7 @@ namespace TramaRoads.Editor
             SceneManager.MoveGameObjectToScene(roadObject, source.gameObject.scene);
             state.Roots.Add(roadObject);
             RoadSection road = roadObject.AddComponent<RoadSection>();
-            CopyRoadProfile(source, road);
+            CopyRoadProfile(source, road, end);
             road.shape = Mathf.Abs(signedCurve) > 0.01f ? RoadSectionShape.CircularCurve : RoadSectionShape.Straight;
             road.length = verticalPreset == RoadConnectionVerticalPreset.Level
                 ? NewSectionLength : NewVerticalPresetLength;
@@ -719,7 +720,7 @@ namespace TramaRoads.Editor
                 SceneManager.MoveGameObjectToScene(branchObject, source.gameObject.scene);
                 state.Roots.Add(branchObject);
                 RoadSection branch = branchObject.AddComponent<RoadSection>();
-                CopyRoadProfile(source, branch);
+                CopyRoadProfile(source, branch, end);
                 branch.shape = RoadSectionShape.Straight;
                 branch.length = NewSectionLength;
                 branch.verticalProfile = new RoadVerticalProfile();
@@ -825,15 +826,24 @@ namespace TramaRoads.Editor
             return true;
         }
 
-        private static void CopyRoadProfile(RoadSection source, RoadSection destination)
+        private static void CopyRoadProfile(RoadSection source, RoadSection destination, RoadConnectorEnd sourceEnd = RoadConnectorEnd.End)
         {
+            var profile=source.EvaluateCrossSection(sourceEnd==RoadConnectorEnd.Start?0f:source.PathLength);
             destination.laneCount = source.laneCount;
-            destination.laneWidth = source.laneWidth;
+            destination.laneWidth = profile.LaneWidth;
+            destination.crossSection=new RoadCrossSectionProfile();
+            if(source.crossSection!=null)
+            {
+                if(source.crossSection.directions!=null)destination.crossSection.directions.AddRange(source.crossSection.directions);
+                if(source.crossSection.HasKeys)destination.crossSection.keys.Add(new RoadCrossSectionKey{station=0f,laneWidth=profile.LaneWidth,
+                    leftShoulder=profile.LeftShoulder,rightShoulder=profile.RightShoulder,bankDegrees=profile.BankDegrees});
+            }
             destination.leftSidewalkWidth = source.leftSidewalkWidth;
             destination.rightSidewalkWidth = source.rightSidewalkWidth;
             destination.centerLine = source.centerLine;
             destination.centerLineColor = source.centerLineColor;
             destination.laneDividerLines = source.laneDividerLines;
+            destination.edgeLines = source.edgeLines;
             destination.wetness = source.wetness;
             destination.dirtAmount = source.dirtAmount;
             destination.puddleCoverage = source.puddleCoverage;

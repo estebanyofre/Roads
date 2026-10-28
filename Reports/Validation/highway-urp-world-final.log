@@ -1,0 +1,815 @@
+VBCSCompilerPreWarmer: watching VBCSCompiler (PID 928)
+VBCSCompilerPreWarmer: pre-warm launched (dotnet PID 20464)
+VBCSCompiler prewarm took 50.52 ms
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.6/staging' branch; Version is '6000.6.7f1 (b22767f04f04) revision 11675495'; Using compiler version '194234433'; Build Type 'Release'
+[Licensing::IpcConnector] Channel LicenseClient-Esteban doesn't exist
+OS: 'Windows 11  (10.0.26300) Core' Language: 'es' Physical Memory: 32173 MB
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-10-28T10:41:26Z
+[Licensing::Module] Successfully launched the LicensingClient (PId: 24028)
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Unity.exe
+-batchmode
+-burst-disable-compilation
+-projectPath
+D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP
+-logFile
+D:\PROYECTOS\Games\Roads\Reports\Validation\highway-urp-world-final.log
+-force-d3d11
+-executeMethod
+TramaRoads.Editor.RoadWorldBakeAcceptance.PrepareAndValidateWorldBake
+-quit
+Successfully changed project path to: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP
+D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP
+[UnityMemory] Configuration Parameters - Can be set up in boot.config
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-gi-baking-worker=262144"
+    "memorysetup-temp-allocator-size-nav-mesh-worker=65536"
+    "memorysetup-temp-allocator-size-audio-worker=65536"
+    "memorysetup-temp-allocator-size-cloud-worker=32768"
+    "memorysetup-temp-allocator-size-gfx=262144"
+    "memorysetup-remapper-allocator-initial-capacity=32768"
+    "memorysetup-temp-allocator-size-preload-manager=33554432"
+    "memorysetup-allocator-temp-initial-block-size-main=262144"
+    "memorysetup-allocator-temp-initial-block-size-worker=262144"
+    "memorysetup-temp-allocator-size-job-worker=262144"
+    "memorysetup-temp-allocator-size-background-worker=32768"
+    "memorysetup-bucket-allocator-granularity=16"
+    "memorysetup-bucket-allocator-bucket-count=8"
+    "memorysetup-bucket-allocator-block-size=33554432"
+    "memorysetup-bucket-allocator-block-count=8"
+    "memorysetup-main-allocator-block-size=16777216"
+    "memorysetup-thread-allocator-block-size=16777216"
+    "memorysetup-main-allocator-mimalloc-enabled=1"
+    "memorysetup-gfx-main-allocator-block-size=16777216"
+    "memorysetup-gfx-thread-allocator-block-size=16777216"
+    "memorysetup-cache-allocator-block-size=4194304"
+    "memorysetup-typetree-allocator-block-size=2097152"
+    "memorysetup-profiler-bucket-allocator-granularity=16"
+    "memorysetup-profiler-bucket-allocator-bucket-count=8"
+    "memorysetup-profiler-bucket-allocator-block-size=33554432"
+    "memorysetup-profiler-bucket-allocator-block-count=8"
+    "memorysetup-profiler-allocator-block-size=16777216"
+    "memorysetup-profiler-editor-allocator-block-size=1048576"
+    "memorysetup-temp-allocator-size-main=16777216"
+    "memorysetup-job-temp-allocator-block-size=2097152"
+    "memorysetup-job-temp-allocator-block-size-background=1048576"
+    "memorysetup-job-temp-allocator-reduction-small-platforms=262144"
+Logging is directed to a specific file, skipping project log.
+Player connection [12140]  Target information:
+
+Player connection [12140]  * "[IP] 172.19.80.1 [Port] 55504 [Flags] 2 [Guid] 2672154119 [EditorId] 2672154119 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [12140]  * "[IP] 192.168.68.58 [Port] 55504 [Flags] 2 [Guid] 2672154119 [EditorId] 2672154119 [Version] 1048832 [Id] WindowsEditor(7,DESKTOP-3M28GO5) [Debug] 1 [PackageName] WindowsEditor [ProjectName] Editor" 
+
+Player connection [12140] Host joined multi-casting on [225.0.0.222:54997]...
+Player connection [12140] Host joined alternative multi-casting on [225.0.0.222:34997]...
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban" at "2026-10-28T10:41:27.4935445Z"
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 24028, path: "C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Package Manager] Connected to IPC stream "Upm-31268" after 1.8 seconds.
+[Licensing::Module] Licensing is not yet initialized.
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.3+d7ffd15
+  Session Id:              87d231b9571d436d9beba3e073322d6e
+  Correlation Id:          861ea5a44864aedd0efef2d441f448d3
+  External correlation Id: 2653620180706246204
+  Machine Id:              JdyNiEo0TBSeFUwjnUxqDEDFVMY=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-Esteban" (connect: 1.29s, validation: 1.05s, handshake: 0.47s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-Esteban-notifications" at "2026-10-28T10:41:29.013869Z"
+[Licensing::Module] Connected to LicensingClient (PId: 24028, launch time: 0.01, total connection time: 2.81s)
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 4045105-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.06
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 3.19s
+[Licensing::Module] Licensing is initialized (took 0.69s).
+[Licensing::Client] Successfully resolved entitlement details
+Library Redirect Path: Library/
+Launching Unity Data Store - C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Tools/Unity.DataStore.exe 
+Unity Data Store artifact dir = Library/DataStore, working dir = D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURPUnity Data Store running and initialised
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Initialize engine version: 6000.6.7f1 (b22767f04f04)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Resources/UnitySubsystems
+[Subsystems] Discovering subsystems at path D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP/Assets
+Forcing GfxDevice: Direct3D 11
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+Direct3D:
+    Version:  Direct3D 11.0 [level 11.1]
+    Renderer: NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:   NVIDIA
+    VRAM:     3964 MB
+    Driver:   32.0.15.6607
+Initialize mono
+Mono path[0] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/Managed'
+Mono path[1] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/BCLExtensions/runtime/netstandard2.1'
+Mono path[2] = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/lib/mono/unityjit-win32'
+Mono config path = 'C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/MonoBleedingEdge/etc'
+Using monoOptions --debugger-agent=transport=dt_socket,embedding=1,server=y,suspend=n,address=127.0.0.1:56268
+CodeReloadManager initialized
+ImportWorker Server TCP listen port: 0
+AcceleratorClientConnectionCallback - disconnected - :0
+Begin MonoManager ReloadAssembly
+Registering precompiled unity dll's ...
+Register platform support module: C:/Program Files/Unity/Hub/Editor/6000.6.7f1/Editor/Data/PlaybackEngines/WindowsStandaloneSupport/UnityEditor.WindowsStandalone.Extensions.dll
+Registered in 0.010417 seconds.
+Native extension for WindowsStandalone target not found
+Package Manager log level set to [2]
+ScheduleIndexationOnStartup MainProcess:False IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.067 seconds
+Domain Reload Profiling: 4034ms
+	BeginReloadAssembly (640ms)
+		CreateAndSetChildDomain (18ms)
+	RebuildCommonClasses (22ms)
+	RebuildNativeTypeToScriptingClass (90ms)
+	initialDomainReloadingComplete (318ms)
+	LoadAllAssembliesAndSetupDomain (892ms)
+		LoadAssemblies (603ms)
+		TypeCache.Refresh (627ms)
+			TypeCache.ScanAssembly (589ms)
+		AnalyzeDomain (1ms)
+	FinalizeReload (2071ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (8ms)
+			BeforeProcessingInitializeOnLoad (430ms)
+			ProcessInitializeOnLoadAttributes (452ms)
+			ProcessInitializeOnLoadMethodAttributes (848ms)
+			EditorAssembliesLoaded (3ms)
+[Licensing::Client] Successfully resolved entitlement details
+Application.AssetDatabase Initial Refresh Start
+[Package Manager] Restoring resolved packages state from cache
+[Licensing::Client] Successfully resolved entitlement details
+[Package Manager] Registered 24 packages:
+  Packages from [https://packages.unity.com]:
+    com.unity.searcher@4.9.5 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.searcher@a463122f2c00)
+    com.unity.profiling.core@1.0.3 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.profiling.core@8a49f7027d06)
+    com.unity.nuget.mono-cecil@1.11.6 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.nuget.mono-cecil@ecb9724e46ff)
+  Built-in packages:
+    com.unity.render-pipelines.universal@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.universal@ffe395a3a1d1)
+    com.unity.modules.physics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.physics)
+    com.unity.modules.uielements@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.uielements)
+    com.unity.modules.ui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.ui)
+    com.unity.modules.imgui@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.imgui)
+    com.unity.modules.jsonserialize@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.jsonserialize)
+    com.unity.modules.hierarchycore@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.hierarchycore)
+    com.unity.modules.animation@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.animation)
+    com.unity.render-pipelines.core@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.core@13460d8ea9e5)
+    com.unity.shadergraph@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.shadergraph@8b7e693cdbfe)
+    com.unity.render-pipelines.universal-config@17.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.render-pipelines.universal-config@561422b74439)
+    com.unity.modules.imageconversion@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.imageconversion)
+    com.unity.modules.terrain@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.terrain)
+    com.unity.modules.terrainphysics@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.modules.terrainphysics)
+    com.unity.graph-authoring@1.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.graph-authoring@cfd2588851ee)
+    com.unity.burst@2.0.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.burst@626e66ab421b)
+    com.unity.collections@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.collections@4920e8897b5a)
+    com.unity.test-framework@1.8.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.test-framework@ee3fe9477490)
+    com.unity.test-framework.performance@6.6.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.test-framework.performance@e8b39e3ef3d9)
+    com.unity.ext.nunit@2.1.0 (location: D:\PROYECTOS\Games\Roads\Unity\TramaRoadsURP\Library\PackageCache\com.unity.ext.nunit@0198eae3b53e)
+  Local packages:
+    com.tramaroads.core@file:D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core (location: D:\PROYECTOS\Games\Roads\Packages\com.tramaroads.core)
+[Subsystems] No new subsystems found in resolved package list.
+[Package Manager] Done registering packages in 0.07 seconds
+Starting: C:\Program Files\Unity\Hub\Editor\6000.6.7f1\Editor\Data\Tools\BuildPipeline\bee_backend.exe --ipc --defer-dag-verification --dagfile="Library/Bee/1900b0aE.dag" --continue-on-failure --profile="Library/Bee/backend1.traceevents" ScriptAssemblies
+WorkingDir: D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP
+DisplayProgressbar: Compiling Scripts
+ExitCode: 0 Duration: 0s907ms
+[517/650    0s] ILPP-Configuration Library/ilpp-configuration.nevergeneratedoutput
+*** Tundra build success (0.79 seconds), 1 items updated, 650 evaluated
+AssetDatabase: script compilation time: 2.757413s
+Begin MonoManager ReloadAssembly
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+'Packages/com.unity.render-pipelines.core/Editor/Deprecated.cs' contains partial class of Unity.Object, exactly 1 of the partial classes needs to be in a file with the same filename. This is to know the one that can be referenced from ie. GameObjects
+Native extension for WindowsStandalone target not found
+ScheduleIndexationOnStartup MainProcess:True IndexOnStartup:True
+Scripting: successfully reloaded assembly
+- Finished resetting the current domain, in  2.341 seconds
+Domain Reload Profiling: 5142ms
+	BeginReloadAssembly (804ms)
+		DisableScriptedObjects (99ms)
+		CreateAndSetChildDomain (203ms)
+	RebuildCommonClasses (19ms)
+	RebuildNativeTypeToScriptingClass (92ms)
+	initialDomainReloadingComplete (292ms)
+	LoadAllAssembliesAndSetupDomain (1587ms)
+		LoadAssemblies (883ms)
+		TypeCache.Refresh (279ms)
+			TypeCache.ScanAssembly (255ms)
+		AnalyzeDomain (130ms)
+			BuildScriptInfoCaches (99ms)
+			ResolveRequiredComponents (25ms)
+	FinalizeReload (2348ms)
+		SetupLoadedEditorAssemblies (0ms)
+			LogAssemblyErrors (3ms)
+			InitializePlatformSupportModulesInManaged (3ms)
+			BeforeProcessingInitializeOnLoad (324ms)
+			ProcessInitializeOnLoadAttributes (462ms)
+			ProcessInitializeOnLoadMethodAttributes (366ms)
+			AfterProcessingInitializeOnLoad (43ms)
+			EditorAssembliesLoaded (4ms)
+		AwakeInstancesAfterBackupRestoration (85ms)
+Starting new worker id: 0 with log in D:/PROYECTOS/Games/Roads/Unity/TramaRoadsURP/Logs/AssetImportWorkerHW0.log
+Importing 'GUID: d19f4f8a13b6edb48b986a47ec96402e - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapShadowMaskIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Launched and connected shader compiler UnityShaderCompiler.exe after 0.05 seconds
+Imported 'GUID: d19f4f8a13b6edb48b986a47ec96402e' -> (Import Result ID: 'b3b26e8f7fffbeec0dc6daa323bb30c1') in 0.190 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ad7423b50f79b9fbd8a087d34d05fc2b DependenciesID=5316379f618029b7fe6133cdd9ceb38c StaticDependenciesID=9fd4e9b2e1ad89e7cbffc601eff4d03f 
+Importing 'GUID: 737a1597422c12547a8714d76a9406ec - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferDebug.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 737a1597422c12547a8714d76a9406ec' -> (Import Result ID: '90536a960383d4c6d190ce1f0c5c63e5') in 0.017 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ab8ebea5874e21179465984024ae2920 DependenciesID=5e836a6dd9d5e47fdda759a417978926 StaticDependenciesID=b513b01e29d0aa4d28825e4d4fb57fb4 
+Importing 'GUID: f32463968f29423cad25aee15a14b9f1 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/PunctualLightSampling.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: f32463968f29423cad25aee15a14b9f1' -> (Import Result ID: 'cef7293122f5e94a7fc88ec8f8828492') in 0.024 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=6f2944e3ceaa46f88613f5dd35afd876 DependenciesID=a4f90dee46120a4b3a73097b797517c9 StaticDependenciesID=b63d74c4e924df89cb98a36e44fc1845 
+Importing 'GUID: 1451d029813b192429211be28181beab - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapNormalIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1451d029813b192429211be28181beab' -> (Import Result ID: 'd6cb45ae0e015dd877c6f6abcc3e2fdc') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=7e679585ce07fdad4054ea5f4a236212 DependenciesID=393d9f53d0712bbcc1dfc38db7f695ce StaticDependenciesID=5afd8eadeec03e368f74c3a5603c453d 
+Importing 'GUID: 94a070d33e408384bafc1dea4a565df9 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/RenderingLayerMask/TraceRenderingLayerMask.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 94a070d33e408384bafc1dea4a565df9' -> (Import Result ID: '2ced89e5407c5006b7c70f88c45ed98c') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=b23ad276a3d415fb7061036bda39f469 DependenciesID=6414ed8c65528c257a3c5296b64061a8 StaticDependenciesID=25a592d065c9c4788553066128367c57 
+Importing 'GUID: 94a39d12848d8d64ca962a72b74e7c50 - Path: Packages/com.unity.render-pipelines.core/Runtime/Lighting/SurfaceCache/Estimation.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 94a39d12848d8d64ca962a72b74e7c50' -> (Import Result ID: '5b82931ab9185e14c01f18a31b65e79a') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=ecf75174f87104c56dbcecf722bf9155 DependenciesID=e0fcf61aee244232ce04e9d023429995 StaticDependenciesID=ffb0a11028fb7b99287455d15347e1d8 
+Importing 'GUID: f5ba4d424d4566249b3d94cf81a3e916 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectDirectionalAndEnvironmentIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: f5ba4d424d4566249b3d94cf81a3e916' -> (Import Result ID: 'f84db8b6a586ffab627eab88003f6bae') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8e07dcce3d680837c80be4ed5a317121 DependenciesID=04778db67b2154b44b625e1b7d9cf31f StaticDependenciesID=d4bdfd2147f181839dcd88d16b4cc45b 
+Importing 'GUID: 7624adbeb148b5c48ab5ab660cc2602a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapIndirectIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 7624adbeb148b5c48ab5ab660cc2602a' -> (Import Result ID: 'e9996d09061a8d20ddc3574824574a1f') in 0.021 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=28a7e92696ce87ae2e2cf12bd71ae1e4 DependenciesID=f119f3add1a6be613d4adf45a4ca3ca8 StaticDependenciesID=637eaa30376abb268136eb146f59c034 
+Importing 'GUID: 5951703b3d165764c95c653e98350884 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectBRDFIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5951703b3d165764c95c653e98350884' -> (Import Result ID: 'cc1c1ed8ba710156a426cd530d4b1e23') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=94743dedfd46bacd703d8cd9beba8ff9 DependenciesID=8de84efd839161d4e9d4f681f3f5b89c StaticDependenciesID=059ad849da4bff5dcc29e3cff7813344 
+Importing 'GUID: 99ac6221b6ecd7b479be13e8b9866300 - Path: Packages/com.unity.render-pipelines.core/Tests/Editor/PathTracing/Shaders/TerrainRayMarchingTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 99ac6221b6ecd7b479be13e8b9866300' -> (Import Result ID: '8840cab7e22108f64d25741fc9230bed') in 0.013 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=1c41f2e97a28a20e75d816d11c4c3a98 DependenciesID=85ffc7bbf19530aaa7b3c56f2a118682 StaticDependenciesID=dc53200b7c0c8c0e6f9de4f99348b559 
+Importing 'GUID: e9f4de6d1e07fb94f9a60d35b618f724 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapGBufferIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: e9f4de6d1e07fb94f9a60d35b618f724' -> (Import Result ID: '27f81e56cf9a0e0bcbe181684731af7a') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0b10a56ed7d16c471d4c922350184a5d DependenciesID=53414256ca821ebd8dd85a3dd2cb1ecf StaticDependenciesID=3c625e26646b7228663e0de2b2c1d69b 
+Importing 'GUID: f9b9edb9f02031d4fa71fb371cc80525 - Path: Packages/com.tramaroads.core/README.HighwayDemo.md' with importer (TextScriptImporter)
+Imported 'GUID: f9b9edb9f02031d4fa71fb371cc80525' -> (Import Result ID: '763ce63ec412462a676c00f7e4b5f601') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=ffaf8315ef876155afc519789ad76bd1 DependenciesID=88e7d0e28aa7aef8b2b068b457136fdb StaticDependenciesID=d9d2df94ecfcc58300d15586951ae948 
+Importing 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/DynamicGI/DynamicGISkyOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5a2a534753fbdb44e96c3c78b5a6999d' -> (Import Result ID: '2367c36fd8778f0e39926260b1b218e7') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=50c3873b8dfe2d6f7ccb68a5a9b38f24 DependenciesID=a1d7ef7b83e8d72177474bbcf852bc20 StaticDependenciesID=72ee5fda06862b709c15f6cbb7db6f05 
+Importing 'GUID: 4ba7fd57b1034eaab066b655cafd54c5 - Path: Packages/com.tramaroads.core/README.Highways.md' with importer (TextScriptImporter)
+Imported 'GUID: 4ba7fd57b1034eaab066b655cafd54c5' -> (Import Result ID: '21edae6d4b2b3d65f6fbf7f976f10ff3') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=f919ed773e0f098ce7d0130b8959d3ae DependenciesID=7f0864f1db370dbfc9f9b259cd8acf8c StaticDependenciesID=2cbe40c307f9ae3fe74e3f1224432ecd 
+Importing 'GUID: 5bbebdef5916845478fcef13fa10d89f - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapDirectStochasticLightIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5bbebdef5916845478fcef13fa10d89f' -> (Import Result ID: '90d47751412e5d6ba449f78fc41de267') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=50d0262127c84fada971cc67a3802037 DependenciesID=5764b31cbe55354735cbd052306f0f3d StaticDependenciesID=471ca71b6b19c4611a46691a7356c8a6 
+Importing 'GUID: 6b5401a6963a44968aa839a385b9bd27 - Path: Packages/com.tramaroads.core/CHANGELOG.md' with importer (TextScriptImporter)
+Imported 'GUID: 6b5401a6963a44968aa839a385b9bd27' -> (Import Result ID: '0a5cd6d5048e3193e8513f6a4e831bdb') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=b3f526ead4ad0e1b04a8fcc455bda865 DependenciesID=f22650ab79adba9ecd56fbd99b9139c1 StaticDependenciesID=27ef6b57d857d8e2dd2ce323f0c7f47f 
+Importing 'GUID: 1c410815c01ce1d4d82c645c0cd45747 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapAOIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1c410815c01ce1d4d82c645c0cd45747' -> (Import Result ID: 'a21b03723998ff6d39da915e6b5e18a9') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=0d192de9982ae743f02b1e60a252d7ad DependenciesID=61f4184973558dfc4655363abc71fda8 StaticDependenciesID=219d1b7269d01f2442d424f53e04d073 
+Importing 'GUID: 2c32233d92a2d0745930664c087c5c9a - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationValidity.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 2c32233d92a2d0745930664c087c5c9a' -> (Import Result ID: 'bd751a28bc0711ef3d3d85854fd9c358') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=d6528ed92ea7b93e9d16a581c39de160 DependenciesID=bab1874ba3f25e9511d7b9216f855820 StaticDependenciesID=89ce6b5e76d568c473e42bb2e82d857d 
+Importing 'GUID: ace95ac84e213794891b4bd7c9b3c158 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/LightmapValidityIntegration.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: ace95ac84e213794891b4bd7c9b3c158' -> (Import Result ID: '9900444be0e25bd88079376c0635a67c') in 0.014 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3538ace8bb39f09d112b0fd6f9b6f1d9 DependenciesID=22fbd0028ac0a68c742120222ac78861 StaticDependenciesID=af3a8789fbe725883be9c99ebb7cf5e2 
+Importing 'GUID: 5ecdabd800f05984696f22ba95284516 - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationIndirect.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 5ecdabd800f05984696f22ba95284516' -> (Import Result ID: 'aa0488da60bf5c0bbac037f8aea762ef') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=f8e34362d862202f107e6c6c3ef21098 DependenciesID=7caa8dd2f327f2b9b4527d599e3d5c6b StaticDependenciesID=1ad901001e2e557153e1de5753d25220 
+Importing 'GUID: 6e0b547bab30a804c8123974120d583f - Path: Packages/com.unity.render-pipelines.core/Tests/Runtime/PathTracing/PathIteratorTest.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 6e0b547bab30a804c8123974120d583f' -> (Import Result ID: '22458aa7e0b37308354f25c6174907ca') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=8fa6bd3e7a86d6dec66acc41c271efb1 DependenciesID=8183c88af88f1eb9ef4e8b2e6a5f6efa StaticDependenciesID=e24ea404bb4dabe55ffbcaa7b840b299 
+Importing 'GUID: de3013e16d99f2746ab1735ec06a660b - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationOcclusion.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: de3013e16d99f2746ab1735ec06a660b' -> (Import Result ID: 'd10226223fae450ed19265cc55b0dd88') in 0.016 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=92fb11a3976c0702be021184edbe7293 DependenciesID=070c6a0a23f503269cecc380a237948c StaticDependenciesID=d23a0c4a2896e547ad436f2fd232bb27 
+Importing 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectDirectionalAndEnvironment.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: fe7f1a959d1d3f544a208b7e8805e6cd' -> (Import Result ID: '7941c253341cd2805f07525329176e1a') in 0.020 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=3f2624e0c5aecf1c93c421969ca9bc7c DependenciesID=18fbc4ce52e6fcb9ebe0778ae5442191 StaticDependenciesID=b8525778ccd6bf87644fae631483c773 
+Importing 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c - Path: Packages/com.unity.render-pipelines.core/Runtime/PathTracing/Shaders/ProbeIntegrationDirectStochasticLight.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: 1f9bfe60b4ad75943a5281839c1a4e5c' -> (Import Result ID: '88b4b138a5e3eafb1c1c5c7bfef45b5b') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=28dcc4066e17830a848a156fef103971 DependenciesID=6118aeacfb26589b9632f5a9e684b728 StaticDependenciesID=bb23e9aed0fe8778db1283cad6c57003 
+Importing 'GUID: ff2cbab5da58bf04d82c5f34037ed123 - Path: Packages/com.unity.render-pipelines.core/Editor/Lighting/ProbeVolume/VirtualOffset/TraceVirtualOffset.urtshader' with importer (ScriptedImporter : Unity.Rendering.LightTransport.Editor:UnityEditor.Rendering.UnifiedRayTracing:UnifiedRTShaderImporter)
+Imported 'GUID: ff2cbab5da58bf04d82c5f34037ed123' -> (Import Result ID: 'bb54c969f4309618f62b2d66977aa224') in 0.015 seconds [static and dynamic dependencies]. Details - ImportResultOutputID=c7b0378abaaf6b12a5b2bb361695e356 DependenciesID=0abe73aa30be5c35ef208cb8bdffae88 StaticDependenciesID=577fb2ca56f9c9cef1dba593cc7f61b6 
+
+Asset Pipeline Refresh (id=d7f769506a199b242b8cbddd54d2e8eb): Total: 11.519 seconds - Initiated by InitialRefreshV2(ForceSynchronousImport)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=25 (actual=25, local cache=0, cache server=0)
+		Asset DB Process Time: managed=11 ms, native=3989 ms
+		Asset DB Callback time: managed=783 ms, native=837 ms
+		Scripting: domain reloads=1, domain reload time=2997 ms, compile time=2764 ms, other=134 ms
+		Project Asset Count: scripts=692, non-scripts=1572
+		Asset File Changes: new=0, changed=3, moved=0, deleted=0
+		Scan Filter Count: 0
+	InvokePackagesCallback: 87.818ms
+	ApplyChangesToAssetFolders: 2.804ms
+	Scan: 264.918ms
+	Collect global state as custom dependencies: 65.487ms
+	OnSourceAssetsModified: 3.073ms
+	CategorizeScriptCompilationAssets: 49.513ms
+	ProcessAssetsWithTransientArtifactChanges: 60.556ms
+	CategorizeAssets: 102.882ms
+	CompileScripts: 2764.050ms
+	ImportOutOfDateAssets: 2971.281ms (2355.250ms without children)
+		ImportManagerImport: 587.705ms (5.231ms without children)
+			UpdateCategorizedAssets: 6.627ms
+		ReloadNativeAssets: 0.060ms
+		UnloadImportedAssets: 1.360ms
+		ReloadImportedAssets: 2.670ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 0.724ms
+		ImportSchedulerStart: 26.163ms
+	PostProcessAllAssets: 1534.627ms
+		RaytracingShaderImportPostprocess 399.447ms
+		ComputeShaderImportPostprocess 346.153ms
+		VCAutoAddAssetPostprocess 3.655ms
+		PostProcessCallbackCreateDeferredMaterials 0.160ms
+		ShaderAssetModifiedCallback 0.158ms
+		AssemblyValidation.PostprocessAllAssets 0.139ms
+		BlockShaderImporter.PostprocessAllAssets 0.133ms
+		SpeedTreeImporter.PostprocessAllAssets 0.086ms
+		LocalizationDatabase.AssetDatabasePostprocessCallback 0.072ms
+		MonoPostProcessAllAssets: 781.331ms
+			AssetPostprocessor.OnPostprocessAllAssets 368.825ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 125.935ms
+			StyleCatalogPostProcessor.OnPostprocessAllAssets 75.182ms
+			BuilderAssetPostprocessor.OnPostprocessAllAssets 40.086ms
+			AssetChangedListener.OnPostprocessAllAssets 15.379ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 14.185ms
+			SyncVS.PostprocessSyncProject 12.036ms
+			WindowAssetPostprocessingWatcher.OnPostprocessAllAssets 11.150ms
+			SpeedTree9Postprocessor.OnPostprocessAllAssets 9.082ms
+			RetainedModeAssetPostprocessor.OnPostprocessAllAssets 6.706ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 5.513ms
+			MaterialPostprocessor.OnPostprocessAllAssets 5.330ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 4.475ms
+			ShaderReflectionAssetPostProcessor.OnPostprocessAllAssets 4.380ms
+			ReferencedClipsPostProcessor.OnPostprocessAllAssets 3.094ms
+			AssetEvents.OnPostprocessAllAssets 2.722ms
+			TextAssetPostProcessor.OnPostprocessAllAssets 2.665ms
+			ArtifactBrowserPostProcessor.OnPostprocessAllAssets 2.613ms
+			PostProcessor.OnPostprocessAllAssets 2.317ms
+			AudioMixerPostprocessor.OnPostprocessAllAssets 1.779ms
+			TerrainToolbarOverlayPostProcessor.OnPostprocessAllAssets 1.249ms
+			ThemePostprocessor.OnPostprocessAllAssets 1.173ms
+			ConfigAssetsTracker.OnPostprocessAllAssets 1.085ms
+			AssetDatabaseCallbacks.OnPostprocessAllAssets 0.997ms
+			AudioContainerPostProcessor.OnPostprocessAllAssets 0.797ms
+			ScenarioDriftAssetsTracker.OnPostprocessAllAssets 0.791ms
+			SpeedTreePostProcessor.OnPostprocessAllAssets 0.769ms
+	PostAssetChangesProfiler: 4.249ms
+	UnloadStreamsBegin: 8.190ms
+	PersistCurrentRevisions: 0.651ms
+	GenerateScriptTypeHashes: 3.296ms
+	GenerateScriptTypeSerializationHashes: 5.891ms
+	Untracked: 3537.891ms
+
+Application.AssetDatabase Initial Refresh End
+Scanning for USB devices : 6.823ms
+Initializing Unity extensions:
+[MODES] ModeService[none].Initialize
+[MODES] ModeService[none].LoadModes
+[MODES] Loading mode Default (0) for mode-current-id-com.unity.template.urp-blank
+Unloading 47 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 2934 unused Assets / (7.3 MB). Loaded Objects now: 3918.
+Memory consumption went from 313.1 MB to 305.8 MB.
+Total: 39.629200 ms (FindLiveObjects: 1.391500 ms CreateObjectMapping: 1.134800 ms MarkObjects: 27.285000 ms  DeleteObjects: 9.213800 ms)
+
+Importing 'GUID: 98d2855c7b3a66349b4388194b9c94d4 - Path: Assets/TramaRoadsQA_Bootstrap_87cbc336612f41bd84de45c31617958a' with importer (DefaultImporter)
+Imported 'GUID: 98d2855c7b3a66349b4388194b9c94d4' -> (Import Result ID: 'a0f04d4841bb14deca8a748a7bb107d9') in 0.046 seconds [static dependencies only]. Details - ImportResultOutputID=ea59a9c8ab091b4ec70f3e8ca754e276 DependenciesID=e2c7008d781fd0dbaeb6364a54e6d280 StaticDependenciesID=0d6b9ac541abd1dfa105d769ec2eec7d 
+
+Asset Pipeline Refresh (id=c6f91a60ddb980a4caa50c5b795b685e): Total: 0.475 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=2 ms, native=441 ms
+		Asset DB Callback time: managed=30 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=693, non-scripts=1572
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 2
+	ApplyChangesToAssetFolders: 2.092ms
+	Scan: 118.482ms
+	Collect global state as custom dependencies: 2.369ms
+	OnSourceAssetsModified: 3.189ms
+	CategorizeScriptCompilationAssets: 0.108ms
+	ProcessAssetsWithTransientArtifactChanges: 0.238ms
+	CategorizeAssets: 168.022ms
+	ImportOutOfDateAssets: 52.759ms (0.719ms without children)
+		ImportManagerImport: 49.445ms (0.687ms without children)
+			UpdateCategorizedAssets: 0.106ms
+		ReloadNativeAssets: 0.125ms
+		UnloadImportedAssets: 0.329ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.303ms
+		ImportSchedulerStart: 0.830ms
+	PostProcessAllAssets: 23.628ms
+		VersionControlSettings.HiddenFilePostprocess 0.052ms
+		MonoPostProcessAllAssets: 23.185ms
+			AssetPostprocessor.OnPostprocessAllAssets 21.278ms
+			SyncVS.PostprocessSyncProject 0.386ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.324ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.233ms
+			UniversalRenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.201ms
+			AssetChangedListener.OnPostprocessAllAssets 0.075ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.060ms
+	PostAssetChangesProfiler: 4.670ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.657ms
+	PersistCurrentRevisions: 0.585ms
+	Untracked: 17.772ms
+
+Importing 'GUID: c97d892411329f848b227c7b7fa26670 - Path: Assets/TramaRoadsQA_Bootstrap_87cbc336612f41bd84de45c31617958a/Initial.unity' with importer (DefaultImporter)
+Imported 'GUID: c97d892411329f848b227c7b7fa26670' -> (Import Result ID: '253d5851a3d1b223c6a7bf3e636f9ed7') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=03fa067733841babd8d631cf40f7cfad DependenciesID=f39f3112130bc254653248fd9c81bbad StaticDependenciesID=ff3c66dad0cbd824a47a4d0850c52cd9 
+Asset Pipeline Refresh (id=a5884a07c447c204f97bd9870a4ae4ef): Total: 0.169 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c60ffbf147f66a84a95e2509fd643d87 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519' with importer (DefaultImporter)
+Imported 'GUID: c60ffbf147f66a84a95e2509fd643d87' -> (Import Result ID: 'e6cdc684f78f742c46da3a49b811c8c5') in 0.031 seconds [static dependencies only]. Details - ImportResultOutputID=d7642d55fc7b1b5054385607ab9cc31d DependenciesID=3628a68033fe28c96d3acf13f0a487a4 StaticDependenciesID=e653aba398fb5ab32ae40ec680dd2eda 
+Asset Pipeline Refresh (id=f4b750935e410c048a9d899f0d053874): Total: 0.228 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 146 unused Assets / (116.4 KB). Loaded Objects now: 3927.
+Memory consumption went from 309.6 MB to 309.5 MB.
+Total: 27.587600 ms (FindLiveObjects: 1.218100 ms CreateObjectMapping: 0.332800 ms MarkObjects: 23.948800 ms  DeleteObjects: 1.368600 ms)
+
+Importing 'GUID: 1c197f468e7bac84cbf2ca59b29a692f - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/Source.unity' with importer (DefaultImporter)
+Imported 'GUID: 1c197f468e7bac84cbf2ca59b29a692f' -> (Import Result ID: 'c45df3774a075d524744f573c4173ad5') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=b484a444464fcc2045794c535e97c086 DependenciesID=b3008433e4c2ad3f68251c73fa9632ca StaticDependenciesID=53569eca601ede2675e4cbe4afe7fbc6 
+Asset Pipeline Refresh (id=d524b85d0377ab3468acc57f61a4c8d4): Total: 0.200 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7d80290aa4fe4404c9515c91b5497669 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/QA physics.physicMaterial' with importer (NativeFormatImporter)
+Imported 'GUID: 7d80290aa4fe4404c9515c91b5497669' -> (Import Result ID: '7f7743fdb734002c2498635048e32682') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=31f71ac9d4e74b9baa45313ad5720def DependenciesID=3b1850aeec82118caae15b1daf2c2f15 StaticDependenciesID=da27955467d7a37b05d1e04ea53eaaa1 
+Asset Pipeline Refresh (id=4b80a12f5f3cb9b4589f89d9789cf114): Total: 0.255 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.GameObject:Internal_AddComponentWithType (System.Type)
+UnityEngine.GameObject:AddComponent (System.Type)
+UnityEngine.GameObject:AddComponent<UnityEngine.MeshCollider> ()
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs:164)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuild (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1010)
+TramaRoads.Editor.RoadWorldBakeAcceptance:ValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:70)
+TramaRoads.Editor.RoadWorldBakeAcceptance:PrepareAndValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:38)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs line 1050]
+
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: Asphalt
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.MeshCollider:set_cookingOptions (UnityEngine.MeshColliderCookingOptions)
+TramaRoads.RoadColliderUtility:TryEnsureCollider (UnityEngine.MeshFilter,TramaRoads.RoadColliderSettings,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs:195)
+TramaRoads.RoadColliderUtility:TryRebuild (TramaRoads.RoadColliderSettings,int&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadColliderUtility.cs:72)
+TramaRoads.RoadSection:TryCreateStagedHierarchy (UnityEngine.GameObject&,System.Collections.Generic.List`1<UnityEngine.Mesh>&,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1175)
+TramaRoads.RoadSection:TryRebuild (System.Collections.Generic.HashSet`1<TramaRoads.RoadSection>,bool,string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1050)
+TramaRoads.RoadSection:TryRebuild (string&) (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs:1010)
+TramaRoads.Editor.RoadWorldBakeAcceptance:ValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:70)
+TramaRoads.Editor.RoadWorldBakeAcceptance:PrepareAndValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:38)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Runtime/RoadSection.cs line 1050]
+
+Importing 'GUID: c98ffd1095ae8e946a90b9e65ffb5443 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/QA material.mat' with importer (NativeFormatImporter)
+Imported 'GUID: c98ffd1095ae8e946a90b9e65ffb5443' -> (Import Result ID: '2254f6292e2201ad5fac51e0eeaa21a0') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=2d8e89a9531571a83f96d196bc181de7 DependenciesID=baa4ec2ca524a0a4fbe1ae32f2b53f69 StaticDependenciesID=b83bf444ac0a938404d0c081bab0e503 
+Asset Pipeline Refresh (id=dc0bcfd35245e114ea5465f8bb1ff002): Total: 0.157 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 82fde92f2ae68f0419598ef9c81ea56b - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/QA texture 0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 82fde92f2ae68f0419598ef9c81ea56b' -> (Import Result ID: '61aa778004c6860b9ba2abda3bc7407e') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=359137cf2ce38a1eedeec0eed2a92a73 DependenciesID=c7301b278d977ae6715fece12a5cc690 StaticDependenciesID=137a081706e3bee4a42369c6f542a81c 
+Asset Pipeline Refresh (id=d21faba9973f2bc41bd6e8e73835296b): Total: 0.165 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 0d3f6331a45a231419c30d26e4d779f8 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/QA texture 1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 0d3f6331a45a231419c30d26e4d779f8' -> (Import Result ID: '554cc7cb885567ab449f070721afcc7a') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=f45c71cce73d79be3b512eda3afac1a7 DependenciesID=17eef42759e0e88794fe234b188af750 StaticDependenciesID=21a9120716e3d0c344457daa98d471ae 
+Asset Pipeline Refresh (id=5c87185bf9b71c647a62abea7f881852): Total: 0.175 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 6c77756c5265b054bb1565a4eb34cba3 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/QA collision.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 6c77756c5265b054bb1565a4eb34cba3' -> (Import Result ID: '1ceee76c638f73120c144d86d931f609') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=6040a26d9cfc45fe4e3a17583b70e455 DependenciesID=80d697db1b8dd12b46818fd8c7ea86ec StaticDependenciesID=3828f9698c50996d0d657ecad06c2032 
+Asset Pipeline Refresh (id=0b4981d3d1a3658428c83c017b6830cd): Total: 0.144 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Detected one or more triangles where the distance between any 2 vertices is greater than 500 units. The resulting Triangle Mesh can impact simulation and query stability. It is recommended to tessellate meshes that have large triangles. Source mesh name: QA collision
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.MeshCollider:set_sharedMesh (UnityEngine.Mesh)
+TramaRoads.Editor.RoadWorldBakeAcceptance:ValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:92)
+TramaRoads.Editor.RoadWorldBakeAcceptance:PrepareAndValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:38)
+
+[D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs line 92]
+
+Importing 'GUID: 5707f580873a2cb4eb84467abc7e4d45 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60' with importer (DefaultImporter)
+Imported 'GUID: 5707f580873a2cb4eb84467abc7e4d45' -> (Import Result ID: '92d92e2b04c9ca4d5f8da87fd5b83fc3') in 0.034 seconds [static dependencies only]. Details - ImportResultOutputID=4d22a6a307a2ab40ebcd24d79dcef72e DependenciesID=1cb9fa06e710de6f98a4d33015debada StaticDependenciesID=54fc35b2b3ae906cb7aa8e0968372bac 
+Asset Pipeline Refresh (id=7acf609881a81c94b8f7ac71b6c2a36c): Total: 0.216 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 727076ffc837e4647b4b4d1fa838e013 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Material_0.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 727076ffc837e4647b4b4d1fa838e013' -> (Import Result ID: 'eef04217e9232661ec020040a54cecf1') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=b8d6fb456e63b4aea767e6a50e480c21 DependenciesID=432d30b17fb8a3d35f8778884bc0c11b StaticDependenciesID=8088f8578fcd8441bc3dad37c66ac037 
+Asset Pipeline Refresh (id=75188fccc720e344180e24a6e6002c15): Total: 0.185 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 4b8776f883f33b8448d0c05bf042d6df - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Material_1.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 4b8776f883f33b8448d0c05bf042d6df' -> (Import Result ID: 'd6927c8bb915ceaa72a78bed6a9a62fc') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=bf4b834b616f9c6433fb7a129ad2329e DependenciesID=086751e99ffebdec51aff2c531750793 StaticDependenciesID=973faac917f785495f61bfa516fac8be 
+Asset Pipeline Refresh (id=74cb86a041b488840a78977104862958): Total: 0.170 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8af8836c55d49e64dbb25b70d48a10bf - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 8af8836c55d49e64dbb25b70d48a10bf' -> (Import Result ID: '561f59923957b8a0e1949f84d8066584') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=4b76e6dfe3f1bf515b7acb6a7cb2d98c DependenciesID=d4ce32c0ac6318c8febb1d50e5b8a5db StaticDependenciesID=f1e1d19206796e47cadb662ab124a9df 
+Asset Pipeline Refresh (id=ab011befb2a24954d9dc747412d3b9ed): Total: 0.199 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c9aa03db683d3f24b87dc008fd73868d - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c9aa03db683d3f24b87dc008fd73868d' -> (Import Result ID: 'd427e7e16cdfa765a323e4fab83df516') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=7c3f03f7dfb3c4a8a73f01059ea91a52 DependenciesID=45ad9c4465d6340c8e58adbbd97321ff StaticDependenciesID=ea07131ef56d9d8a4f20139b3e293788 
+Asset Pipeline Refresh (id=fb06b7944f70d1a42b8a1af6ba96531f): Total: 0.164 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 34ceb6f9e77bf0446b6d4ab365a8d27c - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 34ceb6f9e77bf0446b6d4ab365a8d27c' -> (Import Result ID: '59c3e64a7792b4303d5a31e5759baaa4') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=21e5f379164912ca1330bb2381ed9394 DependenciesID=46a0e6c66c3a11069916d1c61885a9e1 StaticDependenciesID=c0d4ffe9911668b95c98fca7b01a54fb 
+Asset Pipeline Refresh (id=f258f287dad0d494db374e3b6d8e86d4): Total: 0.160 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 836da41cd79f0884d98ae655f0bb471d - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 836da41cd79f0884d98ae655f0bb471d' -> (Import Result ID: 'ddc1079431f66871d56e5736977e5163') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=e2bbaa6c470a93a40ec5eefa56d0e146 DependenciesID=ad21f597a5d06f7cf6b463dc97dd8fae StaticDependenciesID=4b83c12652ef602d4a304089b18ccc74 
+Asset Pipeline Refresh (id=092c0ee5ac250f34ba6521d846b02e3e): Total: 0.129 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 80146ee3c45f01842b194c63c55a2ed4 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 80146ee3c45f01842b194c63c55a2ed4' -> (Import Result ID: '95b2fe4470dc7207ac5239ec6e3e90c7') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=cfaab4502ab57455b3b587d14f84a370 DependenciesID=8710c7660207d0e1202d51cda599c864 StaticDependenciesID=e630388254d858469d78e59e5b272db5 
+Asset Pipeline Refresh (id=cfbd59c0cb6cac24fb95a4a11b1770ab): Total: 0.167 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 98793124d2fd97f45805dfd0ed4a58bf - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0.unity' with importer (DefaultImporter)
+Imported 'GUID: 98793124d2fd97f45805dfd0ed4a58bf' -> (Import Result ID: 'af6f39f6a3236e8f13954a7ffc1cde84') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=eeb3513af4a527440977b51da4809961 DependenciesID=464bb8104db07515ef1f6ff263a8a076 StaticDependenciesID=bac03477ee7ae2c9588c2a6d39a74c48 
+Asset Pipeline Refresh (id=bcf47504dc572194697f5496284e322f): Total: 0.146 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: f82e45bf56bafee4ba66a84a4f91f585 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f82e45bf56bafee4ba66a84a4f91f585' -> (Import Result ID: 'b22ed48a29d3fe6d445394dc3906cd09') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=3448cc594656de39f12b145c02b9de9f DependenciesID=55111c4f78406a617d67123d704eb78d StaticDependenciesID=bd8836cf3aee8d522bc78f99466504fd 
+Asset Pipeline Refresh (id=d8a922785c85d1d41908877dbccb2602): Total: 0.222 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 916847a243fceb94e85281a42c690e45 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 916847a243fceb94e85281a42c690e45' -> (Import Result ID: 'b9004607f900dd365fa58b048c0393c8') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=c13c32a11e3b48d94775e5222987df2b DependenciesID=2bdcbaf986163f3b841afd55c123ef3a StaticDependenciesID=8e40e5525cb7cdbb630104ea6d965a41 
+Asset Pipeline Refresh (id=2238607f4903f234aaa092b9cd373a97): Total: 0.204 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 360cbb9e565e5364189bc6580b76dd25 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 360cbb9e565e5364189bc6580b76dd25' -> (Import Result ID: '9882974a8e03e02924a2edb20127f2ab') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=b39a3c2080dd44887c9b1888e805d305 DependenciesID=0a8f03551441dfd03831df29a0cc1716 StaticDependenciesID=b04c38b66cf571476bc9839a3c846eb0 
+Asset Pipeline Refresh (id=b6b540b3616fd614ab5f6a2e3832855c): Total: 0.154 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 9529610251acda142bec94e8de5e790c - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 9529610251acda142bec94e8de5e790c' -> (Import Result ID: '94fa6198bf77257f07172884219c44ee') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=19e8bae381fa988349f6f33239acd116 DependenciesID=51a240813d407a6c59fb662349e15636 StaticDependenciesID=eb3cd7e4e7e01e9c4398c5e1ca639b18 
+Asset Pipeline Refresh (id=d818992222e0e1f40a2daf8eb70c9142): Total: 0.160 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a366b1b33dc9a674c8ef244595c52cc4 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a366b1b33dc9a674c8ef244595c52cc4' -> (Import Result ID: '34beaf409ef3ac5d560721f4e5629ae1') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=0a553f016f7e364c2dc546a343623937 DependenciesID=177e757f81403d295bc6fb63170aed68 StaticDependenciesID=bb6abcf6ba6a4711983ffbc02abf9394 
+Asset Pipeline Refresh (id=fa152d6d9ad3cb2439a64ac7f7c80a11): Total: 0.151 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 4e9acb5a60f4df84dba77a581a272cbb - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1.unity' with importer (DefaultImporter)
+Imported 'GUID: 4e9acb5a60f4df84dba77a581a272cbb' -> (Import Result ID: '3ed0fbc72f03599d8d7b40544017863d') in 0.002 seconds [static dependencies only]. Details - ImportResultOutputID=b8455e7912857c6c32c3e110bab4b247 DependenciesID=fb9885f3f8d32dc3d999ffaa687fd959 StaticDependenciesID=b2ed49a8ef0459e5cbf4c833fc091248 
+Asset Pipeline Refresh (id=126931985215d954e8a1669098986c62): Total: 0.136 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Worker ready: AssetImportWorkerHW0 0
+Importing 'GUID: cd95e2774142e6c4195da9032f573158 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: cd95e2774142e6c4195da9032f573158' -> (Import Result ID: '75e673624b7e709ce8874dfb11a7e438') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=0cc8a435ecc0cdd4af8e0c581aa6152a DependenciesID=d447f18f8984b0da49d1e64ce7c64e74 StaticDependenciesID=5bbffcb666b03e8fca1add95d4a48325 
+Asset Pipeline Refresh (id=72724ef646459fa44bd68d896ea1befe): Total: 0.250 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 2245907691b66c241bb25e4722846315 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 2245907691b66c241bb25e4722846315' -> (Import Result ID: '2733a59f6fa6c1d1fb93037805c933e0') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=2e180359f05c04a8c3aee2c91b36eb75 DependenciesID=c4678a614d697d05794f1d873f9638e6 StaticDependenciesID=8c8ad3d1db47395b9a09cac5b37fa442 
+Asset Pipeline Refresh (id=da8f049b0c2f43c47905acaefbc6f55e): Total: 0.148 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a7429492ac3d16f4297234537cd6b705 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a7429492ac3d16f4297234537cd6b705' -> (Import Result ID: '9ce7563deff4b002d633339811223dd0') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=d989109e9bb32f23fc4fc12b89a643f4 DependenciesID=ca9f5328f59cfa963e8790547224be15 StaticDependenciesID=f12a428c9229804ef129006f4d1f4213 
+Asset Pipeline Refresh (id=5af15e225c469324c99f6452f602c650): Total: 0.149 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 1a8efd17264177447b02e77b636e94fa - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 1a8efd17264177447b02e77b636e94fa' -> (Import Result ID: '75a7a0ff483e5a5510fff11e681f53c1') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=83d105db24da0e53f3d8a88c630b5074 DependenciesID=3c7191c41ee9cebe0bebf8c7b3ca2c2e StaticDependenciesID=293e32c19b0e32f6e7a151fb1be38890 
+Asset Pipeline Refresh (id=8e1ea7f2d216ba445b9c377d070bf427): Total: 0.182 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7d030a419421632428ee7934cd568baa - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 7d030a419421632428ee7934cd568baa' -> (Import Result ID: '85329daa38b0227c6464ddcf094632b9') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=18ab9ec1293c2383b8ce94d81ab8682e DependenciesID=2da12516e3269121f12724a3a34db3bb StaticDependenciesID=e39054bcba0483c011069e8eeb45b50f 
+Asset Pipeline Refresh (id=804726c0a745c744d81ecc5319169fdd): Total: 0.166 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d4789408bd759eb4fabafd9fb476dc21 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2.unity' with importer (DefaultImporter)
+Imported 'GUID: d4789408bd759eb4fabafd9fb476dc21' -> (Import Result ID: '98d4954dc1dd606ef48c7a2aab6172e0') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=32b3943a02a2d616f5277a4018153efc DependenciesID=593f4ab950f5af2e059c79c388f077dc StaticDependenciesID=9901f8026f6be6e74cb0fb4a156440f6 
+Asset Pipeline Refresh (id=6f839100848fe6946a7d9d898c67fe0a): Total: 0.182 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 40d8a7caf767e844ab29f00620954b34 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 40d8a7caf767e844ab29f00620954b34' -> (Import Result ID: '747f3814b747c299da713cd61b610985') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=fbfb963dcc507919993650bc3f48b21c DependenciesID=3f2f2f2b305a37362db2b130de5f6fbf StaticDependenciesID=65c0bc204e8d59575349e49c2a51e61f 
+
+Asset Pipeline Refresh (id=ab8025c7a65dea44baf015a04a38e869): Total: 0.358 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=351 ms
+		Asset DB Callback time: managed=5 ms, native=1 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=695, non-scripts=1600
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.314ms
+	Scan: 73.310ms
+	Collect global state as custom dependencies: 2.203ms
+	OnSourceAssetsModified: 0.278ms
+	CategorizeScriptCompilationAssets: 0.051ms
+	ProcessAssetsWithTransientArtifactChanges: 0.275ms
+	CategorizeAssets: 195.912ms
+	ImportOutOfDateAssets: 23.833ms (6.641ms without children)
+		ImportManagerImport: 7.389ms (0.706ms without children)
+			UpdateCategorizedAssets: 0.142ms
+		ReloadNativeAssets: 0.285ms
+		UnloadImportedAssets: 0.462ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 1.318ms
+		ImportSchedulerStart: 7.696ms
+	PostProcessAllAssets: 3.219ms
+		VersionControlSettings.HiddenFilePostprocess 0.077ms
+		MonoPostProcessAllAssets: 2.511ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.484ms
+			SyncVS.PostprocessSyncProject 0.412ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.286ms
+			AssetChangedListener.OnPostprocessAllAssets 0.238ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.205ms
+			PostProcessor.OnPostprocessAllAssets 0.080ms
+	PostAssetChangesProfiler: 2.866ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.861ms
+	PersistCurrentRevisions: 0.543ms
+	Untracked: 13.237ms
+
+Importing 'GUID: 73027949ca2955740860625571d1d296 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 73027949ca2955740860625571d1d296' -> (Import Result ID: '5c6f8f99893b191ef910f73a86720598') in 0.017 seconds [static dependencies only]. Details - ImportResultOutputID=fc0dae074d22974cdf0fdaf3519dbf0a DependenciesID=f26aa55f7569a12a9ccb9082a41c939f StaticDependenciesID=5fa7e419c5f71b155ee42435ed023716 
+
+Asset Pipeline Refresh (id=a9da9ee440c3a534f8d87f3e6a1bf8fe): Total: 0.337 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+	(Values over 0.05ms)
+	Summary:
+		Imports: total=1 (actual=1, local cache=0, cache server=0)
+		Asset DB Process Time: managed=0 ms, native=331 ms
+		Asset DB Callback time: managed=3 ms, native=0 ms
+		Scripting: domain reloads=0, domain reload time=0 ms, compile time=0 ms, other=0 ms
+		Project Asset Count: scripts=695, non-scripts=1601
+		Asset File Changes: new=1, changed=1, moved=0, deleted=0
+		Scan Filter Count: 4
+	ApplyChangesToAssetFolders: 0.171ms
+	Scan: 81.961ms
+	Collect global state as custom dependencies: 1.296ms
+	OnSourceAssetsModified: 0.276ms
+	ProcessAssetsWithTransientArtifactChanges: 0.100ms
+	CategorizeAssets: 171.750ms
+	ImportOutOfDateAssets: 28.063ms (2.214ms without children)
+		ImportManagerImport: 21.648ms (0.952ms without children)
+			UpdateCategorizedAssets: 0.122ms
+		ReloadNativeAssets: 0.334ms
+		UnloadImportedAssets: 0.730ms
+		EnsureUptoDateAssetsAreRegisteredWithGuidPM: 2.277ms
+		ImportSchedulerStart: 0.813ms
+	PostProcessAllAssets: 2.863ms
+		VersionControlSettings.HiddenFilePostprocess 0.071ms
+		MonoPostProcessAllAssets: 2.203ms
+			SyncVS.PostprocessSyncProject 0.444ms
+			RenderPipelineGlobalSettingsPostprocessor.OnPostprocessAllAssets 0.271ms
+			ShaderGraphAssetPostProcessor.OnPostprocessAllAssets 0.263ms
+			AssetPostprocessor.OnPostprocessAllAssets 0.262ms
+			AssetChangedListener.OnPostprocessAllAssets 0.084ms
+			PostProcessor.OnPostprocessAllAssets 0.064ms
+			EditModeScopePostprocessor.OnPostprocessAllAssets 0.053ms
+	PostAssetChangesProfiler: 1.757ms
+	GatherAllCurrentPrimaryImportResultRevisions: 0.324ms
+	PersistCurrentRevisions: 0.490ms
+	Untracked: 47.413ms
+
+Importing 'GUID: 392874437fc41e940abf73fab6715078 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 392874437fc41e940abf73fab6715078' -> (Import Result ID: '25d24500c03c835ca0c242aa8b75766e') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=1c49eb0415afd1971cb9461745158a43 DependenciesID=0d918ef8c10ec952bfd8fe489dbaeb30 StaticDependenciesID=ff4f213ee9fd60162b5f4d5d53afb7d2 
+Asset Pipeline Refresh (id=652fd57324660a047bdb8cafc17e7997): Total: 0.220 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 2ca6da27a431ac04fa7610b7a1964594 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 2ca6da27a431ac04fa7610b7a1964594' -> (Import Result ID: '24858d8252cafe86efeeb5a26b69395e') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=6f135aa4262ce1572e2c70156f867c22 DependenciesID=4cc5e80b4f83f9821512c4aa86ca1c5d StaticDependenciesID=6912fa795f105d0bc9979b6ca96816dd 
+Asset Pipeline Refresh (id=d73235f9b4098cd48bb201858c4d7b98): Total: 0.186 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: db0e72777e02c904f9b211f3f1360c23 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: db0e72777e02c904f9b211f3f1360c23' -> (Import Result ID: '2b197aa4b8aba9309c6ff8ef062cb99a') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=29b0cece5a3e917dfc05c3b5036bffe3 DependenciesID=ad23f828f1317c69d67b568f5e1d5098 StaticDependenciesID=f33cf318755fd1463a0c559ec1cbaaa6 
+Asset Pipeline Refresh (id=8e0e3a115c79e224d855c7e35d1a300d): Total: 0.186 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d60c3c59175790947a6b4c9aecb39d7a - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_5.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d60c3c59175790947a6b4c9aecb39d7a' -> (Import Result ID: 'ef561011c10dee8e00553b21d30eebe4') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=1ddce7c152e79cabc690437aad80457a DependenciesID=bf5522d0cb541597577dcc31a2333cec StaticDependenciesID=0cb88e0e48391253d0e349a74c98a693 
+Asset Pipeline Refresh (id=ff3075b2f76cac7439f8927d35efaae4): Total: 0.190 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 69dad263fd67e814f939e858a30f779d - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0_6.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 69dad263fd67e814f939e858a30f779d' -> (Import Result ID: 'fd064dc8cc35af54c2502980239e3981') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=4bf3d8dc26214df568d74678c1e35b76 DependenciesID=14fd4b37a6a72084fb3cd53e3dc41875 StaticDependenciesID=d179e297c68b33b2969046eef1107d8b 
+Asset Pipeline Refresh (id=7f6276c8f24b2ca488635e7b35699cbd): Total: 0.173 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 6505dfa3ea3e7cd47a17ff4e9544e56a - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0.unity' with importer (DefaultImporter)
+Imported 'GUID: 6505dfa3ea3e7cd47a17ff4e9544e56a' -> (Import Result ID: 'ed466ec8d1a6d722e5bcb0885043c233') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=f30fc965e819274c07c12268b14b2c97 DependenciesID=f6a79fa1e22f4cccd1dbd45aa6ecf987 StaticDependenciesID=b673bc2e24865610ec18484e75916b6e 
+Asset Pipeline Refresh (id=c1c8dc8b8d49e444193337e7117faf99): Total: 0.152 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 7bb7acd572aa8cc419baf6722968e61e - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 7bb7acd572aa8cc419baf6722968e61e' -> (Import Result ID: '6b88703e4ff3ce268d8ef09fe9da3d9b') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=aaf0030959d99f35040e42e7b80966ff DependenciesID=de85b0b29a26a46f6e87dd0a00c1d706 StaticDependenciesID=4685aa380eb17c2ed398b745125666c1 
+Asset Pipeline Refresh (id=2beb5dc04b0591b4b96e94f6e40e314c): Total: 0.217 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5eb645a02bb1e5f4db8abe0f96550235 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 5eb645a02bb1e5f4db8abe0f96550235' -> (Import Result ID: 'faeaee492f2ac72228c056806916a0d9') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=200dd46a71edf40c19fd57cffff7e472 DependenciesID=96470b0db98176517dcc50b3cd39d7a8 StaticDependenciesID=ca0129fcf71bfaed0a6d337552a31035 
+Asset Pipeline Refresh (id=81a614198d5935a4eb74f35c9d2f1b44): Total: 0.178 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 8f915232fa2d03244a87b61e639e6954 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 8f915232fa2d03244a87b61e639e6954' -> (Import Result ID: '57ed4ad2011175546f9b380f8fcb3823') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=a999fde2898b29d17489e9d71e502bfb DependenciesID=6ae4892b3449374bd144a3ec5ea2cd12 StaticDependenciesID=730a04047a4fe85f7155f4317f0de03f 
+Asset Pipeline Refresh (id=4b77ed92e5455fe4ba634d15d10d6701): Total: 0.179 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 178843ecbdbc250479460fe88b949f8c - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 178843ecbdbc250479460fe88b949f8c' -> (Import Result ID: '21ce54ac1f7f18a597abb10d39529b6a') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=e26bdad6c013a34e44ce8b1cf9dd9fa0 DependenciesID=896ab6609e57420e87d536be3eeecccc StaticDependenciesID=43b7471d9609eefa9ab2294d064e75d5 
+Asset Pipeline Refresh (id=69a380e4dc19d7e40bd35d7acc656616): Total: 0.203 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: d135f675bb74d3e4c98eebbe3a10f1b4 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: d135f675bb74d3e4c98eebbe3a10f1b4' -> (Import Result ID: '2cfdd79ec8f739b2405355babbc352a0') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=2f41d48cc884fb671648771d51b8532f DependenciesID=5db41c01c55bf0b1bf47dad2d11e9081 StaticDependenciesID=177527380e53fd738bed8342c7f6413f 
+Asset Pipeline Refresh (id=f2986f1f42c994a4a81ad8a37c6f3c44): Total: 0.181 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: bf7ea192e60f676438a4cf6e31ed70c6 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_5.asset' with importer (NativeFormatImporter)
+Imported 'GUID: bf7ea192e60f676438a4cf6e31ed70c6' -> (Import Result ID: '7d12c41fe18ed4a3f89b2d6d9119cfc1') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=2692be13d59965dd30293d84bb0ab295 DependenciesID=e24a95567379b60900de081d023bcf80 StaticDependenciesID=11d015f361d329f628b945c18a4ee1ac 
+Asset Pipeline Refresh (id=ea4c9dacba7fa624580a7cf7b9afc972): Total: 0.145 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 202e5a9c0285bb64cb5014c6c952e231 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1_6.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 202e5a9c0285bb64cb5014c6c952e231' -> (Import Result ID: 'ad040648ff43e04c6287245a646a2819') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=5de98fcaad584a1e79d687a6ed1be197 DependenciesID=382caef7969900b484b822e5bb2f0fb5 StaticDependenciesID=39b1b54e74550d0263354e5f6914bc54 
+Asset Pipeline Refresh (id=977626b804956bd41b2fc00c85e92c21): Total: 0.151 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: fa1d8e311ba99404b983c02c73f02db0 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1.unity' with importer (DefaultImporter)
+Imported 'GUID: fa1d8e311ba99404b983c02c73f02db0' -> (Import Result ID: '41eb676ab25c323c8dec36471bd9f345') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=17165eccacd09f318953683bd51b2526 DependenciesID=9e8ce30001fc6d6cc6a053d2fbc34080 StaticDependenciesID=9e1b15f12792d3bd231c90bf31fdf586 
+Asset Pipeline Refresh (id=e212222ce13df9e43a087d6c16388a9b): Total: 0.156 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a486c5a53455ee645869f96e60a3cf41 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a486c5a53455ee645869f96e60a3cf41' -> (Import Result ID: '0c6d19c1d6733397996e07d22275cad3') in 0.007 seconds [static dependencies only]. Details - ImportResultOutputID=387c2004cbe59a0008b12992f5384ad0 DependenciesID=777e60b13e302643a50b0c48ef0c09a5 StaticDependenciesID=b452d4f4d2eaaf0f9265e531ada1d7ab 
+Asset Pipeline Refresh (id=2c7d924663ca87142980369bfe80ccb0): Total: 0.237 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 68a06987e9ec1d54d8bb7d19b670ab8a - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 68a06987e9ec1d54d8bb7d19b670ab8a' -> (Import Result ID: 'e34f5b391d150b82cf012badd7f63c2f') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=1b8d365afba3bfda671ce8196833aac7 DependenciesID=467e47f53a25aa71f0b98ec54a6ffe95 StaticDependenciesID=c3e70ea16a3e8a58a96b1b62dbb30419 
+Asset Pipeline Refresh (id=c99230e615057c64d9f383f98f5419b4): Total: 0.152 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c36c5ba62d12e514eb5dec966dfef58e - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: c36c5ba62d12e514eb5dec966dfef58e' -> (Import Result ID: '631169312b663b0a70dcf6d6982f3904') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=0d3b259b50b3d87ef4fa32c0f9841e20 DependenciesID=34aef0e9ce513ed28baa0ba87ab9775f StaticDependenciesID=bcaa4a7a552bf15bb06fdf53d75670f8 
+Asset Pipeline Refresh (id=df4dd3e1219a0764f82e2a43ed9c1126): Total: 0.141 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: f9a04524dca172447a0cf5703ffcff80 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2_3.asset' with importer (NativeFormatImporter)
+Imported 'GUID: f9a04524dca172447a0cf5703ffcff80' -> (Import Result ID: 'c14e1e5022010b4c0275be5982e26b5a') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=ac9aa04f59bb019381ba76f31136dd16 DependenciesID=310f2cf30a200b1b24efa84846ef7303 StaticDependenciesID=9e20affe585e45c5e28f159c278b1527 
+Asset Pipeline Refresh (id=e1b251c3015ab54469785893ea0ce229): Total: 0.148 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: a67b8425715594e419f0a477e7840d62 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2_4.asset' with importer (NativeFormatImporter)
+Imported 'GUID: a67b8425715594e419f0a477e7840d62' -> (Import Result ID: '7b9dd402e732241d8ff1c4194c1df416') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=39f93b1978166dba4ea8342175213894 DependenciesID=9f195c75eb68d0de12c731eb9b898a57 StaticDependenciesID=b1fd3f81f14ee6eed4c4db4658a74323 
+Asset Pipeline Refresh (id=340046f1ca968e24388228b4ee4f1737): Total: 0.170 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 84732c9df67469e429e927ddf7711358 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2.unity' with importer (DefaultImporter)
+Imported 'GUID: 84732c9df67469e429e927ddf7711358' -> (Import Result ID: 'aecf2c242128b00f12f4497a4c8df92a') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=8c386903e60d18c79d7ab48c9e5962ad DependenciesID=bf78ffd6781358d9b1ee2ce51e90b9d2 StaticDependenciesID=096f09c1987d76910a276d1f83694144 
+Asset Pipeline Refresh (id=a5704ff9d7f43e548b2f4431754e5c66): Total: 0.159 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 6ae4cbd7c4daff145b62b3280069c781 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0_0.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 6ae4cbd7c4daff145b62b3280069c781' -> (Import Result ID: 'c7710f1609a7c1e2c9289e7780c5a81d') in 0.031 seconds [static dependencies only]. Details - ImportResultOutputID=c0362dbb6e3c352008ee712552fd3cd3 DependenciesID=3e2abbeefd69ba5783610a79775a5c6f StaticDependenciesID=12839f25e58a29a18e9b1a0b38566fec 
+Asset Pipeline Refresh (id=1b48b6e7fbb650645b30ddd26bca3588): Total: 0.256 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 5d1f2bee212b5cc4db3372d0286ac7bf - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0_1.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 5d1f2bee212b5cc4db3372d0286ac7bf' -> (Import Result ID: '3b1fbeec9ae3334077d34fe3017c959f') in 0.032 seconds [static dependencies only]. Details - ImportResultOutputID=757bc58e0bbcbd40702c8ee873ad5288 DependenciesID=565bd6d526e66e6af05d50d0a16f509f StaticDependenciesID=299bdd93b78d2f1a25149c6572ec56ea 
+Asset Pipeline Refresh (id=b61133424e9e68f4ab23b06ba510cafc): Total: 0.190 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 3d0509652a6f94846a5cac918350372c - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0_2.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 3d0509652a6f94846a5cac918350372c' -> (Import Result ID: '15e2ecb071c16f482d3d9de97a96823a') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=c00b28255d89d38785b9c61caee905a9 DependenciesID=47cef86a9811af785639278336ed8a55 StaticDependenciesID=7b81feaf3300f807fff7e01fde1c6b0d 
+Asset Pipeline Refresh (id=0455e21031ec3d34485f9cecc07af997): Total: 0.164 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: c8455516983a96f439649f95067bdbe3 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0.unity' with importer (DefaultImporter)
+Imported 'GUID: c8455516983a96f439649f95067bdbe3' -> (Import Result ID: '0a04dd2e89fe3b2cb0d6b6e6975cca98') in 0.003 seconds [static dependencies only]. Details - ImportResultOutputID=4b538785264aa6788d3763a510febac3 DependenciesID=b4d2fe0f496e7529096555afa03353dd StaticDependenciesID=a4db5f51771db1d10fc965253ac7450c 
+Asset Pipeline Refresh (id=ec60aa7ce67de0c43893fec857a59c08): Total: 0.124 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 75a04d42e4b9ea74da1d04c6b5e3c936 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/RoadWorldManifest.asset' with importer (NativeFormatImporter)
+Imported 'GUID: 75a04d42e4b9ea74da1d04c6b5e3c936' -> (Import Result ID: 'd9690fc0db5f978a1fcb4251f16a19d0') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=5f5baf8c0cde51761be18c77e819d62e DependenciesID=f1f363140fc9a3722e85135d277fe7b1 StaticDependenciesID=1dc51e1d90ebb80e423254827858719a 
+Asset Pipeline Refresh (id=e342d4268b721f7458e22d8189426ada): Total: 0.249 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_0.unity'
+	Deserialize:            2.758 ms
+	Integration:            3.057 ms
+	Integration of assets:  0.003 ms
+	Thread Wait Time:       0.052 ms
+	Total Operation Time:   5.871 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_1.unity'
+	Deserialize:            3.310 ms
+	Integration:            2.881 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       0.081 ms
+	Total Operation Time:   6.278 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_-1_2.unity'
+	Deserialize:            3.530 ms
+	Integration:            2.970 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.083 ms
+	Total Operation Time:   6.587 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_0.unity'
+	Deserialize:            2.791 ms
+	Integration:            1.977 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.075 ms
+	Total Operation Time:   4.848 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_1.unity'
+	Deserialize:            3.766 ms
+	Integration:            2.819 ms
+	Integration of assets:  0.011 ms
+	Thread Wait Time:       0.083 ms
+	Total Operation Time:   6.680 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_0_2.unity'
+	Deserialize:            3.402 ms
+	Integration:            2.557 ms
+	Integration of assets:  0.007 ms
+	Thread Wait Time:       0.128 ms
+	Total Operation Time:   6.094 ms
+Opening scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0.unity additively'
+Loaded scene 'Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60/Sector_1_0.unity'
+	Deserialize:            2.580 ms
+	Integration:            2.032 ms
+	Integration of assets:  0.004 ms
+	Thread Wait Time:       0.076 ms
+	Total Operation Time:   4.691 ms
+Asset Pipeline Refresh (id=309a27cbf36b9124aba053df146f761b): Total: 0.047 seconds - Initiated by RefreshV2(NoUpdateAssetOptions)
+Importing 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60 1' with importer (DefaultImporter)
+Imported 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb' -> (Import Result ID: '9beda3f0aecdd5ddc8781ed6169a31dd') in 0.037 seconds [static dependencies only]. Details - ImportResultOutputID=43b28ebda51e87c648aaa7be3cc227a8 DependenciesID=7c89257a11d723a01fb98b89168585a3 StaticDependenciesID=02e28889025539669671169e04e4c3c1 
+Asset Pipeline Refresh (id=327899a0cad9590418be307fe33aeb04): Total: 0.183 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: e38fb915c4e041a40b6aeb9fe99bf806 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60 1/Material_0.mat' with importer (NativeFormatImporter)
+Imported 'GUID: e38fb915c4e041a40b6aeb9fe99bf806' -> (Import Result ID: 'd0828e71f03671409e75f1ce655e3c6a') in 0.005 seconds [static dependencies only]. Details - ImportResultOutputID=a55809dd6ba7fc8d3284c66d15966f2a DependenciesID=14ba8d5938e5fd61fcd7342ef83f9cf4 StaticDependenciesID=d616ff9e32baff8e2af2f8b3ac93b716 
+Asset Pipeline Refresh (id=6fd21a51a66f51d4480b2089a8e6936d): Total: 0.211 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 39a9e305b518a8641bedf2f707d1d240 - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60 1/Material_1.mat' with importer (NativeFormatImporter)
+Imported 'GUID: 39a9e305b518a8641bedf2f707d1d240' -> (Import Result ID: '714bbe8d8d765326d5246ce0641821eb') in 0.004 seconds [static dependencies only]. Details - ImportResultOutputID=1ce8c5a79b645c0cf328aea8c3041062 DependenciesID=3461234a23e7f625a42397bd69c5ab57 StaticDependenciesID=752ed6c97f6863497ca77a8a5822c318 
+Asset Pipeline Refresh (id=5fedc1b6822c32848bb869b21037eaef): Total: 0.193 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=91189fc4e7a3d1c49ab2e5a59f9846a0): Total: 0.152 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60 1' with importer (DefaultImporter)
+Imported 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb' -> (Import Result ID: '9beda3f0aecdd5ddc8781ed6169a31dd') in 0.010 seconds [static dependencies only]. Details - ImportResultOutputID=43b28ebda51e87c648aaa7be3cc227a8 DependenciesID=7c89257a11d723a01fb98b89168585a3 StaticDependenciesID=02e28889025539669671169e04e4c3c1 
+Asset Pipeline Refresh (id=2247e6659136f7a46b50d57c5247e627): Total: 0.193 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=a67f27d7a4f53aa468b2f668d962889d): Total: 0.112 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=57d94d2843997c845948e314621bc382): Total: 0.143 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=4e771dfdab3571940b63117dc4b5e6a2): Total: 0.161 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Importing 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb - Path: Assets/TramaRoadsQA_ec2c253e74de41008b254f3ff5e61519/RoadWorld_934c8d60 1' with importer (DefaultImporter)
+Imported 'GUID: 643f6ac1044435d4ea76c6aa1e7a59bb' -> (Import Result ID: '9beda3f0aecdd5ddc8781ed6169a31dd') in 0.008 seconds [static dependencies only]. Details - ImportResultOutputID=43b28ebda51e87c648aaa7be3cc227a8 DependenciesID=7c89257a11d723a01fb98b89168585a3 StaticDependenciesID=02e28889025539669671169e04e4c3c1 
+Asset Pipeline Refresh (id=a003106c39b32a04696818bd7b58a62d): Total: 0.179 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Asset Pipeline Refresh (id=95c8e3eaad6862d4ba87584d18b50cd8): Total: 0.127 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+TRAMA_WORLD_BAKE_ACCEPTANCE_PASSED
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace ()
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])
+UnityEngine.Logger:Log (UnityEngine.LogType,object)
+UnityEngine.Debug:Log (object)
+TramaRoads.Editor.RoadWorldBakeAcceptance:ValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:178)
+TramaRoads.Editor.RoadWorldBakeAcceptance:PrepareAndValidateWorldBake () (at D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs:38)
+
+(Filename: D:/PROYECTOS/Games/Roads/Packages/com.tramaroads.core/Editor/RoadWorldBakeAcceptance.cs Line: 178)
+
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Loaded scene 'Assets/TramaRoadsQA_Bootstrap_87cbc336612f41bd84de45c31617958a/Initial.unity'
+	Deserialize:            1.286 ms
+	Integration:            24.836 ms
+	Integration of assets:  0.009 ms
+	Thread Wait Time:       0.083 ms
+	Total Operation Time:   26.215 ms
+Unloading 199 unused Assets / (220.7 KB). Loaded Objects now: 3928.
+Memory consumption went from 315.8 MB to 315.6 MB.
+Total: 34.185300 ms (FindLiveObjects: 0.908000 ms CreateObjectMapping: 0.270200 ms MarkObjects: 30.803400 ms  DeleteObjects: 1.534900 ms)
+
+Asset Pipeline Refresh (id=58d3f30229487714bbfe795a9bf0f31b): Total: 0.194 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Unloading 0 Unused Serialized files (Serialized files now loaded: 0)
+Unloading 0 unused Assets / (Unknown). Loaded Objects now: 3928.
+Memory consumption went from 306.9 MB to 306.9 MB.
+Total: 23.447500 ms (FindLiveObjects: 1.213700 ms CreateObjectMapping: 0.312500 ms MarkObjects: 21.405700 ms  DeleteObjects: 0.033100 ms)
+
+Asset Pipeline Refresh (id=bcca2e3955dd2fd44ad2979ccd88b8bf): Total: 0.192 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Batchmode quit successfully invoked - shutting down!
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+[Licensing::IpcConnector] LicenseClient-Esteban-notifications channel disconnected successfully.
+[Licensing::IpcConnector] LicenseClient-Esteban channel disconnected successfully.
+Lingering sessions upon destruction of worker manager
+Unity Data Store service was successfully shut down
+UDS shutting down local client system
+AcceleratorClientConnectionCallback - disconnected - :0
+Cleanup mono
+CodeReloadManager destroyed
+Exiting batchmode successfully now!
+[ExitDontLaunchBugReporter] Exiting without the bug reporter. Application will exit with return code 0

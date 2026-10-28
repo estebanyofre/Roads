@@ -70,6 +70,8 @@ namespace TramaRoads.Editor
             RoadStructureSpan[] structures = Object.FindObjectsByType<RoadStructureSpan>(FindObjectsInactive.Include)
                 .Where(span => span != null && span.gameObject.scene == network.gameObject.scene &&
                     sections.Contains(span.EffectiveSection)).ToArray();
+            RoadNetworkPiece[] pieces = Object.FindObjectsByType<RoadNetworkPiece>(FindObjectsInactive.Include)
+                .Where(piece=>piece.gameObject.scene==network.gameObject.scene).ToArray();
 
             if (!allowTerrainChanges && structures.Any(RoadAutoRefresh.RequiresExplicitTerrainBuild))
             {
@@ -110,6 +112,7 @@ namespace TramaRoads.Editor
             {
                 Object[] modifiedObjects = sections.Cast<Object>()
                     .Concat(junctions.Cast<Object>())
+                    .Concat(pieces.Cast<Object>())
                     .Append(network)
                     .ToArray();
                 Undo.RegisterCompleteObjectUndo(modifiedObjects, "Rebuild road network");
@@ -136,6 +139,13 @@ namespace TramaRoads.Editor
                 foreach (StagedJunction replacement in staged)
                     CommitJunction(replacement);
 
+                foreach(var piece in pieces)
+                {
+                    if(!piece.TryCreateStagedHierarchy(out GameObject pieceRoot,out Mesh[] pieceMeshes,out string pieceReason))
+                        throw new System.InvalidOperationException(piece.name+": "+pieceReason);
+                    RoadAdvancedEditingUtility.CommitPiece(piece,pieceRoot,pieceMeshes);
+                }
+
                 // Structures depend on the finalized section path; terrain changes share the undo group.
                 foreach (RoadStructureSpan span in structures)
                 {
@@ -144,6 +154,7 @@ namespace TramaRoads.Editor
                 }
 
                 network.SynchronizeFromLegacyConnections();
+                if(!network.TryRebuildLaneGraph(out string laneError))throw new System.InvalidOperationException(laneError);
                 if (!RoadSectionEditor.TryRebuildActiveEndCapsWithUndo(out string endCapBuildError, sections))
                     throw new System.InvalidOperationException("End cap rebuild failed: " + endCapBuildError);
                 EditorUtility.SetDirty(network);

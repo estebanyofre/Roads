@@ -10,11 +10,24 @@ namespace TramaRoads.Editor
     [CanEditMultipleObjects]
     public sealed class RoadSectionEditor : UnityEditor.Editor
     {
+        private RoadSection loopTarget;
+        private RoadLoopParameters observedLoop;
+        private float loopRadius,loopDegrees,loopTransition;
+        private string loopDiagnostic;
         public override void OnInspectorGUI()
         {
             RoadAutoRefresh.DrawControls(targets);
-            if (DrawDefaultInspector())
+            bool changed;
+            if(targets.All(item=>((RoadSection)item).shape==RoadSectionShape.Composite))
+            {
+                serializedObject.Update();EditorGUI.BeginChangeCheck();
+                DrawPropertiesExcluding(serializedObject,"m_Script","length","curveRadius","curveAngleDegrees");
+                changed=EditorGUI.EndChangeCheck();serializedObject.ApplyModifiedProperties();
+            }
+            else changed=DrawDefaultInspector();
+            if (changed)
                 foreach (Object item in targets) RoadAutoRefresh.Request(item);
+            if(targets.Length==1)DrawLoopControls((RoadSection)target);
             EditorGUILayout.Space();
             if (GUILayout.Button("Rebuild section"))
             {
@@ -23,6 +36,23 @@ namespace TramaRoads.Editor
 
             if (targets.Length == 1)
                 DrawConnectionActions((RoadSection)target);
+        }
+
+        private void DrawLoopControls(RoadSection section)
+        {
+            if(!RoadLoopEditingUtility.TryRead(section,out var current))return;
+            if(loopTarget!=section||current.Radius!=observedLoop.Radius||current.Degrees!=observedLoop.Degrees||current.TransitionLength!=observedLoop.TransitionLength)
+            {loopTarget=section;observedLoop=current;loopRadius=current.Radius;loopDegrees=current.Degrees;loopTransition=current.TransitionLength;loopDiagnostic=null;}
+            EditorGUILayout.Space();EditorGUILayout.LabelField("Medidas del rulo",EditorStyles.boldLabel);
+            loopRadius=EditorGUILayout.FloatField("Radio (m)",loopRadius);
+            loopDegrees=EditorGUILayout.FloatField("Ángulo (°; + derecha)",loopDegrees);
+            loopTransition=EditorGUILayout.FloatField("Transición por extremo (m)",loopTransition);
+            if(GUILayout.Button("Aplicar medidas del rulo"))
+            {
+                RoadLoopEditingUtility.TryApply(section,loopRadius,loopDegrees,loopTransition,out loopDiagnostic);
+                serializedObject.Update();SceneView.RepaintAll();
+            }
+            if(!string.IsNullOrEmpty(loopDiagnostic))EditorGUILayout.HelpBox(loopDiagnostic,MessageType.Warning);
         }
 
         private static void DrawConnectionActions(RoadSection section)

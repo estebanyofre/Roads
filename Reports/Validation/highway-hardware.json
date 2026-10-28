@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-28",
+  "cpu": {
+    "Name": "AMD Ryzen 7 4800H with Radeon Graphics         ",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 16
+  },
+  "gpus": [
+    {
+      "Name": "AMD Radeon(TM) Graphics",
+      "DriverVersion": "31.0.12014.6"
+    },
+    {
+      "Name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "DriverVersion": "32.0.15.6607"
+    }
+  ],
+  "os": {
+    "Caption": "Microsoft Windows 11 Home",
+    "Version": "10.0.26300"
+  }
+}

@@ -8,7 +8,8 @@ namespace TramaRoads
     public enum RoadSectionShape
     {
         Straight,
-        CircularCurve
+        CircularCurve,
+        Composite
     }
 
     public enum RoadConnectorEnd
@@ -54,12 +55,15 @@ namespace TramaRoads
         public float LaneWidth { get; }
         public float LeftSidewalkWidth { get; }
         public float RightSidewalkWidth { get; }
+        public float LeftShoulder { get; }
+        public float RightShoulder { get; }
         public float RoadWidth => LaneCount * LaneWidth;
+        public float SurfaceWidth => RoadWidth + LeftShoulder + RightShoulder;
 
         internal RoadConnector(RoadConnectorEnd end, string id, Vector3 position, Vector3 tangent,
             Vector3 normal, float gradePercent,
             int laneCount, float laneWidth, float leftSidewalkWidth, float rightSidewalkWidth,
-            string connectedPortId = null)
+            string connectedPortId = null, float leftShoulder = 0f, float rightShoulder = 0f)
         {
             End = end;
             Id = id;
@@ -74,12 +78,14 @@ namespace TramaRoads
             LaneWidth = laneWidth;
             LeftSidewalkWidth = leftSidewalkWidth;
             RightSidewalkWidth = rightSidewalkWidth;
+            LeftShoulder = leftShoulder;
+            RightShoulder = rightShoulder;
         }
 
         internal RoadConnector WithConnectedPortId(string connectedPortId)
         {
             return new RoadConnector(End, Id, Position, Tangent, Normal, GradePercent,
-                LaneCount, LaneWidth, LeftSidewalkWidth, RightSidewalkWidth, connectedPortId);
+                LaneCount, LaneWidth, LeftSidewalkWidth, RightSidewalkWidth, connectedPortId, LeftShoulder, RightShoulder);
         }
     }
 
@@ -233,6 +239,8 @@ namespace TramaRoads
         [Header("Alignment")]
         [Tooltip("Straight keeps the original longitudinal layout. Circular Curve uses the signed angle and radius below.")]
         public RoadSectionShape shape = RoadSectionShape.Straight;
+        public RoadAlignment alignment = new RoadAlignment();
+        public RoadCrossSectionProfile crossSection = new RoadCrossSectionProfile();
         [Header("Road (meters)")]
         [Tooltip("Used by straight sections. One Unity unit represents one metre.")]
         [Min(1f)] public float length = 30f;
@@ -259,6 +267,8 @@ namespace TramaRoads
         public CenterLineStyle centerLine = CenterLineStyle.Dashed;
         public RoadLineColor centerLineColor = RoadLineColor.Yellow;
         public bool laneDividerLines = true;
+        [Tooltip("Continuous white carriageway edges. Ramp mouths interrupt their corresponding side.")]
+        public bool edgeLines;
         public List<CrosswalkFeature> crosswalks = new List<CrosswalkFeature>();
         public List<SpeedLimitFeature> speedLimits = new List<SpeedLimitFeature>();
 
@@ -290,7 +300,7 @@ namespace TramaRoads
         public float EffectiveLeftSidewalkWidth => Mathf.Max(0f, leftSidewalkWidth);
         public float EffectiveRightSidewalkWidth => Mathf.Max(0f, rightSidewalkWidth);
         public float RoadWidth => EffectiveLaneCount * EffectiveLaneWidth;
-        public float PathLength => UsesCircularCurve
+        public float PathLength => shape == RoadSectionShape.Composite ? alignment.Length : UsesCircularCurve
             ? EffectiveCurveRadius * Mathf.Abs(EffectiveCurveAngleRadians)
             : Mathf.Max(1f, length);
         /// <summary>Three-dimensional centreline length. PathLength remains horizontal station.</summary>
@@ -300,6 +310,9 @@ namespace TramaRoads
         public RoadSection ConnectedFrom => connectedFrom;
         public string StableId => EnsureStableId();
         public float EffectiveCurveRadius => Mathf.Max(MinimumSafeCurveRadius, Mathf.Max(0.5f, curveRadius));
+        public RoadCrossSectionSample EvaluateCrossSection(float station) => crossSection != null
+            ? crossSection.Evaluate(Mathf.Clamp(station, 0f, PathLength), EffectiveLaneCount, EffectiveLaneWidth)
+            : new RoadCrossSectionSample(EffectiveLaneCount, EffectiveLaneWidth, 0f, 0f, 0f);
 
         /// <summary>Returns the side override when assigned, otherwise the legacy shared sidewalk material.</summary>
         public Material GetSidewalkMaterial(RoadSectionSide side)
@@ -343,6 +356,9 @@ namespace TramaRoads
             {
                 float halfRoad = RoadWidth * 0.5f;
                 float outerSidewalk = halfRoad + Mathf.Max(EffectiveLeftSidewalkWidth, EffectiveRightSidewalkWidth);
+                if(crossSection!=null&&crossSection.keys!=null)foreach(var key in crossSection.keys)if(key!=null)
+                    outerSidewalk=Mathf.Max(outerSidewalk,key.laneWidth*EffectiveLaneCount*0.5f+
+                        Mathf.Max(key.leftShoulder+EffectiveLeftSidewalkWidth,key.rightShoulder+EffectiveRightSidewalkWidth));
                 return Mathf.Max(0.5f, outerSidewalk + 0.5f);
             }
         }
@@ -370,10 +386,11 @@ namespace TramaRoads
             float distance = end == RoadConnectorEnd.Start ? 0f : PathLength;
             RoadPathSample sample = EvaluatePath(distance);
             string portName = end == RoadConnectorEnd.Start ? "start" : "end";
+            RoadCrossSectionSample profile = EvaluateCrossSection(distance);
             return new RoadConnector(end, EnsureStableId() + ":" + portName, sample.Position,
                 sample.Tangent, sample.Normal, sample.GradePercent,
-                EffectiveLaneCount, EffectiveLaneWidth,
-                EffectiveLeftSidewalkWidth, EffectiveRightSidewalkWidth);
+                profile.LaneCount, profile.LaneWidth,
+                EffectiveLeftSidewalkWidth, EffectiveRightSidewalkWidth, leftShoulder:profile.LeftShoulder,rightShoulder:profile.RightShoulder);
         }
 
         /// <summary>
@@ -390,7 +407,7 @@ namespace TramaRoads
         {
             Vector3 localNormal = Quaternion.Inverse(transform.rotation) * referencePlaneNormal;
             return new RoadPathSampler(PathLength, shape, EffectiveCurveRadius, curveAngleDegrees,
-                verticalProfile, localNormal);
+                verticalProfile, localNormal, shape == RoadSectionShape.Composite ? alignment : null, crossSection);
         }
 
         /// <summary>Validates data used by Rebuild without changing the transform or generated meshes.</summary>
@@ -417,10 +434,22 @@ namespace TramaRoads
                 error = "Road dimensions and alignment values must be finite.";
                 return false;
             }
-            if (shape != RoadSectionShape.Straight && shape != RoadSectionShape.CircularCurve)
+            if (shape != RoadSectionShape.Straight && shape != RoadSectionShape.CircularCurve && shape != RoadSectionShape.Composite)
             {
                 error = "Road section shape is invalid.";
                 return false;
+            }
+            if (shape == RoadSectionShape.Composite && (alignment == null || !alignment.TryValidate(out error)))
+            { if (error == null) error = "Composite alignment is missing."; return false; }
+            if (crossSection != null && !crossSection.TryValidate(PathLength, EffectiveLaneCount, out error)) return false;
+            if (shape == RoadSectionShape.Composite)
+            {
+                float widest = RoadWidth * 0.5f + Mathf.Max(EffectiveLeftSidewalkWidth, EffectiveRightSidewalkWidth);
+                if (crossSection != null && crossSection.keys != null) foreach (var key in crossSection.keys)
+                    widest = Mathf.Max(widest, key.laneWidth * EffectiveLaneCount * 0.5f +
+                        Mathf.Max(key.leftShoulder + EffectiveLeftSidewalkWidth, key.rightShoulder + EffectiveRightSidewalkWidth));
+                if (alignment.MaximumCurvature * (widest + 0.1f) >= 1f)
+                { error = "Alignment radius is too small for the cross-section; road edges would fold."; return false; }
             }
             if (crosswalks != null)
             {
@@ -530,14 +559,20 @@ namespace TramaRoads
                     error = "Speed marking " + i + " has an invalid travel direction.";
                     return false;
                 }
+                float radius = speed.markingDiameter * 0.5f;
+                float minimumLaneWidth = Mathf.Min(EvaluateCrossSection(speed.distance - radius).LaneWidth,
+                    EvaluateCrossSection(speed.distance + radius).LaneWidth);
+                if (crossSection != null && crossSection.HasKeys)
+                    foreach (var key in crossSection.keys)
+                        if (key.station >= speed.distance - radius && key.station <= speed.distance + radius)
+                            minimumLaneWidth = Mathf.Min(minimumLaneWidth, key.laneWidth);
                 if (speed.markingDiameter < 0.3f ||
-                    speed.markingDiameter > EffectiveLaneWidth - SpeedMarkingLaneClearance * 2f)
+                    speed.markingDiameter > minimumLaneWidth - SpeedMarkingLaneClearance * 2f)
                 {
                     error = "Speed marking " + i + " must fit inside its lane with at least 0.08 m of clearance on each side.";
                     return false;
                 }
 
-                float radius = speed.markingDiameter * 0.5f;
                 if (speed.distance - radius < SpeedMarkingEndClearance ||
                     speed.distance + radius > PathLength - SpeedMarkingEndClearance)
                 {
@@ -546,6 +581,7 @@ namespace TramaRoads
                 }
 
                 float laneCenter = -halfRoad + (speed.laneIndex + 0.5f) * EffectiveLaneWidth;
+                float nearestProfileLaneCenter = laneCenter * minimumLaneWidth / EffectiveLaneWidth;
                 if (centerLine != CenterLineStyle.None)
                 {
                     float[] lineCenters = centerLine == CenterLineStyle.DoubleSolid
@@ -554,7 +590,7 @@ namespace TramaRoads
                     float lineHalfWidth = centerLine == CenterLineStyle.DoubleSolid ? 0.05f : 0.06f;
                     foreach (float lineCenter in lineCenters)
                     {
-                        if (Mathf.Abs(laneCenter - lineCenter) < radius + lineHalfWidth + SpeedMarkingLaneClearance)
+                        if (Mathf.Abs(nearestProfileLaneCenter - lineCenter) < radius + lineHalfWidth + SpeedMarkingLaneClearance)
                         {
                             error = "Speed marking " + i + " overlaps the road's central line; select a different lane or remove the central line.";
                             return false;
@@ -669,7 +705,15 @@ namespace TramaRoads
             {
                 RoadDamagePatchFeature patch = damagePatches[i];
                 if (patch == null || !patch.enabled) continue;
-                if (!RoadDamageMeshBuilder.TryValidate(patch, PathLength, RoadWidth, out string reason))
+                float availableWidth=RoadWidth;
+                if(crossSection!=null&&crossSection.HasKeys)
+                {
+                    float start=patch.station-patch.length*0.5f,end=patch.station+patch.length*0.5f;
+                    availableWidth=Mathf.Min(EvaluateCrossSection(start).CarriagewayWidth,EvaluateCrossSection(end).CarriagewayWidth);
+                    foreach(var key in crossSection.keys)if(key.station>start&&key.station<end)
+                        availableWidth=Mathf.Min(availableWidth,key.laneWidth*EffectiveLaneCount);
+                }
+                if (!RoadDamageMeshBuilder.TryValidate(patch, PathLength, availableWidth, out string reason))
                 {
                     error = "Damage patch " + i + ": " + reason;
                     return false;
@@ -839,7 +883,10 @@ namespace TramaRoads
                 reason = "Lane counts differ; use an explicit transition section.";
                 return false;
             }
-            if (!Approximately(next.EffectiveLaneWidth, previous.EffectiveLaneWidth))
+            var nextProfile=next.EvaluateCrossSection(0f);var previousProfile=previous.EvaluateCrossSection(previous.PathLength);
+            if (!Approximately(nextProfile.LaneWidth, previousProfile.LaneWidth) ||
+                !Approximately(nextProfile.LeftShoulder,previousProfile.LeftShoulder)||!Approximately(nextProfile.RightShoulder,previousProfile.RightShoulder)||
+                !Approximately(nextProfile.BankDegrees,previousProfile.BankDegrees))
             {
                 reason = "Lane widths differ; a direct connection would change the road profile abruptly.";
                 return false;
@@ -1073,10 +1120,18 @@ namespace TramaRoads
                     for (int lane = 1; lane < safeLaneCount; lane++)
                     {
                         float x = -half + lane * safeLaneWidth;
-                        if (Mathf.Abs(x) < 0.01f)
+                        if (Mathf.Abs(x) < 0.01f && centerLine != CenterLineStyle.None)
                             continue;
                         AddDashedLine(root.transform, "Lane divider " + lane, x, safeLength, whiteMarkingMaterial);
                     }
+                }
+
+                if(edgeLines)
+                {
+                    foreach(var span in GetRampFreeIntervals(RoadSectionSide.Left,0f,safeLength))
+                        AddRoadStripe(root.transform,"Left road edge line",-half+0.08f,span.x,span.y,0.12f,whiteMarkingMaterial);
+                    foreach(var span in GetRampFreeIntervals(RoadSectionSide.Right,0f,safeLength))
+                        AddRoadStripe(root.transform,"Right road edge line",half-0.08f,span.x,span.y,0.12f,whiteMarkingMaterial);
                 }
 
                 if (crosswalks != null)
@@ -1491,17 +1546,25 @@ namespace TramaRoads
             AddSurface(parent, name, x - width * 0.5f, x + width * 0.5f, start, end, 0.015f, material);
         }
 
-        private void AddSurface(Transform parent, string name, float x0, float x1, float z0, float z1, float y, Material material)
+        private void AddSurface(Transform parent, string name, float x0, float x1, float z0, float z1, float y, Material material, bool trimRampMouths = true)
         {
             if (z1 - z0 <= 0.001f || x1 - x0 <= 0.001f)
                 return;
+            if(trimRampMouths && (name=="Left sidewalk"||name=="Right sidewalk"))
+            {
+                foreach(var span in GetRampFreeIntervals(name.StartsWith("Left")?RoadSectionSide.Left:RoadSectionSide.Right,z0,z1))
+                    AddSurface(parent,name,x0,x1,span.x,span.y,y,material,false);
+                return;
+            }
 
-            bool flatStraight = !UsesCircularCurve && (verticalProfile == null || verticalProfile.IsFlat) &&
+            bool flatStraight = shape == RoadSectionShape.Straight && (crossSection == null || !crossSection.HasKeys) && (verticalProfile == null || verticalProfile.IsFlat) &&
                                 HasHorizontalReferencePlane();
             float[] stations = flatStraight ? new[] { z0, z1 } : GetSampleStations(z0, z1);
             RoadPathSampler sampler = CreatePathSampler();
-            Mesh mesh = RoadSectionMeshBuilder.BuildSurface(name, stations, sampler.EvaluateLocal,
-                x0, x1, y);
+            Mesh mesh = crossSection != null && crossSection.HasKeys
+                ? RoadSectionMeshBuilder.BuildVariableSurface(name, stations, sampler.EvaluateLocal,
+                    s => MapProfileOffset(s, x0), s => MapProfileOffset(s, x1), y)
+                : RoadSectionMeshBuilder.BuildSurface(name, stations, sampler.EvaluateLocal, x0, x1, y);
             RegisterGeneratedMesh(mesh);
 
             GameObject part = new GameObject(name);
@@ -1511,6 +1574,15 @@ namespace TramaRoads
             renderer.sharedMaterial = material;
             if (name == "Asphalt")
                 ApplyAsphaltSurfaceProperties(renderer);
+        }
+
+        private float MapProfileOffset(float station, float offset)
+        {
+            RoadCrossSectionSample profile = EvaluateCrossSection(station);
+            float half = RoadWidth * 0.5f;
+            if (offset <= -half) return profile.LeftEdge + offset + half;
+            if (offset >= half) return profile.RightEdge + offset - half;
+            return offset * profile.CarriagewayWidth / RoadWidth;
         }
 
         private void AddDamagePatches(Transform parent, float halfRoad, float sectionLength)
@@ -1523,7 +1595,8 @@ namespace TramaRoads
             // silently punch holes in ordinary road collision when blockTraffic is disabled.
             parent.Find("Asphalt").GetComponent<MeshRenderer>().enabled = false;
             Mesh asphalt = RoadDamageMeshBuilder.BuildSurfaceWithCutouts("Asphalt with damage",
-                GetSampleStations(0f, sectionLength), sampler.EvaluateLocal, halfRoad, damagePatches);
+                GetSampleStations(0f, sectionLength), sampler.EvaluateLocal, halfRoad, damagePatches,
+                crossSection!=null&&crossSection.HasKeys ? s=>new Vector2(EvaluateCrossSection(s).LeftEdge,EvaluateCrossSection(s).RightEdge) : (Func<float,Vector2>)null);
             MeshRenderer asphaltRenderer = AddGeneratedMesh(parent, "Asphalt with damage", asphalt, asphaltMaterial);
             ApplyAsphaltSurfaceProperties(asphaltRenderer);
             Material material = roadDamageMaterial != null ? roadDamageMaterial : asphaltMaterial;
@@ -1710,7 +1783,7 @@ namespace TramaRoads
                 driveway.station, openingStart, openingEnd);
             RoadPathSampler sampler = CreatePathSampler();
             Mesh mesh = RoadSectionMeshBuilder.BuildDrivewayRamp(meshName, stations,
-                sampler.EvaluateLocal, roadEdgeX, sidewalkWidth, outwardSign,
+                s => ShiftProfileSample(sampler.EvaluateLocal(s),s,roadEdgeX), roadEdgeX, sidewalkWidth, outwardSign,
                 rampStart, openingStart, openingEnd, rampEnd,
                 SidewalkSurfaceOffset, driveway.height);
             RegisterGeneratedMesh(mesh);
@@ -1755,11 +1828,17 @@ namespace TramaRoads
         }
 
         private void AddCurb(Transform parent, string name, float centerX, float width,
-            float start, float end, Material material)
+            float start, float end, Material material, bool trimRampMouths = true)
         {
             if (end - start <= 0.001f)
                 return;
-            if (!UsesCircularCurve && (verticalProfile == null || verticalProfile.IsFlat) &&
+            if(trimRampMouths)
+            {
+                foreach(var span in GetRampFreeIntervals(name.StartsWith("Left")?RoadSectionSide.Left:RoadSectionSide.Right,start,end))
+                    AddCurb(parent,name,centerX,width,span.x,span.y,material,false);
+                return;
+            }
+            if (shape==RoadSectionShape.Straight && (crossSection==null||!crossSection.HasKeys) && (verticalProfile == null || verticalProfile.IsFlat) &&
                 HasHorizontalReferencePlane())
             {
                 AddBox(parent, name, new Vector3(centerX, CurbHeight * 0.5f, (start + end) * 0.5f),
@@ -1775,7 +1854,8 @@ namespace TramaRoads
         {
             float[] stations = GetSampleStations(start, end);
             RoadPathSampler sampler = CreatePathSampler();
-            Mesh mesh = RoadSectionMeshBuilder.BuildBox(name, stations, sampler.EvaluateLocal,
+            Mesh mesh = RoadSectionMeshBuilder.BuildBox(name, stations,
+                crossSection!=null&&crossSection.HasKeys ? s=>ShiftProfileSample(sampler.EvaluateLocal(s),s,centerX) : sampler.EvaluateLocal,
                 centerX, width, height);
             RegisterGeneratedMesh(mesh);
             GameObject part = new GameObject(name);
@@ -1787,6 +1867,20 @@ namespace TramaRoads
         private float[] GetSampleStations(float start, float end)
         {
             return CreatePathSampler().GetSampleStations(start, end);
+        }
+        private RoadPathSample ShiftProfileSample(RoadPathSample p,float station,float offset)
+        { return new RoadPathSample(p.Station,p.Position+p.Lateral*(MapProfileOffset(station,offset)-offset),p.Tangent,p.Lateral,p.Normal,p.GradePercent); }
+        private List<Vector2> GetRampFreeIntervals(RoadSectionSide side,float start,float end)
+        {
+            var spans=new List<Vector2>{new Vector2(start,end)};
+            foreach(var ramp in FindObjectsByType<RoadRamp>(FindObjectsInactive.Include))
+            {
+                if(ramp.source!=this||ramp.side!=side)continue;
+                for(int i=spans.Count-1;i>=0;i--)
+                { var span=spans[i];if(ramp.EndStation<=span.x||ramp.station>=span.y)continue;spans.RemoveAt(i);
+                    if(ramp.station>span.x)spans.Add(new Vector2(span.x,ramp.station));if(ramp.EndStation<span.y)spans.Add(new Vector2(ramp.EndStation,span.y)); }
+            }
+            return spans;
         }
 
         private void GetLocalRoadFrame(float station, out Vector3 position, out Vector3 tangent,
@@ -1845,7 +1939,7 @@ namespace TramaRoads
             RoadPathSampler sampler = CreatePathSampler();
             sampler.GetHorizontalPathFrame(z, out _, out Quaternion rotation);
             RoadPathSample sample = sampler.EvaluateLocal(z);
-            Vector3 center = sample.Position + sample.Lateral * x;
+            Vector3 center = sample.Position + sample.Lateral * MapProfileOffset(z, x);
             GameObject sign = new GameObject("Speed limit " + index + " (km/h)");
             sign.transform.SetParent(parent, false);
             sign.transform.localPosition = center;
@@ -1901,11 +1995,14 @@ namespace TramaRoads
             marking.transform.localRotation = Quaternion.identity;
 
             RoadPathSampler sampler = CreatePathSampler();
+            Func<float, RoadPathSample> markingSampler = crossSection != null && crossSection.HasKeys
+                ? s => ShiftProfileSample(sampler.EvaluateLocal(s), s, laneCenter)
+                : sampler.EvaluateLocal;
             AddGeneratedMesh(marking.transform, "Circle",
                 RoadSpeedLimitMeshBuilder.BuildRoadMarkingOutline(
                     markingName + " circle", station, laneCenter, radius,
                     Mathf.Min(0.09f, radius * 0.16f), SpeedMarkingSurfaceOffset,
-                    sampler.EvaluateLocal), whiteMarkingMaterial);
+                    markingSampler), whiteMarkingMaterial);
 
             string value = Mathf.Max(1, speed.kilometersPerHour).ToString();
             float textArea = speed.markingDiameter * 0.72f;
@@ -1919,7 +2016,7 @@ namespace TramaRoads
                 Mesh digitMesh = RoadSpeedLimitMeshBuilder.BuildRoadMarkingDigit(
                     "Digit " + value[digit], value[digit] - '0', station, laneCenter,
                     direction, lateralOffset, digitWidth, digitHeight,
-                    SpeedMarkingSurfaceOffset + 0.002f, sampler.EvaluateLocal);
+                    SpeedMarkingSurfaceOffset + 0.002f, markingSampler);
                 AddGeneratedMesh(marking.transform, "Digit " + value[digit], digitMesh,
                     whiteMarkingMaterial);
             }

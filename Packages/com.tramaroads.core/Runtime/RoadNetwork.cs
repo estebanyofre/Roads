@@ -9,7 +9,7 @@ namespace TramaRoads
     [ExecuteAlways]
     public sealed class RoadNetwork : MonoBehaviour
     {
-        public const int CurrentSchemaVersion = 2;
+        public const int CurrentSchemaVersion = 3;
 
 #if UNITY_EDITOR
         /// <summary>Editor hook for an undoable rebuild transaction that also includes structures.</summary>
@@ -32,6 +32,8 @@ namespace TramaRoads
             public string ToPortId => toPortId;
 
             private Connection() { }
+            internal Connection(string fromNode,string fromPort,string toNode,string toPort)
+            { fromNodeId=fromNode;fromPortId=fromPort;toNodeId=toNode;toPortId=toPort;id=fromPort+"<->"+toPort; }
 
             internal Connection(RoadSection previous, RoadSection next)
             {
@@ -58,6 +60,27 @@ namespace TramaRoads
         [SerializeField] private List<Connection> connections = new List<Connection>();
         [SerializeField] private List<RoadStructureSpan> structures = new List<RoadStructureSpan>();
         [NonSerialized] private bool migrationInProgress;
+        [SerializeField,HideInInspector] private string stableId;
+        public string StableId
+        {
+            get
+            {
+                if(string.IsNullOrEmpty(stableId))
+                {
+                    stableId=Guid.NewGuid().ToString("N");
+#if UNITY_EDITOR
+                    if(!Application.isPlaying&&gameObject.scene.IsValid()&&gameObject.scene.isLoaded&&
+                        !UnityEditor.SceneManagement.EditorSceneManager.IsPreviewScene(gameObject.scene))
+                    { UnityEditor.EditorUtility.SetDirty(this);UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene); }
+#endif
+                }
+                return stableId;
+            }
+        }
+        [SerializeField] private RoadLaneGraph laneGraph = new RoadLaneGraph();
+        public RoadLaneGraph LaneGraph { get { laneGraph.Bind(transform);return laneGraph; } }
+        public bool TryRebuildLaneGraph(out string error)
+        { if(!RoadLaneGraph.TryBuild(gameObject.scene,transform,out var graph,out error))return false;laneGraph=graph;return true; }
 
         public int SchemaVersion => schemaVersion;
         public IReadOnlyList<RoadNode> Nodes => nodes;
@@ -66,6 +89,7 @@ namespace TramaRoads
 
         private void OnEnable()
         {
+            _ = StableId;
             MigrateLegacyConnectionsIfNeeded();
         }
 
@@ -188,6 +212,9 @@ namespace TramaRoads
             }
             foreach (RoadStructureSpan structure in sceneStructures)
                 structure.EnsureUniqueStableId(uniqueIds);
+            var scenePieces=FindObjectsByType<RoadNetworkPiece>(FindObjectsInactive.Include)
+                .Where(p=>p.gameObject.scene==gameObject.scene).ToArray();
+            foreach(var piece in scenePieces) { piece.EnsureUniqueStableId(uniqueIds);if(piece is RoadRoundabout roundabout)roundabout.EnsureUniqueAccessIds(); }
             Array.Sort(sceneSections, (a, b) => string.CompareOrdinal(a.StableId, b.StableId));
             Array.Sort(sceneJunctions, (a, b) => string.CompareOrdinal(a.StableId, b.StableId));
             Array.Sort(sceneStructures, (a, b) => string.CompareOrdinal(a.StableId, b.StableId));
@@ -227,6 +254,11 @@ namespace TramaRoads
             }
 
             var refreshedConnections = new List<Connection>();
+            foreach(var piece in scenePieces)
+            {
+                if(!existingNodes.TryGetValue(piece.StableId,out var node))node=new RoadNode(piece);else node.SetPiece(piece);
+                refreshedNodes.Add(node);
+            }
             var existingConnections = new Dictionary<string, Connection>(StringComparer.Ordinal);
             foreach (Connection connection in connections)
             {
@@ -269,6 +301,21 @@ namespace TramaRoads
                 }
             }
 
+            foreach(var piece in scenePieces)
+            {
+                foreach(string port in piece.PortIds)
+                {
+                    var attached=piece.GetAttachedSection(port,out var end);if(attached==null)continue;
+                    var edge=new Connection(attached.StableId,attached.GetConnector(end).Id,piece.StableId,port);
+                    if(existingConnections.TryGetValue(edge.Id,out var existing))edge=existing;
+                    refreshedConnections.Add(edge);
+                }
+                if(piece is RoadRamp ramp && ramp.source!=null)
+                {
+                    refreshedConnections.Add(new Connection(ramp.source.StableId,ramp.source.StableId+":"+ramp.StableId+":start",piece.StableId,piece.StableId+":through-in"));
+                    refreshedConnections.Add(new Connection(ramp.source.StableId,ramp.source.StableId+":"+ramp.StableId+":end",piece.StableId,piece.StableId+":through-out"));
+                }
+            }
             refreshedNodes.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             refreshedConnections.Sort((a, b) => string.CompareOrdinal(a.Id, b.Id));
             var portsById = new Dictionary<string, RoadNodePort>(StringComparer.Ordinal);
@@ -365,6 +412,16 @@ namespace TramaRoads
                 }
             }
 
+            foreach(var piece in FindObjectsByType<RoadNetworkPiece>(FindObjectsInactive.Include))
+            {
+                if(piece.gameObject.scene!=gameObject.scene)continue;
+                if(!piece.TryValidate(out error))return false;
+                foreach(string port in piece.PortIds)
+                {
+                    var attached=piece.GetAttachedSection(port,out var end);
+                    if(attached!=null&&!TryRegisterOccupiedPort(attached.GetConnector(end).Id,"piece "+piece.name,occupiedPorts,out error))return false;
+                }
+            }
             foreach (RoadStructureSpan structure in sceneStructures)
             {
                 RoadSection owner = structure.EffectiveSection;
@@ -479,7 +536,12 @@ namespace TramaRoads
             foreach (RoadJunction junction in sceneJunctions)
                 junction.Rebuild();
 
+            foreach(var piece in FindObjectsByType<RoadNetworkPiece>(FindObjectsInactive.Include))
+                if(piece.gameObject.scene==gameObject.scene&&!piece.TryRebuild(out string pieceError))
+                { Debug.LogWarning(pieceError,piece);return; }
+
             SynchronizeFromLegacyConnections();
+            if(!TryRebuildLaneGraph(out string laneError))Debug.LogWarning(laneError,this);
         }
     }
 }

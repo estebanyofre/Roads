@@ -2,6 +2,8 @@
 
 Librería de calles para Unity, en desarrollo. Perfil inicial argentino, distribución gratuita, código abierto y uso comercial bajo licencia MIT.
 
+La preview local **0.3.0-preview.1** agrega autopistas, rotondas y bake de mundo abierto con streaming de sectores. [Guía de uso y límites](Packages/com.tramaroads.core/README.Highways.md). El arte final y el objetivo de 60 fps requieren evaluación y medición.
+
 ## Continuar el desarrollo
 
 1. Leer [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md): fases, checklist, verificaciones y próximo paso.
@@ -28,13 +30,15 @@ Cada sección admite varias entradas de cochera por lado, editables en la lista 
 
 ## Instalar la biblioteca en otro juego
 
-La preview **0.2.0-preview.2** está preparada en [TramaRoads-0.2.0-preview.2.zip](Releases/TramaRoads-0.2.0-preview.2.zip), con Core, visuales URP/HDRP, manual y licencia. Extraer el ZIP e instalar primero Core y luego **un** visual correspondiente al pipeline desde Package Manager. El menú **Tools > Trama Roads > Create Starter Roads** agrega dos tramos a la escena activa. [Manual de usuario](Packages/com.tramaroads.core/Documentation~/UserManual.md), [guía de distribución](GUIA_DISTRIBUCION_UNITY.md) e [instalación](Packages/com.tramaroads.core/Documentation~/Installation.md).
+La entrega anterior **0.2.0-preview.2** está conservada en [TramaRoads-0.2.0-preview.2.zip](Releases/TramaRoads-0.2.0-preview.2.zip), con Core, visuales URP/HDRP, manual y licencia. Extraer el ZIP e instalar primero Core y luego **un** visual correspondiente al pipeline desde Package Manager. El menú **Tools > Trama Roads > Create Starter Roads** agrega dos tramos a la escena activa. [Manual de usuario](Packages/com.tramaroads.core/Documentation~/UserManual.md), [guía de distribución](GUIA_DISTRIBUCION_UNITY.md) e [instalación](Packages/com.tramaroads.core/Documentation~/Installation.md).
 
-La preview **0.2.0-preview.2** se instaló desde sus tarballs en proyectos nuevos URP/HDRP con **254/254 pruebas aprobadas por pipeline** en Unity **6000.6.7f1**. Incluye materiales de vereda por lado, editor/señales, VFX, puentes cortados, finales con escombros, cul-de-sac y daño por sección; las baldosas del retorno usan la escala de la calle. [Instalación y evidencia de esta entrega](Reports/Validation/UserRelease20261027/0.2.0-preview.2/README.md). Los materiales siguen siendo provisionales. La aceptación anterior conserva su [registro histórico](CICLO_VERSION_USUARIO.md).
+Esa preview **0.2.0-preview.2** se instaló desde sus tarballs en proyectos nuevos URP/HDRP con **254/254 pruebas aprobadas por pipeline** en Unity **6000.6.7f1**. Incluye materiales de vereda por lado, editor/señales, VFX, puentes cortados, finales con escombros, cul-de-sac y daño por sección; las baldosas del retorno usan la escala de la calle. [Instalación y evidencia de esta entrega](Reports/Validation/UserRelease20261027/0.2.0-preview.2/README.md). Los materiales siguen siendo provisionales. La aceptación anterior conserva su [registro histórico](CICLO_VERSION_USUARIO.md).
 
-Los archivos se regeneran con `Tools/Export-UpmPackages.ps1 -DevelopmentPreview` y `python Tools/Build-UserRelease.py --development-preview`. Verificar los archivos con `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; repetir la aceptación con `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode PlayerBuild -ConsumerSuffix Release020b` o `hdrp`. La exportación final exige recursos visuales aprobados.
+Los archivos se regeneran con `Tools/Export-UpmPackages.ps1 -DevelopmentPreview` y `python Tools/Build-UserRelease.py --development-preview`. Verificar los archivos con `python Tools/Verify-UpmRelease.py --date AAAA-MM-DD`; repetir la aceptación con `Tools/Invoke-UpmAcceptance.ps1 -Pipeline urp -Mode PlayerBuild -ConsumerSuffix Highway030` o `hdrp`. La exportación final exige recursos visuales aprobados.
 
 Los visuales nuevos conservan GUID de los materiales originales: instalarlos en un proyecto nuevo, o migrar explícitamente las copias antiguas antes de agregarlos a los consumidores principales. No se ha publicado un remoto, release ni producto en el Asset Store.
+
+La entrega actual agrega rulos, ramales, rotondas y sectores. Consultar el [ciclo de aceptación](CICLO_AUTOPISTAS_ROTONDAS.md) y el [ZIP 0.3.0-preview.1](Releases/TramaRoads-0.3.0-preview.1.zip).
 
 ## Control de versiones
 

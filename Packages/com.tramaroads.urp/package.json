@@ -1,13 +1,13 @@
 {
   "name": "com.tramaroads.urp",
-  "version": "0.2.0-preview.2",
+  "version": "0.3.0-preview.1",
   "displayName": "Trama Roads URP",
   "description": "Optional Universal Render Pipeline shaders, materials, and surface profiles for Trama Roads Core.",
   "unity": "6000.6",
   "unityRelease": "7f1",
   "license": "MIT",
   "dependencies": {
-    "com.tramaroads.core": "0.2.0-preview.2",
+    "com.tramaroads.core": "0.3.0-preview.1",
     "com.unity.render-pipelines.universal": "17.6.0"
   },
   "author": {

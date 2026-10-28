@@ -1,0 +1,8 @@
+{
+    "passed": true,
+    "detail": "All streaming lifecycle checks passed.",
+    "elapsedSeconds": 0.5976452231407166,
+    "initialChunks": 7,
+    "destinationChunks": 6,
+    "laneId": "0297c53bd20343449da8a578fe8f0406:lane:0:span:0"
+}

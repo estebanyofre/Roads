@@ -1,8 +1,8 @@
 # Trama Roads — plan de implementación
 
 **Fuente funcional:** [TRAMA_ROADS_DISENO.md](TRAMA_ROADS_DISENO.md).  
-**Actualizado:** 2026-10-27; entorno unificado en Unity 6000.6.7f1, piezas de daño y retorno implementadas. Arte final y rendimiento continúan abiertos.
-**Estado general:** prototipo con redes 3D, cruces, estructuras, superficies/cocheras, puentes cortados, cul-de-sac y daño por sección. **254/254 pruebas desde los tarballs 0.2.0-preview.2 en proyectos nuevos URP/HDRP con Unity 6000.6.7f1**. Paquetes, manual y ZIP actualizados; incluye la corrección de baldosas del retorno. Los builds del ciclo anterior conservan su evidencia histórica. Arte final, GPU/presupuesto y publicación siguen pendientes.
+**Actualizado:** 2026-10-28; rulos, ramales, rotondas y horneado por sectores implementados en preview 0.3.0-preview.1. Arte final y aceptación de rendimiento continúan abiertos.
+**Estado general:** redes 3D, cruces, estructuras, superficies/cocheras, daño por sección y nuevas piezas de autopista. Regresión final desde tarballs instalados en proyectos nuevos: **322/322 URP y 322/322 HDRP**. [Ciclo de autopistas](CICLO_AUTOPISTAS_ROTONDAS.md) registra la entrega y la evidencia final. Los informes de previews anteriores conservan su valor histórico.
 **Editor actual y mínimo de los paquetes:** Unity **6000.6.7f1** (revisión `b22767f04f04`). URP, HDRP y la copia local de validación usan esa versión. SRP permanece en 17.6.0. Las versiones anteriores mencionadas en ciclos y reportes son evidencia histórica. **Blender detectado:** 5.2.
 
 **Ciclo 2026-10-27:** puentes cortados, finales con escombros, cul-de-sac y parches de daño implementados; suite URP 249/249 y demo ampliada con 16 trazados base conservados. [Cierre de piezas](Reports/Validation/road-damage-cycle-2026-10-27.md). La migración de ambos consumidores y de la preview local a Unity 6000.6.7f1 se registra en [Unity 6000.6.7f1](Reports/Validation/unity-6000.6.7f1-migration-2026-10-27.md).
@@ -153,7 +153,7 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 
 ## Estado actual
 
-**Entrega actual:** preview local **0.2.0-preview.2** para Unity 6000.6.7f1, con manual, piezas de daño/retorno y baldosas corregidas. Instalación desde tarballs: **254/254 pruebas por pipeline**. Auditoría de 321 archivos y 166 GUID aprobada. [Paquetes y evidencia](Reports/Validation/UserRelease20261027/0.2.0-preview.2/README.md). Los builds del [ciclo de entrega anterior](CICLO_VERSION_USUARIO.md) son evidencia histórica.
+**Entrega actual:** preview local **0.3.0-preview.1**, con rulos, ramales, rotondas de uno a cuatro carriles, perfiles por estación, grafo dirigido esquema 3 y horneado/streaming por sectores. **322/322 pruebas por pipeline** desde tarballs en proyectos nuevos. Auditoría de 367 archivos y 189 GUID aprobada; ZIP con manual y guías. [Ciclo y límites](CICLO_AUTOPISTAS_ROTONDAS.md). [Evidencia instalable](Reports/Validation/UserRelease20261028/0.3.0-preview.1/README.md).
 
 **Limpieza 2026-10-09:** eliminadas diez copias locales de validación, builds regenerables, logs ignorados, backups `.blend1` y una carpeta vacía de miniaturas. En `Unity/` quedan los dos consumidores principales. Se conservaron fuentes, escenas, recursos originales, entregas y evidencia; 639 archivos protegidos mantienen sus hashes. Aproximadamente 14 GB liberados. El auditor usa los SDK de los consumidores principales y pasó tras la limpieza. Las copias QA se recrean al validar; los paths de builds en informes anteriores son históricos. Registro: `Reports/Validation/cleanup-result-2026-10-09.json`.
 
@@ -161,10 +161,10 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 
 **Política visual:** entrega final solo con recursos aprobados. Los materiales históricos continúan como desarrollo; no se renombran AAA. Exportación final bloqueada mientras `Reports/VisualQuality/approved-assets.json` siga vacío. Cuatro conjuntos PBR originales de Blender, 16 mapas nativos 2K y 16 capturas URP/HDRP, permanecen fuera del paquete como candidatos. Objetivo fijado: Windows PC, URP 1080p/60 FPS; mínimo CPU/GPU y aprobación de producción pendientes.
 
-- **Completado:** V0 y prototipo de red esquema 2, migración automática, recorrido 3D, T/X ortogonales, cuatro kits de puente, tres de túnel y excavación reversible de Terrain.
+- **Completado:** V0 y red esquema 3 con migración desde esquema 2, recorrido 3D, T/X ortogonales, cuatro kits de puente, tres de túnel y excavación reversible de Terrain.
 - **Conexiones:** inspector y puntos de SceneView abren menú de recta, curvas, T/X, puente o túnel. Creación, encastre, red y mallas tienen Undo/Redo; puertos ocupados se deshabilitan. Estructuras nuevas no excavan Terrain al crearse.
 - **Demos:** barrio de 16 secciones, 996 m, 9 estructuras y cinco entradas de cochera regenerado en CleanAcceptance URP/HDRP; 52 capturas. Escenas principales y cadena anterior conservadas sin sustituir sus mallas guardadas: requieren reconstrucción desde el inspector para adoptar la corrección.
-- **Pruebas:** 254/254 EditMode desde los tarballs 0.2.0-preview.2 en proyectos nuevos URP/HDRP con Unity 6000.6.7f1, 0 fallidas/omitidas. XML e inventarios instalados en `Reports/Validation/UserRelease20261027/0.2.0-preview.2`. Los resultados anteriores conservan sus carpetas históricas.
+- **Pruebas:** 322/322 EditMode desde los tarballs 0.3.0-preview.1 en consumidores nuevos URP/HDRP, sin fallos ni omisiones. Se conservan los XML de entregas anteriores.
 - **Ajuste posterior de lluvia:** 191/191 por pipeline en `Reports/Validation/RainDensity20261009`; conserva las 189 anteriores. Densidad editable desde el controlador, tasa efectiva/estimación y contador actualizado durante Play. A 12 impactos/s y factores de 0,5, la configuración produce unas 1,2 ondas simultáneas; la guía incluye una prueba a 200 impactos/s. Los perfiles existentes conservan sus valores.
 - **Superficies:** ambos shaders propios ofrecen charcos por máscara, coat, suavidad y normal atenuada, con iluminación real y sin emisión artística. HDRP comparte respuesta en color/profundidad/motion vectors; comparación localizada PASS. Asfalto v2 de imagegen a 2 m integrado; fuentes/normal/AO anteriores conservados como recursos provisionales.
 - **Calidad física/editor:** reconstrucción por dependencias transaccional; Undo/Redo recupera mallas y referencias. Techo abovedado deja libre la calzada; diagnóstico de gálibo considera las caras inferiores estructurales. Restauración de Terrain persiste al guardar y rechaza conflictos externos.
@@ -173,8 +173,8 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 - **Distribución local:** Core + visuales URP/HDRP 0.2.0-preview.1 exportados y aceptados en consumidores nuevos sin Library. Starter/render, señales, overrides de vereda, VFX, elevación/final y builds Windows64 Development PASS en ambos. ZIP con manual portable, instalación, licencia y notas; 309 archivos/160 GUID auditados y 20 entradas del ZIP con CRC/hashes verificados. Core solo conserva evidencia histórica 0.1.1, sin repetir esa variante. URL Git/otro equipo, actualización y publicación siguen pendientes.
 - **Pendiente inmediato:** aprobar/reemplazar arte final; revisar compresión, mipmaps, repetición, probes/día/noche y VFX iluminados/refracción/orden transparente. Final recto y materiales de vereda por lado funcionales; transiciones y perfiles geométricos de vereda siguen abiertos. Optimización, accesibilidad, normativa y presupuesto GPU en hardware mínimo continúan pendientes.
 - **Entorno:** Unity MCP no respondió. Unity CLI funciona al ejecutarse con acceso al servicio local de licencias fuera del sandbox; el primer intento restringido falló.
-- **Última verificación:** 2026-10-27; instalación por tarball 0.2.0-preview.2 en proyectos nuevos, 254/254 pruebas por pipeline en Unity 6000.6.7f1. ZIP con hashes/CRC y mínimo UPM verificados. [Informe de entrega](Reports/Validation/UserRelease20261027/0.2.0-preview.2/README.md). Los builds Windows y las mediciones de rendimiento conservan su evidencia del ciclo anterior.
-- **Siguiente paso:** transiciones de ancho/carriles y perfiles geométricos de vereda; mantener compatibilidad e IDs. Revisar candidatos PBR/VFX y medir recorrido/overdraw/GPU en hardware mínimo antes de aprobar recursos finales. Dividir/unir, reglas compartidas, normativa/accesibilidad, URL Git/otro equipo y publicación siguen pendientes. No repetir verificaciones aprobadas salvo cambios, fallos o incertidumbre nueva.
+- **Última verificación:** 2026-10-28; paquetes instalados, creación y funciones anteriores PASS en URP/HDRP. Horneado con clipping, estados visuales/físicos y reapertura PASS. Builds finales y evidencia de player detallados en el ciclo de autopistas.
+- **Siguiente paso:** completar replay pareado y comprobación visual de estados día/noche/seco/mojado para certificar el presupuesto incremental; medir residencia/cargas y aprobar arte en hardware de referencia. Perfiles geométricos de vereda, normativa/accesibilidad, URL Git/otro equipo y publicación siguen pendientes.
 
 ## Gates de calidad para objetivo AAA
 
@@ -182,8 +182,8 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 
 | Gate | Estado | Evidencia o bloqueo |
 | --- | --- | --- |
-| Geometría, red y estructuras | PASS PROTOTIPO | Barrio de 996 m, grafo, alturas, T/X, puente/túnel y Terrain; faltan transiciones y casos arbitrarios |
-| Regresión automatizada | PASS | 254/254 por pipeline desde tarballs 0.2.0-preview.2 en proyectos nuevos con Unity 6000.6.7f1 |
+| Geometría, red y estructuras | PASS PREVIEW TÉCNICA | Barrio, alturas, T/X, estructuras/Terrain, rulos, ramales, rotondas y perfiles por estación; ejemplo de 10 km |
+| Regresión automatizada | PASS | 322/322 por pipeline desde tarballs 0.3.0-preview.1 en proyectos nuevos con Unity 6000.6.7f1 |
 | Flujo de editor | PARCIAL | Menú de conexiones, reconstrucción y estructuras con Undo/Redo; faltan dividir/unir y previsualización |
 | Física y accesibilidad | PARCIAL | Marcos/colliders 3D, estructuras y rampas de cochera probados; faltan accesibilidad y recorrido integral |
 | Render pipelines | PASS PROTOTIPO | Barrio y creación en URP/HDRP; shader HDRP propio y localización de charcos PASS |
@@ -231,6 +231,8 @@ Usar [CICLO_REDES_ESTRUCTURAS.md](CICLO_REDES_ESTRUCTURAS.md) como checklist det
 No ejecutar dos editores sobre el mismo proyecto. Los logs locales `unity-*.log` están ignorados por Git; los informes resumidos permanecen en `Reports`. Git local inicializado el 2026-10-04 en `main`, con exclusiones de Unity/Blender y atributos de texto/binarios; remoto pendiente de definir.
 
 ## Bitácora
+
+- **2026-10-28 — Autopistas y mundo abierto:** preview 0.3.0-preview.1 con clotoides, perfiles por estación, rulos, ramales, rotondas de 1–4 carriles, grafo dirigido esquema 3 y streaming por sectores. Regresión 319/319 por pipeline; capturas técnicas y paquetes auditados. El [ciclo](CICLO_AUTOPISTAS_ROTONDAS.md) detalla aceptación y límites de rendimiento/arte.
 
 - **2026-10-27 — Paquetes preview.2:** Core/URP/HDRP con versión coordinada 0.2.0-preview.2 y Unity mínimo 6000.6.7f1. Incluye baldosas corregidas. Instalación en proyectos nuevos: 254/254 pruebas por pipeline; archivos y ZIP auditados. [Entrega](Reports/Validation/UserRelease20261027/0.2.0-preview.2/README.md).
 

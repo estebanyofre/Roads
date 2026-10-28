@@ -94,7 +94,7 @@ Preview instalable para evaluación. Materiales de desarrollo; arte AAA, normati
 
 No copiar scripts sueltos a Assets ni instalar los visuales sobre copias previas con los mismos GUID. Para actualizar una escena, guardar respaldo y reconstruir su RoadNetwork; restaurar Terrain antes de quitar estructuras con excavación.
 
-La instalación no configura cámara, luces ni el asset del pipeline. Core solo admite materiales propios; los visuales aportan shaders de superficie/VFX y materiales provisionales. La generación completa de redes en runtime y las transiciones/dividir-unir siguen pendientes.
+La instalación no configura cámara, luces ni el asset del pipeline. Core solo admite materiales propios; los visuales aportan shaders de superficie/VFX y materiales provisionales. Incluye trazados compuestos y clotoides, rampas, rulos, rotondas, grafo de carriles y bake en sectores con carga asíncrona. La generación completa de redes en runtime sigue pendiente; el arte final y 60 fps requieren evaluación y mediciones reales.
 """.encode("utf-8")
     files["release-manifest.json"] = manifest_bytes
     inventory = {"schemaVersion": 1, "version": version, "kind": "development-preview",

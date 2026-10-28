@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-28",
+  "version": "0.3.0-preview.1",
+  "functionalStatus": "PASS",
+  "testsPerPipeline": 322,
+  "failed": 0,
+  "skipped": 0,
+  "referenceFullFrameBudgetObserved": "PASS",
+  "incrementalBudgetQualification": "PENDING",
+  "visualAAAApproval": "PENDING",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "graphicsApi": "Direct3D11",
+  "memoryMeasurement": "Unity allocation snapshots, not peak or GPU memory",
+  "benchmarks": [
+    {
+      "pipeline": "urp",
+      "mode": "full",
+      "maxFullFrameP95Ms": 8.241602897644043,
+      "maxGpuP95Ms": 0.7413759827613831,
+      "maxCpuP95Ms": 8.251500129699707,
+      "minMeanDrawCalls": 166.0433349609375,
+      "maxMeanDrawCalls": 197.94166564941406,
+      "maxUnityAllocatedSnapshotBytes": 341838019,
+      "stallsOver50ms": 0,
+      "report": "highway-urp-benchmark.json"
+    },
+    {
+      "pipeline": "urp",
+      "mode": "streamed",
+      "maxFullFrameP95Ms": 7.831796169281006,
+      "maxGpuP95Ms": 0.7557119727134705,
+      "maxCpuP95Ms": 7.843100070953369,
+      "minMeanDrawCalls": 50.936668395996094,
+      "maxMeanDrawCalls": 63.56666564941406,
+      "maxUnityAllocatedSnapshotBytes": 335940021,
+      "stallsOver50ms": 0,
+      "report": "highway-urp-benchmark-streamed.json"
+    },
+    {
+      "pipeline": "hdrp",
+      "mode": "full",
+      "maxFullFrameP95Ms": 12.027097702026367,
+      "maxGpuP95Ms": 3.106816053390503,
+      "maxCpuP95Ms": 12.026599884033203,
+      "minMeanDrawCalls": 211.12832641601562,
+      "maxMeanDrawCalls": 211.12832641601562,
+      "maxUnityAllocatedSnapshotBytes": 380829926,
+      "stallsOver50ms": 1,
+      "report": "highway-hdrp-benchmark.json"
+    },
+    {
+      "pipeline": "hdrp",
+      "mode": "streamed",
+      "maxFullFrameP95Ms": 11.270599365234375,
+      "maxGpuP95Ms": 3.0197761058807373,
+      "maxCpuP95Ms": 11.2431001663208,
+      "minMeanDrawCalls": 74.26000213623047,
+      "maxMeanDrawCalls": 74.26000213623047,
+      "maxUnityAllocatedSnapshotBytes": 390234342,
+      "stallsOver50ms": 0,
+      "report": "highway-hdrp-benchmark-streamed.json"
+    }
+  ],
+  "evidenceHashes": [
+    {
+      "file": "Reports/Validation/highway-urp-benchmark.json",
+      "sha256": "a495539f01ac77649126e6253ab47083f9c67d10d51d4bc2ffb2801397148a01"
+    },
+    {
+      "file": "Reports/Validation/highway-urp-benchmark-streamed.json",
+      "sha256": "7e2bfa88daf5dcf2232dd42bd4cce681947b91ea04d9ed73915771b7ac9dc953"
+    },
+    {
+      "file": "Reports/Validation/highway-hdrp-benchmark.json",
+      "sha256": "6c2089dff5325c80975da52e8356b9d7f8351809847da58104704bed5f1e61ce"
+    },
+    {
+      "file": "Reports/Validation/highway-hdrp-benchmark-streamed.json",
+      "sha256": "75558517ffb3b1abebbfc23c5a7293e90cc3882869bf638da6bdf5cb6dfc7931"
+    }
+  ],
+  "zipSha256": "71a574cdb486fd9f49934efe3db5787a5852df679bdf75be20469d1522fb1497",
+  "limitation": "Separate-run p95 differences are diagnostic only. Paired replay, controlled streamed residency and calibrated/visually verified wet/night states remain required for incremental qualification. The fixture has provisional art and disconnected roundabout test areas."
+}

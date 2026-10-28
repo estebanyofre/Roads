@@ -14,6 +14,29 @@ namespace TramaRoads
         private const int DrivewayAcrossSegments = 8;
         private const float MinimumDrivewayTransitionLength = 0.1f;
 
+        public static Mesh BuildVariableSurface(string name, float[] stations,
+            Func<float, RoadPathSample> evaluateLocal, Func<float, float> left, Func<float, float> right, float offsetY)
+        {
+            ValidateStations(stations, evaluateLocal);
+            var vertices = new Vector3[stations.Length * 2];
+            var uv = new Vector2[vertices.Length];
+            var triangles = new int[(stations.Length - 1) * 6];
+            for (int i = 0; i < stations.Length; i++)
+            {
+                float a = left(stations[i]), b = right(stations[i]);
+                if (!Finite(a) || !Finite(b) || b - a <= 0.0001f) throw new ArgumentException("Variable surface has invalid width.");
+                var p = evaluateLocal(stations[i]); ValidateSample(p);
+                vertices[i * 2] = p.Position + p.Lateral * a + p.Normal * offsetY;
+                vertices[i * 2 + 1] = p.Position + p.Lateral * b + p.Normal * offsetY;
+                uv[i * 2] = new Vector2(a / 3f, stations[i] / 3f);
+                uv[i * 2 + 1] = new Vector2(b / 3f, stations[i] / 3f);
+                if (i + 1 < stations.Length)
+                { int t = i * 6, v = i * 2; triangles[t] = v; triangles[t+1] = v+2; triangles[t+2] = v+1;
+                  triangles[t+3] = v+1; triangles[t+4] = v+2; triangles[t+5] = v+3; }
+            }
+            return CreateMesh(name, vertices, uv, triangles);
+        }
+
         public static Mesh BuildSurface(string name, float[] stations,
             Func<float, RoadPathSample> evaluateLocal, float x0, float x1, float offsetY)
         {

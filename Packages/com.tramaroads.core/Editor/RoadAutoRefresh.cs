@@ -90,7 +90,7 @@ namespace TramaRoads.Editor
             if (target == null) return false;
             if (target is RoadSurfaceProfile || target is RoadBridgeKit || target is RoadTunnelKit) return true;
             if (!(target is Component component) || EditorUtility.IsPersistent(component)) return false;
-            if (!(target is RoadSection || target is RoadJunction || target is RoadColliderSettings || target is RoadStructureSpan || target is RoadEndCap)) return false;
+            if (!(target is RoadSection || target is RoadJunction || target is RoadColliderSettings || target is RoadStructureSpan || target is RoadEndCap || target is RoadNetworkPiece)) return false;
             var scene = component.gameObject.scene;
             return scene.IsValid() && scene.isLoaded && !EditorSceneManager.IsPreviewScene(scene) &&
                    PrefabStageUtility.GetPrefabStage(component.gameObject) == null;
@@ -235,6 +235,7 @@ namespace TramaRoads.Editor
             if (networks.Length > 1) { reason = "Hay varias redes en esta escena; seleccione la red que desea reconstruir."; return false; }
             if (networks.Length == 1)
                 return RoadNetworkEditor.TryRebuildWithUndo(networks[0], false, out reason);
+            if(target is RoadNetworkPiece piece)return RoadAdvancedEditingUtility.TryRebuild(piece,out reason);
             if (target is RoadJunction crossing) return RoadJunctionEditor.RebuildWithUndo(crossing, out reason);
             if (target is RoadStructureSpan structure)
             {

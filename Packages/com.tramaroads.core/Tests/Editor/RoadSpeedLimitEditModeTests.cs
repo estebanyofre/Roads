@@ -318,6 +318,51 @@ namespace TramaRoads.Tests
             return speed;
         }
 
+        [Test]
+        public void VariableProfilePlacesSpeedMarkingAndSignAtActualLaneAndShoulder()
+        {
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 0, laneWidth = 4, rightShoulder = 2 });
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 30, laneWidth = 4, rightShoulder = 2 });
+            section.speedLimits.Add(new SpeedLimitFeature
+            {
+                distance = 14, roadMarkingEnabled = true, signEnabled = true, laneIndex = 1,
+                signSide = RoadSectionSide.Right, markingDiameter = 1.6f
+            });
+            Assert.That(section.TryRebuild(out string error), Is.True, error);
+            var circle = FindMesh(Find("Speed marking 0 (km/h)"), "Circle");
+            Assert.That(circle.bounds.center.x, Is.EqualTo(2f).Within(0.01f));
+            Assert.That(circle.bounds.size.x, Is.EqualTo(1.6f).Within(0.01f));
+            Assert.That(Find("Speed limit 0 (km/h)").localPosition.x, Is.GreaterThan(6f));
+        }
+
+        [Test]
+        public void VariableProfileRejectsSpeedMarkingWiderThanLocalLane()
+        {
+            section.laneWidth = 4;
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 0, laneWidth = 4 });
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 14, laneWidth = 2 });
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 30, laneWidth = 4 });
+            section.speedLimits.Add(new SpeedLimitFeature
+            {
+                distance = 14, roadMarkingEnabled = true, signEnabled = false, laneIndex = 1, markingDiameter = 2.2f
+            });
+            Assert.That(section.TryValidateForRebuild(out string error, out _), Is.False);
+            Assert.That(error, Does.Contain("fit inside its lane"));
+        }
+
+        [Test]
+        public void VariableProfileRejectsSpeedMarkingTooCloseToActualCenterLine()
+        {
+            section.centerLine = CenterLineStyle.DoubleSolid;
+            section.crossSection.keys.Add(new RoadCrossSectionKey { station = 0, laneWidth = 2 });
+            section.speedLimits.Add(new SpeedLimitFeature
+            {
+                distance = 14, roadMarkingEnabled = true, signEnabled = false, laneIndex = 1, markingDiameter = 1.8f
+            });
+            Assert.That(section.TryValidateForRebuild(out string error, out _), Is.False);
+            Assert.That(error, Does.Contain("central line"));
+        }
+
         private Transform Find(string name)
         {
             return section.GetComponentsInChildren<Transform>(true)

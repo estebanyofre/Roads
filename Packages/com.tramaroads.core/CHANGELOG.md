@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0-preview.1 — 2026-10-28
+
+- Trazados compuestos y clotoides, sección transversal y sentidos explícitos, grafo de carriles y conectividad.
+- Inserción y edición de rampas y rulos, y rotondas configurables con movimientos, islas y colliders.
+- Bake de red en sectores, manifiesto y carga asíncrona de escenas con desplazamiento de origen.
+- Materiales y arte provisionales; rendimiento y arte final pendientes de evaluación.
+
 ## 0.2.0-preview.2 — 2026-10-27
 
 - Baldosas del cul-de-sac con la misma escala y continuidad de textura que las veredas de la calle; tangentes de sombreado regeneradas.

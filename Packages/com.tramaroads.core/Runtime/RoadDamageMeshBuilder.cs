@@ -143,7 +143,7 @@ namespace TramaRoads
         /// <summary>Visible asphalt excluding active damage rectangles. Collision can retain the original surface.</summary>
         public static Mesh BuildSurfaceWithCutouts(string name, float[] stations,
             Func<float, RoadPathSample> evaluateLocal, float halfRoad,
-            IList<RoadDamagePatchFeature> patches)
+            IList<RoadDamagePatchFeature> patches, Func<float,Vector2> surfaceBounds = null)
         {
             if (stations == null || stations.Length < 2 || evaluateLocal == null ||
                 !Finite(halfRoad) || halfRoad <= 0f || patches == null)
@@ -176,31 +176,38 @@ namespace TramaRoads
                         excluded.Add(new Vector2(patch.lateralOffset - patch.width * 0.5f,
                             patch.lateralOffset + patch.width * 0.5f));
                 excluded.Sort((a, b) => a.x.CompareTo(b.x));
-                float cursor = -halfRoad;
+                Vector2 startBounds=surfaceBounds!=null?surfaceBounds(start):new Vector2(-halfRoad,halfRoad);
+                Vector2 endBounds=surfaceBounds!=null?surfaceBounds(end):new Vector2(-halfRoad,halfRoad);
+                float cursor = startBounds.x, endCursor=endBounds.x;
                 foreach (Vector2 gap in excluded)
                 {
-                    if (gap.x > cursor) AddSurfaceQuad(vertices, uv, triangles, cursor, gap.x, start, end, evaluateLocal);
+                    if (gap.x > cursor && gap.x>endCursor) AddVariableSurfaceQuad(vertices, uv, triangles, cursor, gap.x, endCursor,gap.x,start, end, evaluateLocal);
                     cursor = Mathf.Max(cursor, gap.y);
+                    endCursor=Mathf.Max(endCursor,gap.y);
                 }
-                if (cursor < halfRoad) AddSurfaceQuad(vertices, uv, triangles, cursor, halfRoad, start, end, evaluateLocal);
+                if (cursor < startBounds.y && endCursor<endBounds.y) AddVariableSurfaceQuad(vertices, uv, triangles, cursor,startBounds.y,endCursor,endBounds.y,start, end,evaluateLocal);
             }
             return CreateMesh(name, vertices, uv, triangles);
         }
 
         private static void AddSurfaceQuad(List<Vector3> vertices, List<Vector2> uv, List<int> triangles,
             float x0, float x1, float start, float end, Func<float, RoadPathSample> evaluate)
+        { AddVariableSurfaceQuad(vertices,uv,triangles,x0,x1,x0,x1,start,end,evaluate); }
+
+        private static void AddVariableSurfaceQuad(List<Vector3> vertices,List<Vector2> uv,List<int> triangles,
+            float x0,float x1,float endX0,float endX1,float start,float end,Func<float,RoadPathSample> evaluate)
         {
             int first = vertices.Count;
             RoadPathSample a = Sample(evaluate, start);
             RoadPathSample b = Sample(evaluate, end);
             vertices.Add(a.Position + a.Lateral * x0);
             vertices.Add(a.Position + a.Lateral * x1);
-            vertices.Add(b.Position + b.Lateral * x0);
-            vertices.Add(b.Position + b.Lateral * x1);
+            vertices.Add(b.Position + b.Lateral * endX0);
+            vertices.Add(b.Position + b.Lateral * endX1);
             uv.Add(new Vector2(x0 / 3f, start / 3f));
             uv.Add(new Vector2(x1 / 3f, start / 3f));
-            uv.Add(new Vector2(x0 / 3f, end / 3f));
-            uv.Add(new Vector2(x1 / 3f, end / 3f));
+            uv.Add(new Vector2(endX0 / 3f, end / 3f));
+            uv.Add(new Vector2(endX1 / 3f, end / 3f));
             Quad(triangles, first, first + 1, first + 2, first + 3);
         }
 

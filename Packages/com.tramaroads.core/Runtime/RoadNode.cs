@@ -7,7 +7,9 @@ namespace TramaRoads
     public enum RoadNodeKind
     {
         Section,
-        Junction
+        Junction,
+        Ramp,
+        Roundabout
     }
 
     /// <summary>A stable section or junction port stored as part of a graph node.</summary>
@@ -20,10 +22,13 @@ namespace TramaRoads
         [SerializeField] private RoadJunction junction;
         [SerializeField] private string junctionAccessId;
         [SerializeField] private string connectedPortId;
+        [SerializeField] private RoadNetworkPiece piece;
+        [SerializeField] internal float station = -1f;
 
         public string Id => id;
         public string ConnectedPortId => connectedPortId;
         public bool IsJunctionPort => !string.IsNullOrEmpty(junctionAccessId);
+        public RoadNetworkPiece Piece => piece;
         public RoadSection Section => section != null ? section : Access != null ? Access.section : null;
         public RoadConnectorEnd SectionEnd => sectionEnd;
         public RoadJunction Junction => junction;
@@ -31,10 +36,12 @@ namespace TramaRoads
         public RoadJunctionDirection? Direction => Access != null
             ? Access.direction
             : (RoadJunctionDirection?)null;
-        public RoadConnector? SectionConnector => section != null
+        public RoadConnector? SectionConnector => piece != null ? piece.GetPortConnector(id) : station >= 0f && section != null
+            ? StationConnector() : section != null
             ? section.GetConnector(sectionEnd).WithConnectedPortId(connectedPortId)
             : (RoadConnector?)null;
-        public RoadConnector? ConnectedSectionConnector => section != null
+        public RoadConnector? ConnectedSectionConnector => piece != null ? piece.GetPortConnector(id) : station >= 0f && section != null
+            ? StationConnector() : section != null
             ? section.GetConnector(sectionEnd).WithConnectedPortId(connectedPortId)
             : Access != null && Access.section != null
                 ? Access.section.GetConnector(Access.end).WithConnectedPortId(connectedPortId)
@@ -43,6 +50,19 @@ namespace TramaRoads
         public RoadConnector? Connector => ConnectedSectionConnector;
 
         private RoadNodePort() { }
+        private RoadConnector StationConnector()
+        {
+            var sample=section.EvaluatePath(station);var profile=section.EvaluateCrossSection(station);
+            return new RoadConnector(sectionEnd,id,sample.Position,sample.Tangent,sample.Normal,sample.GradePercent,
+                profile.LaneCount,profile.LaneWidth,section.EffectiveLeftSidewalkWidth,section.EffectiveRightSidewalkWidth,connectedPortId);
+        }
+        internal RoadNodePort(RoadSection owner,float atStation,string portId)
+        { SetStation(owner,atStation,portId); }
+        internal void SetStation(RoadSection owner,float atStation,string portId)
+        { section=owner;station=atStation;id=portId;piece=null;junction=null;junctionAccessId=null; }
+        internal RoadNodePort(RoadNetworkPiece owner,string portId) { SetPiece(owner,portId); }
+        internal void SetPiece(RoadNetworkPiece owner,string portId)
+        { piece=owner;id=portId;section=null;junction=null;junctionAccessId=null;station=-1f; }
 
         internal RoadNodePort(RoadSection owner, RoadConnectorEnd end)
         {
@@ -56,6 +76,7 @@ namespace TramaRoads
 
         internal void SetSection(RoadSection owner, RoadConnectorEnd end)
         {
+            piece = null; station = -1f;
             section = owner;
             sectionEnd = end;
             junction = null;
@@ -65,6 +86,7 @@ namespace TramaRoads
 
         internal void SetJunction(RoadJunction owner, RoadJunctionAccess access)
         {
+            piece = null; station = -1f;
             section = null;
             junction = owner;
             junctionAccessId = access != null ? access.StableId : null;
@@ -101,12 +123,14 @@ namespace TramaRoads
         [SerializeField] private RoadNodeKind kind;
         [SerializeField] private RoadSection section;
         [SerializeField] private RoadJunction junction;
+        [SerializeField] private RoadNetworkPiece piece;
         [SerializeField] private List<RoadNodePort> ports = new List<RoadNodePort>();
 
         public string Id => id;
         public RoadNodeKind Kind => kind;
         public RoadSection Section => section;
         public RoadJunction Junction => junction;
+        public RoadNetworkPiece Piece => piece;
         public IReadOnlyList<RoadNodePort> Ports => ports;
         public string StartPortId => GetSectionPortId(RoadConnectorEnd.Start);
         public string EndPortId => GetSectionPortId(RoadConnectorEnd.End);
@@ -114,6 +138,13 @@ namespace TramaRoads
         public RoadConnector EndPort => section != null ? section.EndConnector : default;
 
         private RoadNode() { }
+        internal RoadNode(RoadNetworkPiece value) { SetPiece(value); }
+        internal void SetPiece(RoadNetworkPiece value)
+        {
+            piece=value;section=null;junction=null;id=value.StableId;
+            kind=value is RoadRamp?RoadNodeKind.Ramp:RoadNodeKind.Roundabout;
+            var desired=new List<RoadNodePort>();foreach(string port in value.PortIds)desired.Add(new RoadNodePort(value,port));ReplacePorts(desired);
+        }
 
         internal RoadNode(RoadSection section)
         {
@@ -127,6 +158,7 @@ namespace TramaRoads
 
         internal void SetSection(RoadSection value)
         {
+            piece = null;
             kind = RoadNodeKind.Section;
             section = value;
             junction = null;
@@ -136,12 +168,19 @@ namespace TramaRoads
             {
                 desiredPorts.Add(new RoadNodePort(value, RoadConnectorEnd.Start));
                 desiredPorts.Add(new RoadNodePort(value, RoadConnectorEnd.End));
+                foreach(var ramp in UnityEngine.Object.FindObjectsByType<RoadRamp>(FindObjectsInactive.Include))
+                    if(ramp.source==value)
+                    {
+                        desiredPorts.Add(new RoadNodePort(value,ramp.station,value.StableId+":"+ramp.StableId+":start"));
+                        desiredPorts.Add(new RoadNodePort(value,ramp.EndStation,value.StableId+":"+ramp.StableId+":end"));
+                    }
             }
             ReplacePorts(desiredPorts);
         }
 
         internal void SetJunction(RoadJunction value)
         {
+            piece = null;
             kind = RoadNodeKind.Junction;
             section = null;
             junction = value;
@@ -187,7 +226,9 @@ namespace TramaRoads
             {
                 if (existing.TryGetValue(desired.Id, out RoadNodePort port))
                 {
-                    if (desired.IsJunctionPort)
+                    if(desired.Piece!=null) port.SetPiece(desired.Piece,desired.Id);
+                    else if(desired.station>=0f) port.SetStation(desired.Section,desired.station,desired.Id);
+                    else if (desired.IsJunctionPort)
                         port.SetJunction(desired.Junction, desired.Access);
                     else
                         port.SetSection(desired.Section, desired.SectionEnd);

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-10-28",
+  "status": "PASS",
+  "scope": "Read-only tarball audit, source byte comparison and installed SRP meta verification; no extraction.",
+  "releaseManifestSha256": "1ed5117f0e40abd981fd00cf7a12f675b1c7f3bd0b26db44bf89117553e25385",
+  "packages": [
+    {
+      "name": "com.tramaroads.core",
+      "version": "0.3.0-preview.1",
+      "tarball": "com.tramaroads.core-0.3.0-preview.1.tgz",
+      "bytes": 25052414,
+      "sha256": "77f24d6b32bd3bff29e26993737c4f2cbe0e3cda5851f7911e8e5fd56e7da0cd",
+      "fileCount": 301,
+      "directoryCount": 10,
+      "issues": []
+    },
+    {
+      "name": "com.tramaroads.hdrp",
+      "version": "0.3.0-preview.1",
+      "tarball": "com.tramaroads.hdrp-0.3.0-preview.1.tgz",
+      "bytes": 10681,
+      "sha256": "6805f3a92c59444ed9abe9877068b2d2d554bb08762da727c61d438e41d5c4ba",
+      "fileCount": 34,
+      "directoryCount": 5,
+      "issues": []
+    },
+    {
+      "name": "com.tramaroads.urp",
+      "version": "0.3.0-preview.1",
+      "tarball": "com.tramaroads.urp-0.3.0-preview.1.tgz",
+      "bytes": 8535,
+      "sha256": "20368134c1b9bb9d2da7f218a494cf3ab7fbdc883fcb860399d555db702f579c",
+      "fileCount": 32,
+      "directoryCount": 5,
+      "issues": []
+    }
+  ],
+  "guidAudit": {
+    "definitionsFound": 189,
+    "duplicateGuids": {},
+    "internalReferenceCount": 27,
+    "externalReferenceCount": 30,
+    "builtinReferenceCount": 0,
+    "externalDependencies": [
+      {
+        "guid": "6e4ae4064600d784cac1e41a9e6f2e59",
+        "package": "com.unity.render-pipelines.high-definition",
+        "verifiedLocalMetaPaths": [
+          "Unity/TramaRoadsHDRP/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Runtime/Material/Lit/Lit.shader.meta",
+          "Unity/TramaRoadsUPMHDRPHighway030b/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Runtime/Material/Lit/Lit.shader.meta",
+          "Unity/TramaRoadsUPMHDRPHighway030c/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Runtime/Material/Lit/Lit.shader.meta",
+          "Unity/TramaRoadsUPMHDRPPreview2Oct27/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Runtime/Material/Lit/Lit.shader.meta"
+        ]
+      },
+      {
+        "guid": "933532a4fcc9baf4fa0491de14d08ed7",
+        "package": "com.unity.render-pipelines.universal",
+        "verifiedLocalMetaPaths": [
+          "Unity/TramaRoadsURP/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Shaders/Lit.shader.meta",
+          "Unity/TramaRoadsUPMURPHighway030/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Shaders/Lit.shader.meta",
+          "Unity/TramaRoadsUPMURPHighway030b/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Shaders/Lit.shader.meta",
+          "Unity/TramaRoadsUPMURPHighway030c/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Shaders/Lit.shader.meta",
+          "Unity/TramaRoadsUPMURPPreview2Oct27/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Shaders/Lit.shader.meta"
+        ]
+      },
+      {
+        "guid": "d0353a89b1f911e48b9e16bdc9f2e058",
+        "package": "com.unity.render-pipelines.universal",
+        "verifiedLocalMetaPaths": [
+          "Unity/TramaRoadsURP/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Editor/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMURPHighway030/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Editor/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMURPHighway030b/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Editor/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMURPHighway030c/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Editor/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMURPPreview2Oct27/Library/PackageCache/com.unity.render-pipelines.universal@ffe395a3a1d1/Editor/AssetVersion.cs.meta"
+        ]
+      },
+      {
+        "guid": "da692e001514ec24dbc4cca1949ff7e8",
+        "package": "com.unity.render-pipelines.high-definition",
+        "verifiedLocalMetaPaths": [
+          "Unity/TramaRoadsHDRP/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Editor/AssetProcessors/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMHDRPHighway030b/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Editor/AssetProcessors/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMHDRPHighway030c/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Editor/AssetProcessors/AssetVersion.cs.meta",
+          "Unity/TramaRoadsUPMHDRPPreview2Oct27/Library/PackageCache/com.unity.render-pipelines.high-definition@49ad9dd6ab9a/Editor/AssetProcessors/AssetVersion.cs.meta"
+        ]
+      }
+    ],
+    "unresolvedReferences": []
+  },
+  "issues": []
+}
