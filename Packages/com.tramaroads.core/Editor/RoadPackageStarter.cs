@@ -225,6 +225,68 @@ namespace TramaRoads.Editor
             }
         }
 
+        /// <summary>
+        /// Materials for a new standalone road: copied from an existing road in the scene, else the
+        /// installed URP/HDRP visual package, else reused or newly created Starter Lit materials.
+        /// Order: asphalt, sidewalk, curb, white paint, yellow paint, sign border, sign text.
+        /// </summary>
+        internal static bool TryResolveDefaultMaterials(Scene scene, out Material[] materials,
+            out RoadSurfaceProfile surfaceProfile, out string reason)
+        {
+            materials = null;
+            surfaceProfile = null;
+            RoadSection template = UnityEngine.Object.FindObjectsByType<RoadSection>(FindObjectsInactive.Include)
+                .Where(section => section != null && section.gameObject.scene == scene && section.asphaltMaterial != null)
+                .OrderBy(section => section.StableId, StringComparer.Ordinal)
+                .FirstOrDefault();
+            if (template != null)
+            {
+                materials = new[]
+                {
+                    template.asphaltMaterial, template.sidewalkMaterial, template.curbMaterial,
+                    template.whiteMarkingMaterial, template.yellowMarkingMaterial,
+                    template.signBorderMaterial, template.signTextMaterial
+                };
+                surfaceProfile = template.surfaceProfile;
+                reason = null;
+                return true;
+            }
+
+            if (!TryBuildMaterialPlan(out MaterialPlan plan, out reason))
+                return false;
+            if (!plan.UsesPackageMaterials)
+            {
+                string[] names = { "Asphalt", "Sidewalk", "Curb", "PaintWhite", "PaintYellow", "SignRed", "SignText" };
+                Material[] existing = names
+                    .Select(name => AssetDatabase.LoadAssetAtPath<Material>(FallbackMaterialFolder + "/Starter" + name + ".mat"))
+                    .ToArray();
+                if (existing.All(material => material != null && IsShaderCompatible(material.shader, plan.Pipeline)))
+                    plan.Materials = existing;
+                else if (!CanCreateFallbackMaterials(out reason) || !CreateFallbackMaterials(plan, out reason))
+                {
+                    DeleteCreatedMaterialAssets(plan);
+                    return false;
+                }
+            }
+            materials = plan.Materials;
+            surfaceProfile = plan.SurfaceProfile;
+            return true;
+        }
+
+        internal static void ApplyMaterials(RoadSection section, Material[] materials, RoadSurfaceProfile surfaceProfile)
+        {
+            if (section == null || materials == null || materials.Length < 7)
+                return;
+            section.asphaltMaterial = materials[0];
+            section.sidewalkMaterial = materials[1];
+            section.curbMaterial = materials[2];
+            section.whiteMarkingMaterial = materials[3];
+            section.yellowMarkingMaterial = materials[4];
+            section.signBorderMaterial = materials[5];
+            section.signTextMaterial = materials[6];
+            section.surfaceProfile = surfaceProfile;
+        }
+
         private static bool TryGetActiveScene(out Scene scene, out string reason)
         {
             scene = SceneManager.GetActiveScene();

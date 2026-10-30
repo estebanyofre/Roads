@@ -24,17 +24,27 @@ namespace TramaRoads
     /// explicit editor action; this component never edits terrain from OnValidate.
     /// </summary>
     [DisallowMultipleComponent]
+    [AddComponentMenu("Trama Roads/Road Structure (Bridge or Tunnel)")]
     public sealed class RoadStructureSpan : MonoBehaviour
     {
         private void OnValidate() => RoadEditorChangeNotifications.Notify(this);
+        [Tooltip("Road carried by the structure. Empty uses the RoadSection on this GameObject.")]
         [SerializeField] private RoadSection section;
+        [Tooltip("Bridge or tunnel.")]
         [SerializeField] private RoadStructureKind kind;
+        [Tooltip("Station where the structure begins, in metres along the road.")]
         [SerializeField, Min(0f)] private float startStation;
+        [Tooltip("Station where the structure ends, in metres along the road.")]
         [SerializeField, Min(0f)] private float endStation = 30f;
+        [Tooltip("Reusable bridge kit (deck, piers, barriers and materials).")]
         [SerializeField] private RoadBridgeKit bridgeKit;
+        [Tooltip("Reusable tunnel kit (portal, lining, lights and materials).")]
         [SerializeField] private RoadTunnelKit tunnelKit;
+        [Tooltip("Optional reversible Terrain excavation. Applied only by an explicit Build / Update Structure.")]
         [SerializeField] private RoadTerrainExcavationSettings excavation = new RoadTerrainExcavationSettings();
+        [Tooltip("Pier and abutment placement for bridges.")]
         [SerializeField] private RoadBridgeSupportSettings bridgeSupportSettings = new RoadBridgeSupportSettings();
+        [Tooltip("Ends of a bridge that are broken off (destroyed bridge).")]
         [SerializeField] private RoadBridgeCutEnds bridgeCutEnds = RoadBridgeCutEnds.None;
         [SerializeField, HideInInspector] private string stableId;
 

@@ -115,21 +115,21 @@ namespace TramaRoads.Editor
     {
         private RoadSection source;private float station;private RoadRampKind kind;private RoadSectionSide side=RoadSectionSide.Right;
         private RoadTravelDirection direction;private int lanes=1;private string diagnostic;
-        [MenuItem("Tools/Trama Roads/Autopistas/Insertar salida o incorporación")]
+        [MenuItem("Tools/Trama Roads/Highway/Insert Exit or Entrance Ramp", false, 30)]
         public static void Open()
         {
-            var window=GetWindow<RoadRampCreationWindow>("Insertar ramal");
+            var window=GetWindow<RoadRampCreationWindow>(RoadText.T("ramp.window"));
             window.source=Selection.activeGameObject!=null?Selection.activeGameObject.GetComponent<RoadSection>():null;
             window.station=window.source!=null?Mathf.Max(0f,(window.source.PathLength-140f)*0.5f):0f;
         }
         private void OnGUI()
         {
-            source=(RoadSection)EditorGUILayout.ObjectField("Calle principal",source,typeof(RoadSection),true);
-            if(source!=null)station=EditorGUILayout.Slider("Estación (m)",station,0f,source.PathLength);
-            kind=(RoadRampKind)EditorGUILayout.EnumPopup("Tipo",kind);side=(RoadSectionSide)EditorGUILayout.EnumPopup("Lado",side);
-            direction=(RoadTravelDirection)EditorGUILayout.EnumPopup("Circulación",direction);lanes=EditorGUILayout.IntSlider("Carriles del ramal",lanes,1,2);
-            EditorGUILayout.HelpBox("Seleccione una estación sobre la calle. Se reservan 140 m para desaceleración/aceleración y separación; luego podrá ajustar las medidas en el ramal.",MessageType.Info);
-            if(GUILayout.Button("Crear y conectar"))
+            source=(RoadSection)EditorGUILayout.ObjectField(RoadText.T("ramp.mainRoad"),source,typeof(RoadSection),true);
+            if(source!=null)station=EditorGUILayout.Slider(RoadText.T("ramp.station"),station,0f,source.PathLength);
+            kind=(RoadRampKind)EditorGUILayout.EnumPopup(RoadText.T("ramp.kind"),kind);side=(RoadSectionSide)EditorGUILayout.EnumPopup(RoadText.T("ramp.side"),side);
+            direction=(RoadTravelDirection)EditorGUILayout.EnumPopup(RoadText.T("ramp.direction"),direction);lanes=EditorGUILayout.IntSlider(RoadText.T("ramp.lanes"),lanes,1,2);
+            EditorGUILayout.HelpBox(RoadText.T("ramp.help"),MessageType.Info);
+            if(GUILayout.Button(RoadText.T("ramp.create")))
                 if(!RoadAdvancedEditingUtility.TryCreateRamp(source,station,kind,side,direction,lanes,out _,out diagnostic))Repaint();
                 else { diagnostic=null;SceneView.RepaintAll(); }
             if(!string.IsNullOrEmpty(diagnostic))EditorGUILayout.HelpBox(diagnostic,MessageType.Warning);
@@ -145,16 +145,19 @@ namespace TramaRoads.Editor
             var piece=(RoadNetworkPiece)target;RoadAutoRefresh.DrawControls(targets);
             if(DrawDefaultInspector())RoadAutoRefresh.Request(piece);
             if(!piece.TryValidate(out string validation))EditorGUILayout.HelpBox(validation,MessageType.Warning);
-            if(GUILayout.Button("Reconstruir pieza y conexiones"))RoadAdvancedEditingUtility.TryRebuild(piece,out diagnostic);
+            if(GUILayout.Button(RoadText.T("piece.rebuild")))RoadAdvancedEditingUtility.TryRebuild(piece,out diagnostic);
             if(piece is RoadRamp ramp)
             {
                 using(new EditorGUI.DisabledScope(ramp.branchSection!=null))
                 {
-                    if(GUILayout.Button("Agregar rulo izquierdo (270°)"))RoadAdvancedEditingUtility.TryAddLoop(ramp,true,out _,out diagnostic);
-                    if(GUILayout.Button("Agregar rulo derecho (270°)"))RoadAdvancedEditingUtility.TryAddLoop(ramp,false,out _,out diagnostic);
+                    if(GUILayout.Button(RoadText.T("piece.loopLeft")))RoadAdvancedEditingUtility.TryAddLoop(ramp,true,out _,out diagnostic);
+                    if(GUILayout.Button(RoadText.T("piece.loopRight")))RoadAdvancedEditingUtility.TryAddLoop(ramp,false,out _,out diagnostic);
                 }
             }
-            if(piece is RoadRoundabout roundabout && GUILayout.Button("Alinear accesos conectados"))
+            if(piece is RoadRoundabout freeAccesses && freeAccesses.accesses.Exists(access=>access!=null&&access.section==null) &&
+               GUILayout.Button(RoadText.T("piece.addApproaches")))
+                RoadRoundaboutCreationUtility.TryAddMissingApproaches(freeAccesses,30f,out diagnostic);
+            if(piece is RoadRoundabout roundabout && GUILayout.Button(RoadText.T("piece.alignAccesses")))
             {
                 Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
                 try
@@ -169,7 +172,7 @@ namespace TramaRoads.Editor
                 catch(Exception ex){Undo.RevertAllDownToGroup(group);diagnostic=ex.Message;}
                 finally{Undo.CollapseUndoOperations(group);}
             }
-            if(GUILayout.Button("Eliminar pieza y restaurar calle"))RoadAdvancedEditingUtility.TryDelete(piece,out diagnostic);
+            if(GUILayout.Button(RoadText.T("piece.delete")))RoadAdvancedEditingUtility.TryDelete(piece,out diagnostic);
             if(!string.IsNullOrEmpty(diagnostic))EditorGUILayout.HelpBox(diagnostic,MessageType.Warning);
         }
         private void OnSceneGUI()
@@ -178,7 +181,12 @@ namespace TramaRoads.Editor
             if(piece is RoadRamp ramp && ramp.source!=null)
             {
                 Handles.color=Color.cyan;
-                for(int lane=0;lane<ramp.laneCount;lane++)for(int i=0;i<64;i++)Handles.DrawLine(ramp.EvaluateLane(i/64f,lane).Position,ramp.EvaluateLane((i+1)/64f,lane).Position);
+                for(int lane=0;lane<ramp.laneCount;lane++)
+                {
+                    var line=new Vector3[33];
+                    for(int i=0;i<line.Length;i++)line[i]=ramp.EvaluateLane(i/32f,lane).Position;
+                    Handles.DrawPolyLine(line);
+                }
                 Vector3 p=ramp.source.EvaluatePath(ramp.station).Position;
                 EditorGUI.BeginChangeCheck();Vector3 moved=Handles.Slider(p,ramp.source.EvaluatePath(ramp.station).Tangent);
                 if(EditorGUI.EndChangeCheck())
@@ -189,10 +197,36 @@ namespace TramaRoads.Editor
                 Handles.color=Color.cyan;Handles.DrawWireDisc(roundabout.transform.position,roundabout.transform.up,roundabout.OuterRadius);
                 EditorGUI.BeginChangeCheck();float radius=Handles.RadiusHandle(roundabout.transform.rotation,roundabout.transform.position,roundabout.islandRadius);
                 if(EditorGUI.EndChangeCheck()){Undo.RecordObject(roundabout,"Cambiar radio de rotonda");roundabout.islandRadius=Mathf.Max(3f,radius);RoadAutoRefresh.Request(roundabout);}
+                for(int i=0;i<roundabout.accesses.Count;i++)
+                {
+                    var access=roundabout.accesses[i];if(access==null)continue;
+                    Vector3 radial=roundabout.transform.TransformDirection(roundabout.LocalRadial(access.angleDegrees));
+                    Vector3 at=roundabout.transform.position+radial*(roundabout.OuterRadius+access.length*0.5f)+Vector3.up*0.3f;
+                    float size=HandleUtility.GetHandleSize(at)*0.08f;
+                    Handles.color=access.section!=null?Color.gray:new Color(1f,0.85f,0.2f);
+                    Handles.Label(at+Vector3.up*size*3f,RoadText.T("handle.access",i,access.angleDegrees),EditorStyles.miniBoldLabel);
+                    if(access.section!=null){Handles.SphereHandleCap(0,at,Quaternion.identity,size,EventType.Repaint);continue;}
+                    EditorGUI.BeginChangeCheck();Vector3 moved=Handles.FreeMoveHandle(at,size*1.4f,Vector3.zero,Handles.SphereHandleCap);
+                    if(EditorGUI.EndChangeCheck())
+                    {
+                        Vector3 local=roundabout.transform.InverseTransformPoint(moved);
+                        float angle=Mathf.Repeat(Mathf.Atan2(local.x,local.z)*Mathf.Rad2Deg,360f);
+                        RoadSectionHandles.ApplyChange(roundabout,"Move roundabout access",()=>access.angleDegrees=Mathf.Round(angle));
+                    }
+                }
             }
         }
-        [MenuItem("Tools/Trama Roads/Autopistas/Crear rotonda editable")]
+        [MenuItem("Tools/Trama Roads/Highway/Create Roundabout", false, 31)]
         public static void CreateRoundabout()
+        {
+            Vector3 point=RoadStandaloneCreationUtility.GetPlacementPoint(out _);
+            if(RoadRoundaboutCreationUtility.TryCreate(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene(),point,4,2,15f,30f,
+                RoadTypePresetLibrary.Active,out _,out string message))RoadEditorFeedback.Info(message);
+            else RoadEditorFeedback.Warning(message);
+        }
+
+        /// <summary>Roundabout without approach roads, placed at the Scene view pivot.</summary>
+        public static void CreateBareRoundabout()
         {
             Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
             try
@@ -203,7 +237,7 @@ namespace TramaRoads.Editor
                 if(!RoadAdvancedEditingUtility.TryRebuild(piece,out string error))throw new InvalidOperationException(error);
                 Selection.activeGameObject=go;
             }
-            catch(Exception ex){Undo.RevertAllDownToGroup(group);Debug.LogWarning(ex.Message);}
+            catch(Exception ex){Undo.RevertAllDownToGroup(group);RoadEditorFeedback.Warning(ex.Message);}
             finally{Undo.CollapseUndoOperations(group);}
         }
     }

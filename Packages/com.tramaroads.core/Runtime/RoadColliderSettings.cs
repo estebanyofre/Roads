@@ -8,6 +8,7 @@ namespace TramaRoads
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RoadSection))]
+    [AddComponentMenu("Trama Roads/Road Collider Settings")]
     public sealed class RoadColliderSettings : MonoBehaviour
     {
         private void OnValidate() => RoadEditorChangeNotifications.Notify(this);

@@ -10,10 +10,15 @@ namespace TramaRoads
         [SerializeField, HideInInspector] private string stableId;
         [Tooltip("Clockwise degrees from local forward. Traffic circulates counter-clockwise.")]
         public float angleDegrees;
+        [Tooltip("Lanes entering the ring from this access.")]
         [Range(1, 4)] public int entryLanes = 1;
+        [Tooltip("Lanes leaving the ring through this access.")]
         [Range(1, 4)] public int exitLanes = 1;
+        [Tooltip("Length of the flared mouth and splitter island, in metres.")]
         [Min(5f)] public float length = 20f;
+        [Tooltip("Approach road attached to this access. Use Align connected approaches after moving it.")]
         public RoadSection section;
+        [Tooltip("End of the approach road that meets the roundabout.")]
         public RoadConnectorEnd end = RoadConnectorEnd.Start;
         public string StableId { get { if (string.IsNullOrEmpty(stableId)) stableId = Guid.NewGuid().ToString("N"); return stableId; } }
         internal void RenewId() => stableId = Guid.NewGuid().ToString("N");
@@ -28,11 +33,16 @@ namespace TramaRoads
     }
 
     [DisallowMultipleComponent]
+    [AddComponentMenu("Trama Roads/Roundabout")]
     public sealed class RoadRoundabout : RoadNetworkPiece
     {
+        [Tooltip("Number of circulating lanes (1–4).")]
         [Range(1, 4)] public int laneCount = 2;
+        [Tooltip("Width of each circulating and approach lane, in metres. Approach roads must use the same lane width.")]
         [Min(2f)] public float laneWidth = 3.5f;
+        [Tooltip("Radius of the central island, in metres.")]
         [Min(3f)] public float islandRadius = 15f;
+        [Tooltip("Height of the central island curb, in metres.")]
         [Min(0.05f)] public float curbHeight = 0.18f;
         public List<RoadRoundaboutAccess> accesses = new List<RoadRoundaboutAccess>
         {

@@ -20,8 +20,21 @@ namespace TramaRoads.Editor
         {
             DrawDefaultInspector();
             EditorGUILayout.Space();
-            if (GUILayout.Button("Rebuild road network"))
+            if (GUILayout.Button(RoadText.T("network.rebuild")))
                 RebuildWithUndo((RoadNetwork)target);
+            if (GUILayout.Button(RoadText.T("network.validate")))
+            {
+                var network = (RoadNetwork)target;
+                var issues = RoadBuilderActions.ValidateScene(network.gameObject.scene);
+                if (issues.Count == 0)
+                    RoadEditorFeedback.Info(RoadText.T("builder.noIssues"), network);
+                foreach (RoadNetworkIssue issue in issues)
+                    Debug.LogWarning("Trama Roads: " + (issue.Context != null ? issue.Context.name + ": " : string.Empty) + issue.Message, issue.Context);
+                if (issues.Count > 0)
+                    RoadEditorFeedback.Warning(issues.Count + " " + RoadText.T("builder.issues").ToLowerInvariant() + ": " + issues[0].Message, network);
+            }
+            if (GUILayout.Button(RoadText.T("builder.title")))
+                RoadBuilderWindow.Open();
         }
 
         /// <summary>Rebuilds a complete scene network as one undoable editor operation.</summary>

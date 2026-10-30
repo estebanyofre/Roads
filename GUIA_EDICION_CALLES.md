@@ -2,9 +2,13 @@
 
 Proyecto de trabajo: `Unity/TramaRoadsURP`. Los consumidores `CleanAcceptance` se usan para pruebas aisladas. Este ciclo modifica el paquete fuente local; los instalables `0.1.1-preview.1` todavía corresponden al código anterior.
 
+## Road Builder y dibujo libre
+
+**Tools > Trama Roads > Road Builder** (`Alt+Shift+B`) reúne todas las piezas: dibujar calles, crecer desde un conector, cruces T/X y rotondas completos, rampas y rulos de autopista, elementos del tramo (cochera, daño, senda, velocidad, VFX), dividir/unir, insertar un cruce en el medio de una calle, validar, reconstruir y hornear. **Draw road** (`Alt+Shift+R`) traza con clics en la vista Scene; las esquinas se redondean con clotoide-arco-clotoide y los puntos cerca de un extremo libre se enganchan y conectan. Los puntos quedan en `RoadPathAuthoring` para editarlos luego arrastrándolos. El tipo de calle (`RoadTypePreset`) y los parámetros de piezas nuevas se eligen en la misma ventana o en **Preferences > Trama Roads**, donde también se elige el idioma (inglés o español). Detalle completo en el [manual de usuario](Packages/com.tramaroads.core/Documentation~/UserManual.md#road-builder-todas-las-piezas-en-una-ventana).
+
 ## Agregar desde un extremo
 
-Seleccionar el objeto que tiene `RoadSection`. En el Inspector, usar **Agregar desde inicio** o **Agregar desde final**. También se puede pulsar el punto del extremo en Scene, o abrir **Tools > Trama Roads > Crear desde una conexión libre**.
+Seleccionar el objeto que tiene `RoadSection`. En el Inspector, usar **Agregar desde inicio** o **Agregar desde final**. También se puede pulsar el punto del extremo en Scene, o abrir **Tools > Trama Roads > Add From Free Connector**.
 
 El menú permite calles rectas, curvas, T/X, puentes y túneles. Incluye **Elevación +3 m** y **Depresión −3 m / paso bajo nivel**: crean una rampa de 60 m, conservan el perfil en la unión y dejan cero pendiente residual al final. El plano de referencia puede aportar pendiente adicional. Son valores de trabajo editables, no parámetros normativos.
 
@@ -50,4 +54,4 @@ Para carriles distintos por acceso de T/X, consultar [la guía de perfiles de cr
 
 ## VFX
 
-Seleccionar el tramo y usar **Tools > Trama Roads > VFX > Agregar VFX al tramo seleccionado**. Lluvia, agua de ruedas y polvo se configuran de forma independiente en su perfil. Consultar [GUIA_VFX.md](GUIA_VFX.md) para activar la previsualización, conectar vehículos y conocer los límites de la implementación.
+Seleccionar el tramo y usar **Tools > Trama Roads > VFX > Add VFX to Selected Section**. Lluvia, agua de ruedas y polvo se configuran de forma independiente en su perfil. Consultar [GUIA_VFX.md](GUIA_VFX.md) para activar la previsualización, conectar vehículos y conocer los límites de la implementación.

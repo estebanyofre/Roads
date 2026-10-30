@@ -7,6 +7,7 @@ namespace TramaRoads
 {
     /// <summary>Versioned road graph imported from legacy section links, junctions and structures.</summary>
     [ExecuteAlways]
+    [AddComponentMenu("Trama Roads/Road Network")]
     public sealed class RoadNetwork : MonoBehaviour
     {
         public const int CurrentSchemaVersion = 3;

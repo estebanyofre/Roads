@@ -8,7 +8,7 @@ En `RoadSection`, el trazado **Composite** combina rectas, arcos y transiciones 
 
 ## Insertar salidas e incorporaciones
 
-Selecciona una `RoadSection` y abre **Tools > Trama Roads > Autopistas > Insertar salida o incorporación**. Elige calle, estación, tipo, lado, sentido y carriles y pulsa **Crear y conectar**. La herramienta reserva inicialmente 140 m, configurables después en el componente. El intervalo debe caber en la sección y no solaparse con otra rampa, cocheras ni estructuras. Los carriles y sentidos deben ser compatibles; consulta el diagnóstico del Inspector si la propuesta es inválida. Se conserva la última geometría válida. La inserción, reconstrucción y eliminación permiten Undo/Redo.
+Selecciona una `RoadSection` y abre **Tools > Trama Roads > Highway > Insert Exit or Entrance Ramp**. Elige calle, estación, tipo, lado, sentido y carriles y pulsa **Crear y conectar**. La herramienta reserva inicialmente 140 m, configurables después en el componente. El intervalo debe caber en la sección y no solaparse con otra rampa, cocheras ni estructuras. Los carriles y sentidos deben ser compatibles; consulta el diagnóstico del Inspector si la propuesta es inválida. Se conserva la última geometría válida. La inserción, reconstrucción y eliminación permiten Undo/Redo.
 
 En `RoadRamp` puedes agregar un rulo izquierdo o derecho de 270° a su puerto libre, o conectar una sección compatible. Comprueba alineación, sentidos y espacio disponible. Las marcas, colliders y transiciones deben revisarse para el diseño vial concreto.
 
@@ -16,7 +16,7 @@ Selecciona el tramo del rulo y utiliza **Medidas del rulo** para ajustar radio, 
 
 ## Rotondas
 
-Usa **Tools > Trama Roads > Autopistas > Crear rotonda editable**. El Inspector permite 1–4 carriles circulantes, 3–8 accesos, ángulos y cantidades de entrada/salida independientes. La rotonda requiere un plano horizontal; resuelve las pendientes en las aproximaciones. Las bocas no pueden superponerse. Asigna secciones y extremos compatibles y usa **Alinear accesos conectados** cuando sea necesario. El radio se edita en el Inspector o con el control de Scene.
+Usa **Tools > Trama Roads > Highway > Create Roundabout**. El Inspector permite 1–4 carriles circulantes, 3–8 accesos, ángulos y cantidades de entrada/salida independientes. La rotonda requiere un plano horizontal; resuelve las pendientes en las aproximaciones. Las bocas no pueden superponerse. Asigna secciones y extremos compatibles y usa **Alinear accesos conectados** cuando sea necesario. El radio se edita en el Inspector o con el control de Scene.
 
 La isla central y los separadores tienen colliders. Con la lista de movimientos vacía, cada carril de acceso se conecta al carril exterior. Para controlar los movimientos, agrega entradas con ID de acceso, tipo entrada/salida, índice de carril de acceso e índice de carril circular (0 es el interior). Una lista no vacía define únicamente los movimientos enumerados. Las conexiones no establecen prioridades automáticamente. Si una edición es inválida, corrígela usando el diagnóstico: se mantiene la geometría anterior.
 
@@ -25,8 +25,8 @@ Los controles de humedad y charcos de las piezas usan los shaders Trama de URP/H
 ## Preparar sectores para un mundo abierto
 
 1. Guarda la escena de autoría y reconstruye la `RoadNetwork`. Selecciona el objeto de la red.
-2. Ejecuta **Tools > Trama Roads > Mundo abierto > Hornear red seleccionada**. La opción predeterminada divide el resultado en sectores de 512 m y crea escenas y un `RoadWorldManifest` bajo `Assets/TramaRoadsUser`.
-3. Selecciona el manifiesto y ejecuta **Tools > Trama Roads > Mundo abierto > Incluir sectores del manifiesto en build**. Guarda la escena principal y revisa Build Settings.
+2. Ejecuta **Tools > Trama Roads > Open World > Bake Selected Network**. La opción predeterminada divide el resultado en sectores de 512 m y crea escenas y un manifiesto `RoadBakeManifest` (`RoadWorldManifest.asset`) bajo `Assets/TramaRoadsUser`.
+3. Selecciona el manifiesto y ejecuta **Tools > Trama Roads > Open World > Add Manifest Sectors to Build Settings**. Guarda la escena principal y revisa Build Settings.
 4. Agrega `RoadWorldStreamer` a un objeto de la escena principal y asigna el manifiesto y el `target`. Ajusta las distancias de carga y descarga. El streamer carga y descarga escenas de sectores asíncronamente durante la ejecución; no genera la red en runtime.
 5. Si el juego desplaza su origen, coordina el desplazamiento del mundo y llama `RoadWorldStreamer.ShiftOrigin(delta)` con el mismo desplazamiento. Mantén coherentes vehículos, cámara y demás sistemas.
 

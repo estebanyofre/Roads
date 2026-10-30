@@ -43,13 +43,21 @@ namespace TramaRoads
         private const int MinRubbleBlocks = 3;
         private const int MaxRubbleBlocks = 15;
 
+        [Tooltip("Road section whose free end this cap closes.")]
         [SerializeField] private RoadSection section;
+        [Tooltip("Which end of the section is closed.")]
         [SerializeField] private RoadConnectorEnd end = RoadConnectorEnd.End;
+        [Tooltip("Curb bar closure, rubble blockage or circular turnaround (cul-de-sac).")]
         [SerializeField] private RoadEndCapKind capKind = RoadEndCapKind.CurbBar;
+        [Tooltip("Amount of rubble for the rubble blockage (0–1).")]
         [SerializeField, Range(0f, 1f)] private float rubbleAmount = 0.7f;
+        [Tooltip("Optional rubble material; falls back to the road's curb material.")]
         [SerializeField] private Material rubbleMaterial;
+        [Tooltip("Optional earth material under the rubble.")]
         [SerializeField] private Material earthMaterial;
+        [Tooltip("Outer radius of the turnaround carriageway, in metres (minimum 5 m).")]
         [SerializeField, Min(5f)] private float culDeSacOuterRadius = 9f;
+        [Tooltip("Radius of the central island, in metres. The ring must stay at least 2 m and 0.75 × road width wide.")]
         [SerializeField, Min(1f)] private float culDeSacIslandRadius = 3.5f;
         [SerializeField, HideInInspector] private GameObject generatedRoot;
         [SerializeField, HideInInspector] private List<Mesh> generatedMeshes = new List<Mesh>();

@@ -25,14 +25,14 @@ namespace TramaRoads.Editor
                 return;
             if (!next.CanConnectStartTo(previous, out string reason))
             {
-                Debug.LogWarning("Trama Roads: " + reason, next);
+                RoadEditorFeedback.Warning(reason, next);
                 return;
             }
 
             Undo.RecordObjects(new Object[] { next, next.transform }, "Connect road sections");
             if (!next.TryConnectStartTo(previous, out reason))
             {
-                Debug.LogWarning("Trama Roads: " + reason, next);
+                RoadEditorFeedback.Warning(reason, next);
                 return;
             }
 

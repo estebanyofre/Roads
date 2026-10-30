@@ -8,11 +8,11 @@ namespace TramaRoads.Editor
     {
         private RoadSection section;
 
-        [MenuItem("Tools/Trama Roads/Crear desde una conexión libre")]
+        [MenuItem("Tools/Trama Roads/Add From Free Connector", false, 2)]
         private static void Open()
         {
             RoadConnectionCreationWindow window = GetWindow<RoadConnectionCreationWindow>();
-            window.titleContent = new GUIContent("Conexiones de calle");
+            window.titleContent = new GUIContent(RoadText.T("connWindow.title"));
             window.section = Selection.activeGameObject != null
                 ? Selection.activeGameObject.GetComponent<RoadSection>()
                 : null;
@@ -22,12 +22,12 @@ namespace TramaRoads.Editor
 
         private void OnGUI()
         {
-            EditorGUILayout.LabelField("Agregar desde una conexión libre", EditorStyles.boldLabel);
-            section = (RoadSection)EditorGUILayout.ObjectField("Tramo", section,
+            EditorGUILayout.LabelField(RoadText.T("section.addFromFree"), EditorStyles.boldLabel);
+            section = (RoadSection)EditorGUILayout.ObjectField(RoadText.T("connWindow.section"), section,
                 typeof(RoadSection), true);
             if (section == null)
             {
-                EditorGUILayout.HelpBox("Selecciona un tramo de calle de la escena.", MessageType.Info);
+                EditorGUILayout.HelpBox(RoadText.T("connWindow.pick"), MessageType.Info);
                 return;
             }
 
@@ -39,26 +39,25 @@ namespace TramaRoads.Editor
             {
                 using (new EditorGUI.DisabledScope(!startAvailable))
                 {
-                    if (GUILayout.Button("Agregar desde inicio", GUILayout.Height(30f)))
+                    if (GUILayout.Button(RoadText.T("section.addFromStart"), GUILayout.Height(30f)))
                         RoadConnectionCreationUtility.ShowCreationMenu(section, RoadConnectorEnd.Start);
                 }
                 using (new EditorGUI.DisabledScope(!endAvailable))
                 {
-                    if (GUILayout.Button("Agregar desde final", GUILayout.Height(30f)))
+                    if (GUILayout.Button(RoadText.T("section.addFromEnd"), GUILayout.Height(30f)))
                         RoadConnectionCreationUtility.ShowCreationMenu(section, RoadConnectorEnd.End);
                 }
             }
 
             if (!startAvailable || !endAvailable)
             {
+                string start = RoadText.T("common.start"), end = RoadText.T("common.end");
                 string status = !startAvailable && !endAvailable
-                    ? "Inicio: " + startReason + "\nFinal: " + endReason
-                    : !startAvailable ? "Inicio: " + startReason : "Final: " + endReason;
+                    ? start + ": " + startReason + "\n" + end + ": " + endReason
+                    : !startAvailable ? start + ": " + startReason : end + ": " + endReason;
                 EditorGUILayout.HelpBox(status, MessageType.Info);
             }
-            EditorGUILayout.HelpBox(
-                "El menú ofrece Elevación +3 m y Depresión −3 m / paso bajo nivel. “Final de calle cerrado” coloca una tapa sin añadir un enlace a la red; borra la geometría de la tapa para liberar el puerto. Las opciones Túnel aparecen directamente junto a los puentes. Las calles nuevas generan colisión para calzada, aceras y bordillos, y conservan la pendiente en la unión. Puentes y túneles muestran su geometría; el terreno no se modifica y el gálibo se configura en el inspector.",
-                MessageType.None);
+            EditorGUILayout.HelpBox(RoadText.T("connWindow.help"), MessageType.None);
         }
     }
 }
