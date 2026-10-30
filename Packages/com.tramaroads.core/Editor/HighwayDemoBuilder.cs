@@ -17,7 +17,15 @@ namespace TramaRoads.Editor
         private static bool Hdrp => GraphicsSettings.defaultRenderPipeline != null && GraphicsSettings.defaultRenderPipeline.GetType().Name.Contains("HDRenderPipeline");
         private static string Pipeline => Hdrp ? "hdrp" : "urp";
 
-        [MenuItem("Tools/Trama Roads/Autopistas/Crear ejemplo de autopista")]
+        [MenuItem("Tools/Trama Roads/Highway/Create Highway Example Scene", false, 39)]
+        private static void CreateFromMenu()
+        {
+            if (!EditorUtility.DisplayDialog(RoadText.T("feedback.highwayConfirmTitle"), RoadText.T("feedback.highwayConfirm"),
+                    RoadText.T("common.ok"), RoadText.T("common.cancel")))
+                return;
+            Create();
+        }
+
         public static void Create()
         {
             if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;

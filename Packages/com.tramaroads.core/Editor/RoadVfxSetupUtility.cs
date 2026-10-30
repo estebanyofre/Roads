@@ -9,11 +9,17 @@ namespace TramaRoads.Editor
 {
     public static class RoadVfxSetupUtility
     {
-        [MenuItem("Tools/Trama Roads/VFX/Agregar VFX al tramo seleccionado")]
+        private const string MenuPath = "Tools/Trama Roads/VFX/Add VFX to Selected Section";
+
+        [MenuItem(MenuPath, true)]
+        private static bool CanAddSelected() =>
+            Selection.activeGameObject != null && Selection.activeGameObject.GetComponent<RoadSection>() != null;
+
+        [MenuItem(MenuPath, false, 50)]
         private static void AddSelected()
         {
             RoadSection section = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<RoadSection>() : null;
-            if (!TryAdd(section, out _, out string reason)) Debug.LogWarning("Trama Roads VFX: " + reason);
+            if (!TryAdd(section, out _, out string reason)) RoadEditorFeedback.Warning(reason, section);
         }
 
         public static bool TryAdd(RoadSection section, out RoadVfxController controller, out string reason)

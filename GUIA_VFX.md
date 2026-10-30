@@ -1,6 +1,6 @@
 # VFX por calle
 
-Seleccionar un `RoadSection` y usar **Tools > Trama Roads > VFX > Agregar VFX al tramo seleccionado**. Instalar el paquete visual correspondiente, URP o HDRP; el workspace de desarrollo también puede copiar su shader al consumidor. La acción agrega `RoadVfxController`, un perfil reutilizable y tres materiales. La creación de objetos se puede deshacer; los assets reutilizables permanecen en el proyecto.
+Seleccionar un `RoadSection` y usar **Tools > Trama Roads > VFX > Add VFX to Selected Section**. Instalar el paquete visual correspondiente, URP o HDRP; el workspace de desarrollo también puede copiar su shader al consumidor. La acción agrega `RoadVfxController`, un perfil reutilizable y tres materiales. La creación de objetos se puede deshacer; los assets reutilizables permanecen en el proyecto.
 
 En `RoadVfxProfile` se pueden activar simultáneamente **Rain Ripples**, **Vehicle Spray** y **Vehicle Dust**, o desactivar cada efecto por separado. Para configuraciones diferentes por calle, duplicar el perfil y asignarlo a la sección correspondiente. Ajustar vida útil, color, diámetro, velocidad mínima, distancia de visibilidad y presupuesto de partículas. El límite técnico es 8–512; el valor inicial es 128. El controlador no agrega colliders ni modifica Terrain.
 

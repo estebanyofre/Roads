@@ -8,19 +8,32 @@ namespace TramaRoads
 
     /// <summary>A non-destructive side connection on a source interval. The source keeps its identity and external ports.</summary>
     [DisallowMultipleComponent]
+    [AddComponentMenu("Trama Roads/Highway Ramp")]
     public sealed class RoadRamp : RoadNetworkPiece
     {
+        [Tooltip("Main road the ramp leaves or joins. It keeps its identity and end connectors.")]
         public RoadSection source;
+        [Tooltip("Exit leaves the main road; Entrance merges into it.")]
         public RoadRampKind kind;
+        [Tooltip("Side of the main road, viewed toward increasing station.")]
         public RoadSectionSide side = RoadSectionSide.Right;
+        [Tooltip("Traffic direction on the main road served by this ramp.")]
         public RoadTravelDirection travelDirection;
+        [Tooltip("Station on the main road where the taper begins, in metres.")]
         [Min(0f)] public float station = 40f;
+        [Tooltip("Length of the deceleration/acceleration taper beside the main road, in metres.")]
         [Min(5f)] public float taperLength = 80f;
+        [Tooltip("Length over which the ramp separates from the main road, in metres.")]
         [Min(5f)] public float separationLength = 60f;
+        [Tooltip("Number of ramp lanes (1 or 2).")]
         [Range(1, 2)] public int laneCount = 1;
+        [Tooltip("Width of each ramp lane, in metres.")]
         [Min(2f)] public float laneWidth = 3.5f;
+        [Tooltip("Lateral distance between the main carriageway edge and the separated ramp, in metres.")]
         [Min(1f)] public float separation = 8f;
+        [Tooltip("Optional road connected to the ramp's free end (for example a 270° loop).")]
         public RoadSection branchSection;
+        [Tooltip("End of the branch section attached to the ramp.")]
         public RoadConnectorEnd branchEnd = RoadConnectorEnd.Start;
         public float EndStation => station + taperLength + separationLength;
         public string BranchPortId => StableId + ":branch";

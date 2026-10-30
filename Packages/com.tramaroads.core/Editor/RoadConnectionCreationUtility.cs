@@ -32,10 +32,6 @@ namespace TramaRoads.Editor
     /// <summary>Creates a connected road or junction from one free RoadSection connector.</summary>
     public static class RoadConnectionCreationUtility
     {
-        private const float NewSectionLength = 30f;
-        private const float NewVerticalPresetLength = 60f;
-        private const float VerticalPresetOffsetMeters = 3f;
-        private const float JunctionCornerRadius = 3f;
         private const float ConnectorTolerance = 0.001f;
         private const string KitFolder = "Assets/TramaRoadsUser/Kits";
 
@@ -126,10 +122,12 @@ namespace TramaRoads.Editor
             RoadConnectionCreationType creationType, out GameObject created, out string reason,
             RoadBridgeStyle bridgeStyle, RoadTunnelStyle tunnelStyle,
             RoadConnectionVerticalPreset verticalPreset, bool bridgeCut = false,
-            RoadEndCapKind capKind = RoadEndCapKind.CurbBar)
+            RoadEndCapKind capKind = RoadEndCapKind.CurbBar, RoadCreationSettings settings = null)
         {
             created = null;
             reason = null;
+            settings = settings != null ? settings.Clone() : RoadCreationSettings.Default;
+            settings.Sanitize();
             if (!Enum.IsDefined(typeof(RoadConnectionCreationType), creationType))
             {
                 reason = "El tipo de conexión no es válido.";
@@ -213,11 +211,11 @@ namespace TramaRoads.Editor
                 }
                 else if (isJunction)
                 {
-                    if (!TryCreateJunction(source, end, creationType, state, out created, out reason))
+                    if (!TryCreateJunction(source, end, creationType, settings, state, out created, out reason))
                         throw new InvalidOperationException(reason);
                 }
                 else if (!TryCreateSection(source, end, creationType, bridgeStyle, tunnelStyle, verticalPreset,
-                             bridgeCut, state, out created, out reason))
+                             bridgeCut, settings, state, out created, out reason))
                 {
                     throw new InvalidOperationException(reason);
                 }
@@ -254,7 +252,7 @@ namespace TramaRoads.Editor
                 SceneView.RepaintAll();
                 if (creationType == RoadConnectionCreationType.Bridge || creationType == RoadConnectionCreationType.Tunnel)
                     SceneView.lastActiveSceneView?.ShowNotification(new GUIContent(
-                        "Estructura creada sin terreno editado. Revisa el gálibo en el inspector."), 3f);
+                        RoadText.T("menu.structureCreated")), 3f);
                 return true;
             }
             catch (Exception exception)
@@ -279,52 +277,55 @@ namespace TramaRoads.Editor
             var menu = new GenericMenu();
             if (!TryValidateSource(source, end, out string disabledReason))
             {
-                menu.AddDisabledItem(new GUIContent("No disponible — " + disabledReason));
+                menu.AddDisabledItem(new GUIContent(RoadText.T("common.unavailable", disabledReason)));
                 Show(menu, screenRect);
                 return;
             }
 
-            Add(menu, "Calle recta", source, end, RoadConnectionCreationType.Straight);
-            Add(menu, "Elevación +3 m (rampa de 60 m)", source, end, RoadConnectionCreationType.Straight,
-                verticalPreset: RoadConnectionVerticalPreset.Elevation);
-            Add(menu, "Depresión −3 m (paso bajo nivel, 60 m)", source, end, RoadConnectionCreationType.Straight,
-                verticalPreset: RoadConnectionVerticalPreset.Depression);
-            Add(menu, "Curva izquierda", source, end, RoadConnectionCreationType.CurveLeft);
-            Add(menu, "Curva derecha", source, end, RoadConnectionCreationType.CurveRight);
+            RoadCreationSettings settings = RoadCreationSettings.Active.Clone();
+            string height = settings.gradeRampHeight.ToString("0.##");
+            string rampLength = settings.gradeRampLength.ToString("0.#");
+            Add(menu, RoadText.T("menu.straight"), source, end, RoadConnectionCreationType.Straight, settings);
+            Add(menu, RoadText.T("menu.elevation", height, rampLength), source, end, RoadConnectionCreationType.Straight,
+                settings, verticalPreset: RoadConnectionVerticalPreset.Elevation);
+            Add(menu, RoadText.T("menu.depression", height, rampLength), source, end, RoadConnectionCreationType.Straight,
+                settings, verticalPreset: RoadConnectionVerticalPreset.Depression);
+            Add(menu, RoadText.T("menu.curveLeft"), source, end, RoadConnectionCreationType.CurveLeft, settings);
+            Add(menu, RoadText.T("menu.curveRight"), source, end, RoadConnectionCreationType.CurveRight, settings);
             menu.AddSeparator(string.Empty);
-            Add(menu, "Final de calle cerrado", source, end, RoadConnectionCreationType.EndCap);
-            Add(menu, "Final de calle con escombros", source, end, RoadConnectionCreationType.EndCap,
+            Add(menu, RoadText.T("menu.capClosed"), source, end, RoadConnectionCreationType.EndCap, settings);
+            Add(menu, RoadText.T("menu.capRubble"), source, end, RoadConnectionCreationType.EndCap, settings,
                 capKind: RoadEndCapKind.RubbleBerm);
-            Add(menu, "Final de calle con retorno (cul-de-sac)", source, end, RoadConnectionCreationType.EndCap,
+            Add(menu, RoadText.T("menu.capCulDeSac"), source, end, RoadConnectionCreationType.EndCap, settings,
                 capKind: RoadEndCapKind.CulDeSac);
             menu.AddSeparator(string.Empty);
-            Add(menu, "Cruce T/Izquierda", source, end, RoadConnectionCreationType.TeeLeft);
-            Add(menu, "Cruce T/Derecha", source, end, RoadConnectionCreationType.TeeRight);
-            Add(menu, "Cruce X", source, end, RoadConnectionCreationType.Cross);
+            Add(menu, RoadText.T("menu.teeLeft"), source, end, RoadConnectionCreationType.TeeLeft, settings);
+            Add(menu, RoadText.T("menu.teeRight"), source, end, RoadConnectionCreationType.TeeRight, settings);
+            Add(menu, RoadText.T("menu.cross"), source, end, RoadConnectionCreationType.Cross, settings);
             menu.AddSeparator(string.Empty);
-            Add(menu, "Túnel — Caja (predeterminado)", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, RoadText.T("menu.tunnelBox"), source, end, RoadConnectionCreationType.Tunnel, settings,
                 tunnelStyle: RoadTunnelStyle.Box);
-            Add(menu, "Túnel — Cut-and-cover", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, RoadText.T("menu.tunnelCut"), source, end, RoadConnectionCreationType.Tunnel, settings,
                 tunnelStyle: RoadTunnelStyle.CutAndCover);
-            Add(menu, "Túnel — Arqueado", source, end, RoadConnectionCreationType.Tunnel,
+            Add(menu, RoadText.T("menu.tunnelArched"), source, end, RoadConnectionCreationType.Tunnel, settings,
                 tunnelStyle: RoadTunnelStyle.Arched);
             menu.AddSeparator(string.Empty);
-            Add(menu, "Puente — Losas", source, end, RoadConnectionCreationType.Bridge,
+            Add(menu, RoadText.T("menu.bridgeSlab"), source, end, RoadConnectionCreationType.Bridge, settings,
                 RoadBridgeStyle.Slab);
-            Add(menu, "Puente — Vigas prefabricadas", source, end, RoadConnectionCreationType.Bridge,
+            Add(menu, RoadText.T("menu.bridgeGirder"), source, end, RoadConnectionCreationType.Bridge, settings,
                 RoadBridgeStyle.PrecastGirder);
-            Add(menu, "Puente — Acero pasante", source, end, RoadConnectionCreationType.Bridge,
+            Add(menu, RoadText.T("menu.bridgeSteel"), source, end, RoadConnectionCreationType.Bridge, settings,
                 RoadBridgeStyle.SteelThrough);
-            Add(menu, "Puente — Viaducto", source, end, RoadConnectionCreationType.Bridge,
+            Add(menu, RoadText.T("menu.bridgeViaduct"), source, end, RoadConnectionCreationType.Bridge, settings,
                 RoadBridgeStyle.Viaduct);
-            Add(menu, "Puente cortado — Losas", source, end, RoadConnectionCreationType.Bridge,
+            Add(menu, RoadText.T("menu.bridgeCut"), source, end, RoadConnectionCreationType.Bridge, settings,
                 RoadBridgeStyle.Slab, bridgeCut: true);
             Show(menu, screenRect);
         }
 
         public static string GetPortStatus(RoadSection source, RoadConnectorEnd end)
         {
-            return TryValidateSource(source, end, out string reason) ? "Libre" : reason;
+            return TryValidateSource(source, end, out string reason) ? RoadText.T("common.free") : reason;
         }
 
         public static bool TryGetHandleFrame(RoadSection section, RoadConnectorEnd end,
@@ -345,7 +346,7 @@ namespace TramaRoads.Editor
         }
 
         private static void Add(GenericMenu menu, string label, RoadSection source, RoadConnectorEnd end,
-            RoadConnectionCreationType creationType,
+            RoadConnectionCreationType creationType, RoadCreationSettings settings,
             RoadBridgeStyle bridgeStyle = RoadBridgeStyle.Slab,
             RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box,
             RoadConnectionVerticalPreset verticalPreset = RoadConnectionVerticalPreset.Level,
@@ -355,12 +356,8 @@ namespace TramaRoads.Editor
             menu.AddItem(new GUIContent(label), false, () =>
             {
                 if (!TryCreate(source, end, creationType, out _, out string reason,
-                        bridgeStyle, tunnelStyle, verticalPreset, bridgeCut, capKind))
-                {
-                    string message = "Trama Roads no pudo agregar la conexión: " + reason;
-                    SceneView.lastActiveSceneView?.ShowNotification(new GUIContent(message), 3f);
-                    Debug.LogWarning(message, source);
-                }
+                        bridgeStyle, tunnelStyle, verticalPreset, bridgeCut, capKind, settings))
+                    RoadEditorFeedback.Warning(RoadText.T("menu.addFailed", reason), source);
             });
         }
 
@@ -511,14 +508,15 @@ namespace TramaRoads.Editor
         private static bool TryCreateSection(RoadSection source, RoadConnectorEnd end,
             RoadConnectionCreationType creationType, RoadBridgeStyle bridgeStyle,
             RoadTunnelStyle tunnelStyle, RoadConnectionVerticalPreset verticalPreset,
-            bool bridgeCut, CreationState state, out GameObject created, out string reason)
+            bool bridgeCut, RoadCreationSettings settings, CreationState state, out GameObject created, out string reason)
         {
             created = null;
             reason = null;
             RoadConnector connector = source.GetConnector(end);
             bool preconnect = end == RoadConnectorEnd.Start;
-            float signedCurve = creationType == RoadConnectionCreationType.CurveLeft ? -35f :
-                creationType == RoadConnectionCreationType.CurveRight ? 35f : 0f;
+            float curveAngle = settings.curveAngleDegrees;
+            float signedCurve = creationType == RoadConnectionCreationType.CurveLeft ? -curveAngle :
+                creationType == RoadConnectionCreationType.CurveRight ? curveAngle : 0f;
             // Left/right labels follow growth outward from the selected connector. At Start,
             // the new section's increasing station points back toward the source, so reverse
             // only the new curve's sign to keep the visible turn on the requested side.
@@ -535,10 +533,11 @@ namespace TramaRoads.Editor
             CopyRoadProfile(source, road, end);
             road.shape = Mathf.Abs(signedCurve) > 0.01f ? RoadSectionShape.CircularCurve : RoadSectionShape.Straight;
             road.length = verticalPreset == RoadConnectionVerticalPreset.Level
-                ? NewSectionLength : NewVerticalPresetLength;
-            road.curveRadius = Mathf.Max(35f, road.RoadWidth + 10f);
+                ? settings.straightLength : settings.gradeRampLength;
+            road.curveRadius = settings.ResolveCurveRadius(road.RoadWidth);
             road.curveAngleDegrees = signedCurve;
-            ConfigureContinuationFrame(source, connector, end, preconnect, road, verticalPreset);
+            ConfigureContinuationFrame(source, connector, end, preconnect, road, verticalPreset,
+                settings.gradeRampHeight);
 
             RoadStructureSpan span = null;
             ScriptableObject kit = null;
@@ -646,9 +645,10 @@ namespace TramaRoads.Editor
         }
 
         private static bool TryCreateJunction(RoadSection source, RoadConnectorEnd end,
-            RoadConnectionCreationType creationType, CreationState state, out GameObject created,
-            out string reason)
+            RoadConnectionCreationType creationType, RoadCreationSettings settings, CreationState state,
+            out GameObject created, out string reason)
         {
+            float cornerRadius = settings.junctionCornerRadius;
             created = null;
             reason = null;
             RoadConnector sourceConnector = source.GetConnector(end);
@@ -670,7 +670,7 @@ namespace TramaRoads.Editor
                 return false;
             }
 
-            float mouthDistance = source.RoadWidth * 0.5f + JunctionCornerRadius;
+            float mouthDistance = source.RoadWidth * 0.5f + cornerRadius;
             Vector3 centre = sourceConnector.Position + outward * mouthDistance;
             Quaternion junctionRotation = Quaternion.LookRotation(outward, planeNormal);
             var junctionObject = new GameObject(creationType == RoadConnectionCreationType.Cross
@@ -683,7 +683,7 @@ namespace TramaRoads.Editor
             junction.shape = creationType == RoadConnectionCreationType.Cross
                 ? RoadJunctionShape.Cross
                 : RoadJunctionShape.Tee;
-            junction.cornerRadius = JunctionCornerRadius;
+            junction.cornerRadius = cornerRadius;
             junction.sidewalkCornerRadius = -1f;
             CopyJunctionAppearance(source, junction);
 
@@ -722,7 +722,7 @@ namespace TramaRoads.Editor
                 RoadSection branch = branchObject.AddComponent<RoadSection>();
                 CopyRoadProfile(source, branch, end);
                 branch.shape = RoadSectionShape.Straight;
-                branch.length = NewSectionLength;
+                branch.length = settings.junctionBranchLength;
                 branch.verticalProfile = new RoadVerticalProfile();
                 branch.referencePlaneNormal = planeNormal;
                 branchObject.transform.SetPositionAndRotation(mouth,
@@ -749,7 +749,7 @@ namespace TramaRoads.Editor
 
         private static void ConfigureContinuationFrame(RoadSection source, RoadConnector sourceConnector,
             RoadConnectorEnd end, bool preconnect, RoadSection created,
-            RoadConnectionVerticalPreset verticalPreset)
+            RoadConnectionVerticalPreset verticalPreset, float presetOffsetMeters)
         {
             float residualGrade = 0f;
             if (source.verticalProfile != null)
@@ -776,8 +776,8 @@ namespace TramaRoads.Editor
                 // placed at the free end, reversing key order when extending from Start because
                 // that new road's increasing station runs back toward the source.
                 float offset = verticalPreset == RoadConnectionVerticalPreset.Elevation
-                    ? VerticalPresetOffsetMeters
-                    : -VerticalPresetOffsetMeters;
+                    ? presetOffsetMeters
+                    : -presetOffsetMeters;
                 created.verticalProfile.keys.Add(new RoadVerticalKey
                 {
                     station = 0f,
@@ -826,7 +826,7 @@ namespace TramaRoads.Editor
             return true;
         }
 
-        private static void CopyRoadProfile(RoadSection source, RoadSection destination, RoadConnectorEnd sourceEnd = RoadConnectorEnd.End)
+        internal static void CopyRoadProfile(RoadSection source, RoadSection destination, RoadConnectorEnd sourceEnd = RoadConnectorEnd.End)
         {
             var profile=source.EvaluateCrossSection(sourceEnd==RoadConnectorEnd.Start?0f:source.PathLength);
             destination.laneCount = source.laneCount;
@@ -876,7 +876,7 @@ namespace TramaRoads.Editor
             }
         }
 
-        private static void CopyJunctionAppearance(RoadSection source, RoadJunction destination)
+        internal static void CopyJunctionAppearance(RoadSection source, RoadJunction destination)
         {
             destination.wetness = source.wetness;
             destination.dirtAmount = source.dirtAmount;

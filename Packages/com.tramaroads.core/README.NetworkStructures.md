@@ -20,7 +20,7 @@ Las secciones mantienen escala unitaria y rotación en torno a Y. `referencePlan
 
 ## Agregar desde una conexión libre
 
-Seleccionar una calle y pulsar **Agregar desde inicio** o **Agregar desde final** en el inspector. Los puntos celeste/naranja de la vista de escena abren el mismo menú. También está disponible **Tools → Trama Roads → Crear desde una conexión libre**.
+Seleccionar una calle y pulsar **Agregar desde inicio** o **Agregar desde final** en el inspector. Los puntos celeste/naranja de la vista de escena abren el mismo menú. También está disponible **Tools → Trama Roads → Add From Free Connector**.
 
 El menú ofrece calle recta, curva izquierda/derecha, cruce T izquierda/derecha, cruce X, cuatro estilos de puente y tres de túnel. Coloca la pieza, genera su geometría y conecta sus puertos. Las calles nuevas heredan anchos, veredas, marcas longitudinales, superficie y materiales; sus sendas y carteles se configuran por separado en el inspector. Una conexión ocupada queda deshabilitada. El flujo también crea la red si la escena todavía no tiene una.
 

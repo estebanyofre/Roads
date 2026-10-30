@@ -776,7 +776,7 @@ namespace TramaRoads.Editor
                 .Distinct()
                 .ToArray();
             if (!TryCreateFromSections(selected, out _, out string reason))
-                Debug.LogWarning("Trama Roads could not create a junction: " + reason);
+                RoadEditorFeedback.Warning(reason);
         }
 
         [MenuItem("Tools/Trama Roads/Create Junction From Selected Road Sections", true)]
@@ -789,8 +789,26 @@ namespace TramaRoads.Editor
             return count == 3 || count == 4;
         }
 
+        [MenuItem("GameObject/Trama Roads/Road", false, 9)]
+        private static void CreateRoad(MenuCommand command)
+        {
+            Vector3 point = RoadStandaloneCreationUtility.GetPlacementPoint(out float yaw);
+            if (!RoadStandaloneCreationUtility.TryCreateStraight(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene(),
+                    point, yaw, RoadCreationSettings.Active.straightLength, RoadTypePresetLibrary.Active, out _, out string reason))
+                RoadEditorFeedback.Warning(reason);
+        }
+
         [MenuItem("GameObject/Trama Roads/T Junction", false, 10)]
-        private static void CreateT(MenuCommand command)
+        private static void CreateT(MenuCommand command) => CreateCompleteJunction(RoadConnectionCreationType.TeeRight);
+
+        [MenuItem("GameObject/Trama Roads/Cross Junction", false, 11)]
+        private static void CreateCross(MenuCommand command) => CreateCompleteJunction(RoadConnectionCreationType.Cross);
+
+        [MenuItem("GameObject/Trama Roads/Roundabout", false, 12)]
+        private static void CreateRoundaboutObject(MenuCommand command) => RoadNetworkPieceEditor.CreateRoundabout();
+
+        [MenuItem("GameObject/Trama Roads/Empty T Junction (manual setup)", false, 30)]
+        private static void CreateEmptyT(MenuCommand command)
         {
             CreateEmptyJunction(RoadJunctionShape.Tee, new[]
             {
@@ -800,16 +818,13 @@ namespace TramaRoads.Editor
             }, command.context as GameObject);
         }
 
-        [MenuItem("GameObject/Trama Roads/Cross Junction", false, 11)]
-        private static void CreateCross(MenuCommand command)
+        /// <summary>T or X junction with a road on every access, centred on the Scene view pivot.</summary>
+        private static void CreateCompleteJunction(RoadConnectionCreationType type)
         {
-            CreateEmptyJunction(RoadJunctionShape.Cross, new[]
-            {
-                RoadJunctionDirection.North,
-                RoadJunctionDirection.East,
-                RoadJunctionDirection.South,
-                RoadJunctionDirection.West
-            }, command.context as GameObject);
+            Vector3 point = RoadStandaloneCreationUtility.GetPlacementPoint(out float yaw);
+            if (!RoadStandaloneCreationUtility.TryCreateJunction(UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene(),
+                    point, yaw, type, RoadTypePresetLibrary.Active, RoadCreationSettings.Active, out _, out string reason))
+                RoadEditorFeedback.Warning(reason);
         }
 
         private static void CreateEmptyJunction(RoadJunctionShape shape,

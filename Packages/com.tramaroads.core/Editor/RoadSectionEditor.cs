@@ -14,6 +14,10 @@ namespace TramaRoads.Editor
         private RoadLoopParameters observedLoop;
         private float loopRadius,loopDegrees,loopTransition;
         private string loopDiagnostic;
+        private float splitStation = -1f;
+        private string toolDiagnostic;
+        private bool showTools = true;
+
         public override void OnInspectorGUI()
         {
             RoadAutoRefresh.DrawControls(targets);
@@ -29,13 +33,16 @@ namespace TramaRoads.Editor
                 foreach (Object item in targets) RoadAutoRefresh.Request(item);
             if(targets.Length==1)DrawLoopControls((RoadSection)target);
             EditorGUILayout.Space();
-            if (GUILayout.Button("Rebuild section"))
+            if (GUILayout.Button(RoadText.T("section.rebuild")))
             {
                 RebuildWithUndo(targets.Cast<RoadSection>().ToArray());
             }
 
             if (targets.Length == 1)
+            {
                 DrawConnectionActions((RoadSection)target);
+                DrawSectionTools((RoadSection)target);
+            }
         }
 
         private void DrawLoopControls(RoadSection section)
@@ -43,11 +50,11 @@ namespace TramaRoads.Editor
             if(!RoadLoopEditingUtility.TryRead(section,out var current))return;
             if(loopTarget!=section||current.Radius!=observedLoop.Radius||current.Degrees!=observedLoop.Degrees||current.TransitionLength!=observedLoop.TransitionLength)
             {loopTarget=section;observedLoop=current;loopRadius=current.Radius;loopDegrees=current.Degrees;loopTransition=current.TransitionLength;loopDiagnostic=null;}
-            EditorGUILayout.Space();EditorGUILayout.LabelField("Medidas del rulo",EditorStyles.boldLabel);
-            loopRadius=EditorGUILayout.FloatField("Radio (m)",loopRadius);
-            loopDegrees=EditorGUILayout.FloatField("Ángulo (°; + derecha)",loopDegrees);
-            loopTransition=EditorGUILayout.FloatField("Transición por extremo (m)",loopTransition);
-            if(GUILayout.Button("Aplicar medidas del rulo"))
+            EditorGUILayout.Space();EditorGUILayout.LabelField(RoadText.T("section.loop"),EditorStyles.boldLabel);
+            loopRadius=EditorGUILayout.FloatField(RoadText.T("section.loopRadius"),loopRadius);
+            loopDegrees=EditorGUILayout.FloatField(RoadText.T("section.loopAngle"),loopDegrees);
+            loopTransition=EditorGUILayout.FloatField(RoadText.T("section.loopTransition"),loopTransition);
+            if(GUILayout.Button(RoadText.T("section.loopApply")))
             {
                 RoadLoopEditingUtility.TryApply(section,loopRadius,loopDegrees,loopTransition,out loopDiagnostic);
                 serializedObject.Update();SceneView.RepaintAll();
@@ -58,7 +65,7 @@ namespace TramaRoads.Editor
         private static void DrawConnectionActions(RoadSection section)
         {
             EditorGUILayout.Space(6f);
-            EditorGUILayout.LabelField("Agregar desde una conexión libre", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(RoadText.T("section.addFromFree"), EditorStyles.boldLabel);
             bool startAvailable = RoadConnectionCreationUtility.TryValidateSource(
                 section, RoadConnectorEnd.Start, out string startReason);
             bool endAvailable = RoadConnectionCreationUtility.TryValidateSource(
@@ -67,22 +74,74 @@ namespace TramaRoads.Editor
             {
                 using (new EditorGUI.DisabledScope(!startAvailable))
                 {
-                    if (GUILayout.Button("Agregar desde inicio", GUILayout.Height(26f)))
+                    if (GUILayout.Button(RoadText.T("section.addFromStart"), GUILayout.Height(26f)))
                         RoadConnectionCreationUtility.ShowCreationMenu(section, RoadConnectorEnd.Start);
                 }
                 using (new EditorGUI.DisabledScope(!endAvailable))
                 {
-                    if (GUILayout.Button("Agregar desde final", GUILayout.Height(26f)))
+                    if (GUILayout.Button(RoadText.T("section.addFromEnd"), GUILayout.Height(26f)))
                         RoadConnectionCreationUtility.ShowCreationMenu(section, RoadConnectorEnd.End);
                 }
             }
             if (!startAvailable || !endAvailable)
             {
+                string start = RoadText.T("common.start"), end = RoadText.T("common.end");
                 string status = !startAvailable && !endAvailable
-                    ? "Inicio: " + startReason + "\nFinal: " + endReason
-                    : !startAvailable ? "Inicio: " + startReason : "Final: " + endReason;
+                    ? start + ": " + startReason + "\n" + end + ": " + endReason
+                    : !startAvailable ? start + ": " + startReason : end + ": " + endReason;
                 EditorGUILayout.HelpBox(status, MessageType.Info);
             }
+        }
+
+        private void DrawSectionTools(RoadSection section)
+        {
+            EditorGUILayout.Space(6f);
+            showTools = EditorGUILayout.Foldout(showTools, RoadText.T("section.tools"), true, EditorStyles.foldoutHeader);
+            if (!showTools)
+                return;
+            float length = section.PathLength;
+            if (splitStation < 0f || splitStation > length)
+                splitStation = length * 0.5f;
+            splitStation = EditorGUILayout.Slider(RoadText.T("section.splitAt"), splitStation, 0f, length);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button(RoadText.T("section.split")))
+                    Report(RoadSectionEditingUtility.TrySplit(section, splitStation, out _, out toolDiagnostic));
+                using (new EditorGUI.DisabledScope(RoadSectionEditingUtility.FindNext(section) == null))
+                    if (GUILayout.Button(RoadText.T("section.joinNext")))
+                        Report(RoadSectionEditingUtility.TryJoinWithNext(section, out toolDiagnostic));
+            }
+            EditorGUILayout.LabelField(RoadText.T("section.insertJunction"), EditorStyles.miniBoldLabel);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button(RoadText.T("section.insertT")))
+                    Insert(section, RoadConnectionCreationType.TeeLeft);
+                if (GUILayout.Button(RoadText.T("section.insertTRight")))
+                    Insert(section, RoadConnectionCreationType.TeeRight);
+                if (GUILayout.Button(RoadText.T("section.insertX")))
+                    Insert(section, RoadConnectionCreationType.Cross);
+            }
+            bool handles = EditorGUILayout.Toggle(RoadText.C("section.handles", "section.handles.tip"), RoadDrawSettings.ShowSectionHandles);
+            if (handles != RoadDrawSettings.ShowSectionHandles)
+            {
+                RoadDrawSettings.ShowSectionHandles = handles;
+                SceneView.RepaintAll();
+            }
+            if (!string.IsNullOrEmpty(toolDiagnostic))
+                EditorGUILayout.HelpBox(toolDiagnostic, MessageType.Info);
+        }
+
+        private void Insert(RoadSection section, RoadConnectionCreationType type)
+        {
+            Report(RoadSectionEditingUtility.TryInsertJunction(section, splitStation, type, RoadCreationSettings.Active,
+                out _, out toolDiagnostic));
+        }
+
+        private void Report(bool ok)
+        {
+            if (ok) RoadEditorFeedback.Info(toolDiagnostic);
+            else RoadEditorFeedback.Warning(toolDiagnostic);
+            GUIUtility.ExitGUI();
         }
 
         private void OnSceneGUI()
@@ -94,6 +153,8 @@ namespace TramaRoads.Editor
                 return;
             DrawConnectorMenuHandle(section, RoadConnectorEnd.Start, new Color(0.3f, 0.85f, 1f));
             DrawConnectorMenuHandle(section, RoadConnectorEnd.End, new Color(1f, 0.68f, 0.25f));
+            if (RoadDrawSettings.ShowSectionHandles && targets.Length == 1)
+                RoadSectionHandles.Draw(section);
         }
 
         private static void DrawConnectorMenuHandle(RoadSection section, RoadConnectorEnd end, Color color)
@@ -107,8 +168,8 @@ namespace TramaRoads.Editor
             using (new Handles.DrawingScope(available ? color : new Color(0.58f, 0.58f, 0.58f)))
             {
                 Handles.Label(labelPosition, available
-                    ? (end == RoadConnectorEnd.Start ? "Agregar desde inicio" : "Agregar desde final")
-                    : (end == RoadConnectorEnd.Start ? "Inicio" : "Final") + " — " + reason,
+                    ? RoadText.T(end == RoadConnectorEnd.Start ? "section.addFromStart" : "section.addFromEnd")
+                    : RoadText.T(end == RoadConnectorEnd.Start ? "common.start" : "common.end") + " — " + reason,
                     EditorStyles.miniBoldLabel);
                 if (!available)
                 {

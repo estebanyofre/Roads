@@ -289,17 +289,27 @@ namespace TramaRoads.Editor
             foreach(var chunk in manifest.chunks)if(!scenes.Exists(s=>s.path==chunk.scenePath))scenes.Add(new EditorBuildSettingsScene(chunk.scenePath,true));
             EditorBuildSettings.scenes=scenes.ToArray();
         }
-        [MenuItem("Tools/Trama Roads/Mundo abierto/Hornear red seleccionada")]
+        private const string BakeMenu="Tools/Trama Roads/Open World/Bake Selected Network";
+        private const string IncludeMenu="Tools/Trama Roads/Open World/Add Manifest Sectors to Build Settings";
+        [MenuItem(BakeMenu,true)]
+        private static bool CanBakeSelected()=>Selection.activeGameObject!=null&&Selection.activeGameObject.GetComponent<RoadNetwork>()!=null;
+        [MenuItem(BakeMenu,false,40)]
         public static void BakeSelected()
         {
             var network=Selection.activeGameObject!=null?Selection.activeGameObject.GetComponent<RoadNetwork>():null;
-            if(network==null){Debug.LogWarning("Seleccione RoadNetwork.");return;}
+            if(network==null){RoadEditorFeedback.Warning(RoadText.T("builder.selectNetwork"));return;}
             if(!AssetDatabase.IsValidFolder("Assets/TramaRoadsUser"))AssetDatabase.CreateFolder("Assets","TramaRoadsUser");
-            if(!TryBake(network,"Assets/TramaRoadsUser",new RoadBakeSettings(),out var manifest,out string error)){Debug.LogWarning(error,network);return;}
+            if(!TryBake(network,"Assets/TramaRoadsUser",new RoadBakeSettings(),out var manifest,out string error)){RoadEditorFeedback.Warning(error,network);return;}
             Selection.activeObject=manifest;EditorGUIUtility.PingObject(manifest);
         }
-        [MenuItem("Tools/Trama Roads/Mundo abierto/Incluir sectores del manifiesto en build")]
+        [MenuItem(IncludeMenu,true)]
+        private static bool CanIncludeSelected()=>Selection.activeObject is RoadBakeManifest;
+        [MenuItem(IncludeMenu,false,41)]
         public static void IncludeSelected()
-        {if(Selection.activeObject is RoadBakeManifest manifest)IncludeInBuild(manifest);else Debug.LogWarning("Seleccione RoadWorldManifest.");}
+        {
+            bool ok=RoadBuilderActions.TryIncludeInBuild(Selection.activeObject as RoadBakeManifest,true,out string message);
+            if(string.IsNullOrEmpty(message))return;
+            if(ok)RoadEditorFeedback.Info(message);else RoadEditorFeedback.Warning(message);
+        }
     }
 }

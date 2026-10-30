@@ -14,29 +14,44 @@ namespace TramaRoads.Editor
             RoadStructureSpan span = (RoadStructureSpan)target;
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("Build Structure", GUILayout.Height(28f)))
+                if (GUILayout.Button(RoadText.T("structure.build"), GUILayout.Height(28f)))
                 {
                     if (!RoadStructureBuildUtility.TryBuild(span, out string reason))
-                        EditorUtility.DisplayDialog("Trama Roads", reason ?? "Structure could not be built.", "OK");
+                        EditorUtility.DisplayDialog(RoadText.T("common.title"), reason ?? RoadText.T("structure.buildFailed"), RoadText.T("common.ok"));
                 }
                 using (new EditorGUI.DisabledScope(span.GeneratedRoot == null && span.ExcavationSnapshot == null))
                 {
-                    if (GUILayout.Button("Restore / Remove", GUILayout.Height(28f)))
+                    if (GUILayout.Button(RoadText.T("structure.restore"), GUILayout.Height(28f)))
                     {
                         if (!RoadStructureBuildUtility.TryRestore(span, out string reason))
-                            EditorUtility.DisplayDialog("Trama Roads", reason ?? "Structure could not be restored.", "OK");
+                            EditorUtility.DisplayDialog(RoadText.T("common.title"), reason ?? RoadText.T("structure.restoreFailed"), RoadText.T("common.ok"));
                     }
                 }
             }
-            EditorGUILayout.HelpBox(
-                "Build is an explicit editor action. Terrain edits are opt-in, captured before mutation, and restored only when the affected terrain still matches the saved post-build state.",
-                MessageType.Info);
+            EditorGUILayout.HelpBox(RoadText.T("structure.help"), MessageType.Info);
             if (span.ExcavationSnapshot != null && span.ExcavationSnapshot.TerrainCount > 0)
             {
-                string status = span.ExcavationSnapshot.IsRestored ? "Terrain snapshot has been restored." :
-                    span.ExcavationSnapshot.TerrainCount + " terrain snapshot(s) can be restored.";
+                string status = span.ExcavationSnapshot.IsRestored ? RoadText.T("structure.restored") :
+                    RoadText.T("structure.snapshots", span.ExcavationSnapshot.TerrainCount);
                 EditorGUILayout.LabelField(status, EditorStyles.miniLabel);
             }
+        }
+
+        private void OnSceneGUI()
+        {
+            var span = (RoadStructureSpan)target;
+            RoadSection section = span != null ? span.EffectiveSection : null;
+            if (section == null || !RoadDrawSettings.ShowSectionHandles || !section.TryValidateForRebuild(out _, out _))
+                return;
+            var color = new Color(0.3f, 0.9f, 1f);
+            if (RoadSectionHandles.StationSlider(section, span.StartStation, color,
+                    RoadText.T("handle.structureStart", span.StartStation), 0f, out float start))
+                RoadSectionHandles.ApplyChange(span, "Move structure start",
+                    () => span.StartStation = Mathf.Min(start, span.EndStation - 1f));
+            if (RoadSectionHandles.StationSlider(section, span.EndStation, color,
+                    RoadText.T("handle.structureEnd", span.EndStation), 0f, out float end))
+                RoadSectionHandles.ApplyChange(span, "Move structure end",
+                    () => span.EndStation = Mathf.Max(end, span.StartStation + 1f));
         }
     }
 

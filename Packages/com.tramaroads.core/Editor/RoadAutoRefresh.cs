@@ -44,6 +44,29 @@ namespace TramaRoads.Editor
             Undo.undoRedoPerformed += HandleUndoRedo;
             EditorApplication.playModeStateChanged += _ => ResetSession();
             EditorSceneManager.sceneClosed += _ => ResetSession();
+            ObjectChangeEvents.changesPublished += HandleObjectChanges;
+        }
+
+        // Moving a road piece with the Transform tools publishes property changes on its Transform.
+        // The pose is part of the observed state, so connected pieces refresh after a move.
+        private static void HandleObjectChanges(ref ObjectChangeEventStream stream)
+        {
+            if (Application.isBatchMode || !Enabled || processing)
+                return;
+            for (int i = 0; i < stream.length; i++)
+            {
+                if (stream.GetEventType(i) != ObjectChangeKind.ChangeGameObjectOrComponentProperties)
+                    continue;
+                stream.GetChangeGameObjectOrComponentPropertiesEvent(i, out var data);
+                Object changed = EditorUtility.EntityIdToObject(data.entityId);
+                GameObject owner = changed is Component component ? component.gameObject : changed as GameObject;
+                if (owner == null || !(changed is Transform || changed is GameObject))
+                    continue;
+                Component piece = (Component)owner.GetComponent<RoadSection>() ?? (Component)owner.GetComponent<RoadJunction>() ??
+                                  owner.GetComponent<RoadNetworkPiece>();
+                if (piece != null && observed.ContainsKey(piece))
+                    Request(piece);
+            }
         }
 
         public static bool Enabled
@@ -72,7 +95,7 @@ namespace TramaRoads.Editor
 
         public static void DrawControls(Object[] targets)
         {
-            bool enabled = EditorGUILayout.ToggleLeft("Actualizar automáticamente", Enabled);
+            bool enabled = EditorGUILayout.ToggleLeft(RoadText.C("common.autoRefresh", "prefs.autoRefresh.tip"), Enabled);
             if (enabled != Enabled) Enabled = enabled;
             foreach (Object target in targets)
             {
@@ -113,6 +136,13 @@ namespace TramaRoads.Editor
                     bool surface = property.name == "wetness" || property.name == "dirtAmount" ||
                                    property.name == "puddleCoverage" || property.name == "surfaceProfile";
                     if (!surface) geometry.Append(value);
+                }
+                if (target is Component owner && owner != null && !(target is RoadColliderSettings))
+                {
+                    Transform pose = owner.transform;
+                    string transformState = "pose:" + pose.position.ToString("F4") + pose.rotation.ToString("F5") + ";";
+                    full.Append(transformState);
+                    geometry.Append(transformState);
                 }
                 return new State(full.ToString(), geometry.ToString());
             }

@@ -200,6 +200,7 @@ namespace TramaRoads
     /// Parametric road section with straight and fixed-radius circular layouts.
     /// Dimensions are metres. Generated children can be rebuilt in the editor.
     /// </summary>
+    [AddComponentMenu("Trama Roads/Road Section")]
     public sealed class RoadSection : MonoBehaviour
     {
         private const string GeneratedName = "__TramaGenerated";

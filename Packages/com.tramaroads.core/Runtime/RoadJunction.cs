@@ -34,6 +34,7 @@ namespace TramaRoads
     /// be aligned to this transform; failed validation leaves the previous generated hierarchy intact.
     /// </summary>
     [DisallowMultipleComponent]
+    [AddComponentMenu("Trama Roads/Road Junction")]
     public sealed class RoadJunction : MonoBehaviour
     {
         private const string GeneratedName = "__TramaJunctionGenerated";

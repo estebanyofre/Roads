@@ -4,7 +4,7 @@ Biblioteca de edición de calles para Unity, gratuita y de código abierto bajo 
 
 ## Instalar y empezar
 
-[Manual de usuario 0.2.0-preview.2](Documentation~/UserManual.md): instalación y recorrido completo para crear y configurar calles en un proyecto propio. [Veredas por lado](Documentation~/SidewalkMaterials.md).
+[Manual de usuario 0.3.0-preview.1](Documentation~/UserManual.md): instalación, Road Builder y recorrido completo para crear y configurar calles en un proyecto propio. [Veredas por lado](Documentation~/SidewalkMaterials.md).
 
 Entorno de referencia: **Unity 6000.6.7f1**, URP/HDRP **17.6.0**. Instalar `com.tramaroads.core` desde su `package.json`, archivo `.tgz` o URL Git con la ruta del paquete. Para los materiales incluidos, agregar después `com.tramaroads.urp` o `com.tramaroads.hdrp` de la misma versión, según el pipeline del proyecto. [Guía de instalación](Documentation~/Installation.md).
 
@@ -18,7 +18,7 @@ El núcleo Runtime y sus assemblies no dependen de URP ni de HDRP. Los menús hi
 
 Los Inspectores actualizan los cambios automáticamente tras una pausa breve, con Undo/Redo. Humedad/tierra/charcos actualizan la superficie sin reemplazar mallas. Los botones **Rebuild section** y **Rebuild road network** siguen disponibles. Las estructuras con Terrain modificado requieren Build/Update explícito. Para conectar secciones existentes, seleccionar dos, dejar activa la sección posterior y usar **Tools > Trama Roads > Connect Active Road Start To Other Selected Road End**. Los tramos creados desde un conector reciben `RoadColliderSettings` y colliders; el menú incluye elevación, depresión, túneles y final cerrado. [Guía de edición](Documentation~/Editing.md), [carriles distintos por salida](README.JunctionProfiles.md).
 
-Cada límite de velocidad permite cartel circular y pintura circular por carril, simultáneamente. **Tools > Trama Roads > VFX > Agregar VFX al tramo seleccionado** agrega ondas de lluvia, aerosol de rueda y polvo con activación independiente, reserva limitada y suspensión por distancia. Los vehículos comunican contactos mediante `EmitWheelContact`; URP requiere profundidad para bordes suaves. [API y límites](Documentation~/API.md). La refracción/iluminación final de VFX y el presupuesto en hardware siguen pendientes.
+Cada límite de velocidad permite cartel circular y pintura circular por carril, simultáneamente. **Tools > Trama Roads > VFX > Add VFX to Selected Section** agrega ondas de lluvia, aerosol de rueda y polvo con activación independiente, reserva limitada y suspensión por distancia. Los vehículos comunican contactos mediante `EmitWheelContact`; URP requiere profundidad para bordes suaves. [API y límites](Documentation~/API.md). La refracción/iluminación final de VFX y el presupuesto en hardware siguen pendientes.
 
 Desde el ciclo 2026-10-08, la entrega final solo admite recursos visuales aprobados y con hashes registrados. Los materiales anteriores son históricos/de desarrollo y no se han reclasificado como AAA. La exportación final se bloquea mientras el catálogo aprobado esté vacío; las previews de desarrollo son explícitas. Las fuentes PBR nuevas se revisan fuera del paquete antes de sustituir referencias de escenas existentes.
 

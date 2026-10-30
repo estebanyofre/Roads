@@ -4,6 +4,8 @@ Librería de calles para Unity, en desarrollo. Perfil inicial argentino, distrib
 
 La preview local **0.3.0-preview.1** agrega autopistas, rotondas y bake de mundo abierto con streaming de sectores. [Guía de uso y límites](Packages/com.tramaroads.core/README.Highways.md). El arte final y el objetivo de 60 fps requieren evaluación y medición.
 
+**Editor:** **Tools > Trama Roads > Road Builder** reúne todas las piezas (dibujo libre con enganche, cruces, rotondas, autopistas, elementos, dividir/unir y horneado) con presets de tipo de calle e interfaz en inglés o español. El [relevamiento de mejoras](RELEVAMIENTO_MEJORAS.md) resume el estado de usabilidad, visual AAA y optimización y su hoja de ruta.
+
 ## Continuar el desarrollo
 
 1. Leer [PLAN_IMPLEMENTACION.md](PLAN_IMPLEMENTACION.md): fases, checklist, verificaciones y próximo paso.
