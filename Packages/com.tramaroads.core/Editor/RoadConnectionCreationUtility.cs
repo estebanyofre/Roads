@@ -41,6 +41,9 @@ namespace TramaRoads.Editor
             public readonly List<Mesh> Meshes = new List<Mesh>();
             public string NewKitAssetPath;
             public bool UndoOwnsRoots;
+            public string UndoName;
+            /// <summary>Parent of every created object: the source road's parent or a network folder.</summary>
+            public Transform Parent;
         }
 
         public static bool TryValidateSource(RoadSection source, RoadConnectorEnd end, out string reason)
@@ -184,7 +187,7 @@ namespace TramaRoads.Editor
             Undo.IncrementCurrentGroup();
             int undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName(undoName);
-            var state = new CreationState();
+            var state = new CreationState { UndoName = undoName };
             RoadNetwork[] existingNetworks = GetSceneNetworks(source.gameObject.scene);
             RecordSceneGraphForUndo(source.gameObject.scene, source, existingNetworks, undoName);
 
@@ -200,6 +203,11 @@ namespace TramaRoads.Editor
                 // hierarchy is registered, so Undo can restore the complete graph on redo.
                 if (!isEndCap && GetSceneNetworks(source.gameObject.scene).Length == 0)
                     CreateNetworkHost(source.gameObject.scene, state);
+                // New pieces join the source road's parent so a street and everything grown from it
+                // stay together. An end cap adds no topology, so it never creates a network for this.
+                state.Parent = RoadHierarchyUtility.ResolveParent(source.gameObject.scene,
+                    isEndCap ? RoadHierarchyKind.EndCaps : RoadHierarchyKind.Roads, source, undoName,
+                    allowCreateNetwork: !isEndCap);
 
                 bool isJunction = creationType == RoadConnectionCreationType.TeeLeft ||
                                   creationType == RoadConnectionCreationType.TeeRight ||
@@ -485,6 +493,7 @@ namespace TramaRoads.Editor
             {
                 var capObject = new GameObject("Road End Cap");
                 SceneManager.MoveGameObjectToScene(capObject, scene);
+                RoadHierarchyUtility.Place(capObject, state.Parent);
                 state.Roots.Add(capObject);
                 capObject.transform.SetPositionAndRotation(capPosition, capRotation);
                 RoadEndCap newCap = capObject.AddComponent<RoadEndCap>();
@@ -528,6 +537,7 @@ namespace TramaRoads.Editor
                     ? "Road Tunnel Section"
                     : "Road Section");
             SceneManager.MoveGameObjectToScene(roadObject, source.gameObject.scene);
+            RoadHierarchyUtility.Place(roadObject, state.Parent);
             state.Roots.Add(roadObject);
             RoadSection road = roadObject.AddComponent<RoadSection>();
             CopyRoadProfile(source, road, end);
@@ -677,6 +687,7 @@ namespace TramaRoads.Editor
                 ? "Cross Junction"
                 : "T Junction");
             SceneManager.MoveGameObjectToScene(junctionObject, source.gameObject.scene);
+            RoadHierarchyUtility.Place(junctionObject, state.Parent);
             state.Roots.Add(junctionObject);
             junctionObject.transform.SetPositionAndRotation(centre, junctionRotation);
             RoadJunction junction = junctionObject.AddComponent<RoadJunction>();
@@ -718,6 +729,7 @@ namespace TramaRoads.Editor
                 Vector3 branchForward = junctionRotation * new Vector3(axis.x, 0f, axis.y);
                 var branchObject = new GameObject("Road Section — " + direction);
                 SceneManager.MoveGameObjectToScene(branchObject, source.gameObject.scene);
+                RoadHierarchyUtility.Place(branchObject, state.Parent);
                 state.Roots.Add(branchObject);
                 RoadSection branch = branchObject.AddComponent<RoadSection>();
                 CopyRoadProfile(source, branch, end);
@@ -1087,10 +1099,8 @@ namespace TramaRoads.Editor
         {
             if (GetSceneNetworks(scene).Length != 0)
                 return;
-            var networkObject = new GameObject("Road Network");
-            SceneManager.MoveGameObjectToScene(networkObject, scene);
-            state.Roots.Add(networkObject);
-            networkObject.AddComponent<RoadNetwork>();
+            // Registered right away: the folders created under it belong to the same transaction.
+            RoadHierarchyUtility.FindOrCreateNetwork(scene, state.UndoName);
         }
 
         private static bool HasUnitWorldScale(Transform target)

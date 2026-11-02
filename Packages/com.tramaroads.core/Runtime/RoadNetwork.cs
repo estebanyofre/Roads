@@ -78,6 +78,8 @@ namespace TramaRoads
                 return stableId;
             }
         }
+        [Tooltip("Shared surface and weather. Road Builder > Surface & Weather applies it to every piece.")]
+        public RoadSurfaceSettings defaultSurface = new RoadSurfaceSettings();
         [SerializeField] private RoadLaneGraph laneGraph = new RoadLaneGraph();
         public RoadLaneGraph LaneGraph { get { laneGraph.Bind(transform);return laneGraph; } }
         public bool TryRebuildLaneGraph(out string error)

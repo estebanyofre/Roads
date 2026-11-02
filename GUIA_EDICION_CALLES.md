@@ -8,6 +8,8 @@ Proyecto de trabajo: `Unity/TramaRoadsURP`. Los consumidores `CleanAcceptance` s
 
 ## Agregar desde un extremo
 
+Toda pieza agregada desde un extremo (recta, curva, cruce T/X con sus ramas, puente, túnel o final) se crea dentro del mismo padre que la calle de origen, así la red queda contenida en un solo lugar. Si la calle estaba suelta en la raíz de la escena, pasa junto con la pieza nueva a la carpeta *Calles* de **Trama Roads Network**. **Road Builder > Red > Organizar jerarquía** ordena las piezas sueltas que ya existían.
+
 Seleccionar el objeto que tiene `RoadSection`. En el Inspector, usar **Agregar desde inicio** o **Agregar desde final**. También se puede pulsar el punto del extremo en Scene, o abrir **Tools > Trama Roads > Add From Free Connector**.
 
 El menú permite calles rectas, curvas, T/X, puentes y túneles. Incluye **Elevación +3 m** y **Depresión −3 m / paso bajo nivel**: crean una rampa de 60 m, conservan el perfil en la unión y dejan cero pendiente residual al final. El plano de referencia puede aportar pendiente adicional. Son valores de trabajo editables, no parámetros normativos.
@@ -54,4 +56,4 @@ Para carriles distintos por acceso de T/X, consultar [la guía de perfiles de cr
 
 ## VFX
 
-Seleccionar el tramo y usar **Tools > Trama Roads > VFX > Add VFX to Selected Section**. Lluvia, agua de ruedas y polvo se configuran de forma independiente en su perfil. Consultar [GUIA_VFX.md](GUIA_VFX.md) para activar la previsualización, conectar vehículos y conocer los límites de la implementación.
+Seleccionar la pieza (calle, cruce, ramal o rotonda) y usar **Tools > Trama Roads > VFX > Add VFX to Selected Section** o el botón del bloque **Superficie y clima** del Inspector. Para que toda la red tenga la misma tierra y lluvia, usar **Road Builder > Superficie y clima > Aplicar a toda la red**. Lluvia, agua de ruedas y polvo se configuran de forma independiente en su perfil. Consultar [GUIA_VFX.md](GUIA_VFX.md) para activar la previsualización, conectar vehículos y conocer los límites de la implementación.

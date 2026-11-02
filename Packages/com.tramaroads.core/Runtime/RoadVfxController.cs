@@ -11,7 +11,10 @@ namespace TramaRoads
     [AddComponentMenu("Trama Roads/Road VFX Controller")]
     public sealed class RoadVfxController : MonoBehaviour
     {
+        [Tooltip("Street this controller drives. Leave empty and set Surface Host for junctions, ramps and roundabouts.")]
         public RoadSection section;
+        [Tooltip("Any road piece (junction, ramp, roundabout). Used when Section is empty.")]
+        public MonoBehaviour surfaceHost;
         public RoadVfxProfile profile;
         [Range(0f, 1f)] public float rainfall;
         [Tooltip("Explicit view camera. Defaults to Camera.main during Play.")]
@@ -45,6 +48,7 @@ namespace TramaRoads
         private double simulationTime;
         private Material[] palette;
         private RoadVfxProfile initializedProfile;
+        private readonly List<Vector3> probePoints = new List<Vector3>();
         public int ActiveParticleCount { get; private set; }
         public int ActiveRainParticleCount { get; private set; }
         public string Diagnostic { get; private set; }
@@ -54,11 +58,22 @@ namespace TramaRoads
         {
             get
             {
-                if (section == null || profile == null || !profile.rainRipples ||
+                IRoadSurfaceHost host = Host;
+                if (host == null || profile == null || !profile.rainRipples ||
                     !Finite(profile.rainImpactsPerSecond) || !Finite(rainfall) ||
-                    !Finite(section.wetness) || !Finite(section.puddleCoverage)) return 0f;
+                    !Finite(host.Wetness) || !Finite(host.PuddleCoverage)) return 0f;
                 return Mathf.Max(0f, profile.rainImpactsPerSecond) * Mathf.Clamp01(rainfall) *
-                    Mathf.Clamp01(section.wetness) * Mathf.Clamp01(section.puddleCoverage);
+                    Mathf.Clamp01(host.Wetness) * Mathf.Clamp01(host.PuddleCoverage);
+            }
+        }
+
+        /// <summary>The street in <see cref="section"/>, otherwise the piece in <see cref="surfaceHost"/>.</summary>
+        public IRoadSurfaceHost Host
+        {
+            get
+            {
+                if (section != null) return section;
+                return surfaceHost != null ? surfaceHost as IRoadSurfaceHost : null;
             }
         }
 
@@ -75,9 +90,14 @@ namespace TramaRoads
 
         public bool TryInitialize(out string reason)
         {
-            if (section == null) section = GetComponent<RoadSection>();
-            if (section == null || profile == null)
-            { Diagnostic = reason = "Assign a road section and a VFX profile."; return false; }
+            if (Host == null)
+            {
+                section = GetComponent<RoadSection>();
+                if (section == null) surfaceHost = GetComponent<IRoadSurfaceHost>() as MonoBehaviour;
+            }
+            IRoadSurfaceHost host = Host;
+            if (host == null || profile == null)
+            { Diagnostic = reason = "Assign a road piece and a VFX profile."; return false; }
             if (!profile.TryValidate(out reason)) { Diagnostic = reason; return false; }
             if (pool != null && pool.Length == profile.maximumParticles && initializedProfile == profile && mesh != null)
             {
@@ -89,7 +109,7 @@ namespace TramaRoads
                 Diagnostic = null;
                 return true;
             }
-            if (!section.TryValidateForRebuild(out reason, out _)) { Diagnostic = reason; return false; }
+            if (!host.TryValidateSurface(out reason)) { Diagnostic = reason; return false; }
             Release();
             int capacity = profile.maximumParticles;
             pool = new Effect[capacity]; vertices = new Vector3[capacity * 4];
@@ -121,22 +141,37 @@ namespace TramaRoads
         public bool EmitWheelContact(int wheelId, float station, float lateral, Vector3 velocity)
         {
             if (!Finite(station) || !Finite(lateral) || !Finite(velocity.x) || !Finite(velocity.y) || !Finite(velocity.z) ||
-                !TryInitialize(out _)) return false;
-            if (station < 0f || station > section.PathLength || Mathf.Abs(lateral) > section.RoadWidth * 0.5f ||
-                velocity.magnitude < profile.minimumVehicleSpeed) return false;
+                !TryInitialize(out _) || section == null) return false;
+            if (station < 0f || station > section.PathLength || Mathf.Abs(lateral) > section.RoadWidth * 0.5f) return false;
+            RoadPathSample sample = section.EvaluatePath(station);
+            return EmitWheel(wheelId, sample.Position + sample.Lateral * lateral, sample.Normal, velocity);
+        }
+
+        /// <summary>World-space wheel contact for any road piece (junction, ramp, roundabout or street).</summary>
+        public bool EmitWheelContact(int wheelId, Vector3 position, Vector3 normal, Vector3 velocity)
+        {
+            if (!Finite(position.x) || !Finite(position.y) || !Finite(position.z) || !Finite(velocity.x) ||
+                !Finite(velocity.y) || !Finite(velocity.z) || !Finite(normal.x) || !Finite(normal.y) || !Finite(normal.z) ||
+                normal.sqrMagnitude < 0.000001f || !TryInitialize(out _)) return false;
+            return EmitWheel(wheelId, position, normal.normalized, velocity);
+        }
+
+        private bool EmitWheel(int wheelId, Vector3 contact, Vector3 normal, Vector3 velocity)
+        {
+            if (velocity.magnitude < profile.minimumVehicleSpeed) return false;
             if (wheelNextEmission.TryGetValue(wheelId, out double next) && simulationTime < next) return false;
             // The map is bounded as well as the particle pool. Integrations should reuse stable wheel IDs.
             if (!wheelNextEmission.ContainsKey(wheelId) && wheelNextEmission.Count >= 256) return false;
-            RoadPathSample sample = section.EvaluatePath(station);
-            Vector3 position = sample.Position + sample.Lateral * lateral + sample.Normal * 0.03f;
+            IRoadSurfaceHost host = Host;
+            float wet = Mathf.Clamp01(host.Wetness), dirt = Mathf.Clamp01(host.DirtAmount);
+            Vector3 position = contact + normal * 0.03f;
             bool emitted = false;
-            if (profile.vehicleSpray && section.wetness > 0f)
-                emitted |= Spawn(1, position, velocity * -0.12f + sample.Normal * 1.5f,
-                    sample.Normal, profile.sprayLifetime, 0.25f, Mathf.Clamp01(section.wetness));
-            if (profile.vehicleDust && section.dirtAmount > 0f)
-                emitted |= Spawn(2, position, velocity * -0.08f + sample.Normal * 0.6f,
-                    sample.Normal, profile.dustLifetime, 0.45f,
-                    Mathf.Clamp01(section.dirtAmount) * (1f - Mathf.Clamp01(section.wetness)));
+            if (profile.vehicleSpray && wet > 0f)
+                emitted |= Spawn(1, position, velocity * -0.12f + normal * 1.5f,
+                    normal, profile.sprayLifetime, 0.25f, wet);
+            if (profile.vehicleDust && dirt > 0f)
+                emitted |= Spawn(2, position, velocity * -0.08f + normal * 0.6f,
+                    normal, profile.dustLifetime, 0.45f, dirt * (1f - wet));
             if (emitted) wheelNextEmission[wheelId] = simulationTime + profile.wheelEmissionInterval;
             return emitted;
         }
@@ -155,20 +190,20 @@ namespace TramaRoads
             if (visible && profile.rainRipples && Finite(rainfall))
             {
                 rainAccumulator = Mathf.Min(pool.Length, rainAccumulator + dt * EffectiveRainImpactsPerSecond);
+                IRoadSurfaceHost host = Host;
                 while (rainAccumulator >= 1f)
                 {
                     rainAccumulator -= 1f;
-                    float station = Random01() * section.PathLength;
-                    float lateral = (Random01() - 0.5f) * section.RoadWidth;
-                    RoadPathSample sample = section.EvaluatePath(station);
-                    Vector3 position = sample.Position + sample.Lateral * lateral +
-                        sample.Normal * 0.014f;
+                    float u = Random01();
+                    float v = Random01();
+                    if (!host.TrySampleSurface(u, v, out RoadSurfaceSample sample)) continue;
+                    Vector3 position = sample.Position + sample.Normal * 0.014f;
                     if (profile.checkRainOcclusion && Physics.Raycast(position + sample.Normal * 0.02f,
                         Vector3.up, profile.rainCeilingCheckHeight, profile.rainOcclusionLayers, QueryTriggerInteraction.Ignore))
                         continue;
                     Spawn(0, position, Vector3.zero, sample.Normal, profile.rippleLifetime,
-                        profile.rippleDiameter, Mathf.Clamp01(section.wetness), sample.Lateral, sample.Tangent,
-                        new Vector2(lateral, station));
+                        profile.rippleDiameter, Mathf.Clamp01(host.Wetness), sample.Lateral, sample.Tangent,
+                        sample.SurfaceMeters);
                 }
             }
             for (int i = 0; i < pool.Length; i++)
@@ -185,8 +220,10 @@ namespace TramaRoads
         private bool IsWithinView(Camera camera)
         {
             // Sample the road instead of its origin so a nearby end of a long section remains active.
-            for (int i = 0; i <= 8; i++)
-                if ((section.EvaluatePath(section.PathLength * i / 8f).Position - camera.transform.position).sqrMagnitude <=
+            probePoints.Clear();
+            Host.GetSurfaceProbePoints(probePoints);
+            foreach (Vector3 point in probePoints)
+                if ((point - camera.transform.position).sqrMagnitude <=
                     profile.visibilityDistance * profile.visibilityDistance) return true;
             return false;
         }
@@ -256,7 +293,8 @@ namespace TramaRoads
             mesh.Clear(); mesh.subMeshCount = 3;
             mesh.SetVertices(vertices, 0, count * 4); mesh.SetColors(colors, 0, count * 4); mesh.SetUVs(0, uv, 0, count * 4);
             mesh.SetUVs(1, surfaceUv, 0, count * 4);
-            RoadSurfaceProfile surface = section.surfaceProfile;
+            IRoadSurfaceHost surfaceOwner = Host;
+            RoadSurfaceProfile surface = surfaceOwner.SurfaceProfile;
             surfaceBlock.Clear();
             surfaceBlock.SetFloat("_TramaVfxPuddleMaskEnabled", surface != null && surface.PuddleMask != null ? 1f : 0f);
             if (surface != null && surface.PuddleMask != null)
@@ -264,7 +302,7 @@ namespace TramaRoads
                 surfaceBlock.SetTexture("_TramaPuddleMask", surface.PuddleMask);
                 Vector2 tile = surface.TileSizeMeters;
                 surfaceBlock.SetVector("_TramaVfxTileMeters", new Vector4(tile.x, tile.y, 0, 0));
-                surfaceBlock.SetFloat("_TramaPuddleCoverage", Mathf.Clamp01(section.wetness * section.puddleCoverage));
+                surfaceBlock.SetFloat("_TramaPuddleCoverage", Mathf.Clamp01(surfaceOwner.Wetness * surfaceOwner.PuddleCoverage));
                 surfaceBlock.SetFloat("_TramaPuddleEdgeSoftness", surface.PuddleEdgeSoftness);
             }
             meshRenderer.SetPropertyBlock(surfaceBlock);

@@ -21,14 +21,14 @@ namespace TramaRoads.Editor
         public override void OnInspectorGUI()
         {
             RoadAutoRefresh.DrawControls(targets);
-            bool changed;
-            if(targets.All(item=>((RoadSection)item).shape==RoadSectionShape.Composite))
-            {
-                serializedObject.Update();EditorGUI.BeginChangeCheck();
-                DrawPropertiesExcluding(serializedObject,"m_Script","length","curveRadius","curveAngleDegrees");
-                changed=EditorGUI.EndChangeCheck();serializedObject.ApplyModifiedProperties();
-            }
-            else changed=DrawDefaultInspector();
+            bool composite=targets.All(item=>((RoadSection)item).shape==RoadSectionShape.Composite);
+            var excluded=new List<string>{"m_Script"};
+            if(composite)excluded.AddRange(new[]{"length","curveRadius","curveAngleDegrees"});
+            excluded.AddRange(RoadSurfaceInspector.Fields);
+            serializedObject.Update();EditorGUI.BeginChangeCheck();
+            DrawPropertiesExcluding(serializedObject,excluded.ToArray());
+            bool changed=EditorGUI.EndChangeCheck();serializedObject.ApplyModifiedProperties();
+            changed|=RoadSurfaceInspector.Draw(serializedObject,targets);
             if (changed)
                 foreach (Object item in targets) RoadAutoRefresh.Request(item);
             if(targets.Length==1)DrawLoopControls((RoadSection)target);

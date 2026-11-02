@@ -35,7 +35,7 @@ namespace TramaRoads
     /// </summary>
     [DisallowMultipleComponent]
     [AddComponentMenu("Trama Roads/Road Junction")]
-    public sealed class RoadJunction : MonoBehaviour
+    public sealed class RoadJunction : MonoBehaviour, IRoadSurfaceHost
     {
         private const string GeneratedName = "__TramaJunctionGenerated";
         private const string StagingName = "__TramaJunctionStaging";
@@ -46,6 +46,8 @@ namespace TramaRoads
         [SerializeField, HideInInspector] private string stableId;
         [SerializeField, HideInInspector] private List<Mesh> generatedMeshes = new List<Mesh>();
         private MaterialPropertyBlock surfacePropertyBlock;
+        private bool surfaceProfilePropertiesApplied, surfacePreviewApplied;
+        private readonly RoadSurfaceMeshSampler surfaceSampler = new RoadSurfaceMeshSampler();
 
         [Header("Junction")]
         public RoadJunctionShape shape = RoadJunctionShape.Tee;
@@ -466,6 +468,38 @@ namespace TramaRoads
             }
         }
 
+        float IRoadSurfaceHost.Wetness { get => wetness; set => wetness = value; }
+        float IRoadSurfaceHost.DirtAmount { get => dirtAmount; set => dirtAmount = value; }
+        float IRoadSurfaceHost.PuddleCoverage { get => puddleCoverage; set => puddleCoverage = value; }
+        RoadSurfaceProfile IRoadSurfaceHost.SurfaceProfile { get => surfaceProfile; set => surfaceProfile = value; }
+
+        bool IRoadSurfaceHost.TryValidateSurface(out string error)
+        {
+            if (!TryBuildGeometry(out _, out error)) return false;
+            if (BindSurfaceSampler()) return true;
+            error = "Rebuild the junction to generate its asphalt.";
+            return false;
+        }
+
+        public bool TrySampleSurface(float u, float v, out RoadSurfaceSample sample)
+        {
+            sample = default;
+            return BindSurfaceSampler() && surfaceSampler.TrySample(u, v, out sample);
+        }
+
+        public void GetSurfaceProbePoints(List<Vector3> points)
+        {
+            if (BindSurfaceSampler()) surfaceSampler.GetProbePoints(points);
+            else points.Add(transform.position);
+        }
+
+        private bool BindSurfaceSampler()
+        {
+            MeshFilter asphalt = transform.Find(GeneratedName)?.Find("Asphalt")?.GetComponent<MeshFilter>();
+            surfaceSampler.Bind(asphalt != null ? new[] { asphalt } : System.Array.Empty<MeshFilter>());
+            return !surfaceSampler.IsEmpty;
+        }
+
         public void RefreshSurfacePreview()
         {
             Transform root = transform.Find(GeneratedName);
@@ -516,27 +550,17 @@ namespace TramaRoads
 
         private void ApplySurfaceProfile(MeshRenderer renderer)
         {
-            if (surfaceProfile == null || renderer == null)
+            if (renderer == null)
+                return;
+            // A dry, clean junction without a profile keeps the shared material untouched (SRP Batcher).
+            if (surfaceProfile == null && !surfaceProfilePropertiesApplied && !surfacePreviewApplied &&
+                wetness <= 0f && dirtAmount <= 0f && puddleCoverage <= 0f)
                 return;
             if (surfacePropertyBlock == null)
                 surfacePropertyBlock = new MaterialPropertyBlock();
-
-            var state = new RoadSurfaceState(wetness, dirtAmount, puddleCoverage);
-            bool applied;
-            string error;
-            if (RoadSurfaceHdrpAdapter.Supports(renderer.sharedMaterial))
-            {
-                applied = RoadSurfaceHdrpAdapter.TryApply(surfaceProfile, renderer, state,
-                    new Vector2(1f / 3f, 1f / 3f), surfacePropertyBlock,
-                    RoadSurfacePropertyBlockMode.ReplaceExisting, out error);
-            }
-            else
-            {
-                applied = surfaceProfile.TryApply(renderer, state, new Vector2(1f / 3f, 1f / 3f),
-                    surfacePropertyBlock, RoadSurfacePropertyBlockMode.ReplaceExisting, out error);
-            }
-            if (!applied)
-                Debug.LogWarning("Trama Roads could not apply the junction surface profile: " + error, this);
+            RoadSurfaceAppearance.Apply(renderer, surfaceProfile, new RoadSurfaceState(wetness, dirtAmount, puddleCoverage),
+                surfacePropertyBlock, ref surfaceProfilePropertiesApplied, this);
+            surfacePreviewApplied = true;
         }
 
         private void EnsureStableIds()

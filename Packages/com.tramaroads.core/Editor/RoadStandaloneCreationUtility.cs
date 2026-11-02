@@ -46,7 +46,10 @@ namespace TramaRoads.Editor
             {
                 RoadNetwork network = RoadAdvancedEditingUtility.FindOrCreateNetwork(scene);
                 Undo.RegisterCompleteObjectUndo(network, undoName);
-                section = CreateStraight(scene, "Road", start, yawDegrees, length, preset, materials, surface, undoName);
+                RoadHierarchyKind kind = preset != null && preset.trafficLayout == RoadTrafficLayout.OneWay
+                    ? RoadHierarchyKind.Highways : RoadHierarchyKind.Roads;
+                Transform parent = RoadHierarchyUtility.ResolveParent(scene, kind, null, undoName);
+                section = CreateStraight(scene, "Road", start, yawDegrees, length, preset, materials, surface, parent, undoName);
                 if (!RoadSectionEditor.TryRebuildWithUndo(out string error, section))
                     throw new InvalidOperationException(error);
                 network.SynchronizeFromLegacyConnections();
@@ -100,8 +103,10 @@ namespace TramaRoads.Editor
                 float mouth = preset.CarriagewayWidth * 0.5f + settings.junctionCornerRadius;
                 float length = settings.junctionBranchLength;
                 Vector3 start = centre - forward * (mouth + length);
+                // The junction and its branches follow the approach into the Junctions folder.
+                Transform parent = RoadHierarchyUtility.ResolveParent(scene, RoadHierarchyKind.Junctions, null, undoName);
                 RoadSection approach = CreateStraight(scene, "Road Section — South", start, yawDegrees, length,
-                    preset, materials, surface, undoName);
+                    preset, materials, surface, parent, undoName);
                 if (!RoadSectionEditor.TryRebuildWithUndo(out string error, approach))
                     throw new InvalidOperationException(error);
                 if (!RoadConnectionCreationUtility.TryCreate(approach, RoadConnectorEnd.End, type, out GameObject created,
@@ -127,10 +132,11 @@ namespace TramaRoads.Editor
         }
 
         private static RoadSection CreateStraight(Scene scene, string name, Vector3 start, float yawDegrees, float length,
-            RoadTypePreset preset, Material[] materials, RoadSurfaceProfile surface, string undoName)
+            RoadTypePreset preset, Material[] materials, RoadSurfaceProfile surface, Transform parent, string undoName)
         {
             var go = new GameObject(name);
             SceneManager.MoveGameObjectToScene(go, scene);
+            RoadHierarchyUtility.Place(go, parent);
             go.transform.SetPositionAndRotation(start, Quaternion.Euler(0f, yawDegrees, 0f));
             RoadSection section = go.AddComponent<RoadSection>();
             RoadPackageStarter.ApplyMaterials(section, materials, surface);
@@ -141,6 +147,7 @@ namespace TramaRoads.Editor
             section.speedLimits = new List<SpeedLimitFeature>();
             if (preset == null || preset.generateColliders)
                 go.AddComponent<RoadColliderSettings>();
+            RoadSurfaceInspector.ApplyNewPieceDefaults(section);
             Undo.RegisterCreatedObjectUndo(go, undoName);
             return section;
         }

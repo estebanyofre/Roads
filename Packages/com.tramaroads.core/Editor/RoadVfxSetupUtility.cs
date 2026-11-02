@@ -12,23 +12,30 @@ namespace TramaRoads.Editor
         private const string MenuPath = "Tools/Trama Roads/VFX/Add VFX to Selected Section";
 
         [MenuItem(MenuPath, true)]
-        private static bool CanAddSelected() =>
-            Selection.activeGameObject != null && Selection.activeGameObject.GetComponent<RoadSection>() != null;
+        private static bool CanAddSelected() => SelectedHost() != null;
+
+        /// <summary>The selected street, junction, ramp or roundabout.</summary>
+        public static Component SelectedHost() =>
+            Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<IRoadSurfaceHost>() as Component : null;
 
         [MenuItem(MenuPath, false, 50)]
         private static void AddSelected()
         {
-            RoadSection section = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<RoadSection>() : null;
-            if (!TryAdd(section, out _, out string reason)) RoadEditorFeedback.Warning(reason, section);
+            Component host = SelectedHost();
+            if (!TryAdd(host, out _, out string reason)) RoadEditorFeedback.Warning(reason, host);
         }
 
-        public static bool TryAdd(RoadSection section, out RoadVfxController controller, out string reason)
+        public static bool TryAdd(RoadSection section, out RoadVfxController controller, out string reason) =>
+            TryAdd((Component)section, out controller, out reason);
+
+        /// <summary>Adds or configures rain, spray and dust on any road piece: street, junction, ramp or roundabout.</summary>
+        public static bool TryAdd(Component host, out RoadVfxController controller, out string reason)
         {
             controller = null;
-            if (section == null || EditorUtility.IsPersistent(section) || !section.gameObject.scene.IsValid() ||
-                !section.gameObject.scene.isLoaded || EditorSceneManager.IsPreviewScene(section.gameObject.scene) ||
-                PrefabStageUtility.GetPrefabStage(section.gameObject) != null)
-            { reason = "Select a road section in a loaded scene."; return false; }
+            if (!(host is IRoadSurfaceHost) || EditorUtility.IsPersistent(host) || !host.gameObject.scene.IsValid() ||
+                !host.gameObject.scene.isLoaded || EditorSceneManager.IsPreviewScene(host.gameObject.scene) ||
+                PrefabStageUtility.GetPrefabStage(host.gameObject) != null)
+            { reason = "Select a road piece in a loaded scene."; return false; }
             RenderPipelineAsset pipeline = QualitySettings.renderPipeline ?? GraphicsSettings.defaultRenderPipeline;
             bool hdrp = pipeline != null && pipeline.GetType().Name.Contains("HDRenderPipeline");
             string suffix = hdrp ? "HDRP" : "URP";
@@ -63,16 +70,16 @@ namespace TramaRoads.Editor
             Undo.IncrementCurrentGroup();
             int group = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Add road VFX");
-            controller = section.GetComponent<RoadVfxController>();
-            if (controller == null) controller = Undo.AddComponent<RoadVfxController>(section.gameObject);
+            controller = host.GetComponent<RoadVfxController>();
+            if (controller == null) controller = Undo.AddComponent<RoadVfxController>(host.gameObject);
             Undo.RecordObject(controller, "Configure road VFX");
-            controller.section = section;
+            controller.section = host as RoadSection;
+            controller.surfaceHost = host is RoadSection ? null : host as MonoBehaviour;
             controller.profile = profile;
             Undo.FlushUndoRecordObjects();
             Undo.CollapseUndoOperations(group);
             EditorUtility.SetDirty(controller);
-            EditorSceneManager.MarkSceneDirty(section.gameObject.scene);
-            Selection.activeGameObject = section.gameObject;
+            EditorSceneManager.MarkSceneDirty(host.gameObject.scene);
             reason = null;
             return true;
         }

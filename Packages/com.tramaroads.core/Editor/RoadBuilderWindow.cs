@@ -26,6 +26,9 @@ namespace TramaRoads.Editor
         private List<RoadNetworkIssue> issues;
         private string status;
         private MessageType statusType;
+        private RoadSectionSide highwaySide = RoadSectionSide.Right;
+        private float rampStation = -1f;
+        private bool addVfxToAll;
 
         [MenuItem("Tools/Trama Roads/Road Builder", false, 0)]
         public static void Open()
@@ -58,12 +61,14 @@ namespace TramaRoads.Editor
         {
             Selection.selectionChanged += Repaint;
             ToolManager.activeToolChanged += Repaint;
+            SceneView.duringSceneGui += DrawHighwayPreview;
         }
 
         private void OnDisable()
         {
             Selection.selectionChanged -= Repaint;
             ToolManager.activeToolChanged -= Repaint;
+            SceneView.duringSceneGui -= DrawHighwayPreview;
         }
 
         private void OnGUI()
@@ -76,6 +81,7 @@ namespace TramaRoads.Editor
             DrawStandalone();
             DrawHighway();
             DrawSectionTools();
+            DrawSurface();
             DrawNetwork();
             if (!string.IsNullOrEmpty(status))
                 EditorGUILayout.HelpBox(status, statusType);
@@ -206,20 +212,165 @@ namespace TramaRoads.Editor
         private void DrawHighway()
         {
             Header("builder.section.highway");
-            if (GUILayout.Button(RoadText.T("builder.ramp")))
-                RoadRampCreationWindow.Open();
-            RoadRamp ramp = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<RoadRamp>() : null;
-            using (new EditorGUI.DisabledScope(ramp == null || ramp.branchSection != null))
+            RoadCreationSettings settings = RoadCreationSettings.Active;
+            EditorGUI.BeginChangeCheck();
+
+            // A complete highway (two carriageways and a median) needs no selection.
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button(RoadText.T("piece.loopLeft")))
-                    Report(RoadAdvancedEditingUtility.TryAddLoop(ramp, true, out _, out string message), message);
-                if (GUILayout.Button(RoadText.T("piece.loopRight")))
-                    Report(RoadAdvancedEditingUtility.TryAddLoop(ramp, false, out _, out string message), message);
+                settings.highwayLanes = EditorGUILayout.IntPopup(settings.highwayLanes, new[] { "2 x 2", "2 x 3" }, new[] { 2, 3 },
+                    GUILayout.Width(60f));
+                settings.highwayLength = EditorGUILayout.FloatField(settings.highwayLength, GUILayout.Width(60f));
+                GUILayout.Label("m", GUILayout.Width(14f));
+                if (GUILayout.Button(new GUIContent(RoadText.T("highway.here"), RoadText.T("highway.here.tip")), GUILayout.Height(24f)))
+                {
+                    Vector3 point = RoadStandaloneCreationUtility.GetPlacementPoint(out float yaw);
+                    Report(RoadHighwayCreationUtility.TryCreateHighway(EditorSceneManager.GetActiveScene(), point, yaw,
+                        settings.highwayLength, settings.highwayLanes, RoadDrawSettings.MedianWidth, out _, out string message), message);
+                    GUIUtility.ExitGUI();
+                }
             }
-            if (ramp == null)
-                EditorGUILayout.LabelField(RoadText.T("builder.selectRamp"), EditorStyles.miniLabel);
+
+            RoadRamp ramp = Selection.activeGameObject != null ? Selection.activeGameObject.GetComponent<RoadRamp>() : null;
+            RoadSection carriageway = RoadHighwayCreationUtility.SelectedCarriageway();
+            if (ramp != null)
+            {
+                EditorGUILayout.LabelField(RoadText.T("highway.onRamp", ramp.name), EditorStyles.miniBoldLabel);
+                using (new EditorGUI.DisabledScope(ramp.branchSection != null))
+                    Grid(new[]
+                    {
+                        ("piece.loopLeft", (System.Action)(() => Report(RoadAdvancedEditingUtility.TryAddLoop(ramp, true, out _, out string m), m))),
+                        ("piece.loopRight", () => Report(RoadAdvancedEditingUtility.TryAddLoop(ramp, false, out _, out string m), m)),
+                    }, 2);
+            }
+            else if (carriageway != null && RoadHighwayCreationUtility.IsRampBranch(carriageway))
+            {
+                EditorGUILayout.HelpBox(RoadText.T("highway.collectorHelp"), MessageType.Info);
+            }
+            else if (carriageway != null)
+            {
+                EditorGUILayout.LabelField(RoadText.T("highway.onCarriageway", carriageway.name), EditorStyles.miniBoldLabel);
+                highwaySide = (RoadSectionSide)GUILayout.Toolbar((int)highwaySide,
+                    new[] { RoadText.T("highway.left"), RoadText.T("highway.right") });
+                settings.rampLanes = EditorGUILayout.IntSlider(RoadText.C("highway.rampLanes"), settings.rampLanes, 1, 2);
+                settings.collectorLength = EditorGUILayout.FloatField(RoadText.C("highway.collectorLength", "highway.collectorLength.tip"),
+                    settings.collectorLength);
+                bool auto = rampStation < 0f;
+                bool newAuto = EditorGUILayout.Toggle(RoadText.C("highway.autoStation", "highway.autoStation.tip"), auto);
+                if (newAuto != auto)
+                    rampStation = newAuto ? -1f : carriageway.PathLength * 0.25f;
+                if (rampStation >= 0f)
+                    rampStation = EditorGUILayout.Slider(RoadText.C("ramp.station"), Mathf.Min(rampStation, carriageway.PathLength), 0f,
+                        carriageway.PathLength);
+                if (!RoadHighwayCreationUtility.TryGetTravelDirection(carriageway, highwaySide, out _, out string reason))
+                    EditorGUILayout.HelpBox(reason, MessageType.Info);
+                else
+                    Grid(new[]
+                    {
+                        ("highway.exit", (System.Action)(() => Ramp(carriageway, RoadRampKind.Exit, HighwayLoop.None))),
+                        ("highway.entrance", () => Ramp(carriageway, RoadRampKind.Entrance, HighwayLoop.None)),
+                        ("highway.collector", () => Report(RoadHighwayCreationUtility.TryCreateCollector(carriageway, highwaySide,
+                            settings.rampLanes, settings.collectorLength, rampStation, out _, out string m), m)),
+                        ("highway.exitLoopLeft", () => Ramp(carriageway, RoadRampKind.Exit, HighwayLoop.Left)),
+                        ("highway.exitLoopRight", () => Ramp(carriageway, RoadRampKind.Exit, HighwayLoop.Right)),
+                        ("highway.entranceLoopLeft", () => Ramp(carriageway, RoadRampKind.Entrance, HighwayLoop.Left)),
+                        ("highway.entranceLoopRight", () => Ramp(carriageway, RoadRampKind.Entrance, HighwayLoop.Right)),
+                    });
+            }
+            else
+            {
+                EditorGUILayout.LabelField(RoadText.T("highway.selectCarriageway"), EditorStyles.wordWrappedMiniLabel);
+            }
+            if (EditorGUI.EndChangeCheck())
+            {
+                RoadCreationSettings.SaveActive();
+                SceneView.RepaintAll();
+            }
+            if (GUILayout.Button(RoadText.T("builder.ramp"), EditorStyles.miniButton))
+                RoadRampCreationWindow.Open();
         }
+
+        private void Ramp(RoadSection carriageway, RoadRampKind kind, HighwayLoop loop)
+        {
+            Report(RoadHighwayCreationUtility.TryCreateRamp(carriageway, kind, highwaySide, RoadCreationSettings.Active.rampLanes,
+                rampStation, loop, out _, out string message), message);
+        }
+
+        /// <summary>Outlines the stretch a manually placed ramp or collector will use on the carriageway.</summary>
+        private void DrawHighwayPreview(SceneView view)
+        {
+            if (rampStation < 0f)
+                return;
+            RoadSection carriageway = RoadHighwayCreationUtility.SelectedCarriageway();
+            if (carriageway == null || RoadHighwayCreationUtility.IsRampBranch(carriageway))
+                return;
+            float footprint = RoadHighwayCreationUtility.RampFootprint;
+            float end = Mathf.Min(carriageway.PathLength, rampStation + footprint);
+            float collectorEnd = Mathf.Min(carriageway.PathLength, rampStation + footprint * 2f + RoadCreationSettings.Active.collectorLength);
+            float sign = highwaySide == RoadSectionSide.Right ? 1f : -1f;
+            float offset = sign * (carriageway.RoadWidth * 0.5f + 1f);
+            Handles.color = new Color(1f, 0.8f, 0.2f, 0.35f);
+            Handles.DrawAAPolyLine(4f, Polyline(carriageway, rampStation, collectorEnd, offset));
+            Handles.color = new Color(1f, 0.8f, 0.2f, 1f);
+            Handles.DrawAAPolyLine(6f, Polyline(carriageway, rampStation, end, offset));
+        }
+
+        private static Vector3[] Polyline(RoadSection section, float from, float to, float lateral)
+        {
+            var points = new Vector3[17];
+            for (int i = 0; i < points.Length; i++)
+            {
+                RoadPathSample sample = section.EvaluatePath(Mathf.Lerp(from, to, i / 16f));
+                points[i] = sample.Position + sample.Lateral * lateral + sample.Normal * 0.1f;
+            }
+            return points;
+        }
+
+        private void DrawSurface()
+        {
+            Header("builder.section.surface");
+            var scene = EditorSceneManager.GetActiveScene();
+            RoadNetwork network = RoadBuilderActions.FindSceneNetwork(scene);
+            if (network == null)
+            {
+                EditorGUILayout.LabelField(RoadText.T("builder.noNetwork"), EditorStyles.miniLabel);
+                return;
+            }
+            var serialized = new SerializedObject(network);
+            SerializedProperty surface = serialized.FindProperty("defaultSurface");
+            serialized.Update();
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("wetness"), RoadText.C("surface.wetness", "surface.wetness.tip"));
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("dirtAmount"), RoadText.C("surface.dirt", "surface.dirt.tip"));
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("puddleCoverage"), RoadText.C("surface.puddles", "surface.puddles.tip"));
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("surfaceProfile"), RoadText.C("surface.profile", "surface.profile.tip"));
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("rainfall"), RoadText.C("surface.rainfall", "surface.rainfall.tip"));
+            EditorGUILayout.PropertyField(surface.FindPropertyRelative("applyToNewPieces"), RoadText.C("surface.newPieces", "surface.newPieces.tip"));
+            serialized.ApplyModifiedProperties();
+            addVfxToAll = EditorGUILayout.Toggle(RoadText.C("surface.addVfxAll", "surface.addVfxAll.tip"), addVfxToAll);
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                List<Component> selected = SelectedSurfaceHosts();
+                using (new EditorGUI.DisabledScope(selected.Count == 0))
+                    if (GUILayout.Button(RoadText.T("surface.applySelection")))
+                    {
+                        int count = RoadSurfaceInspector.ApplyTo(selected, network.defaultSurface, addVfxToAll, out string message);
+                        Report(count >= 0, message);
+                        GUIUtility.ExitGUI();
+                    }
+                if (GUILayout.Button(RoadText.T("surface.applyNetwork")))
+                {
+                    int count = RoadSurfaceInspector.ApplyTo(RoadSurfaceInspector.SceneHosts(scene), network.defaultSurface, addVfxToAll,
+                        out string message);
+                    Report(count >= 0, message);
+                    GUIUtility.ExitGUI();
+                }
+            }
+        }
+
+        /// <summary>Selected road pieces, including every piece inside a selected folder.</summary>
+        private static List<Component> SelectedSurfaceHosts() =>
+            Selection.gameObjects.SelectMany(go => go.GetComponentsInChildren<MonoBehaviour>(true))
+                .Where(item => item is IRoadSurfaceHost).Cast<Component>().Distinct().ToList();
 
         private void DrawSectionTools()
         {
@@ -266,6 +417,11 @@ namespace TramaRoads.Editor
             }
             if (network == null)
                 EditorGUILayout.LabelField(RoadText.T("builder.noNetwork"), EditorStyles.miniLabel);
+            if (GUILayout.Button(new GUIContent(RoadText.T("hierarchy.organize"), RoadText.T("hierarchy.organize.tip"))))
+            {
+                int moved = RoadHierarchyUtility.OrganizeScene(scene, out string message);
+                Report(moved >= 0, message);
+            }
             if (issues != null && issues.Count > 0)
             {
                 EditorGUILayout.LabelField(RoadText.T("builder.issues"), EditorStyles.boldLabel);

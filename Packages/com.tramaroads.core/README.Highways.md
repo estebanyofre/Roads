@@ -6,6 +6,16 @@ Esta guía describe la preview 0.3.0-preview.1 para Unity 6000.6.7f1 y URP/HDRP 
 
 En `RoadSection`, el trazado **Composite** combina rectas, arcos y transiciones de curvatura (clotoides). Edita sus segmentos y perfil vertical; el Inspector valida el resultado antes de reconstruir. La sección transversal permite configurar carriles y sentidos explícitos, también para una calle de un único sentido. El grafo representa conectividad y trayectorias: no simula vehículos ni determina prioridades.
 
+## Autopista, salidas, rulos y colectoras en un clic
+
+En **Tools > Trama Roads > Road Builder > Highway**, **Highway here** crea dos calzadas de mano única con cantero central en el centro de la vista Scene, dentro de la carpeta *Highways* de la red. Selecciona una calzada, elige el lado y usa:
+
+- **Exit** / **Entrance**: un ramal en el primer tramo libre (o en la estación elegida si desactivas **Find a free station**). El sentido de circulación se toma del carril exterior de la calzada.
+- **Exit + loop L/R** y **Entrance + loop L/R**: el ramal con un rulo de 270° ya conectado.
+- **Collector road**: una calle paralela de mano única de **Collector length** metros que sale por un ramal de salida y vuelve a la calzada por uno de incorporación. Requiere un tramo recto y a nivel de calzada. Es una calle normal: selecciónala y usa **Insert T/X** para agregar cruces en el medio; la parte final conserva la incorporación.
+
+Cada acción es un solo paso de Undo, y los ramales, rulos y colectoras quedan bajo el mismo padre que su calzada.
+
 ## Insertar salidas e incorporaciones
 
 Selecciona una `RoadSection` y abre **Tools > Trama Roads > Highway > Insert Exit or Entrance Ramp**. Elige calle, estación, tipo, lado, sentido y carriles y pulsa **Crear y conectar**. La herramienta reserva inicialmente 140 m, configurables después en el componente. El intervalo debe caber en la sección y no solaparse con otra rampa, cocheras ni estructuras. Los carriles y sentidos deben ser compatibles; consulta el diagnóstico del Inspector si la propuesta es inválida. Se conserva la última geometría válida. La inserción, reconstrucción y eliminación permiten Undo/Redo.
@@ -20,7 +30,7 @@ Usa **Tools > Trama Roads > Highway > Create Roundabout**. El Inspector permite 
 
 La isla central y los separadores tienen colliders. Con la lista de movimientos vacía, cada carril de acceso se conecta al carril exterior. Para controlar los movimientos, agrega entradas con ID de acceso, tipo entrada/salida, índice de carril de acceso e índice de carril circular (0 es el interior). Una lista no vacía define únicamente los movimientos enumerados. Las conexiones no establecen prioridades automáticamente. Si una edición es inválida, corrígela usando el diagnóstico: se mantiene la geometría anterior.
 
-Los controles de humedad y charcos de las piezas usan los shaders Trama de URP/HDRP mediante propiedades por renderizador. Conservan los materiales compartidos y la pintura y se restauran al reactivar o reabrir la pieza. Las piezas creadas desde una calle heredan sus valores de humedad.
+Ramales y rotondas tienen el mismo bloque **Surface & weather** que las calles: humedad, tierra, charcos, perfil de superficie y VFX de lluvia y polvo. Usan propiedades por renderizador, conservan los materiales compartidos y la pintura y se restauran al reactivar o reabrir la pieza. Las piezas creadas desde una calle heredan su superficie; **Road Builder > Surface & weather** aplica un mismo clima a toda la red.
 
 ## Preparar sectores para un mundo abierto
 

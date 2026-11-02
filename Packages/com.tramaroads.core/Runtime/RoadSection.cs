@@ -201,7 +201,7 @@ namespace TramaRoads
     /// Dimensions are metres. Generated children can be rebuilt in the editor.
     /// </summary>
     [AddComponentMenu("Trama Roads/Road Section")]
-    public sealed class RoadSection : MonoBehaviour
+    public sealed class RoadSection : MonoBehaviour, IRoadSurfaceHost
     {
         private const string GeneratedName = "__TramaGenerated";
         private const float SidewalkSurfaceOffset = 0.12f;
@@ -836,6 +836,33 @@ namespace TramaRoads
         public void DisconnectStart()
         {
             connectedFrom = null;
+        }
+
+        float IRoadSurfaceHost.Wetness { get => wetness; set => wetness = value; }
+        float IRoadSurfaceHost.DirtAmount { get => dirtAmount; set => dirtAmount = value; }
+        float IRoadSurfaceHost.PuddleCoverage { get => puddleCoverage; set => puddleCoverage = value; }
+        RoadSurfaceProfile IRoadSurfaceHost.SurfaceProfile { get => surfaceProfile; set => surfaceProfile = value; }
+
+        bool IRoadSurfaceHost.TryValidateSurface(out string error) => TryValidateForRebuild(out error, out _);
+
+        /// <summary>Station-based sample; <see cref="RoadSurfaceSample.SurfaceMeters"/> is (lateral, station).</summary>
+        public bool TrySampleSurface(float u, float v, out RoadSurfaceSample sample)
+        {
+            float station = Mathf.Clamp01(u) * PathLength;
+            float lateral = (Mathf.Clamp01(v) - 0.5f) * RoadWidth;
+            RoadPathSample frame = EvaluatePath(station);
+            sample = new RoadSurfaceSample
+            {
+                Position = frame.Position + frame.Lateral * lateral, Normal = frame.Normal,
+                Tangent = frame.Tangent, Lateral = frame.Lateral, SurfaceMeters = new Vector2(lateral, station)
+            };
+            return true;
+        }
+
+        public void GetSurfaceProbePoints(List<Vector3> points)
+        {
+            for (int i = 0; i <= 8; i++)
+                points.Add(EvaluatePath(PathLength * i / 8f).Position);
         }
 
         public void RefreshSurfacePreview()
@@ -1634,72 +1661,8 @@ namespace TramaRoads
 
         private void ApplyAsphaltSurfaceProperties(MeshRenderer renderer)
         {
-            Material material = renderer.sharedMaterial;
-            MaterialPropertyBlock properties = GetSurfacePropertyBlock();
-            if (surfaceProfile != null)
-            {
-                var state = new RoadSurfaceState(wetness, dirtAmount, puddleCoverage);
-                bool hdrpMaterial = RoadSurfaceHdrpAdapter.Supports(material);
-                string error;
-                bool applied = hdrpMaterial
-                    ? RoadSurfaceHdrpAdapter.TryApply(surfaceProfile, renderer, state,
-                        new Vector2(1f / 3f, 1f / 3f), properties,
-                        RoadSurfacePropertyBlockMode.ReplaceExisting, out error)
-                    : surfaceProfile.TryApply(renderer, state, new Vector2(1f / 3f, 1f / 3f),
-                        properties, RoadSurfacePropertyBlockMode.ReplaceExisting, out error);
-                if (applied)
-                {
-                    surfaceProfilePropertiesApplied = true;
-                    return;
-                }
-
-                Debug.LogWarning("Trama Roads surface profile could not be applied; using the material-based surface preview. " + error, this);
-            }
-
-            if (surfaceProfilePropertiesApplied)
-            {
-                renderer.SetPropertyBlock(null);
-                surfaceProfilePropertiesApplied = false;
-            }
-            ApplyLegacyAsphaltSurfaceProperties(renderer, material, properties);
-        }
-
-        private void ApplyLegacyAsphaltSurfaceProperties(MeshRenderer renderer, Material material,
-            MaterialPropertyBlock properties)
-        {
-            Color dryColor = Color.white;
-            float drySmoothness = 0.18f;
-            if (material != null)
-            {
-                if (material.HasProperty("_BaseColor"))
-                    dryColor = material.GetColor("_BaseColor");
-                else if (material.HasProperty("_Color"))
-                    dryColor = material.GetColor("_Color");
-                if (material.HasProperty("_Smoothness"))
-                    drySmoothness = material.GetFloat("_Smoothness");
-                else if (material.HasProperty("_Glossiness"))
-                    drySmoothness = material.GetFloat("_Glossiness");
-            }
-
-            float safeWetness = Mathf.Clamp01(wetness);
-            float safeDirt = Mathf.Clamp01(dirtAmount);
-            Color wetColor = new Color(dryColor.r * 0.42f, dryColor.g * 0.45f, dryColor.b * 0.50f, dryColor.a);
-            Color dirtColor = new Color(0.40f, 0.30f, 0.19f, dryColor.a);
-            Color surfaceColor = Color.Lerp(dryColor, wetColor, safeWetness);
-            surfaceColor = Color.Lerp(surfaceColor, dirtColor, safeDirt * 0.7f);
-            float smoothness = Mathf.Lerp(drySmoothness, 0.82f, safeWetness);
-            smoothness = Mathf.Lerp(smoothness, 0.08f, safeDirt);
-
-            renderer.GetPropertyBlock(properties);
-            if (material == null || material.HasProperty("_BaseColor"))
-                properties.SetColor("_BaseColor", surfaceColor);
-            if (material == null || material.HasProperty("_Color"))
-                properties.SetColor("_Color", surfaceColor);
-            if (material == null || material.HasProperty("_Smoothness"))
-                properties.SetFloat("_Smoothness", smoothness);
-            if (material == null || material.HasProperty("_Glossiness"))
-                properties.SetFloat("_Glossiness", smoothness);
-            renderer.SetPropertyBlock(properties);
+            RoadSurfaceAppearance.Apply(renderer, surfaceProfile, new RoadSurfaceState(wetness, dirtAmount, puddleCoverage),
+                GetSurfacePropertyBlock(), ref surfaceProfilePropertiesApplied, this);
         }
 
         private MaterialPropertyBlock GetSurfacePropertyBlock()

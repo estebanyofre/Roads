@@ -41,6 +41,7 @@ namespace TramaRoads.Editor
                 Undo.RegisterCompleteObjectUndo(network, UndoName);
                 var go = new GameObject("Roundabout");
                 SceneManager.MoveGameObjectToScene(go, scene);
+                RoadHierarchyUtility.Place(go, RoadHierarchyUtility.ResolveParent(scene, RoadHierarchyKind.Roundabouts, null, UndoName));
                 go.transform.position = position;
                 roundabout = go.AddComponent<RoadRoundabout>();
                 roundabout.laneCount = ringLanes;
@@ -50,6 +51,8 @@ namespace TramaRoads.Editor
                 roundabout.markingMaterial = materials[3];
                 roundabout.curbMaterial = materials[2];
                 roundabout.islandMaterial = materials[1];
+                roundabout.surfaceProfile = surface;
+                RoadSurfaceInspector.ApplyNewPieceDefaults(roundabout);
                 roundabout.accesses = new List<RoadRoundaboutAccess>();
                 for (int i = 0; i < accessCount; i++)
                     roundabout.accesses.Add(new RoadRoundaboutAccess { angleDegrees = 360f * i / accessCount });
@@ -121,6 +124,8 @@ namespace TramaRoads.Editor
                     continue;
                 var go = new GameObject("Roundabout approach " + Mathf.RoundToInt(access.angleDegrees) + "°");
                 SceneManager.MoveGameObjectToScene(go, roundabout.gameObject.scene);
+                RoadHierarchyUtility.Place(go, RoadHierarchyUtility.ResolveParent(roundabout.gameObject.scene,
+                    RoadHierarchyKind.Roundabouts, roundabout, UndoName));
                 RoadSection approach = go.AddComponent<RoadSection>();
                 RoadPackageStarter.ApplyMaterials(approach, materials, surface);
                 preset.ApplyTo(approach);
@@ -138,6 +143,11 @@ namespace TramaRoads.Editor
                 for (int lane = 0; lane < access.exitLanes; lane++)
                     approach.crossSection.directions.Add(RoadLaneDirection.IncreasingStation);
                 approach.crossSection.keys = new List<RoadCrossSectionKey>();
+                // Approaches look exactly like their roundabout.
+                approach.wetness = roundabout.wetness;
+                approach.dirtAmount = roundabout.dirtAmount;
+                approach.puddleCoverage = roundabout.puddleCoverage;
+                if (roundabout.surfaceProfile != null) approach.surfaceProfile = roundabout.surfaceProfile;
                 if (preset.generateColliders)
                     go.AddComponent<RoadColliderSettings>();
                 Undo.RegisterCreatedObjectUndo(go, UndoName);
