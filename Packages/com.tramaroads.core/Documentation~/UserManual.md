@@ -1,6 +1,6 @@
 # Manual de usuario de Trama Roads
 
-**Versión documentada:** 0.3.0-preview.1
+**Versión documentada:** 0.4.0-preview.1
 **Entorno de referencia:** Unity 6000.6.7f1, URP o HDRP 17.6.0.
 
 Trama Roads crea y edita calles, cruces y estructuras dentro del Editor de Unity. Las dimensiones se expresan en metros; mantén la escala de los objetos en `(1, 1, 1)`. Esta versión es una preview de desarrollo: sus materiales son provisionales y no representa una entrega AAA, una certificación normativa ni una garantía de rendimiento.
@@ -10,11 +10,11 @@ Trama Roads crea y edita calles, cruces y estructuras dentro del Editor de Unity
 Elige los archivos `.tgz` de una misma versión. Core se instala primero; después instala el visual que coincida con el pipeline del proyecto.
 
 1. Abre **Window > Package Management > Package Manager** en el proyecto destino.
-2. Pulsa **+ > Install package from tarball** y selecciona `com.tramaroads.core-0.3.0-preview.1.tgz`.
+2. Pulsa **+ > Install package from tarball** y selecciona `com.tramaroads.core-0.4.0-preview.1.tgz`.
 3. Espera a que Unity termine de importar y resolver dependencias.
 4. Repite **+ > Install package from tarball** con **uno** de estos paquetes:
-   - `com.tramaroads.urp-0.3.0-preview.1.tgz` para URP 17.6.0.
-   - `com.tramaroads.hdrp-0.3.0-preview.1.tgz` para HDRP 17.6.0.
+   - `com.tramaroads.urp-0.4.0-preview.1.tgz` para URP 17.6.0.
+   - `com.tramaroads.hdrp-0.4.0-preview.1.tgz` para HDRP 17.6.0.
 
 El proyecto debe usar la versión indicada del pipeline correspondiente. Core aporta la geometría, las herramientas de edición y los componentes compartidos. El paquete visual aporta materiales y shaders de superficie y VFX; UPM resuelve su dependencia del pipeline 17.6.0. Las herramientas no configuran el asset de renderizado, la cámara, la iluminación ni los ajustes gráficos del proyecto. Preparar primero una escena URP o HDRP con cámara y luz permite ver el ejemplo.
 
