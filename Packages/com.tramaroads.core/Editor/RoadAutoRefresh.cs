@@ -219,24 +219,19 @@ namespace TramaRoads.Editor
             if (target is RoadSurfaceProfile profile)
             {
                 if (!profile.TryValidate(out reason)) return false;
-                foreach (RoadSection road in Object.FindObjectsByType<RoadSection>(FindObjectsInactive.Include))
-                    if (road.surfaceProfile == profile && IsEligible(road)) road.RefreshSurfacePreview();
-                foreach (RoadJunction junction in Object.FindObjectsByType<RoadJunction>(FindObjectsInactive.Include))
-                    if (junction.surfaceProfile == profile && IsEligible(junction)) junction.RefreshSurfacePreview();
+                foreach (MonoBehaviour behaviour in Object.FindObjectsByType<MonoBehaviour>(FindObjectsInactive.Include))
+                    if (behaviour is IRoadSurfaceHost host && host.SurfaceProfile == profile && IsEligible(behaviour))
+                        host.RefreshSurfacePreview();
                 return true;
             }
-            if (surfaceOnly && target is RoadSection surfaceRoad)
+            // Streets, junctions, ramps and roundabouts share the same surface-only refresh.
+            if (surfaceOnly && target is IRoadSurfaceHost surfaceHost)
             {
-                if (!surfaceRoad.TryValidateForRebuild(out reason, out _)) return false;
-                if (surfaceRoad.surfaceProfile != null && !surfaceRoad.surfaceProfile.TryValidate(out reason)) return false;
-                surfaceRoad.RefreshSurfacePreview(); return true;
-            }
-            if (surfaceOnly && target is RoadJunction surfaceJunction)
-            {
-                if (!IsFinite(surfaceJunction.wetness) || !IsFinite(surfaceJunction.dirtAmount) || !IsFinite(surfaceJunction.puddleCoverage))
+                if (target is RoadSection surfaceRoad && !surfaceRoad.TryValidateForRebuild(out reason, out _)) return false;
+                if (!IsFinite(surfaceHost.Wetness) || !IsFinite(surfaceHost.DirtAmount) || !IsFinite(surfaceHost.PuddleCoverage))
                 { reason = "Los valores de superficie deben ser finitos."; return false; }
-                if (surfaceJunction.surfaceProfile != null && !surfaceJunction.surfaceProfile.TryValidate(out reason)) return false;
-                surfaceJunction.RefreshSurfacePreview(); return true;
+                if (surfaceHost.SurfaceProfile != null && !surfaceHost.SurfaceProfile.TryValidate(out reason)) return false;
+                surfaceHost.RefreshSurfacePreview(); return true;
             }
             if (EditorApplication.isPlayingOrWillChangePlaymode)
             { reason = "La geometría se actualiza en modo edición; las superficies sí admiten vista previa en Play."; return false; }

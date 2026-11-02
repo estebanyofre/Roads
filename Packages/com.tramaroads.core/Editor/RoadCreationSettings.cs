@@ -24,6 +24,10 @@ namespace TramaRoads.Editor
         public RoadBridgeStyle bridgeStyle = RoadBridgeStyle.Slab;
         public RoadTunnelStyle tunnelStyle = RoadTunnelStyle.Box;
         public RoadEndCapKind capKind = RoadEndCapKind.CurbBar;
+        [Min(20f)] public float highwayLength = 400f;
+        [Range(2, 3)] public int highwayLanes = 2;
+        [Range(1, 2)] public int rampLanes = 1;
+        [Min(10f)] public float collectorLength = 150f;
 
         private static RoadCreationSettings active;
 
@@ -76,6 +80,10 @@ namespace TramaRoads.Editor
             if (!Enum.IsDefined(typeof(RoadBridgeStyle), bridgeStyle)) bridgeStyle = RoadBridgeStyle.Slab;
             if (!Enum.IsDefined(typeof(RoadTunnelStyle), tunnelStyle)) tunnelStyle = RoadTunnelStyle.Box;
             if (!Enum.IsDefined(typeof(RoadEndCapKind), capKind)) capKind = RoadEndCapKind.CurbBar;
+            highwayLength = Finite(highwayLength, 400f, 20f, 10000f);
+            highwayLanes = Mathf.Clamp(highwayLanes, 2, 3);
+            rampLanes = Mathf.Clamp(rampLanes, 1, 2);
+            collectorLength = Finite(collectorLength, 150f, 10f, 10000f);
         }
 
         public RoadCreationSettings Clone() => (RoadCreationSettings)MemberwiseClone();

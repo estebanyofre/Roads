@@ -19,7 +19,7 @@ namespace TramaRoads
 
     /// <summary>Common staged lifetime for independently editable network pieces. Building never edits Terrain.</summary>
     [ExecuteAlways]
-    public abstract class RoadNetworkPiece : MonoBehaviour
+    public abstract class RoadNetworkPiece : MonoBehaviour, IRoadSurfaceHost
     {
         public const string GeneratedName = "__TramaPieceGenerated";
         [SerializeField, HideInInspector] private string stableId;
@@ -27,8 +27,15 @@ namespace TramaRoads
         public Material asphaltMaterial, markingMaterial, curbMaterial, islandMaterial;
         public bool generateColliders = true;
         public PhysicsMaterial physicsMaterial;
+        [Header("Surface and weather")]
         [Range(0f, 1f)] public float wetness;
+        [Tooltip("Dirt tint applied to the asphalt preview (0 = clean).")]
+        [Range(0f, 1f)] public float dirtAmount;
         [Range(0f, 1f)] public float puddleCoverage;
+        [Tooltip("Optional PBR surface profile shared with streets and junctions.")]
+        public RoadSurfaceProfile surfaceProfile;
+        private readonly RoadSurfaceMeshSampler surfaceSampler = new RoadSurfaceMeshSampler();
+        private readonly List<MeshFilter> surfaceFilters = new List<MeshFilter>();
         public string StableId { get { if (string.IsNullOrEmpty(stableId)) stableId = Guid.NewGuid().ToString("N"); return stableId; } }
         public void EnsureUniqueStableId(HashSet<string> used)
         { if (!used.Add(StableId)) { do { stableId = Guid.NewGuid().ToString("N"); } while (!used.Add(stableId)); } }
@@ -100,20 +107,48 @@ namespace TramaRoads
             foreach (string property in new[] { "_Smoothness", "_SmoothnessRemapMin", "_SmoothnessRemapMax" })
                 if (material.HasProperty(property)) block.SetFloat(property, Mathf.Lerp(material.GetFloat(property), .82f, wet));
         }
+        private static bool IsAsphalt(Renderer renderer) =>
+            renderer.name.IndexOf("asphalt", StringComparison.OrdinalIgnoreCase) >= 0 || renderer.name == "Paved gore";
         private void ApplySurfaceWeather(Renderer renderer)
         {
-            if (!IsWeatherMaterial(renderer.sharedMaterial) ||
-                (renderer.name.IndexOf("asphalt", StringComparison.OrdinalIgnoreCase) < 0 && renderer.name != "Paved gore")) return;
-            var properties = new MaterialPropertyBlock();
-            renderer.GetPropertyBlock(properties);
-            ApplyWeather(renderer.sharedMaterial, properties, wetness, puddleCoverage);
-            renderer.SetPropertyBlock(properties);
+            if (!IsAsphalt(renderer)) return;
+            // Same look as streets and junctions: profile when assigned, otherwise the wet/dirt preview.
+            bool profileApplied = surfaceProfile != null;
+            RoadSurfaceAppearance.Apply(renderer, surfaceProfile, new RoadSurfaceState(wetness, dirtAmount, puddleCoverage),
+                new MaterialPropertyBlock(), ref profileApplied, this, false);
         }
-        protected virtual void OnEnable()
+        public void RefreshSurfacePreview()
         {
             var root = transform.Find(GeneratedName);
             if (root != null)
                 foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>(true)) ApplySurfaceWeather(renderer);
+        }
+        protected virtual void OnEnable() => RefreshSurfacePreview();
+
+        float IRoadSurfaceHost.Wetness { get => wetness; set => wetness = value; }
+        float IRoadSurfaceHost.DirtAmount { get => dirtAmount; set => dirtAmount = value; }
+        float IRoadSurfaceHost.PuddleCoverage { get => puddleCoverage; set => puddleCoverage = value; }
+        RoadSurfaceProfile IRoadSurfaceHost.SurfaceProfile { get => surfaceProfile; set => surfaceProfile = value; }
+        bool IRoadSurfaceHost.TryValidateSurface(out string error)
+        {
+            if (!TryValidate(out error)) return false;
+            if (BindSurfaceSampler()) return true;
+            error = "Rebuild the piece to generate its asphalt.";
+            return false;
+        }
+        public virtual bool TrySampleSurface(float u, float v, out RoadSurfaceSample sample)
+        { sample = default; return BindSurfaceSampler() && surfaceSampler.TrySample(u, v, out sample); }
+        public void GetSurfaceProbePoints(List<Vector3> points)
+        { if (BindSurfaceSampler()) surfaceSampler.GetProbePoints(points); else points.Add(transform.position); }
+        private bool BindSurfaceSampler()
+        {
+            surfaceFilters.Clear();
+            var root = transform.Find(GeneratedName);
+            if (root != null)
+                foreach (var renderer in root.GetComponentsInChildren<MeshRenderer>(true))
+                    if (IsAsphalt(renderer) && renderer.TryGetComponent(out MeshFilter filter)) surfaceFilters.Add(filter);
+            surfaceSampler.Bind(surfaceFilters);
+            return !surfaceSampler.IsEmpty;
         }
         public void CommitStaged(GameObject root, Mesh[] meshes)
         { root.name = GeneratedName; generatedMeshes = new List<Mesh>(meshes); }

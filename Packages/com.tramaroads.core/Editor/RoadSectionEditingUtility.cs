@@ -61,6 +61,7 @@ namespace TramaRoads.Editor
                 if (!second.TryConnectStartTo(section, out string error))
                     throw new InvalidOperationException(error);
                 attachments.MoveTo(second);
+                CopyVfx(section, second, undoName);
                 Finish(section, undoName);
                 message = RoadText.T("feedback.splitDone", station);
                 if (dropped.Count > 0)
@@ -101,6 +102,13 @@ namespace TramaRoads.Editor
             }
             if (!TryValidateEditable(first, out message) || !TryValidateEditable(second, out message))
                 return false;
+            if (Object.FindObjectsByType<RoadRamp>(FindObjectsInactive.Include).Any(ramp =>
+                    (ramp.branchSection == first && ramp.branchEnd == RoadConnectorEnd.End) ||
+                    (ramp.branchSection == second && ramp.branchEnd == RoadConnectorEnd.Start)))
+            {
+                message = "A highway ramp is attached between these sections; they cannot be joined.";
+                return false;
+            }
             if (!TryBuildJoinedShape(first, second, out RoadSectionShape shape, out float joinedLength,
                     out float joinedAngle, out RoadAlignment joinedAlignment, out message))
                 return false;
@@ -226,6 +234,8 @@ namespace TramaRoads.Editor
 
                 attachments.RecordAgain(undoName);
                 attachments.MoveTo(branch);
+                CopyVfx(section, branch, undoName);
+                CopyVfx(section, junction, undoName);
                 Finish(section, undoName);
                 message = RoadText.T("feedback.junctionDone");
                 if (dropped.Count > 0)
@@ -276,14 +286,9 @@ namespace TramaRoads.Editor
                 message = "Sections with a bridge or tunnel cannot be split or joined. Remove the structure first.";
                 return false;
             }
-            if (Object.FindObjectsByType<RoadRamp>(FindObjectsInactive.Include).Any(ramp => ramp.source == section || ramp.branchSection == section))
+            if (Object.FindObjectsByType<RoadRamp>(FindObjectsInactive.Include).Any(ramp => ramp.source == section))
             {
-                message = "Sections used by a highway ramp cannot be split or joined.";
-                return false;
-            }
-            if (Object.FindObjectsByType<RoadVfxController>(FindObjectsInactive.Include).Any(vfx => vfx.gameObject == section.gameObject))
-            {
-                message = "Remove the road VFX controller before changing this section's topology.";
+                message = "Sections that carry a highway ramp cannot be split or joined.";
                 return false;
             }
             return true;
@@ -297,6 +302,8 @@ namespace TramaRoads.Editor
             public readonly List<RoadJunction> Junctions = new List<RoadJunction>();
             public readonly List<RoadRoundaboutAccess> RoundaboutAccesses = new List<RoadRoundaboutAccess>();
             public readonly List<RoadRoundabout> Roundabouts = new List<RoadRoundabout>();
+            /// <summary>Ramps whose free end holds this section's End (for example a collector's entrance).</summary>
+            public readonly List<RoadRamp> Ramps = new List<RoadRamp>();
             public bool HasJunctionOrPiece => JunctionAccesses.Count > 0 || RoundaboutAccesses.Count > 0;
 
             public void RecordAgain(string undoName)
@@ -305,12 +312,14 @@ namespace TramaRoads.Editor
                 foreach (RoadEndCap cap in Caps) Undo.RegisterCompleteObjectUndo(cap, undoName);
                 foreach (RoadJunction junction in Junctions) Undo.RegisterCompleteObjectUndo(junction, undoName);
                 foreach (RoadRoundabout roundabout in Roundabouts) Undo.RegisterCompleteObjectUndo(roundabout, undoName);
+                foreach (RoadRamp ramp in Ramps) Undo.RegisterCompleteObjectUndo(ramp, undoName);
             }
 
             public void Detach()
             {
                 Downstream?.DisconnectStart();
                 foreach (RoadEndCap cap in Caps) cap.Section = null;
+                foreach (RoadRamp ramp in Ramps) ramp.branchSection = null;
             }
 
             public void MoveTo(RoadSection target)
@@ -327,6 +336,7 @@ namespace TramaRoads.Editor
                 foreach (RoadRoundaboutAccess access in RoundaboutAccesses) access.section = target;
                 foreach (RoadJunction junction in Junctions) EditorUtility.SetDirty(junction);
                 foreach (RoadRoundabout roundabout in Roundabouts) EditorUtility.SetDirty(roundabout);
+                foreach (RoadRamp ramp in Ramps) { ramp.branchSection = target; ramp.branchEnd = RoadConnectorEnd.End; EditorUtility.SetDirty(ramp); }
             }
         }
 
@@ -346,6 +356,9 @@ namespace TramaRoads.Editor
                         if (!result.Junctions.Contains(junction)) result.Junctions.Add(junction);
                     }
             }
+            foreach (RoadRamp ramp in Object.FindObjectsByType<RoadRamp>(FindObjectsInactive.Include))
+                if (ramp != null && ramp.branchSection == section && ramp.branchEnd == RoadConnectorEnd.End)
+                    result.Ramps.Add(ramp);
             foreach (RoadRoundabout roundabout in Object.FindObjectsByType<RoadRoundabout>(FindObjectsInactive.Include))
             {
                 if (roundabout == null || roundabout.accesses == null) continue;
@@ -401,6 +414,22 @@ namespace TramaRoads.Editor
             }
             Undo.RegisterCreatedObjectUndo(go, undoName);
             return copy;
+        }
+
+        /// <summary>Gives <paramref name="target"/> the same rain/dust controller as <paramref name="source"/>.</summary>
+        private static void CopyVfx(RoadSection source, Component target, string undoName)
+        {
+            RoadVfxController original = source.GetComponent<RoadVfxController>();
+            if (original == null || target == null || target.GetComponent<RoadVfxController>() != null)
+                return;
+            RoadVfxController copy = Undo.AddComponent<RoadVfxController>(target.gameObject);
+            copy.section = target as RoadSection;
+            copy.surfaceHost = target is RoadSection ? null : target as MonoBehaviour;
+            copy.profile = original.profile;
+            copy.rainfall = original.rainfall;
+            copy.viewCamera = original.viewCamera;
+            copy.randomSeed = original.randomSeed;
+            EditorUtility.SetDirty(copy);
         }
 
         private static void SplitGeometry(RoadSection first, RoadSection second, float station, float length)

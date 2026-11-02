@@ -38,7 +38,8 @@ namespace TramaRoads.Editor
                     profileApplyStatus = null;
                 }
                 _ = junction.StableId; // Ensure access IDs before editing the serialized list.
-                DrawPropertiesExcluding(serializedObject, "m_Script", "accesses", "laneMovements");
+                DrawPropertiesExcluding(serializedObject, new[] { "m_Script", "accesses", "laneMovements" }
+                    .Concat(RoadSurfaceInspector.Fields).ToArray());
                 DrawAccesses(serializedObject, junction);
                 serializedObject.ApplyModifiedProperties();
 
@@ -51,10 +52,12 @@ namespace TramaRoads.Editor
             }
             else
             {
-                DrawPropertiesExcluding(serializedObject, "m_Script", "laneMovements");
+                DrawPropertiesExcluding(serializedObject, new[] { "m_Script", "laneMovements" }
+                    .Concat(RoadSurfaceInspector.Fields).ToArray());
                 serializedObject.ApplyModifiedProperties();
                 EditorGUILayout.HelpBox("Edit lane movements on one junction at a time.", MessageType.Info);
             }
+            RoadSurfaceInspector.Draw(serializedObject, targets);
 
             if (EditorGUI.EndChangeCheck())
                 foreach (UnityEngine.Object item in targets) RoadAutoRefresh.Request(item);
@@ -755,6 +758,8 @@ namespace TramaRoads.Editor
             }
             created.cornerRadius = Mathf.Max(0f, inferredRadius);
             created.StableId = Guid.NewGuid().ToString("N");
+            // The junction joins the parent of the roads it connects.
+            RoadHierarchyUtility.Place(newObject, uniqueSections[0].transform.parent);
 
             Undo.RegisterCreatedObjectUndo(newObject, "Create road junction");
             Selection.activeGameObject = newObject;

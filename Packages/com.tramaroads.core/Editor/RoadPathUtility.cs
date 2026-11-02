@@ -165,21 +165,17 @@ namespace TramaRoads.Editor
                     Undo.RegisterCompleteObjectUndo(new Object[] { endSnap.Section, endSnap.Section.transform }, UndoName);
                 RoadNetwork network = networks.FirstOrDefault();
                 if (network == null)
-                {
-                    var host = new GameObject("Road Network");
-                    SceneManager.MoveGameObjectToScene(host, scene);
-                    network = host.AddComponent<RoadNetwork>();
-                    Undo.RegisterCreatedObjectUndo(host, UndoName);
-                }
+                    network = RoadHierarchyUtility.FindOrCreateNetwork(scene, UndoName);
                 else
-                {
                     Undo.RegisterCompleteObjectUndo(network, UndoName);
-                }
+                // A road drawn from a snapped end joins that road's parent; otherwise its folder.
+                Transform parent = RoadHierarchyUtility.ResolveParent(scene,
+                    dualCarriageway ? RoadHierarchyKind.Highways : RoadHierarchyKind.Roads, profileSource, UndoName);
 
                 string name = dualCarriageway ? "Carriageway A" : "Drawn Road";
                 RoadSection main = CreateSection(scene, name, points, startSnap, endSnap, preset, profileSource,
                     materials, surfaceProfile, cornerRadius, transitionLength, useHeights,
-                    RoadLaneDirection.IncreasingStation, null);
+                    RoadLaneDirection.IncreasingStation, null, parent);
                 created.Add(main);
 
                 if (startSnap != null && !main.TryConnectStartTo(startSnap.Section, out string startError))
@@ -204,7 +200,7 @@ namespace TramaRoads.Editor
                         radii[i] = Mathf.Max(1f, cornerRadius + delta[i]);
                     created.Add(CreateSection(scene, "Carriageway B", offsetPoints, null, null, preset, null,
                         materials, surfaceProfile, cornerRadius, transitionLength, useHeights,
-                        RoadLaneDirection.IncreasingStation, radii));
+                        RoadLaneDirection.IncreasingStation, radii, parent));
                 }
 
                 var rebuild = new List<RoadSection>(created);
@@ -301,10 +297,11 @@ namespace TramaRoads.Editor
         private static RoadSection CreateSection(Scene scene, string name, List<Vector3> points,
             RoadDrawSnap startSnap, RoadDrawSnap endSnap, RoadTypePreset preset, RoadSection profileSource,
             Material[] materials, RoadSurfaceProfile surfaceProfile, float cornerRadius, float transitionLength,
-            bool useHeights, RoadLaneDirection oneWayDirection, float[] radii)
+            bool useHeights, RoadLaneDirection oneWayDirection, float[] radii, Transform parent)
         {
             var go = new GameObject(UniqueName(scene, name));
             SceneManager.MoveGameObjectToScene(go, scene);
+            RoadHierarchyUtility.Place(go, parent);
             RoadSection section = go.AddComponent<RoadSection>();
             if (profileSource != null)
             {
@@ -318,6 +315,7 @@ namespace TramaRoads.Editor
                 section.crossSection.directions = preset.BuildDirections(section.EffectiveLaneCount, oneWayDirection);
                 if (preset.generateColliders)
                     go.AddComponent<RoadColliderSettings>();
+                RoadSurfaceInspector.ApplyNewPieceDefaults(section);
             }
             section.crosswalks = new List<CrosswalkFeature>();
             section.speedLimits = new List<SpeedLimitFeature>();

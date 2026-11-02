@@ -22,11 +22,7 @@ namespace TramaRoads.Editor
         }
         public static RoadNetwork FindOrCreateNetwork(Scene scene)
         {
-            var networks=Object.FindObjectsByType<RoadNetwork>(FindObjectsInactive.Include).Where(n=>n.gameObject.scene==scene).ToArray();
-            if(networks.Length>1)throw new InvalidOperationException("Seleccione una escena con una sola red vial.");
-            if(networks.Length==1)return networks[0];
-            var host=new GameObject("Trama Roads Network");SceneManager.MoveGameObjectToScene(host,scene);Undo.RegisterCreatedObjectUndo(host,"Crear red vial");
-            return Undo.AddComponent<RoadNetwork>(host);
+            return RoadHierarchyUtility.FindOrCreateNetwork(scene,"Create road network");
         }
         public static bool TryRebuild(RoadNetworkPiece piece,out string error)
         {
@@ -42,19 +38,28 @@ namespace TramaRoads.Editor
             Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();Undo.SetCurrentGroupName("Insertar ramal");
             try
             {
-                var go=new GameObject(kind==RoadRampKind.Exit?"Salida de autopista":"Incorporación a autopista");
-                SceneManager.MoveGameObjectToScene(go,source.gameObject.scene);Undo.RegisterCreatedObjectUndo(go,"Insertar ramal");
-                ramp=Undo.AddComponent<RoadRamp>(go);ramp.source=source;ramp.station=station;ramp.kind=kind;ramp.side=side;ramp.travelDirection=direction;ramp.laneCount=lanes;
-                ramp.asphaltMaterial=source.asphaltMaterial;ramp.markingMaterial=source.whiteMarkingMaterial;ramp.curbMaterial=source.curbMaterial;
-                ramp.wetness=source.wetness;ramp.puddleCoverage=source.puddleCoverage;
-                var sourceCollision=source.GetComponent<RoadColliderSettings>();
-                if(sourceCollision!=null)ramp.physicsMaterial=sourceCollision.physicsMaterial;
+                ramp=CreateRampObject(source,station,kind,side,direction,lanes,"Insertar ramal");
                 var network=FindOrCreateNetwork(source.gameObject.scene);
                 if(!RoadNetworkEditor.TryRebuildWithUndo(network,false,out error))throw new InvalidOperationException(error);
-                Selection.activeGameObject=go;return true;
+                Selection.activeGameObject=ramp.gameObject;return true;
             }
             catch(Exception ex){Undo.RevertAllDownToGroup(group);ramp=null;error=ex.Message;return false;}
             finally{Undo.CollapseUndoOperations(group);}
+        }
+        /// <summary>Creates a ramp next to <paramref name="source"/> without rebuilding; the caller owns the Undo group.</summary>
+        internal static RoadRamp CreateRampObject(RoadSection source,float station,RoadRampKind kind,RoadSectionSide side,
+            RoadTravelDirection direction,int lanes,string undoName)
+        {
+            var go=new GameObject(kind==RoadRampKind.Exit?"Highway exit":"Highway entrance");
+            SceneManager.MoveGameObjectToScene(go,source.gameObject.scene);
+            RoadHierarchyUtility.Place(go,RoadHierarchyUtility.ResolveParent(source.gameObject.scene,RoadHierarchyKind.Highways,source,undoName));
+            Undo.RegisterCreatedObjectUndo(go,undoName);
+            var ramp=Undo.AddComponent<RoadRamp>(go);ramp.source=source;ramp.station=station;ramp.kind=kind;ramp.side=side;ramp.travelDirection=direction;ramp.laneCount=lanes;
+            ramp.asphaltMaterial=source.asphaltMaterial;ramp.markingMaterial=source.whiteMarkingMaterial;ramp.curbMaterial=source.curbMaterial;
+            ramp.wetness=source.wetness;ramp.dirtAmount=source.dirtAmount;ramp.puddleCoverage=source.puddleCoverage;ramp.surfaceProfile=source.surfaceProfile;
+            var sourceCollision=source.GetComponent<RoadColliderSettings>();
+            if(sourceCollision!=null)ramp.physicsMaterial=sourceCollision.physicsMaterial;
+            return ramp;
         }
         public static void AlignRoadPort(RoadSection section,RoadConnectorEnd end,RoadConnector target)
         {
@@ -73,26 +78,46 @@ namespace TramaRoads.Editor
             loop=null;error=null;Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
             try
             {
-                if(ramp.branchSection!=null)throw new InvalidOperationException("El ramal ya tiene una calle conectada.");
-                var go=new GameObject(left?"Rulo izquierdo 270°":"Rulo derecho 270°");SceneManager.MoveGameObjectToScene(go,ramp.gameObject.scene);Undo.RegisterCreatedObjectUndo(go,"Crear rulo");
-                loop=Undo.AddComponent<RoadSection>(go);var collision=Undo.AddComponent<RoadColliderSettings>(go);loop.shape=RoadSectionShape.Composite;loop.alignment=RoadAlignment.Loop(45f,left?-270f:270f,20f);
-                loop.laneCount=ramp.laneCount;loop.laneWidth=ramp.laneWidth;loop.leftSidewalkWidth=loop.rightSidewalkWidth=0f;loop.centerLine=CenterLineStyle.None;
-                loop.asphaltMaterial=ramp.asphaltMaterial!=null?ramp.asphaltMaterial:ramp.source.asphaltMaterial;
-                loop.whiteMarkingMaterial=ramp.markingMaterial!=null?ramp.markingMaterial:ramp.source.whiteMarkingMaterial;
-                loop.curbMaterial=ramp.curbMaterial!=null?ramp.curbMaterial:ramp.source.curbMaterial;
-                loop.wetness=ramp.wetness;loop.puddleCoverage=ramp.puddleCoverage;
-                var sourceCollision=ramp.source.GetComponent<RoadColliderSettings>();
-                collision.physicsMaterial=ramp.physicsMaterial!=null?ramp.physicsMaterial:sourceCollision!=null?sourceCollision.physicsMaterial:null;
-                if(sourceCollision!=null)collision.cookingOptions=sourceCollision.cookingOptions;
-                for(int lane=0;lane<loop.laneCount;lane++)loop.crossSection.directions.Add(RoadLaneDirection.IncreasingStation);
-                var end=ramp.kind==RoadRampKind.Exit?RoadConnectorEnd.Start:RoadConnectorEnd.End;
-                AlignRoadPort(loop,end,ramp.GetPortConnector(ramp.BranchPortId));
-                Undo.RecordObject(ramp,"Conectar rulo");ramp.branchSection=loop;ramp.branchEnd=end;
+                loop=CreateLoopObject(ramp,left,"Crear rulo");
                 if(!RoadNetworkEditor.TryRebuildWithUndo(FindOrCreateNetwork(ramp.gameObject.scene),false,out error))throw new InvalidOperationException(error);
-                Selection.activeGameObject=go;return true;
+                Selection.activeGameObject=loop.gameObject;return true;
             }
             catch(Exception ex){Undo.RevertAllDownToGroup(group);loop=null;error=ex.Message;return false;}
             finally{Undo.CollapseUndoOperations(group);}
+        }
+        /// <summary>Creates a 270° loop on the ramp's free end without rebuilding; the caller owns the Undo group.</summary>
+        internal static RoadSection CreateLoopObject(RoadRamp ramp,bool left,string undoName)
+        {
+            if(ramp==null)throw new InvalidOperationException("Seleccione un ramal.");
+            if(ramp.branchSection!=null)throw new InvalidOperationException("El ramal ya tiene una calle conectada.");
+            var go=new GameObject(left?"Left loop 270°":"Right loop 270°");SceneManager.MoveGameObjectToScene(go,ramp.gameObject.scene);
+            RoadHierarchyUtility.Place(go,RoadHierarchyUtility.ResolveParent(ramp.gameObject.scene,RoadHierarchyKind.Highways,ramp,undoName));
+            Undo.RegisterCreatedObjectUndo(go,undoName);
+            var loop=Undo.AddComponent<RoadSection>(go);var collision=Undo.AddComponent<RoadColliderSettings>(go);loop.shape=RoadSectionShape.Composite;loop.alignment=RoadAlignment.Loop(45f,left?-270f:270f,20f);
+            ConfigureBranchRoad(loop,ramp);
+            var end=ramp.kind==RoadRampKind.Exit?RoadConnectorEnd.Start:RoadConnectorEnd.End;
+            AlignRoadPort(loop,end,ramp.GetPortConnector(ramp.BranchPortId));
+            Undo.RecordObject(ramp,undoName);ramp.branchSection=loop;ramp.branchEnd=end;
+            return loop;
+        }
+        /// <summary>One-way profile, materials, surface and collision of a road attached to a ramp's free end.</summary>
+        internal static void ConfigureBranchRoad(RoadSection road,RoadRamp ramp)
+        {
+            road.laneCount=ramp.laneCount;road.laneWidth=ramp.laneWidth;road.leftSidewalkWidth=road.rightSidewalkWidth=0f;road.centerLine=CenterLineStyle.None;
+            road.asphaltMaterial=ramp.asphaltMaterial!=null?ramp.asphaltMaterial:ramp.source.asphaltMaterial;
+            road.whiteMarkingMaterial=ramp.markingMaterial!=null?ramp.markingMaterial:ramp.source.whiteMarkingMaterial;
+            road.curbMaterial=ramp.curbMaterial!=null?ramp.curbMaterial:ramp.source.curbMaterial;
+            road.wetness=ramp.wetness;road.dirtAmount=ramp.dirtAmount;road.puddleCoverage=ramp.puddleCoverage;
+            road.surfaceProfile=ramp.surfaceProfile!=null?ramp.surfaceProfile:ramp.source.surfaceProfile;
+            var collision=road.GetComponent<RoadColliderSettings>();
+            var sourceCollision=ramp.source.GetComponent<RoadColliderSettings>();
+            if(collision!=null)
+            {
+                collision.physicsMaterial=ramp.physicsMaterial!=null?ramp.physicsMaterial:sourceCollision!=null?sourceCollision.physicsMaterial:null;
+                if(sourceCollision!=null)collision.cookingOptions=sourceCollision.cookingOptions;
+            }
+            road.crossSection.directions.Clear();
+            for(int lane=0;lane<road.laneCount;lane++)road.crossSection.directions.Add(RoadLaneDirection.IncreasingStation);
         }
         public static bool TryDelete(RoadNetworkPiece piece,out string error)
         {
@@ -121,6 +146,8 @@ namespace TramaRoads.Editor
             var window=GetWindow<RoadRampCreationWindow>(RoadText.T("ramp.window"));
             window.source=Selection.activeGameObject!=null?Selection.activeGameObject.GetComponent<RoadSection>():null;
             window.station=window.source!=null?Mathf.Max(0f,(window.source.PathLength-140f)*0.5f):0f;
+            // One-way carriageways already say which way traffic flows on the ramp side.
+            if(RoadHighwayCreationUtility.TryGetTravelDirection(window.source,window.side,out RoadTravelDirection travel,out _))window.direction=travel;
         }
         private void OnGUI()
         {
@@ -143,7 +170,11 @@ namespace TramaRoads.Editor
         public override void OnInspectorGUI()
         {
             var piece=(RoadNetworkPiece)target;RoadAutoRefresh.DrawControls(targets);
-            if(DrawDefaultInspector())RoadAutoRefresh.Request(piece);
+            serializedObject.Update();EditorGUI.BeginChangeCheck();
+            DrawPropertiesExcluding(serializedObject,new[]{"m_Script"}.Concat(RoadSurfaceInspector.Fields).ToArray());
+            bool changed=EditorGUI.EndChangeCheck();serializedObject.ApplyModifiedProperties();
+            changed|=RoadSurfaceInspector.Draw(serializedObject,targets);
+            if(changed)RoadAutoRefresh.Request(piece);
             if(!piece.TryValidate(out string validation))EditorGUILayout.HelpBox(validation,MessageType.Warning);
             if(GUILayout.Button(RoadText.T("piece.rebuild")))RoadAdvancedEditingUtility.TryRebuild(piece,out diagnostic);
             if(piece is RoadRamp ramp)
@@ -231,8 +262,10 @@ namespace TramaRoads.Editor
             Undo.IncrementCurrentGroup();int group=Undo.GetCurrentGroup();
             try
             {
-                var go=new GameObject("Rotonda de dos carriles");Undo.RegisterCreatedObjectUndo(go,"Crear rotonda");var piece=Undo.AddComponent<RoadRoundabout>(go);
-                RoadHighwayMaterials.Apply(piece);
+                var go=new GameObject("Roundabout");
+                RoadHierarchyUtility.Place(go,RoadHierarchyUtility.ResolveParent(go.scene,RoadHierarchyKind.Roundabouts,null,"Crear rotonda"));
+                Undo.RegisterCreatedObjectUndo(go,"Crear rotonda");var piece=Undo.AddComponent<RoadRoundabout>(go);
+                RoadHighwayMaterials.Apply(piece);RoadSurfaceInspector.ApplyNewPieceDefaults(piece);
                 if(SceneView.lastActiveSceneView!=null)go.transform.position=SceneView.lastActiveSceneView.pivot;
                 if(!RoadAdvancedEditingUtility.TryRebuild(piece,out string error))throw new InvalidOperationException(error);
                 Selection.activeGameObject=go;
