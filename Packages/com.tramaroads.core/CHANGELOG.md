@@ -1,7 +1,14 @@
 # Changelog
 
-## Sin publicar
+## 0.4.0-preview.1 — 2026-11-02
 
+- Road Builder (Tools > Trama Roads > Road Builder): todas las piezas, tipos de calle (`RoadTypePreset`), parámetros de creación, validación de red, horneado y alta en Build Settings.
+- Dibujo libre de calles por clics con esquinas clotoide-arco-clotoide, enganche a extremos libres, calzadas separadas y edición posterior de puntos.
+- Dividir/unir tramos, insertar cruce T/X en una calle recta, cruces y rotondas completos con calles de acceso.
+- Autopistas en un clic: dos calzadas, salida, incorporación, ramal con rulo de 270° y colectora paralela con cruces T/X.
+- Jerarquía: las piezas que crecen desde una calle se crean bajo el mismo padre; "Organizar jerarquía" ordena escenas existentes.
+- Superficie y clima comunes a calles, cruces, ramales y rotondas, con clima de red para toda la red o la selección.
+- Interfaz EN/ES (Preferences > Trama Roads).
 - Escena de ejemplo de ciudad (Tools > Trama Roads > Create City Example Scene): autopista con colectoras, puentes y túneles, avenidas, zona comercial, barrio con rotonda y terreno modelado.
 - Componente `RoadWeatherPresets` con botones Normal / Lluvioso / Seco con tierra para toda la escena, en edición y en Play, y `RoadDemoCameraViews` para vistas predefinidas.
 - Corrección: las colectoras de autopista creaban un `RoadSection` adicional sin materiales.

@@ -1,6 +1,6 @@
 {
   "name": "com.tramaroads.core",
-  "version": "0.3.0-preview.1",
+  "version": "0.4.0-preview.1",
   "displayName": "Trama Roads Core",
   "description": "Editable road networks, clothoid highway loops and ramps, multi-lane roundabouts, lane graphs, bridges, tunnels and baked world sectors. Optional URP/HDRP visuals.",
   "unity": "6000.6",

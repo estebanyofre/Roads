@@ -40,7 +40,9 @@ Los archivos se regeneran con `Tools/Export-UpmPackages.ps1 -DevelopmentPreview`
 
 Los visuales nuevos conservan GUID de los materiales originales: instalarlos en un proyecto nuevo, o migrar explícitamente las copias antiguas antes de agregarlos a los consumidores principales. No se ha publicado un remoto, release ni producto en el Asset Store.
 
-La entrega actual agrega rulos, ramales, rotondas y sectores. Consultar el [ciclo de aceptación](CICLO_AUTOPISTAS_ROTONDAS.md) y el [ZIP 0.3.0-preview.1](Releases/TramaRoads-0.3.0-preview.1.zip).
+La entrega 0.3.0-preview.1 agregó rulos, ramales, rotondas y sectores. Consultar el [ciclo de aceptación](CICLO_AUTOPISTAS_ROTONDAS.md) y el [ZIP 0.3.0-preview.1](Releases/TramaRoads-0.3.0-preview.1.zip).
+
+La entrega actual **0.4.0-preview.1** agrega el Road Builder, el dibujo libre de calles, autopistas en un clic, la jerarquía por calle y la escena de ejemplo de ciudad con presets de clima: [TramaRoads-0.4.0-preview.1.zip](Releases/TramaRoads-0.4.0-preview.1.zip). Integridad de archivos verificada; la aceptación por tarball en proyectos nuevos URP/HDRP está pendiente.
 
 ## Control de versiones
 

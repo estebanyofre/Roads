@@ -89,6 +89,7 @@ Preview instalable para evaluación. Materiales de desarrollo; arte AAA, normati
 4. Instalar primero Packages/com.tramaroads.core-{version}.tgz.
 5. Instalar después SOLO el visual correspondiente: com.tramaroads.urp-{version}.tgz o com.tramaroads.hdrp-{version}.tgz.
 6. Abrir Tools > Trama Roads > Create Starter Roads para crear dos tramos; guardar la escena.
+7. Opcional: Tools > Trama Roads > Road Builder para crear y dibujar piezas, o Create City Example Scene para ver una ciudad de ejemplo con presets de clima.
 
 [Manual completo de usuario](Documentation~/UserManual.md), [instalación](Documentation~/Installation.md), [notas de versión](CHANGELOG.md) y [licencia MIT](LICENSE.md).
 
