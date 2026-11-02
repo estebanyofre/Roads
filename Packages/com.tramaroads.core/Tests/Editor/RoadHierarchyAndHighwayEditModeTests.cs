@@ -164,6 +164,7 @@ namespace TramaRoads.Tests
             Assert.That(exit.branchSection, Is.SameAs(collector));
             Assert.That(entrance.branchSection, Is.SameAs(collector));
             Assert.That(collector.PathLength, Is.EqualTo(200f).Within(0.01f));
+            Assert.That(collector.GetComponents<RoadSection>(), Has.Length.EqualTo(1), "A collector has exactly one road section.");
             Assert.That(Vector3.Distance(collector.EndConnector.Position, entrance.GetPortConnector(entrance.BranchPortId).Position),
                 Is.LessThan(0.001f));
             Assert.That(collector.transform.parent, Is.SameAs(carriageway.transform.parent));

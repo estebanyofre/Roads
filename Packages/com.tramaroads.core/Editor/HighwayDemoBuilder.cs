@@ -220,7 +220,7 @@ namespace TramaRoads.Editor
                 PlayerSettings.enableFrameTimingStats = timing;
             }
         }
-        private static void ConfigureLighting()
+        internal static void ConfigureLighting()
         {
             if (!Hdrp) return;
             var sun = Object.FindAnyObjectByType<Light>();

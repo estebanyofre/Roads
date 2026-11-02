@@ -1,5 +1,11 @@
 # Changelog
 
+## Sin publicar
+
+- Escena de ejemplo de ciudad (Tools > Trama Roads > Create City Example Scene): autopista con colectoras, puentes y túneles, avenidas, zona comercial, barrio con rotonda y terreno modelado.
+- Componente `RoadWeatherPresets` con botones Normal / Lluvioso / Seco con tierra para toda la escena, en edición y en Play, y `RoadDemoCameraViews` para vistas predefinidas.
+- Corrección: las colectoras de autopista creaban un `RoadSection` adicional sin materiales.
+
 ## 0.3.0-preview.1 — 2026-10-28
 
 - Trazados compuestos y clotoides, sección transversal y sentidos explícitos, grafo de carriles y conectividad.
