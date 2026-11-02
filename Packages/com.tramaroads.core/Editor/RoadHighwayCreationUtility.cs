@@ -205,8 +205,9 @@ namespace TramaRoads.Editor
             var go = new GameObject(RoadText.T("highway.collectorName"));
             SceneManager.MoveGameObjectToScene(go, carriageway.gameObject.scene);
             RoadHierarchyUtility.Place(go, exit.transform.parent);
-            go.AddComponent<RoadColliderSettings>();
+            // RoadColliderSettings requires a RoadSection; adding the section first avoids a second, default one.
             collector = go.AddComponent<RoadSection>();
+            go.AddComponent<RoadColliderSettings>();
             collector.shape = RoadSectionShape.Straight;
             collector.length = Mathf.Max(1f, straightLength);
             collector.crosswalks = new List<CrosswalkFeature>();
