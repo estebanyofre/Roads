@@ -1,6 +1,6 @@
 # Cómo distribuir Trama Roads en Unity
 
-**Actualizado:** 2026-10-27. Entorno y mínimo declarado: Unity **6000.6.7f1**. Preview local **0.2.0-preview.2**, con manual portable y ZIP para instalar en otro proyecto. Esta guía no equivale a una publicación ni a la aprobación AAA del producto.
+**Actualizado:** 2026-11-16. Entorno y mínimo declarado: Unity **6000.6.9f1**. Preview local **0.2.0-preview.2**, con manual portable y ZIP para instalar en otro proyecto. Esta guía no equivale a una publicación ni a la aprobación AAA del producto.
 
 La biblioteca es el contenido de `Packages/`, mientras que `Unity/TramaRoadsURP` y `Unity/TramaRoadsHDRP` son proyectos consumidores de ejemplo. Para instalar la biblioteca en otro juego se usan paquetes UPM, sin cargar toda la carpeta de proyectos.
 
@@ -12,7 +12,7 @@ La biblioteca es el contenido de `Packages/`, mientras que `Unity/TramaRoadsURP`
 | `com.tramaroads.urp` | Materiales y shader de prueba para URP 17.6.0 |
 | `com.tramaroads.hdrp` | Materiales y shader de prueba para HDRP 17.6.0 |
 
-Instalar primero Core y después el visual del proyecto. [Instrucciones completas de instalación](Packages/com.tramaroads.core/Documentation~/Installation.md). Usar Unity **6000.6.7f1**, versión fijada en los consumidores y en el mínimo de los tres paquetes. La evidencia de esta migración está en [Unity 6000.6.7f1](Reports/Validation/unity-6000.6.7f1-migration-2026-10-27.md).
+Instalar primero Core y después el visual del proyecto. [Instrucciones completas de instalación](Packages/com.tramaroads.core/Documentation~/Installation.md). Usar Unity **6000.6.9f1**, versión fijada en los consumidores y en el mínimo de los tres paquetes. La validación de esta migración está en [Unity 6000.6.9f1](Reports/Validation/unity-6000.6.9f1-migration-2026-11-16.md).
 
 Para generar archivos instalables en `Releases/`:
 

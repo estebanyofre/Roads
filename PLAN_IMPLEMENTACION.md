@@ -3,7 +3,7 @@
 **Fuente funcional:** [TRAMA_ROADS_DISENO.md](TRAMA_ROADS_DISENO.md).  
 **Actualizado:** 2026-10-28; rulos, ramales, rotondas y horneado por sectores implementados en preview 0.3.0-preview.1. Arte final y aceptación de rendimiento continúan abiertos.
 **Estado general:** redes 3D, cruces, estructuras, superficies/cocheras, daño por sección y nuevas piezas de autopista. Regresión final desde tarballs instalados en proyectos nuevos: **322/322 URP y 322/322 HDRP**. [Ciclo de autopistas](CICLO_AUTOPISTAS_ROTONDAS.md) registra la entrega y la evidencia final. Los informes de previews anteriores conservan su valor histórico.
-**Editor actual y mínimo de los paquetes:** Unity **6000.6.7f1** (revisión `b22767f04f04`). URP, HDRP y la copia local de validación usan esa versión. SRP permanece en 17.6.0. Las versiones anteriores mencionadas en ciclos y reportes son evidencia histórica. **Blender detectado:** 5.2.
+**Editor actual y mínimo de los paquetes:** Unity **6000.6.9f1** (revisión `8c45277fb9c5`). Los proyectos URP y HDRP usan esa versión. SRP permanece en 17.6.0. Las versiones anteriores mencionadas en ciclos y reportes son evidencia histórica. **Blender detectado:** 5.2.
 
 **Ciclo 2026-10-27:** puentes cortados, finales con escombros, cul-de-sac y parches de daño implementados; suite URP 249/249 y demo ampliada con 16 trazados base conservados. [Cierre de piezas](Reports/Validation/road-damage-cycle-2026-10-27.md). La migración de ambos consumidores y de la preview local a Unity 6000.6.7f1 se registra en [Unity 6000.6.7f1](Reports/Validation/unity-6000.6.7f1-migration-2026-10-27.md).
 
