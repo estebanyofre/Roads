@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8240fe577a6ee84fa50c895d93afcec, type: 3}
+  m_Name: TunnelArched
+  m_EditorClassIdentifier: TramaRoads.Runtime::TramaRoads.RoadTunnelKit
+  style: 2
+  shellThickness: 0.65
+  clearHeight: 5.8
+  sideClearance: 0.85
+  serviceWalkWidth: 0.8
+  serviceWalkHeight: 0.22
+  moduleLength: 4
+  portalFrameDepth: 1.1
+  lightSpacing: 9
+  lightHousingWidth: 0.35
+  ventSpacing: 30
+  ventHousingWidth: 1.2
+  ventHousingHeight: 0.8
+  ventHousingDepth: 1.2
+  ventMinimumHeadroom: 4.2
+  technicalExitSpacing: 40
+  technicalExitSide: 0
+  technicalExitWidth: 1.2
+  technicalExitHeight: 2.2
+  technicalExitDepth: 0.3
+  technicalExitFrameWidth: 0.12
+  lod1ScreenRelativeHeight: 0.12
+  boxModulePrefab: {fileID: 919132149155446097, guid: 91297e07ab6e4c946988e63ec613cbbe, type: 3}
+  cutCoverModulePrefab: {fileID: 919132149155446097, guid: 349b6dd20cc84394792b3dcb9178a634, type: 3}
+  archedModulePrefab: {fileID: 919132149155446097, guid: d717322920724d54a8f3fcca5adb980b, type: 3}
+  serviceWalkPrefab: {fileID: 919132149155446097, guid: 1aab1d64397b1fc43b6d3c498157100b, type: 3}
+  lightHousingPrefab: {fileID: 919132149155446097, guid: 8f164be8726e4654394446d2204cc12d, type: 3}
+  ventHousingPrefab: {fileID: 919132149155446097, guid: 21f02a645cad86d488252d0ea2a3b30c, type: 3}
+  technicalExitPrefab: {fileID: 0}
+  buildPortalFrames: 1
+  buildServiceWalks: 1
+  buildLightHousings: 1
+  buildVentHousings: 1
+  buildTechnicalExits: 1
+  concreteMaterial: {fileID: 2100000, guid: ff222894c0cb6294ba1a91ada6ca15b9, type: 2}
+  liningMaterial: {fileID: 2100000, guid: ff222894c0cb6294ba1a91ada6ca15b9, type: 2}
+  portalMaterial: {fileID: 2100000, guid: ff222894c0cb6294ba1a91ada6ca15b9, type: 2}
+  lightMaterial: {fileID: 2100000, guid: 1bad0c2caaf69024b96e822240216da6, type: 2}
