@@ -23,7 +23,7 @@ namespace TramaRoads.UpmAcceptance
     public static class ReleaseFeatureAcceptance
     {
         private const string ExpectedCoreVersion = "0.4.0-preview.1";
-        private const string ExpectedUnityVersion = "6000.6.7f1";
+        private const string ExpectedUnityVersion = "6000.6.9f1";
         private const string ExpectedPipelineVersion = "17.6.0";
         private const string ExpectedOwner = "TramaRoads.UPMAcceptance";
         private const string ConfigAssetPath = "Assets/Editor/TramaRoadsUpmAcceptance.json";
@@ -468,7 +468,7 @@ namespace TramaRoads.UpmAcceptance
             Require(!string.IsNullOrWhiteSpace(loaded.visual.profile) &&
                     loaded.visual.materials != null && !string.IsNullOrWhiteSpace(loaded.visual.materials.sidewalk),
                 "visual-surface-profile-and-sidewalk-material-configured");
-            Require(Application.unityVersion == ExpectedUnityVersion, "unity-editor-is-6000.6.7f1");
+            Require(Application.unityVersion == ExpectedUnityVersion, "unity-editor-is-6000.6.9f1");
             config = loaded;
             return loaded;
         }
@@ -488,7 +488,7 @@ namespace TramaRoads.UpmAcceptance
                 rules = new[]
                 {
                     "Core and the matching visual package must be 0.4.0-preview.1 LocalTarball installs.",
-                    "The active URP or HDRP package must be 17.6.0; Unity Editor must be 6000.6.7f1.",
+                    "The active URP or HDRP package must be 17.6.0; Unity Editor must be 6000.6.9f1.",
                     "Starter QA uses a circular 20 km/h sign and a circular 30 km/h pavement marking in every lane.",
                     "Rain uses 200 impacts/s, 0.8 s lifetime, a 128-particle budget, rainfall 1, wetness 0.8, and puddle coverage 0.6."
                 },

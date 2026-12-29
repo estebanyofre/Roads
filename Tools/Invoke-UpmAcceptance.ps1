@@ -227,8 +227,8 @@ if (-not (Test-Path -LiteralPath $taskSourceProjectVersion -PathType Leaf)) {
     throw "Falta la configuración fuente de Unity: $taskSourceProjectVersion"
 }
 $taskVersionContents = Get-Content -LiteralPath $taskSourceProjectVersion -Raw
-if ($taskVersionContents -notmatch '(?m)^\s*m_EditorVersion:\s*6000\.6\.7f1\s*$') {
-    throw "El consumidor fuente debe usar Unity 6000.6.7f1: $taskSourceProjectVersion"
+if ($taskVersionContents -notmatch '(?m)^\s*m_EditorVersion:\s*6000\.6\.9f1\s*$') {
+    throw "El consumidor fuente debe usar Unity 6000.6.9f1: $taskSourceProjectVersion"
 }
 
 $taskMarkerValue = [ordered]@{
@@ -370,7 +370,7 @@ if ($Mode -eq 'Prepare') {
 $taskEditorResolved = Resolve-UnityEditorPath -ProjectPath $taskProjectPath -EditorPath $EditorPath
 $taskEditorResolved = [IO.Path]::GetFullPath($taskEditorResolved)
 if (-not (Test-Path -LiteralPath $taskEditorResolved -PathType Leaf)) {
-    throw "Unity Editor 6000.6.7f1 no está disponible: $taskEditorResolved"
+    throw "Unity Editor 6000.6.9f1 no está disponible: $taskEditorResolved"
 }
 
 $taskValidationDirectory = Join-Path $taskProjectPath 'Reports\Validation'

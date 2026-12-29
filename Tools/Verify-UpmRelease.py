@@ -116,7 +116,7 @@ def audit_package(record, definitions, references):
     metadata = json.loads(files["package.json"])
     require(metadata["name"] == name and metadata["version"] == record["version"],
             "Package identity differs from release manifest", issues)
-    require(metadata.get("unity") == "6000.6" and metadata.get("unityRelease") == "7f1",
+    require(metadata.get("unity") == "6000.6" and metadata.get("unityRelease") == "9f1",
             "Declared Unity minimum differs", issues)
     require(metadata.get("license") == "MIT", "License differs", issues)
     dependencies = metadata.get("dependencies", {})

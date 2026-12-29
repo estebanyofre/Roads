@@ -84,7 +84,7 @@ def build(development_preview, force, report_date):
 Preview instalable para evaluación. Materiales de desarrollo; arte AAA, normativa y rendimiento final pendientes.
 
 1. Extraer este ZIP completo y conservar la carpeta.
-2. Abrir un proyecto Unity 6000.6.7f1 con URP o HDRP 17.6.0, cámara y luz configuradas.
+2. Abrir un proyecto Unity 6000.6.9f1 con URP o HDRP 17.6.0, cámara y luz configuradas.
 3. En Window > Package Management > Package Manager, usar + > Install package from tarball.
 4. Instalar primero Packages/com.tramaroads.core-{version}.tgz.
 5. Instalar después SOLO el visual correspondiente: com.tramaroads.urp-{version}.tgz o com.tramaroads.hdrp-{version}.tgz.
